@@ -56,7 +56,9 @@ def collect():
     if len(journal["events"]) != 31 or len(cases) != 84 or len(journal["checks"]) != 17:
         raise ValueError("Review the narrative for the new experiment version")
     transport = load("reports/transport_final.json")
-    return dict(journal=journal, modes={k: v["decisions"] for k, v in routing["modes"].items()},
+    calendar = dict(cases=load("evaluation/quiet_acceptance.json"), score=load("reports/acceptance.json"),
+                    old=load("reports/acceptance_v1.json")["observed"])
+    return dict(journal=journal, calendar=calendar, modes={k: v["decisions"] for k, v in routing["modes"].items()},
                 cases=cases, streams=policy["conditions"], pairs=contrast(),
                 transport={k: transport[k] for k in ("summary", "config", "environment")})
 
@@ -124,7 +126,7 @@ footer{margin:20px 0 36px}
 <header><div class="wrap"><div class="eyebrow">✦　FIREFLY　 /　 OFFLINE LAB</div>
 <h1>流萤怎样记住一次纠正？</h1>
 <p>约定手账 · 合成场景与离线规则回放。未调用生成模型，结果不代表真人偏好、留存或微调收益。</p>
-<nav><button data-pane="story">01　约定回放</button><button data-pane="stream">02　反馈实验</button><button data-pane="case">03　逐题复核</button><button data-pane="pairs">04　成对盲测</button><button data-pane="transport">05　请求重试</button></nav>
+<nav><button data-pane="story">01　约定回放</button><button data-pane="stream">02　反馈实验</button><button data-pane="case">03　逐题复核</button><button data-pane="pairs">04　成对盲测</button><button data-pane="transport">05　请求重试</button><button data-pane="calendar">06　跨日验收</button></nav>
 </div></header>
 <main class="wrap">
 <section id="story"><div class="grid">
@@ -178,6 +180,13 @@ footer{margin:20px 0 36px}
 <div class="box"><h3>怎样理解这笔代价</h3>
 <p>版本检查能挡住重复写入，多个请求仍可能同时开始生成。用同一请求 ID 重试时，有效租约内只有持有者生成，其他请求等待结果。等待、占位和写收据都需要时间。</p>
 <p>测试只观察本地状态和替身调用。进程崩溃或租约过期后可能再次调用外部模型，无法由此推断线上计费、吞吐量或真人体验。</p></div></section>
+<section id="calendar" hidden>
+<div class="box"><h2>相同的一声「我回来啦」，哪天应该问起约定？</h2>
+<p>初始已授权跟进，手账中有一条到期约定。每句话后复制四份状态，分别在四个时点回来打招呼。下表核对实际回复和决策记录。两句话、八次回访全部正确才算一对通过。</p>
+<div id="cal-summary" class="metrics"></div>
+<div class="row"><select id="cal-case" aria-label="跨日题对"></select><button id="cal-next">下一对</button><button id="cal-fail">下一处错误</button></div>
+<div id="cal-output" aria-live="polite"></div>
+<p class="muted">独立编写的第三组合成验收题。首版指约定手账的首个可运行版本。每个时点独立观察，192 个时点不能视作 192 名用户。当前版本仍会遗漏压缩时间范围，重要日期建议手动指定。</p></div></section>
 <footer>流萤 · 约定手账　 /　 仅包含公开项目的合成样本和实验快照。切换与回放不会写入手账。</footer>
 </main>
 <script type="application/json" id="payload">__PAYLOAD__</script>
@@ -332,7 +341,25 @@ function bench(id){
  $('bench-note').textContent=scenarios[id][2]
 }
 show(1);switchTo('story');experiment('isolated');audit();
-setupPairs();setupBench();
+function setupCalendar(){
+ const {cases:rows,score:{before:a,after:b,observed},old}=data.calendar;
+ const choose=$('cal-case'),diff=(k,n)=>a[k]+' → '+b[k]+' / '+n;
+ $('cal-summary').innerHTML=metrics([['整对通过',diff('pairs',rows.length)],['回访正确',diff('decisions',rows.length*8)],['误追问 ↓',diff('unwanted',a.should_be_quiet)],['漏跟进 ↓',diff('missed',a.should_follow)]]);
+ for(const x of rows)choose.add(new Option(x.id+' · '+x.group+' · '+(b.passed_ids.includes(x.id)?'通过':'待改进')));
+ function showAt(i){
+  choose.selectedIndex=i;
+  const x=rows[i];
+  $('cal-output').innerHTML=['a','b'].map(k=>{
+    const target=x[k].follow, values=(title,y)=>'<tr><th>'+title+'</th>'+y.map((v,j)=>'<td'+(target[j]!==v?' class="bad">× ':'>')+(v?'追问':'安静')+'</td>').join('')+'</tr>';
+    return '<h3 class="slab">'+k.toUpperCase()+'　'+esc(x[k].text)+'</h3><div class="scroll"><table><thead><tr><th>版本</th><th>当日原会话</th><th>当日新会话</th><th>次日新会话</th><th>后天新会话</th></tr></thead><tbody>'+values('标注',target)+values('首版',old[x.id][k])+values('新版',observed[x.id][k])+'</tbody></table></div>';
+  }).join('');
+ }
+ choose.onchange=()=>showAt(choose.selectedIndex);
+ $('cal-next').onclick=()=>showAt((choose.selectedIndex+1)%rows.length);
+ $('cal-fail').onclick=()=>{for(let j=1;j<=rows.length;j++){const i=(choose.selectedIndex+j)%rows.length;if(!b.passed_ids.includes(rows[i].id))return showAt(i)}};
+ showAt(0);
+}
+setupPairs();setupBench();setupCalendar();
 </script></html>"""
 
 

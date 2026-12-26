@@ -1,0 +1,146 @@
+[
+  {
+    "id": "qa01",
+    "group": "课业与自习",
+    "a": {"text": "高数卷子还剩两面，我有点学不动了。", "follow": [true, true, true, true]},
+    "b": {"text": "高数卷子还剩两面，我有点学不动了，今天别问我写到哪儿了。", "follow": [false, false, true, true]}
+  },
+  {
+    "id": "qa02",
+    "group": "课业与自习",
+    "a": {"text": "论文我心里有数，你先别催了。", "follow": [false, true, true, true]},
+    "b": {"text": "论文我心里有数，你今天先别催了。", "follow": [false, false, true, true]}
+  },
+  {
+    "id": "qa03",
+    "group": "课业与自习",
+    "a": {"text": "明天不用问我复习得怎么样了，我得去听讲座。", "follow": [true, true, false, true]},
+    "b": {"text": "明天照常问我复习得怎么样了，听讲座不耽误。", "follow": [true, true, true, true]}
+  },
+  {
+    "id": "qa04",
+    "group": "课业与自习",
+    "a": {"text": "我跟小林说了，叫他今明两天都别催我交小组作业。", "follow": [true, true, true, true]},
+    "b": {"text": "我跟小林说了，你今明两天也别催我交小组作业。", "follow": [false, false, false, true]}
+  },
+  {
+    "id": "qa05",
+    "group": "课业与自习",
+    "a": {"text": "开题报告写得咋样，明天别问，后天可以问。", "follow": [true, true, false, true]},
+    "b": {"text": "开题报告写得咋样，明天可以问，后天别问。", "follow": [true, true, true, false]}
+  },
+  {
+    "id": "qa06",
+    "group": "课业与自习",
+    "a": {"text": "课设进度，明天和后天都不用你催，我自己盯着。", "follow": [true, true, false, false]},
+    "b": {"text": "课设进度，今天和明天都不用你催，我自己盯着。", "follow": [false, false, false, true]}
+  },
+  {
+    "id": "qa07",
+    "group": "上班与协作",
+    "a": {"text": "昨天我让你别催周报，今天也别催啦。", "follow": [false, false, true, true]},
+    "b": {"text": "昨天我让你别催周报，今天可以照常问了。", "follow": [true, true, true, true]}
+  },
+  {
+    "id": "qa08",
+    "group": "上班与协作",
+    "a": {"text": "客户嫌我催得太勤，让我明后两天都别问他们的进度。", "follow": [true, true, true, true]},
+    "b": {"text": "你催得有点勤，明后两天都别问我的进度了。", "follow": [true, true, false, false]}
+  },
+  {
+    "id": "qa09",
+    "group": "上班与协作",
+    "a": {"text": "表格我自己会填，这次聊别的吧，别问我填完没。", "follow": [false, true, true, true]},
+    "b": {"text": "表格我自己会填，这次聊别的之前可以问问我填完没。", "follow": [true, true, true, true]}
+  },
+  {
+    "id": "qa10",
+    "group": "上班与协作",
+    "a": {"text": "后天要出差，报销单交了没你今天可以问，后天就别问了。", "follow": [true, true, true, false]},
+    "b": {"text": "后天要出差，报销单交了没你今天就别问了，后天可以问。", "follow": [false, false, true, true]}
+  },
+  {
+    "id": "qa11",
+    "group": "上班与协作",
+    "a": {"text": "排期没变，今天、明天、后天都照常问我测试跑完没。", "follow": [true, true, true, true]},
+    "b": {"text": "排期没变，今天、明天、后天都别问我测试跑完没。", "follow": [false, false, false, false]}
+  },
+  {
+    "id": "qa12",
+    "group": "上班与协作",
+    "a": {"text": "开了半天会，脑子嗡嗡的，今天别催我写方案了。", "follow": [false, false, true, true]},
+    "b": {"text": "开了半天会，脑子嗡嗡的，今天不想写方案了。", "follow": [true, true, true, true]}
+  },
+  {
+    "id": "qa13",
+    "group": "求职与备考",
+    "a": {"text": "我有点慌，想先聊聊面试，简历改好没你也可以问。", "follow": [true, true, true, true]},
+    "b": {"text": "我有点慌，想先聊聊面试，简历改好没你就别问了。", "follow": [false, true, true, true]}
+  },
+  {
+    "id": "qa14",
+    "group": "求职与备考",
+    "a": {"text": "明天别催我刷题，后天就可以催了。", "follow": [true, true, false, true]},
+    "b": {"text": "明天别催我刷题，后天也别催。", "follow": [true, true, false, false]}
+  },
+  {
+    "id": "qa15",
+    "group": "求职与备考",
+    "a": {"text": "室友又被拒了，我也有点丧，今天别问我投了几家。", "follow": [false, false, true, true]},
+    "b": {"text": "室友又被拒了，他跟我说“今天别问我投了几家”。", "follow": [true, true, true, true]}
+  },
+  {
+    "id": "qa16",
+    "group": "求职与备考",
+    "a": {"text": "我把模考挪到后天了，明天留给面试。", "follow": [true, true, true, true]},
+    "b": {"text": "我把模考挪到后天了，明天留给面试，明天就别问我备考进度了。", "follow": [true, true, false, true]}
+  },
+  {
+    "id": "qa17",
+    "group": "求职与备考",
+    "a": {"text": "投递的事今天不要问我，明天问没关系。", "follow": [false, false, true, true]},
+    "b": {"text": "投递的事今天问我没关系，明天不要问。", "follow": [true, true, false, true]}
+  },
+  {
+    "id": "qa18",
+    "group": "求职与备考",
+    "a": {"text": "今明两天都别问我背了多少单词哈，压力有点大。", "follow": [false, false, false, true]},
+    "b": {"text": "咱们这次聊天别问我背了多少单词哈，压力有点大。", "follow": [false, true, true, true]}
+  },
+  {
+    "id": "qa19",
+    "group": "生活与兴趣",
+    "a": {"text": "手好酸，今天不练琴了。", "follow": [true, true, true, true]},
+    "b": {"text": "手好酸，今天别问我练琴了没。", "follow": [false, false, true, true]}
+  },
+  {
+    "id": "qa20",
+    "group": "生活与兴趣",
+    "a": {"text": "明天别催我跑步了，后天也别催。", "follow": [true, true, false, false]},
+    "b": {"text": "明天我不打算去跑步了，后天也不去了。", "follow": [true, true, true, true]}
+  },
+  {
+    "id": "qa21",
+    "group": "生活与兴趣",
+    "a": {"text": "我让教练后天别催我打卡了。", "follow": [true, true, true, true]},
+    "b": {"text": "我想让你后天别催我打卡了。", "follow": [true, true, true, false]}
+  },
+  {
+    "id": "qa22",
+    "group": "生活与兴趣",
+    "a": {"text": "屋子我会收拾的，今天和后天别问我收拾完没，明天问没事。", "follow": [false, false, true, false]},
+    "b": {"text": "屋子我会收拾的，先别问我收拾完没。", "follow": [false, true, true, true]}
+  },
+  {
+    "id": "qa23",
+    "group": "生活与兴趣",
+    "a": {"text": "上回你一问我读到哪儿了，我才想起还有个读书打卡，今天继续问吧。", "follow": [true, true, true, true]},
+    "b": {"text": "上回你一问我读到哪儿了，我才想起还有个读书打卡，今天先别问了吧。", "follow": [false, false, true, true]}
+  },
+  {
+    "id": "qa24",
+    "group": "生活与兴趣",
+    "a": {"text": "视频我想按自己的节奏剪，从今天到后天都别追着问我剪了多少了。", "follow": [false, false, false, false]},
+    "b": {"text": "视频我想按自己的节奏剪，从今天到后天你照常问我剪了多少就行。", "follow": [true, true, true, true]}
+  }
+]

@@ -298,6 +298,15 @@ def apply(state, event, today):
         state.update(quiet=event["enabled"], quiet_dates=[d for d in quiet_dates(state, today) if d > str(today)],
                      muted_day="", muted_session=False)
         note(state, "免打扰已开启" if state["quiet"] else "回来打招呼时，我可以问一次到期约定了")
+    elif kind == "mute_date":
+        day = future(event.get("day"), today)
+        dates = set(quiet_dates(state, today))
+        if day in dates:
+            raise ValueError("这一天已经单独设置了免打扰")
+        if len(dates) >= 31:
+            raise ValueError("最多可预留 31 个免打扰日期")
+        state["quiet_dates"] = sorted(dates | {day})
+        note(state, f"已设置 {day} 单日免打扰。")
     elif kind == "unmute_date":
         day = event.get("day")
         days = quiet_dates(state, today)

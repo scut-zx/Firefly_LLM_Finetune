@@ -1,0 +1,452 @@
+{
+  "scope": "Offline journal + renderer. Synthetic input, four cloned return probes.",
+  "v1": "0dc0f048ece81d433f4733411678264e7d4ba0a4",
+  "dataset": "818d0907b75c41af2ef9b5e8b8c47c2ee485a91689cf067f416245d45cd7019a",
+  "before": {
+    "pairs": 5,
+    "sentences": 21,
+    "decisions": 147,
+    "unwanted": 18,
+    "should_be_quiet": 44,
+    "missed": 27,
+    "should_follow": 148,
+    "groups": {
+      "口语省略与修正": {
+        "hit": 2,
+        "n": 6
+      },
+      "叙事与引用": {
+        "hit": 0,
+        "n": 6
+      },
+      "明确按日或当前会话免催": {
+        "hit": 3,
+        "n": 6
+      },
+      "人物对象区别": {
+        "hit": 0,
+        "n": 6
+      }
+    },
+    "passed_ids": [
+      "t01",
+      "t05",
+      "t13",
+      "t14",
+      "t17"
+    ]
+  },
+  "after": {
+    "pairs": 24,
+    "sentences": 48,
+    "decisions": 192,
+    "unwanted": 0,
+    "should_be_quiet": 44,
+    "missed": 0,
+    "should_follow": 148,
+    "groups": {
+      "口语省略与修正": {
+        "hit": 6,
+        "n": 6
+      },
+      "叙事与引用": {
+        "hit": 6,
+        "n": 6
+      },
+      "明确按日或当前会话免催": {
+        "hit": 6,
+        "n": 6
+      },
+      "人物对象区别": {
+        "hit": 6,
+        "n": 6
+      }
+    },
+    "passed_ids": [
+      "t01",
+      "t02",
+      "t03",
+      "t04",
+      "t05",
+      "t06",
+      "t07",
+      "t08",
+      "t09",
+      "t10",
+      "t11",
+      "t12",
+      "t13",
+      "t14",
+      "t15",
+      "t16",
+      "t17",
+      "t18",
+      "t19",
+      "t20",
+      "t21",
+      "t22",
+      "t23",
+      "t24"
+    ]
+  },
+  "observed": {
+    "t01": {
+      "a": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    "t02": {
+      "a": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "b": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "t03": {
+      "a": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "b": [
+        true,
+        true,
+        false,
+        true
+      ]
+    },
+    "t04": {
+      "a": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    "t05": {
+      "a": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "t06": {
+      "a": [
+        true,
+        true,
+        false,
+        false
+      ],
+      "b": [
+        true,
+        true,
+        false,
+        true
+      ]
+    },
+    "t07": {
+      "a": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    "t08": {
+      "a": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "b": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "t09": {
+      "a": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    "t10": {
+      "a": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "t11": {
+      "a": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        true,
+        true,
+        false,
+        true
+      ]
+    },
+    "t12": {
+      "a": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "b": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "t13": {
+      "a": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    "t14": {
+      "a": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    "t15": {
+      "a": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "b": [
+        true,
+        true,
+        true,
+        false
+      ]
+    },
+    "t16": {
+      "a": [
+        false,
+        false,
+        true,
+        false
+      ],
+      "b": [
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    "t17": {
+      "a": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    "t18": {
+      "a": [
+        true,
+        true,
+        false,
+        false
+      ],
+      "b": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "t19": {
+      "a": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    "t20": {
+      "a": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "b": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "t21": {
+      "a": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    "t22": {
+      "a": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "b": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "t23": {
+      "a": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "b": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "t24": {
+      "a": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  "fixed": [
+    "t02",
+    "t03",
+    "t04",
+    "t06",
+    "t07",
+    "t08",
+    "t09",
+    "t10",
+    "t11",
+    "t12",
+    "t15",
+    "t16",
+    "t18",
+    "t19",
+    "t20",
+    "t21",
+    "t22",
+    "t23",
+    "t24"
+  ],
+  "broken": []
+}

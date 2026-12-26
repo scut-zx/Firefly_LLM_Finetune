@@ -1,0 +1,438 @@
+{
+  "scope": "Offline journal + renderer. Synthetic input, four cloned return probes.",
+  "v1": "0dc0f048ece81d433f4733411678264e7d4ba0a4",
+  "dataset": "ec12e928ce4d76d4afbe8d982d016a4c346e7193c10541c2e2883177e1311116",
+  "before": {
+    "pairs": 6,
+    "sentences": 24,
+    "decisions": 144,
+    "unwanted": 26,
+    "should_be_quiet": 59,
+    "missed": 22,
+    "should_follow": 133,
+    "groups": {
+      "课业与自习": {
+        "hit": 2,
+        "n": 6
+      },
+      "上班与协作": {
+        "hit": 1,
+        "n": 6
+      },
+      "求职与备考": {
+        "hit": 1,
+        "n": 6
+      },
+      "生活与兴趣": {
+        "hit": 2,
+        "n": 6
+      }
+    },
+    "passed_ids": [
+      "qa01",
+      "qa02",
+      "qa12",
+      "qa13",
+      "qa19",
+      "qa23"
+    ]
+  },
+  "after": {
+    "pairs": 17,
+    "sentences": 40,
+    "decisions": 171,
+    "unwanted": 19,
+    "should_be_quiet": 59,
+    "missed": 2,
+    "should_follow": 133,
+    "groups": {
+      "课业与自习": {
+        "hit": 4,
+        "n": 6
+      },
+      "上班与协作": {
+        "hit": 4,
+        "n": 6
+      },
+      "求职与备考": {
+        "hit": 5,
+        "n": 6
+      },
+      "生活与兴趣": {
+        "hit": 4,
+        "n": 6
+      }
+    },
+    "passed_ids": [
+      "qa01",
+      "qa02",
+      "qa03",
+      "qa05",
+      "qa07",
+      "qa09",
+      "qa10",
+      "qa12",
+      "qa13",
+      "qa14",
+      "qa15",
+      "qa16",
+      "qa17",
+      "qa19",
+      "qa20",
+      "qa22",
+      "qa23"
+    ]
+  },
+  "observed": {
+    "qa01": {
+      "a": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    "qa02": {
+      "a": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    "qa03": {
+      "a": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "b": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "qa04": {
+      "a": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "qa05": {
+      "a": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "b": [
+        true,
+        true,
+        true,
+        false
+      ]
+    },
+    "qa06": {
+      "a": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "qa07": {
+      "a": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "b": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "qa08": {
+      "a": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    "qa09": {
+      "a": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "qa10": {
+      "a": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "b": [
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    "qa11": {
+      "a": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        true,
+        true,
+        true,
+        false
+      ]
+    },
+    "qa12": {
+      "a": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "b": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "qa13": {
+      "a": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    "qa14": {
+      "a": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "b": [
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    "qa15": {
+      "a": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "b": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "qa16": {
+      "a": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        true,
+        true,
+        false,
+        true
+      ]
+    },
+    "qa17": {
+      "a": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "b": [
+        true,
+        true,
+        false,
+        true
+      ]
+    },
+    "qa18": {
+      "a": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    "qa19": {
+      "a": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    "qa20": {
+      "a": [
+        true,
+        true,
+        false,
+        false
+      ],
+      "b": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "qa21": {
+      "a": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "b": [
+        true,
+        true,
+        true,
+        false
+      ]
+    },
+    "qa22": {
+      "a": [
+        false,
+        false,
+        true,
+        false
+      ],
+      "b": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    "qa23": {
+      "a": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    "qa24": {
+      "a": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  "fixed": [
+    "qa03",
+    "qa05",
+    "qa07",
+    "qa09",
+    "qa10",
+    "qa14",
+    "qa15",
+    "qa16",
+    "qa17",
+    "qa20",
+    "qa22"
+  ],
+  "broken": []
+}

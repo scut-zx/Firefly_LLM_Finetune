@@ -100,3 +100,10 @@ class Contracts(unittest.TestCase):
         self.assertIn("未变", self.chat("下周一不要催我")["content"])
         self.assertEqual(self.db.read(self.owner)["quiet_dates"], [])
         self.assertFalse(self.db.read(self.owner)["quiet"])
+
+    def test_manual_date_is_idempotent_and_does_not_change_general_permission(self):
+        self.send("mute_date", day="2027-01-01")
+        for value in ("2027-01-01", "2026-12-30", "2026-02-31"):
+            with self.assertRaises(ValueError):
+                self.send("mute_date", day=value)
+        self.returns([True, False, True])

@@ -4,9 +4,21 @@ from evaluation import return_replay as replay
 
 
 class TestVisibleActions(unittest.TestCase):
+    def test_transfer_split(self):
+        from firefly.routing import normalize
+        texts = {key: [normalize(row[s]["text"]) for row in replay.data(key) for s in ("a", "b")]
+                 for key in replay.SUITES}
+        self.assertEqual(48, len(set(texts["acceptance"])))
+        self.assertFalse(set(texts["acceptance"]) & set(texts["initial"] + texts["transfer"]))
+
     def test_full_report(self):
-        report = replay.run()
-        self.assertEqual(report, json.loads(replay.REPORT.read_text(encoding="utf8")))
+        for suite in replay.SUITES:
+            with self.subTest(suite=suite):
+                report = replay.run(suite)
+                self.assertEqual(report, json.loads(replay.files(suite)[3].read_text(encoding="utf8")))
+                self.check_counts(report)
+
+    def check_counts(self, report):
         for version in ("before", "after"):
             results = report[version]
             self.assertEqual(results["decisions"] + results["unwanted"] + results["missed"], 192)
