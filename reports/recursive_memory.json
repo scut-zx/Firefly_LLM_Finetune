@@ -1,0 +1,1103 @@
+{
+  "scope": "Bounded operator self-application. Simulator, known scenes, automatic approvals.",
+  "dev_hash": "a910316fdfd9e5f2f47f686be76d026ce16c581f2e96ef240597e4128cd53c70",
+  "transfer_hash": "19a580a5cb7c4df455513ea4df729e268cd3033f0e60287475aa90db26ce3ab8",
+  "meta_tasks": 8,
+  "transfer_tasks": 80,
+  "seed_rule": [
+    5,
+    4,
+    5,
+    6,
+    4
+  ],
+  "evolved_rule": [
+    2,
+    8,
+    5,
+    6,
+    3
+  ],
+  "random_rule": [
+    8,
+    6,
+    5,
+    8,
+    7
+  ],
+  "rule_fields": [
+    "focus",
+    "stride",
+    "shorten",
+    "retrieve",
+    "explore"
+  ],
+  "controller_fields": [
+    "recent_change",
+    "sparse",
+    "cold",
+    "mixed",
+    "consistent"
+  ],
+  "budget": {
+    "outer_candidates": 25,
+    "inner_per_reset": 8,
+    "support_episodes": 6,
+    "evaluation_episodes": 12
+  },
+  "lineage": [
+    {
+      "generation": 1,
+      "parent": [
+        5,
+        4,
+        5,
+        6,
+        4
+      ],
+      "before": 2413,
+      "candidates": [
+        {
+          "rule": [
+            5,
+            4,
+            6,
+            6,
+            4
+          ],
+          "validation_utility": 2391
+        },
+        {
+          "rule": [
+            5,
+            8,
+            5,
+            6,
+            4
+          ],
+          "validation_utility": 2415
+        },
+        {
+          "rule": [
+            5,
+            6,
+            5,
+            6,
+            4
+          ],
+          "validation_utility": 2402
+        },
+        {
+          "rule": [
+            5,
+            4,
+            2,
+            6,
+            4
+          ],
+          "validation_utility": 2373
+        }
+      ],
+      "accepted": true,
+      "next_rule": [
+        5,
+        8,
+        5,
+        6,
+        4
+      ],
+      "stored_trials": 4
+    },
+    {
+      "generation": 2,
+      "parent": [
+        5,
+        8,
+        5,
+        6,
+        4
+      ],
+      "before": 2415,
+      "candidates": [
+        {
+          "rule": [
+            5,
+            8,
+            5,
+            6,
+            3
+          ],
+          "validation_utility": 2430
+        },
+        {
+          "rule": [
+            5,
+            8,
+            5,
+            7,
+            4
+          ],
+          "validation_utility": 2424
+        },
+        {
+          "rule": [
+            5,
+            8,
+            5,
+            4,
+            4
+          ],
+          "validation_utility": 2403
+        },
+        {
+          "rule": [
+            2,
+            8,
+            5,
+            6,
+            4
+          ],
+          "validation_utility": 2419
+        }
+      ],
+      "accepted": true,
+      "next_rule": [
+        5,
+        8,
+        5,
+        6,
+        3
+      ],
+      "stored_trials": 8
+    },
+    {
+      "generation": 3,
+      "parent": [
+        5,
+        8,
+        5,
+        6,
+        3
+      ],
+      "before": 2430,
+      "candidates": [
+        {
+          "rule": [
+            5,
+            8,
+            5,
+            7,
+            3
+          ],
+          "validation_utility": 2430
+        },
+        {
+          "rule": [
+            2,
+            8,
+            5,
+            6,
+            3
+          ],
+          "validation_utility": 2474
+        },
+        {
+          "rule": [
+            3,
+            8,
+            5,
+            6,
+            3
+          ],
+          "validation_utility": 2449
+        },
+        {
+          "rule": [
+            5,
+            4,
+            5,
+            6,
+            3
+          ],
+          "validation_utility": 2474
+        }
+      ],
+      "accepted": true,
+      "next_rule": [
+        2,
+        8,
+        5,
+        6,
+        3
+      ],
+      "stored_trials": 12
+    },
+    {
+      "generation": 4,
+      "parent": [
+        2,
+        8,
+        5,
+        6,
+        3
+      ],
+      "before": 2474,
+      "candidates": [
+        {
+          "rule": [
+            2,
+            8,
+            5,
+            3,
+            3
+          ],
+          "validation_utility": 2424
+        },
+        {
+          "rule": [
+            2,
+            6,
+            5,
+            6,
+            3
+          ],
+          "validation_utility": 2466
+        },
+        {
+          "rule": [
+            2,
+            8,
+            5,
+            7,
+            3
+          ],
+          "validation_utility": 2455
+        },
+        {
+          "rule": [
+            2,
+            3,
+            5,
+            6,
+            3
+          ],
+          "validation_utility": 2387
+        }
+      ],
+      "accepted": false,
+      "next_rule": [
+        2,
+        8,
+        5,
+        6,
+        3
+      ],
+      "stored_trials": 16
+    },
+    {
+      "generation": 5,
+      "parent": [
+        2,
+        8,
+        5,
+        6,
+        3
+      ],
+      "before": 2474,
+      "candidates": [
+        {
+          "rule": [
+            6,
+            8,
+            5,
+            6,
+            3
+          ],
+          "validation_utility": 2361
+        },
+        {
+          "rule": [
+            2,
+            8,
+            5,
+            6,
+            7
+          ],
+          "validation_utility": 2449
+        },
+        {
+          "rule": [
+            8,
+            8,
+            5,
+            6,
+            3
+          ],
+          "validation_utility": 2449
+        },
+        {
+          "rule": [
+            7,
+            8,
+            5,
+            6,
+            3
+          ],
+          "validation_utility": 2474
+        }
+      ],
+      "accepted": false,
+      "next_rule": [
+        2,
+        8,
+        5,
+        6,
+        3
+      ],
+      "stored_trials": 20
+    },
+    {
+      "generation": 6,
+      "parent": [
+        2,
+        8,
+        5,
+        6,
+        3
+      ],
+      "before": 2474,
+      "candidates": [
+        {
+          "rule": [
+            2,
+            8,
+            5,
+            8,
+            3
+          ],
+          "validation_utility": 2455
+        },
+        {
+          "rule": [
+            2,
+            8,
+            6,
+            6,
+            3
+          ],
+          "validation_utility": 2469
+        },
+        {
+          "rule": [
+            2,
+            5,
+            5,
+            6,
+            3
+          ],
+          "validation_utility": 2408
+        },
+        {
+          "rule": [
+            4,
+            8,
+            5,
+            6,
+            3
+          ],
+          "validation_utility": 2422
+        }
+      ],
+      "accepted": false,
+      "next_rule": [
+        2,
+        8,
+        5,
+        6,
+        3
+      ],
+      "stored_trials": 24
+    }
+  ],
+  "random_lineage": [
+    {
+      "generation": 1,
+      "parent": [
+        5,
+        4,
+        5,
+        6,
+        4
+      ],
+      "before": 2413,
+      "candidates": [
+        {
+          "rule": [
+            5,
+            6,
+            4,
+            4,
+            5
+          ],
+          "validation_utility": 2385
+        },
+        {
+          "rule": [
+            4,
+            4,
+            8,
+            7,
+            5
+          ],
+          "validation_utility": 2287
+        },
+        {
+          "rule": [
+            7,
+            7,
+            2,
+            5,
+            7
+          ],
+          "validation_utility": 2389
+        },
+        {
+          "rule": [
+            2,
+            2,
+            7,
+            2,
+            3
+          ],
+          "validation_utility": 2348
+        }
+      ],
+      "accepted": false,
+      "next_rule": [
+        5,
+        4,
+        5,
+        6,
+        4
+      ],
+      "stored_trials": 0
+    },
+    {
+      "generation": 2,
+      "parent": [
+        5,
+        4,
+        5,
+        6,
+        4
+      ],
+      "before": 2413,
+      "candidates": [
+        {
+          "rule": [
+            5,
+            3,
+            8,
+            6,
+            5
+          ],
+          "validation_utility": 2364
+        },
+        {
+          "rule": [
+            8,
+            5,
+            6,
+            3,
+            7
+          ],
+          "validation_utility": 2396
+        },
+        {
+          "rule": [
+            4,
+            3,
+            8,
+            2,
+            3
+          ],
+          "validation_utility": 2348
+        },
+        {
+          "rule": [
+            8,
+            7,
+            6,
+            8,
+            3
+          ],
+          "validation_utility": 2439
+        }
+      ],
+      "accepted": true,
+      "next_rule": [
+        8,
+        7,
+        6,
+        8,
+        3
+      ],
+      "stored_trials": 0
+    },
+    {
+      "generation": 3,
+      "parent": [
+        8,
+        7,
+        6,
+        8,
+        3
+      ],
+      "before": 2439,
+      "candidates": [
+        {
+          "rule": [
+            4,
+            2,
+            6,
+            8,
+            3
+          ],
+          "validation_utility": 2275
+        },
+        {
+          "rule": [
+            2,
+            2,
+            8,
+            7,
+            4
+          ],
+          "validation_utility": 2314
+        },
+        {
+          "rule": [
+            5,
+            7,
+            2,
+            5,
+            4
+          ],
+          "validation_utility": 2386
+        },
+        {
+          "rule": [
+            5,
+            4,
+            5,
+            5,
+            8
+          ],
+          "validation_utility": 2399
+        }
+      ],
+      "accepted": false,
+      "next_rule": [
+        8,
+        7,
+        6,
+        8,
+        3
+      ],
+      "stored_trials": 0
+    },
+    {
+      "generation": 4,
+      "parent": [
+        8,
+        7,
+        6,
+        8,
+        3
+      ],
+      "before": 2439,
+      "candidates": [
+        {
+          "rule": [
+            2,
+            6,
+            5,
+            5,
+            4
+          ],
+          "validation_utility": 2435
+        },
+        {
+          "rule": [
+            2,
+            8,
+            4,
+            7,
+            8
+          ],
+          "validation_utility": 2414
+        },
+        {
+          "rule": [
+            6,
+            2,
+            7,
+            4,
+            5
+          ],
+          "validation_utility": 2311
+        },
+        {
+          "rule": [
+            5,
+            3,
+            2,
+            8,
+            4
+          ],
+          "validation_utility": 2414
+        }
+      ],
+      "accepted": false,
+      "next_rule": [
+        8,
+        7,
+        6,
+        8,
+        3
+      ],
+      "stored_trials": 0
+    },
+    {
+      "generation": 5,
+      "parent": [
+        8,
+        7,
+        6,
+        8,
+        3
+      ],
+      "before": 2439,
+      "candidates": [
+        {
+          "rule": [
+            8,
+            6,
+            5,
+            8,
+            7
+          ],
+          "validation_utility": 2463
+        },
+        {
+          "rule": [
+            7,
+            5,
+            3,
+            7,
+            5
+          ],
+          "validation_utility": 2413
+        },
+        {
+          "rule": [
+            3,
+            6,
+            6,
+            2,
+            5
+          ],
+          "validation_utility": 2338
+        },
+        {
+          "rule": [
+            4,
+            4,
+            4,
+            6,
+            8
+          ],
+          "validation_utility": 2388
+        }
+      ],
+      "accepted": true,
+      "next_rule": [
+        8,
+        6,
+        5,
+        8,
+        7
+      ],
+      "stored_trials": 0
+    },
+    {
+      "generation": 6,
+      "parent": [
+        8,
+        6,
+        5,
+        8,
+        7
+      ],
+      "before": 2463,
+      "candidates": [
+        {
+          "rule": [
+            4,
+            5,
+            6,
+            3,
+            8
+          ],
+          "validation_utility": 2398
+        },
+        {
+          "rule": [
+            4,
+            6,
+            4,
+            4,
+            2
+          ],
+          "validation_utility": 2384
+        },
+        {
+          "rule": [
+            7,
+            5,
+            8,
+            6,
+            8
+          ],
+          "validation_utility": 2457
+        },
+        {
+          "rule": [
+            4,
+            3,
+            7,
+            2,
+            4
+          ],
+          "validation_utility": 2304
+        }
+      ],
+      "accepted": false,
+      "next_rule": [
+        8,
+        6,
+        5,
+        8,
+        7
+      ],
+      "stored_trials": 0
+    }
+  ],
+  "totals": {
+    "fixed8": {
+      "n": 42240,
+      "hits": 29205,
+      "updates": 1539,
+      "wrong": 43,
+      "recovery_hits": 600,
+      "recovery_n": 6240,
+      "utility": 29119,
+      "stable_hits": 13698,
+      "stable_n": 14784
+    },
+    "fixed3": {
+      "n": 42240,
+      "hits": 32595,
+      "updates": 1772,
+      "wrong": 98,
+      "recovery_hits": 2363,
+      "recovery_n": 6240,
+      "utility": 32399,
+      "stable_hits": 13582,
+      "stable_n": 14784
+    },
+    "latest": {
+      "n": 42240,
+      "hits": 34728,
+      "updates": 6295,
+      "wrong": 2552,
+      "recovery_hits": 4413,
+      "recovery_n": 6240,
+      "utility": 29624,
+      "stable_hits": 12652,
+      "stable_n": 14784
+    },
+    "seed_search": {
+      "n": 42240,
+      "hits": 33258,
+      "updates": 1856,
+      "wrong": 155,
+      "recovery_hits": 2803,
+      "recovery_n": 6240,
+      "utility": 32948,
+      "stable_hits": 13546,
+      "stable_n": 14784
+    },
+    "random_meta": {
+      "n": 42240,
+      "hits": 33027,
+      "updates": 1817,
+      "wrong": 122,
+      "recovery_hits": 2478,
+      "recovery_n": 6240,
+      "utility": 32783,
+      "stable_hits": 13607,
+      "stable_n": 14784
+    },
+    "evolved": {
+      "n": 42240,
+      "hits": 32415,
+      "updates": 1786,
+      "wrong": 122,
+      "recovery_hits": 2211,
+      "recovery_n": 6240,
+      "utility": 32171,
+      "stable_hits": 13590,
+      "stable_n": 14784
+    },
+    "no_archive": {
+      "n": 42240,
+      "hits": 32291,
+      "updates": 1768,
+      "wrong": 113,
+      "recovery_hits": 2179,
+      "recovery_n": 6240,
+      "utility": 32065,
+      "stable_hits": 13595,
+      "stable_n": 14784
+    },
+    "positive_only": {
+      "n": 42240,
+      "hits": 32444,
+      "updates": 1797,
+      "wrong": 131,
+      "recovery_hits": 2254,
+      "recovery_n": 6240,
+      "utility": 32182,
+      "stable_hits": 13584,
+      "stable_n": 14784
+    },
+    "misassigned": {
+      "n": 42240,
+      "hits": 32467,
+      "updates": 1759,
+      "wrong": 109,
+      "recovery_hits": 2260,
+      "recovery_n": 6240,
+      "utility": 32249,
+      "stable_hits": 13646,
+      "stable_n": 14784
+    }
+  },
+  "evolved_minus": {
+    "fixed8": {
+      "won": 62,
+      "lost": 0,
+      "tied": 18,
+      "net_hits": 3210
+    },
+    "fixed3": {
+      "won": 36,
+      "lost": 35,
+      "tied": 9,
+      "net_hits": -180
+    },
+    "latest": {
+      "won": 21,
+      "lost": 59,
+      "tied": 0,
+      "net_hits": -2313
+    },
+    "seed_search": {
+      "won": 16,
+      "lost": 41,
+      "tied": 23,
+      "net_hits": -843
+    },
+    "random_meta": {
+      "won": 17,
+      "lost": 36,
+      "tied": 27,
+      "net_hits": -612
+    },
+    "no_archive": {
+      "won": 13,
+      "lost": 12,
+      "tied": 55,
+      "net_hits": 124
+    },
+    "positive_only": {
+      "won": 4,
+      "lost": 6,
+      "tied": 70,
+      "net_hits": -29
+    },
+    "misassigned": {
+      "won": 23,
+      "lost": 20,
+      "tied": 37,
+      "net_hits": -52
+    }
+  },
+  "sample": {
+    "profile": [
+      8,
+      3,
+      8,
+      3,
+      6
+    ],
+    "memory": [
+      {
+        "axis": 2,
+        "change": -2,
+        "gain": 0
+      },
+      {
+        "axis": 3,
+        "change": -5,
+        "gain": 7
+      },
+      {
+        "axis": 0,
+        "change": -4,
+        "gain": 0
+      },
+      {
+        "axis": 4,
+        "change": -2,
+        "gain": 6
+      },
+      {
+        "axis": 1,
+        "change": -5,
+        "gain": 2
+      },
+      {
+        "axis": 4,
+        "change": -3,
+        "gain": 0
+      },
+      {
+        "axis": 0,
+        "change": -1,
+        "gain": 0
+      }
+    ]
+  },
+  "decision": {
+    "status": "blocked",
+    "primary": "accuracy",
+    "alpha": 0.05,
+    "looks": 1,
+    "min_clusters": 30,
+    "method": "paired positive/negative Hoeffding-KL with Bonferroni",
+    "bootstrap_draws": 1000,
+    "seed": 42,
+    "blocked": [
+      "accuracy",
+      "early_recovery"
+    ],
+    "inconclusive": [
+      "no_wrong",
+      "stable"
+    ],
+    "metrics": {
+      "accuracy": {
+        "n": 80,
+        "invalid": 0,
+        "hard": false,
+        "primary": true,
+        "target": 0.0,
+        "before": 0.7873579545454545,
+        "after": 0.7674005681818181,
+        "delta": -0.019957386363636365,
+        "lower": -0.13751435966524897,
+        "upper": 0.09444694589796729,
+        "bootstrap": [
+          -0.030847537878787877,
+          -0.008214962121212123
+        ],
+        "regressions": 41,
+        "fixes": 16,
+        "reasons": [
+          "observed_below_target",
+          "lower_bound_not_above_target"
+        ],
+        "status": "blocked"
+      },
+      "early_recovery": {
+        "n": 64,
+        "invalid": 0,
+        "hard": false,
+        "primary": false,
+        "target": -0.02,
+        "before": 0.45024519751082254,
+        "after": 0.35725553526334775,
+        "delta": -0.09298966224747475,
+        "lower": -0.29454671550667805,
+        "upper": 0.12377055249187222,
+        "bootstrap": [
+          -0.13357954545454545,
+          -0.0522723327020202
+        ],
+        "regressions": 37,
+        "fixes": 16,
+        "reasons": [
+          "observed_below_target",
+          "lower_bound_not_above_target"
+        ],
+        "status": "blocked"
+      },
+      "no_wrong": {
+        "n": 80,
+        "invalid": 0,
+        "hard": false,
+        "primary": false,
+        "target": -0.02,
+        "before": 0.9963304924242424,
+        "after": 0.9971117424242424,
+        "delta": 0.00078125,
+        "lower": -0.07280240872137902,
+        "upper": 0.07604957108566202,
+        "bootstrap": [
+          9.46969696969724e-05,
+          0.001491477272727275
+        ],
+        "regressions": 15,
+        "fixes": 24,
+        "reasons": [
+          "lower_bound_not_above_target"
+        ],
+        "status": "inconclusive"
+      },
+      "stable": {
+        "n": 75,
+        "invalid": 0,
+        "hard": false,
+        "primary": false,
+        "target": -0.02,
+        "before": 0.9083059163059162,
+        "after": 0.9142655122655122,
+        "delta": 0.0059595959595959615,
+        "lower": -0.09204553316739937,
+        "upper": 0.10754932441462282,
+        "bootstrap": [
+          -0.003156565656565656,
+          0.017323232323232327
+        ],
+        "regressions": 7,
+        "fixes": 12,
+        "reasons": [
+          "lower_bound_not_above_target"
+        ],
+        "status": "inconclusive"
+      }
+    }
+  }
+}
