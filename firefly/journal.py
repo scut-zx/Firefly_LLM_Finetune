@@ -47,9 +47,14 @@ _DELTA = {"今天": 0, "今晚": 0, "今日": 0, "明天": 1, "明早": 1, "明�
 _DAY = re.compile("|".join(_DELTA))
 _DENIAL = re.compile(r"(?:没|并未|并不|不是|并非|从没|从未)(?:有)?(?:说|让|叫|希望|要求|想让)|"
                      r"(?:昨天|上次|过去|假如|如果|假设|比如|例如)|(?:他|她|朋友|同学|同事|室友).{0,6}(?:说|提醒|问|要求|让我)")
-_PAUSE = re.compile(r"(?:别|勿|不要|不必|不用|无需|甭|暂停|停止|先不)(?:再|来|主动|跟我|老是|给我|去){0,3}"
+_PAUSE = re.compile(r"(?:别|勿|不要|不必|不用|无需|甭|暂停|停止|先不|不可以|不能|不准|不许|不希望你|不想让你|不允许你)(?:再|来|主动|跟我|老是|给我|去){0,3}"
                     r"(?:催|督促|提醒|打扰|跟进|问起|过问|追问|提起|提到|提及|检查|提(?:我|这|那|作业|进度|任务|待办))|免打扰|勿扰")
 _RESUME = re.compile(r"(?:可以|照常|照旧|恢复|欢迎|正常|继续|允许)(?:来|主动|再)?(?:催|提醒|跟进|问|$)")
+_MUTE_OFF = re.compile(r"(?:关掉?|关闭|取消|退出|停用|解除|不要|不用|别开|不想开|不需要|别再用|结束).{0,4}免打扰|免打扰.{0,4}(?:关掉|关闭|取消|解除)")
+_OTHER_TARGET = re.compile(r"(?:催促?|提醒|督促|追问|打扰)(?:一下)?(?:[他她你]|小[\u4e00-\u9fff]|室友|朋友|同事|同学|队友|别人|家人|我(?:妈|爸|同学|室友|朋友))")
+_SPEECH = re.compile(r"(?:跟|和|对|向)(?!你|流萤).{1,8}(?:说|讲|要求|交代|表示)(?:过|了|的是)?$")
+_TOPIC = re.compile(r"催|提醒|打扰|跟进|督促|进度|约定|待办")
+_DATE_CLAUSE = re.compile(r"(?:仅限|只限|只在|就|光|只|限)?(?:" + _DAY.pattern + r")(?:一天|这天|那天|而已|就好|就行)?$")
 
 
 def quiet_scope(state, own, today):
@@ -58,15 +63,26 @@ def quiet_scope(state, own, today):
     session = False
     # Resolve within this utterance first. No text instruction can lift a previously
     # saved mute. Clearing one requires the switch or the date's own remove action.
-    for clause in own.split("，"):
-        if _DENIAL.search(clause):
+    clauses = own.split("，")
+    topic = False
+    for index, clause in enumerate(clauses):
+        prefix = clauses[index - 1] if index else ""
+        suffix = clauses[index + 1] if index + 1 < len(clauses) else ""
+        if _DENIAL.search(clause) or _OTHER_TARGET.search(clause) or _SPEECH.search(prefix):
             continue
         times = set(_DELTA[x] for x in _DAY.findall(clause))
+        if not times:
+            # Adjacent date-only modifiers change scope. An unrelated appointment
+            # mentioning a different day must not supply the missing date.
+            times.update(_DELTA[_DAY.search(s).group()] for s in (prefix, suffix)
+                         if _DATE_CLAUSE.fullmatch(s))
         when = {str(today + timedelta(days=n)) for n in times}
-        if _RESUME.search(clause) and not _PAUSE.search(clause):
+        elliptical = topic and times and re.search(r"不(?:可以|行|许|能|要|必|用)(?:了)?$", clause)
+        topic = topic or bool(_TOPIC.search(clause))
+        if _RESUME.search(clause) and not (_PAUSE.search(clause) or elliptical):
             selected.difference_update(when)
             continue
-        if not _PAUSE.search(clause) and not parse(clause)["blocked"]:
+        if not elliptical and not _PAUSE.search(clause) and not parse(clause)["blocked"]:
             continue
         if (len(times) > 1 and not re.search(r"(?:今天|明天)(?:和|及|还有|跟|与)(?:明天|后天)", clause)
                 or re.search(r"下周|下个月|以后|永远|周[一二三四五六日天]|\d+月|\d+号|\d{4}-", clause)):
@@ -140,7 +156,10 @@ def chat(state, text, today):
     cue = bool(RETURN.fullmatch(text))
     route = parse(text) if not cue else dict(scene="chat", method="回访招呼",
                                             override=None, blocked=False, suppress=False)
-    quiet_reply = quiet_scope(state, own, today) if route["blocked"] or _PAUSE.search(own) else ""
+    if _MUTE_OFF.search(own):
+        note(state, "设置没有变化。要恢复跟进，请在手账里关闭免打扰，或移除对应的单日设置。", "assistant")
+        return
+    quiet_reply = quiet_scope(state, own, today) if route["blocked"] or _PAUSE.search(own) or _TOPIC.search(own) else ""
     if quiet_reply:
         route.update(blocked=True, suppress=True)
     # A reference to a past commitment is a legitimate read query. The

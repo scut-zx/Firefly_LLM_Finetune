@@ -66,6 +66,22 @@ class Contracts(unittest.TestCase):
         self.chat("明天照常提醒我")
         self.returns([False, False])
 
+    def test_mute_off_must_not_activate_mute_or_grant_permission(self):
+        for enabled in (False, True):
+            self.send("quiet", enabled=enabled)
+            for text in ("关闭免打扰", "请取消免打扰", "我不要免打扰了"):
+                self.assertIn("设置没有变化", self.chat(text)["content"])
+                self.assertEqual(self.db.read(self.owner)["quiet"], enabled)
+                self.assertFalse(self.db.read(self.owner)["quiet_dates"])
+
+    def test_recipient_and_scope(self):
+        self.chat("今天先别催他，明天别催我")
+        self.returns([True, False])
+
+    def test_adjacent_day_specifier(self):
+        self.chat("今天，不要催我")
+        self.returns([False, True])
+
     def test_scope_with_explicit_style(self):
         msg = self.chat("今天别催我，直接说第一步")
         self.assertIn("2026-12-31", msg["content"])
