@@ -267,6 +267,7 @@ function preview(c) {
     note(c.reason)
   ];
   if (c.evidence_ids?.length) fields.push(note('回放依据 · 回复 #' + c.evidence_ids.join('、#')));
+  if (c.available > c.total) fields.push(note('最近 ' + c.available + ' 段有反馈的对话中，本次只参考最后 ' + c.total + ' 段。'));
   if (c.eligible) {
     fields.push(note('只调整这类情景的默认方式。你当次的明确要求仍优先，可以回退。'));
     dialog('调整前先看一看', fields, '确认采用', () => request('adopt', {scene: c.scene}));
@@ -292,12 +293,25 @@ function editPreference(scene) {
     values => request('set_style', {scene, style: values.style}));
 }
 function explain() {
+  const options = [
+    ['stable', '稳健 · 最近 8 票（默认）'],
+    ['short', '快速 · 最近 3 票，偏好改变时跟得更快'],
+    ['adaptive', '实验 · 检测到变化时缩短窗口，连续误按可能导致误判']
+  ].map(([value, text]) => {
+    const label = node('label', undefined, 'style-option');
+    const input = node('input');
+    Object.assign(input, {name: 'mode', type: 'radio', value, checked: state.memory_mode === value});
+    label.append(input, node('span', text));
+    return label;
+  });
   dialog('相处方式如何变化？', [
     node('p', '点每种情景右边的铅笔，手动修改默认方式。想临时改变，可以说「这次只听我说」。'),
     node('p', '想让我下次也记住？在回复下选你期待的方式。同一段对话里，每种情景只记最后一次选择。'),
     node('p', '同一情景最多看最近 8 段给过反馈的对话。至少两段、且不少于四分之三支持同一调整，通过回放和边界检查后，才请你确认。'),
-    note('只改变这个手账中对应情景的选择，不训练模型。回退会还原上一次调整，不会删掉对话。')
-  ]);
+    ...options,
+    note('切换窗口只会重新计算建议，不会自动修改偏好或训练模型。回退只恢复上一次默认方式。')
+  ], '保存反馈范围', values => state.memory_mode === values.mode ? $('modal').close() :
+    request('memory_mode', {mode: values.mode}));
 }
 function privacy() {
   const transfer = state.model

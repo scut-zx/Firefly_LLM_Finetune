@@ -3,6 +3,7 @@ from collections import Counter
 from itertools import product
 
 from .routing import SCENES, STYLES, decide
+from .adaptation import select_window
 
 
 def invariants(before, after, changed):
@@ -29,6 +30,12 @@ def candidates(state):
     for scene in SCENES:
         # Only the latest judgment per session contributes one vote to a scene.
         rows = [x for x in state["evidence"] if x["scene"] == scene][-8:]
+        available = len(rows)
+        if state.get("adaptive") and rows:
+            suffix = select_window([x["style"] for x in rows])
+            rows = rows[-len(suffix):]
+        elif state.get("feedback_window") == 3:
+            rows = rows[-3:]
         votes = Counter(x["style"] for x in rows)
         if not votes or set(votes) == {policy[scene]}:
             continue
@@ -53,6 +60,8 @@ def candidates(state):
                             sessions=len(rows), before=before, after=after, total=len(rows),
                             guards=guards, eligible=not reason, reason=reason or "已通过保护检查，等你决定",
                             evidence_ids=[x["id"] for x in rows]))
+        if state.get("adaptive") or state.get("feedback_window") == 3:
+            results[-1]["available"] = available
     return results
 
 

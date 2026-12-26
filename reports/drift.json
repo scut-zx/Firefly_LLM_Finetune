@@ -1,0 +1,1159 @@
+{
+  "scope": "Synthetic, known scenes, automatic approval. No model or real user data.",
+  "horizon": 14,
+  "methods": [
+    "scene_last",
+    "fixed_3",
+    "fixed_8",
+    "adaptive"
+  ],
+  "defaults": {
+    "stress": "ask",
+    "plan": "step",
+    "chat": "listen"
+  },
+  "splits": {
+    "dev": {
+      "config": {
+        "seed": 3079,
+        "streams": 48,
+        "rounds": 36,
+        "sparse_rate": 0.5,
+        "noisy_rate": 0.82,
+        "error": 0.1
+      },
+      "stream_sha256": "f6bd8bb5a41adb8fc8f3fbe81137bad433a0f473ddc5a6a51e01de7c9ef1cc98",
+      "conditions": {
+        "clean": {
+          "totals": {
+            "decisions": 1728,
+            "votes": 1728,
+            "wrong_votes": 0
+          },
+          "metrics": {
+            "scene_last": {
+              "hits": 1696,
+              "updates": 32,
+              "wrong_updates": 0,
+              "correct_to_wrong": 0,
+              "hit_rate": 0.981481
+            },
+            "fixed_3": {
+              "hits": 1664,
+              "updates": 32,
+              "wrong_updates": 0,
+              "correct_to_wrong": 0,
+              "hit_rate": 0.962963
+            },
+            "fixed_8": {
+              "hits": 1664,
+              "updates": 32,
+              "wrong_updates": 0,
+              "correct_to_wrong": 0,
+              "hit_rate": 0.962963
+            },
+            "adaptive": {
+              "hits": 1664,
+              "updates": 32,
+              "wrong_updates": 0,
+              "correct_to_wrong": 0,
+              "hit_rate": 0.962963
+            }
+          },
+          "adaptive_minus": {
+            "scene_last": {
+              "fixed_decisions": 0,
+              "broken_decisions": 32,
+              "net_hits": -32,
+              "stream_wins": 0,
+              "stream_losses": 32,
+              "stream_ties": 16
+            },
+            "fixed_3": {
+              "fixed_decisions": 0,
+              "broken_decisions": 0,
+              "net_hits": 0,
+              "stream_wins": 0,
+              "stream_losses": 0,
+              "stream_ties": 48
+            },
+            "fixed_8": {
+              "fixed_decisions": 0,
+              "broken_decisions": 0,
+              "net_hits": 0,
+              "stream_wins": 0,
+              "stream_losses": 0,
+              "stream_ties": 48
+            }
+          }
+        },
+        "scattered_3": {
+          "totals": {
+            "decisions": 1728,
+            "votes": 1728,
+            "wrong_votes": 144
+          },
+          "metrics": {
+            "scene_last": {
+              "hits": 1552,
+              "updates": 320,
+              "wrong_updates": 144,
+              "correct_to_wrong": 144,
+              "hit_rate": 0.898148
+            },
+            "fixed_3": {
+              "hits": 1664,
+              "updates": 32,
+              "wrong_updates": 0,
+              "correct_to_wrong": 0,
+              "hit_rate": 0.962963
+            },
+            "fixed_8": {
+              "hits": 1664,
+              "updates": 32,
+              "wrong_updates": 0,
+              "correct_to_wrong": 0,
+              "hit_rate": 0.962963
+            },
+            "adaptive": {
+              "hits": 1664,
+              "updates": 32,
+              "wrong_updates": 0,
+              "correct_to_wrong": 0,
+              "hit_rate": 0.962963
+            }
+          },
+          "adaptive_minus": {
+            "scene_last": {
+              "fixed_decisions": 144,
+              "broken_decisions": 32,
+              "net_hits": 112,
+              "stream_wins": 48,
+              "stream_losses": 0,
+              "stream_ties": 0
+            },
+            "fixed_3": {
+              "fixed_decisions": 0,
+              "broken_decisions": 0,
+              "net_hits": 0,
+              "stream_wins": 0,
+              "stream_losses": 0,
+              "stream_ties": 48
+            },
+            "fixed_8": {
+              "fixed_decisions": 0,
+              "broken_decisions": 0,
+              "net_hits": 0,
+              "stream_wins": 0,
+              "stream_losses": 0,
+              "stream_ties": 48
+            }
+          }
+        },
+        "burst_3": {
+          "totals": {
+            "decisions": 1728,
+            "votes": 1728,
+            "wrong_votes": 144
+          },
+          "metrics": {
+            "scene_last": {
+              "hits": 1552,
+              "updates": 128,
+              "wrong_updates": 48,
+              "correct_to_wrong": 48,
+              "hit_rate": 0.898148
+            },
+            "fixed_3": {
+              "hits": 1568,
+              "updates": 128,
+              "wrong_updates": 48,
+              "correct_to_wrong": 48,
+              "hit_rate": 0.907407
+            },
+            "fixed_8": {
+              "hits": 1664,
+              "updates": 32,
+              "wrong_updates": 0,
+              "correct_to_wrong": 0,
+              "hit_rate": 0.962963
+            },
+            "adaptive": {
+              "hits": 1568,
+              "updates": 128,
+              "wrong_updates": 48,
+              "correct_to_wrong": 48,
+              "hit_rate": 0.907407
+            }
+          },
+          "adaptive_minus": {
+            "scene_last": {
+              "fixed_decisions": 96,
+              "broken_decisions": 80,
+              "net_hits": 16,
+              "stream_wins": 16,
+              "stream_losses": 0,
+              "stream_ties": 32
+            },
+            "fixed_3": {
+              "fixed_decisions": 0,
+              "broken_decisions": 0,
+              "net_hits": 0,
+              "stream_wins": 0,
+              "stream_losses": 0,
+              "stream_ties": 48
+            },
+            "fixed_8": {
+              "fixed_decisions": 0,
+              "broken_decisions": 96,
+              "net_hits": -96,
+              "stream_wins": 0,
+              "stream_losses": 48,
+              "stream_ties": 0
+            }
+          }
+        },
+        "early_3": {
+          "totals": {
+            "decisions": 1728,
+            "votes": 1728,
+            "wrong_votes": 144
+          },
+          "metrics": {
+            "scene_last": {
+              "hits": 1552,
+              "updates": 87,
+              "wrong_updates": 39,
+              "correct_to_wrong": 16,
+              "hit_rate": 0.898148
+            },
+            "fixed_3": {
+              "hits": 1472,
+              "updates": 87,
+              "wrong_updates": 39,
+              "correct_to_wrong": 16,
+              "hit_rate": 0.851852
+            },
+            "fixed_8": {
+              "hits": 1445,
+              "updates": 87,
+              "wrong_updates": 39,
+              "correct_to_wrong": 16,
+              "hit_rate": 0.836227
+            },
+            "adaptive": {
+              "hits": 1472,
+              "updates": 87,
+              "wrong_updates": 39,
+              "correct_to_wrong": 16,
+              "hit_rate": 0.851852
+            }
+          },
+          "adaptive_minus": {
+            "scene_last": {
+              "fixed_decisions": 16,
+              "broken_decisions": 96,
+              "net_hits": -80,
+              "stream_wins": 0,
+              "stream_losses": 48,
+              "stream_ties": 0
+            },
+            "fixed_3": {
+              "fixed_decisions": 0,
+              "broken_decisions": 0,
+              "net_hits": 0,
+              "stream_wins": 0,
+              "stream_losses": 0,
+              "stream_ties": 48
+            },
+            "fixed_8": {
+              "fixed_decisions": 27,
+              "broken_decisions": 0,
+              "net_hits": 27,
+              "stream_wins": 9,
+              "stream_losses": 0,
+              "stream_ties": 39
+            }
+          }
+        },
+        "change": {
+          "totals": {
+            "decisions": 1728,
+            "votes": 1728,
+            "wrong_votes": 0,
+            "changes": 48,
+            "post_decisions": 672
+          },
+          "metrics": {
+            "scene_last": {
+              "hits": 1648,
+              "updates": 80,
+              "wrong_updates": 0,
+              "correct_to_wrong": 0,
+              "post_hits": 624,
+              "unrecovered": 0,
+              "wait_sum": 48,
+              "hit_rate": 0.953704,
+              "restricted_wait": 1.0
+            },
+            "fixed_3": {
+              "hits": 1520,
+              "updates": 80,
+              "wrong_updates": 0,
+              "correct_to_wrong": 0,
+              "post_hits": 528,
+              "unrecovered": 0,
+              "wait_sum": 144,
+              "hit_rate": 0.87963,
+              "restricted_wait": 3.0
+            },
+            "fixed_8": {
+              "hits": 1376,
+              "updates": 80,
+              "wrong_updates": 0,
+              "correct_to_wrong": 0,
+              "post_hits": 384,
+              "unrecovered": 0,
+              "wait_sum": 288,
+              "hit_rate": 0.796296,
+              "restricted_wait": 6.0
+            },
+            "adaptive": {
+              "hits": 1520,
+              "updates": 80,
+              "wrong_updates": 0,
+              "correct_to_wrong": 0,
+              "post_hits": 528,
+              "unrecovered": 0,
+              "wait_sum": 144,
+              "hit_rate": 0.87963,
+              "restricted_wait": 3.0
+            }
+          },
+          "adaptive_minus": {
+            "scene_last": {
+              "fixed_decisions": 0,
+              "broken_decisions": 128,
+              "net_hits": -128,
+              "stream_wins": 0,
+              "stream_losses": 48,
+              "stream_ties": 0
+            },
+            "fixed_3": {
+              "fixed_decisions": 0,
+              "broken_decisions": 0,
+              "net_hits": 0,
+              "stream_wins": 0,
+              "stream_losses": 0,
+              "stream_ties": 48
+            },
+            "fixed_8": {
+              "fixed_decisions": 144,
+              "broken_decisions": 0,
+              "net_hits": 144,
+              "stream_wins": 48,
+              "stream_losses": 0,
+              "stream_ties": 0
+            }
+          }
+        },
+        "sparse_change": {
+          "totals": {
+            "decisions": 1728,
+            "votes": 863,
+            "wrong_votes": 0,
+            "changes": 48,
+            "post_decisions": 672
+          },
+          "metrics": {
+            "scene_last": {
+              "hits": 1590,
+              "updates": 80,
+              "wrong_updates": 0,
+              "correct_to_wrong": 0,
+              "post_hits": 592,
+              "unrecovered": 0,
+              "wait_sum": 80,
+              "hit_rate": 0.920139,
+              "restricted_wait": 1.6667
+            },
+            "fixed_3": {
+              "hits": 1322,
+              "updates": 80,
+              "wrong_updates": 0,
+              "correct_to_wrong": 0,
+              "post_hits": 398,
+              "unrecovered": 1,
+              "wait_sum": 274,
+              "hit_rate": 0.765046,
+              "restricted_wait": 5.7083
+            },
+            "fixed_8": {
+              "hits": 1055,
+              "updates": 75,
+              "wrong_updates": 0,
+              "correct_to_wrong": 0,
+              "post_hits": 151,
+              "unrecovered": 19,
+              "wait_sum": 528,
+              "hit_rate": 0.610532,
+              "restricted_wait": 11.0
+            },
+            "adaptive": {
+              "hits": 1322,
+              "updates": 80,
+              "wrong_updates": 0,
+              "correct_to_wrong": 0,
+              "post_hits": 398,
+              "unrecovered": 1,
+              "wait_sum": 274,
+              "hit_rate": 0.765046,
+              "restricted_wait": 5.7083
+            }
+          },
+          "adaptive_minus": {
+            "scene_last": {
+              "fixed_decisions": 0,
+              "broken_decisions": 268,
+              "net_hits": -268,
+              "stream_wins": 0,
+              "stream_losses": 48,
+              "stream_ties": 0
+            },
+            "fixed_3": {
+              "fixed_decisions": 0,
+              "broken_decisions": 0,
+              "net_hits": 0,
+              "stream_wins": 0,
+              "stream_losses": 0,
+              "stream_ties": 48
+            },
+            "fixed_8": {
+              "fixed_decisions": 267,
+              "broken_decisions": 0,
+              "net_hits": 267,
+              "stream_wins": 46,
+              "stream_losses": 0,
+              "stream_ties": 2
+            }
+          }
+        },
+        "noisy_change": {
+          "totals": {
+            "decisions": 1728,
+            "votes": 1413,
+            "wrong_votes": 153,
+            "changes": 48,
+            "post_decisions": 672
+          },
+          "metrics": {
+            "scene_last": {
+              "hits": 1465,
+              "updates": 335,
+              "wrong_updates": 142,
+              "correct_to_wrong": 127,
+              "post_hits": 544,
+              "unrecovered": 0,
+              "wait_sum": 79,
+              "hit_rate": 0.847801,
+              "restricted_wait": 1.6458
+            },
+            "fixed_3": {
+              "hits": 1413,
+              "updates": 80,
+              "wrong_updates": 0,
+              "correct_to_wrong": 0,
+              "post_hits": 462,
+              "unrecovered": 0,
+              "wait_sum": 210,
+              "hit_rate": 0.817708,
+              "restricted_wait": 4.375
+            },
+            "fixed_8": {
+              "hits": 1250,
+              "updates": 82,
+              "wrong_updates": 1,
+              "correct_to_wrong": 1,
+              "post_hits": 298,
+              "unrecovered": 1,
+              "wait_sum": 373,
+              "hit_rate": 0.72338,
+              "restricted_wait": 7.7708
+            },
+            "adaptive": {
+              "hits": 1403,
+              "updates": 80,
+              "wrong_updates": 0,
+              "correct_to_wrong": 0,
+              "post_hits": 451,
+              "unrecovered": 0,
+              "wait_sum": 221,
+              "hit_rate": 0.811921,
+              "restricted_wait": 4.6042
+            }
+          },
+          "adaptive_minus": {
+            "scene_last": {
+              "fixed_decisions": 134,
+              "broken_decisions": 196,
+              "net_hits": -62,
+              "stream_wins": 7,
+              "stream_losses": 32,
+              "stream_ties": 9
+            },
+            "fixed_3": {
+              "fixed_decisions": 17,
+              "broken_decisions": 27,
+              "net_hits": -10,
+              "stream_wins": 8,
+              "stream_losses": 10,
+              "stream_ties": 30
+            },
+            "fixed_8": {
+              "fixed_decisions": 153,
+              "broken_decisions": 0,
+              "net_hits": 153,
+              "stream_wins": 43,
+              "stream_losses": 0,
+              "stream_ties": 5
+            }
+          }
+        },
+        "noisy_stable": {
+          "totals": {
+            "decisions": 1728,
+            "votes": 1413,
+            "wrong_votes": 153
+          },
+          "metrics": {
+            "scene_last": {
+              "hits": 1512,
+              "updates": 304,
+              "wrong_updates": 144,
+              "correct_to_wrong": 132,
+              "hit_rate": 0.875
+            },
+            "fixed_3": {
+              "hits": 1623,
+              "updates": 32,
+              "wrong_updates": 0,
+              "correct_to_wrong": 0,
+              "hit_rate": 0.939236
+            },
+            "fixed_8": {
+              "hits": 1624,
+              "updates": 32,
+              "wrong_updates": 0,
+              "correct_to_wrong": 0,
+              "hit_rate": 0.939815
+            },
+            "adaptive": {
+              "hits": 1624,
+              "updates": 32,
+              "wrong_updates": 0,
+              "correct_to_wrong": 0,
+              "hit_rate": 0.939815
+            }
+          },
+          "adaptive_minus": {
+            "scene_last": {
+              "fixed_decisions": 169,
+              "broken_decisions": 57,
+              "net_hits": 112,
+              "stream_wins": 43,
+              "stream_losses": 1,
+              "stream_ties": 4
+            },
+            "fixed_3": {
+              "fixed_decisions": 3,
+              "broken_decisions": 2,
+              "net_hits": 1,
+              "stream_wins": 3,
+              "stream_losses": 1,
+              "stream_ties": 44
+            },
+            "fixed_8": {
+              "fixed_decisions": 0,
+              "broken_decisions": 0,
+              "net_hits": 0,
+              "stream_wins": 0,
+              "stream_losses": 0,
+              "stream_ties": 48
+            }
+          }
+        }
+      }
+    },
+    "test": {
+      "config": {
+        "seed": 7907,
+        "streams": 240,
+        "rounds": 42,
+        "sparse_rate": 0.35,
+        "noisy_rate": 0.65,
+        "error": 0.15
+      },
+      "stream_sha256": "de6b602b91ca18a0ed593681537272323d81678aab653a6a8c0f4f5729938b27",
+      "conditions": {
+        "clean": {
+          "totals": {
+            "decisions": 10080,
+            "votes": 10080,
+            "wrong_votes": 0
+          },
+          "metrics": {
+            "scene_last": {
+              "hits": 9931,
+              "updates": 149,
+              "wrong_updates": 0,
+              "correct_to_wrong": 0,
+              "hit_rate": 0.985218
+            },
+            "fixed_3": {
+              "hits": 9782,
+              "updates": 149,
+              "wrong_updates": 0,
+              "correct_to_wrong": 0,
+              "hit_rate": 0.970437
+            },
+            "fixed_8": {
+              "hits": 9782,
+              "updates": 149,
+              "wrong_updates": 0,
+              "correct_to_wrong": 0,
+              "hit_rate": 0.970437
+            },
+            "adaptive": {
+              "hits": 9782,
+              "updates": 149,
+              "wrong_updates": 0,
+              "correct_to_wrong": 0,
+              "hit_rate": 0.970437
+            }
+          },
+          "adaptive_minus": {
+            "scene_last": {
+              "fixed_decisions": 0,
+              "broken_decisions": 149,
+              "net_hits": -149,
+              "stream_wins": 0,
+              "stream_losses": 149,
+              "stream_ties": 91
+            },
+            "fixed_3": {
+              "fixed_decisions": 0,
+              "broken_decisions": 0,
+              "net_hits": 0,
+              "stream_wins": 0,
+              "stream_losses": 0,
+              "stream_ties": 240
+            },
+            "fixed_8": {
+              "fixed_decisions": 0,
+              "broken_decisions": 0,
+              "net_hits": 0,
+              "stream_wins": 0,
+              "stream_losses": 0,
+              "stream_ties": 240
+            }
+          }
+        },
+        "scattered_3": {
+          "totals": {
+            "decisions": 10080,
+            "votes": 10080,
+            "wrong_votes": 720
+          },
+          "metrics": {
+            "scene_last": {
+              "hits": 9211,
+              "updates": 1589,
+              "wrong_updates": 720,
+              "correct_to_wrong": 720,
+              "hit_rate": 0.91379
+            },
+            "fixed_3": {
+              "hits": 9782,
+              "updates": 149,
+              "wrong_updates": 0,
+              "correct_to_wrong": 0,
+              "hit_rate": 0.970437
+            },
+            "fixed_8": {
+              "hits": 9782,
+              "updates": 149,
+              "wrong_updates": 0,
+              "correct_to_wrong": 0,
+              "hit_rate": 0.970437
+            },
+            "adaptive": {
+              "hits": 9782,
+              "updates": 149,
+              "wrong_updates": 0,
+              "correct_to_wrong": 0,
+              "hit_rate": 0.970437
+            }
+          },
+          "adaptive_minus": {
+            "scene_last": {
+              "fixed_decisions": 720,
+              "broken_decisions": 149,
+              "net_hits": 571,
+              "stream_wins": 240,
+              "stream_losses": 0,
+              "stream_ties": 0
+            },
+            "fixed_3": {
+              "fixed_decisions": 0,
+              "broken_decisions": 0,
+              "net_hits": 0,
+              "stream_wins": 0,
+              "stream_losses": 0,
+              "stream_ties": 240
+            },
+            "fixed_8": {
+              "fixed_decisions": 0,
+              "broken_decisions": 0,
+              "net_hits": 0,
+              "stream_wins": 0,
+              "stream_losses": 0,
+              "stream_ties": 240
+            }
+          }
+        },
+        "burst_3": {
+          "totals": {
+            "decisions": 10080,
+            "votes": 10080,
+            "wrong_votes": 720
+          },
+          "metrics": {
+            "scene_last": {
+              "hits": 9211,
+              "updates": 629,
+              "wrong_updates": 240,
+              "correct_to_wrong": 240,
+              "hit_rate": 0.91379
+            },
+            "fixed_3": {
+              "hits": 9302,
+              "updates": 629,
+              "wrong_updates": 240,
+              "correct_to_wrong": 240,
+              "hit_rate": 0.922817
+            },
+            "fixed_8": {
+              "hits": 9782,
+              "updates": 149,
+              "wrong_updates": 0,
+              "correct_to_wrong": 0,
+              "hit_rate": 0.970437
+            },
+            "adaptive": {
+              "hits": 9302,
+              "updates": 629,
+              "wrong_updates": 240,
+              "correct_to_wrong": 240,
+              "hit_rate": 0.922817
+            }
+          },
+          "adaptive_minus": {
+            "scene_last": {
+              "fixed_decisions": 480,
+              "broken_decisions": 389,
+              "net_hits": 91,
+              "stream_wins": 91,
+              "stream_losses": 0,
+              "stream_ties": 149
+            },
+            "fixed_3": {
+              "fixed_decisions": 0,
+              "broken_decisions": 0,
+              "net_hits": 0,
+              "stream_wins": 0,
+              "stream_losses": 0,
+              "stream_ties": 240
+            },
+            "fixed_8": {
+              "fixed_decisions": 0,
+              "broken_decisions": 480,
+              "net_hits": -480,
+              "stream_wins": 0,
+              "stream_losses": 240,
+              "stream_ties": 0
+            }
+          }
+        },
+        "early_3": {
+          "totals": {
+            "decisions": 10080,
+            "votes": 10080,
+            "wrong_votes": 720
+          },
+          "metrics": {
+            "scene_last": {
+              "hits": 9211,
+              "updates": 404,
+              "wrong_updates": 164,
+              "correct_to_wrong": 91,
+              "hit_rate": 0.91379
+            },
+            "fixed_3": {
+              "hits": 8822,
+              "updates": 404,
+              "wrong_updates": 164,
+              "correct_to_wrong": 91,
+              "hit_rate": 0.875198
+            },
+            "fixed_8": {
+              "hits": 8594,
+              "updates": 404,
+              "wrong_updates": 164,
+              "correct_to_wrong": 91,
+              "hit_rate": 0.852579
+            },
+            "adaptive": {
+              "hits": 8822,
+              "updates": 404,
+              "wrong_updates": 164,
+              "correct_to_wrong": 91,
+              "hit_rate": 0.875198
+            }
+          },
+          "adaptive_minus": {
+            "scene_last": {
+              "fixed_decisions": 91,
+              "broken_decisions": 480,
+              "net_hits": -389,
+              "stream_wins": 0,
+              "stream_losses": 240,
+              "stream_ties": 0
+            },
+            "fixed_3": {
+              "fixed_decisions": 0,
+              "broken_decisions": 0,
+              "net_hits": 0,
+              "stream_wins": 0,
+              "stream_losses": 0,
+              "stream_ties": 240
+            },
+            "fixed_8": {
+              "fixed_decisions": 228,
+              "broken_decisions": 0,
+              "net_hits": 228,
+              "stream_wins": 76,
+              "stream_losses": 0,
+              "stream_ties": 164
+            }
+          }
+        },
+        "change": {
+          "totals": {
+            "decisions": 10080,
+            "votes": 10080,
+            "wrong_votes": 0,
+            "changes": 240,
+            "post_decisions": 3360
+          },
+          "metrics": {
+            "scene_last": {
+              "hits": 9691,
+              "updates": 389,
+              "wrong_updates": 0,
+              "correct_to_wrong": 0,
+              "post_hits": 3120,
+              "unrecovered": 0,
+              "wait_sum": 240,
+              "hit_rate": 0.961409,
+              "restricted_wait": 1.0
+            },
+            "fixed_3": {
+              "hits": 9062,
+              "updates": 389,
+              "wrong_updates": 0,
+              "correct_to_wrong": 0,
+              "post_hits": 2640,
+              "unrecovered": 0,
+              "wait_sum": 720,
+              "hit_rate": 0.899008,
+              "restricted_wait": 3.0
+            },
+            "fixed_8": {
+              "hits": 8342,
+              "updates": 389,
+              "wrong_updates": 0,
+              "correct_to_wrong": 0,
+              "post_hits": 1920,
+              "unrecovered": 0,
+              "wait_sum": 1440,
+              "hit_rate": 0.827579,
+              "restricted_wait": 6.0
+            },
+            "adaptive": {
+              "hits": 9062,
+              "updates": 389,
+              "wrong_updates": 0,
+              "correct_to_wrong": 0,
+              "post_hits": 2640,
+              "unrecovered": 0,
+              "wait_sum": 720,
+              "hit_rate": 0.899008,
+              "restricted_wait": 3.0
+            }
+          },
+          "adaptive_minus": {
+            "scene_last": {
+              "fixed_decisions": 0,
+              "broken_decisions": 629,
+              "net_hits": -629,
+              "stream_wins": 0,
+              "stream_losses": 240,
+              "stream_ties": 0
+            },
+            "fixed_3": {
+              "fixed_decisions": 0,
+              "broken_decisions": 0,
+              "net_hits": 0,
+              "stream_wins": 0,
+              "stream_losses": 0,
+              "stream_ties": 240
+            },
+            "fixed_8": {
+              "fixed_decisions": 720,
+              "broken_decisions": 0,
+              "net_hits": 720,
+              "stream_wins": 240,
+              "stream_losses": 0,
+              "stream_ties": 0
+            }
+          }
+        },
+        "sparse_change": {
+          "totals": {
+            "decisions": 10080,
+            "votes": 3482,
+            "wrong_votes": 0,
+            "changes": 240,
+            "post_decisions": 3360
+          },
+          "metrics": {
+            "scene_last": {
+              "hits": 8944,
+              "updates": 389,
+              "wrong_updates": 0,
+              "correct_to_wrong": 0,
+              "post_hits": 2702,
+              "unrecovered": 2,
+              "wait_sum": 658,
+              "hit_rate": 0.887302,
+              "restricted_wait": 2.7417
+            },
+            "fixed_3": {
+              "hits": 7235,
+              "updates": 381,
+              "wrong_updates": 0,
+              "correct_to_wrong": 0,
+              "post_hits": 1453,
+              "unrecovered": 33,
+              "wait_sum": 1914,
+              "hit_rate": 0.717758,
+              "restricted_wait": 7.975
+            },
+            "fixed_8": {
+              "hits": 5522,
+              "updates": 327,
+              "wrong_updates": 0,
+              "correct_to_wrong": 0,
+              "post_hits": 344,
+              "unrecovered": 175,
+              "wait_sum": 3025,
+              "hit_rate": 0.547817,
+              "restricted_wait": 12.6042
+            },
+            "adaptive": {
+              "hits": 7184,
+              "updates": 381,
+              "wrong_updates": 0,
+              "correct_to_wrong": 0,
+              "post_hits": 1414,
+              "unrecovered": 35,
+              "wait_sum": 1954,
+              "hit_rate": 0.712698,
+              "restricted_wait": 8.1417
+            }
+          },
+          "adaptive_minus": {
+            "scene_last": {
+              "fixed_decisions": 8,
+              "broken_decisions": 1768,
+              "net_hits": -1760,
+              "stream_wins": 0,
+              "stream_losses": 240,
+              "stream_ties": 0
+            },
+            "fixed_3": {
+              "fixed_decisions": 0,
+              "broken_decisions": 51,
+              "net_hits": -51,
+              "stream_wins": 0,
+              "stream_losses": 20,
+              "stream_ties": 220
+            },
+            "fixed_8": {
+              "fixed_decisions": 1662,
+              "broken_decisions": 0,
+              "net_hits": 1662,
+              "stream_wins": 209,
+              "stream_losses": 0,
+              "stream_ties": 31
+            }
+          }
+        },
+        "noisy_change": {
+          "totals": {
+            "decisions": 10080,
+            "votes": 6487,
+            "wrong_votes": 969,
+            "changes": 240,
+            "post_decisions": 3360
+          },
+          "metrics": {
+            "scene_last": {
+              "hits": 8139,
+              "updates": 1941,
+              "wrong_updates": 870,
+              "correct_to_wrong": 773,
+              "post_hits": 2606,
+              "unrecovered": 1,
+              "wait_sum": 466,
+              "hit_rate": 0.80744,
+              "restricted_wait": 1.9417
+            },
+            "fixed_3": {
+              "hits": 7919,
+              "updates": 394,
+              "wrong_updates": 5,
+              "correct_to_wrong": 5,
+              "post_hits": 1932,
+              "unrecovered": 11,
+              "wait_sum": 1429,
+              "hit_rate": 0.785615,
+              "restricted_wait": 5.9542
+            },
+            "fixed_8": {
+              "hits": 6877,
+              "updates": 386,
+              "wrong_updates": 5,
+              "correct_to_wrong": 5,
+              "post_hits": 947,
+              "unrecovered": 57,
+              "wait_sum": 2434,
+              "hit_rate": 0.682242,
+              "restricted_wait": 10.1417
+            },
+            "adaptive": {
+              "hits": 7753,
+              "updates": 394,
+              "wrong_updates": 8,
+              "correct_to_wrong": 8,
+              "post_hits": 1764,
+              "unrecovered": 14,
+              "wait_sum": 1596,
+              "hit_rate": 0.769147,
+              "restricted_wait": 6.65
+            }
+          },
+          "adaptive_minus": {
+            "scene_last": {
+              "fixed_decisions": 1044,
+              "broken_decisions": 1430,
+              "net_hits": -386,
+              "stream_wins": 72,
+              "stream_losses": 144,
+              "stream_ties": 24
+            },
+            "fixed_3": {
+              "fixed_decisions": 93,
+              "broken_decisions": 259,
+              "net_hits": -166,
+              "stream_wins": 30,
+              "stream_losses": 92,
+              "stream_ties": 118
+            },
+            "fixed_8": {
+              "fixed_decisions": 876,
+              "broken_decisions": 0,
+              "net_hits": 876,
+              "stream_wins": 169,
+              "stream_losses": 0,
+              "stream_ties": 71
+            }
+          }
+        },
+        "noisy_stable": {
+          "totals": {
+            "decisions": 10080,
+            "votes": 6487,
+            "wrong_votes": 969
+          },
+          "metrics": {
+            "scene_last": {
+              "hits": 8415,
+              "updates": 1794,
+              "wrong_updates": 880,
+              "correct_to_wrong": 800,
+              "hit_rate": 0.834821
+            },
+            "fixed_3": {
+              "hits": 9333,
+              "updates": 157,
+              "wrong_updates": 4,
+              "correct_to_wrong": 4,
+              "hit_rate": 0.925893
+            },
+            "fixed_8": {
+              "hits": 9330,
+              "updates": 157,
+              "wrong_updates": 4,
+              "correct_to_wrong": 4,
+              "hit_rate": 0.925595
+            },
+            "adaptive": {
+              "hits": 9323,
+              "updates": 163,
+              "wrong_updates": 7,
+              "correct_to_wrong": 7,
+              "hit_rate": 0.924901
+            }
+          },
+          "adaptive_minus": {
+            "scene_last": {
+              "fixed_decisions": 1285,
+              "broken_decisions": 377,
+              "net_hits": 908,
+              "stream_wins": 210,
+              "stream_losses": 20,
+              "stream_ties": 10
+            },
+            "fixed_3": {
+              "fixed_decisions": 29,
+              "broken_decisions": 39,
+              "net_hits": -10,
+              "stream_wins": 12,
+              "stream_losses": 13,
+              "stream_ties": 215
+            },
+            "fixed_8": {
+              "fixed_decisions": 5,
+              "broken_decisions": 12,
+              "net_hits": -7,
+              "stream_wins": 2,
+              "stream_losses": 3,
+              "stream_ties": 235
+            }
+          }
+        }
+      }
+    }
+  }
+}

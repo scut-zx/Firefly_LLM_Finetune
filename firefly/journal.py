@@ -26,7 +26,8 @@ def initial():
 def public(state, today):
     result = {k: state[k] for k in ("revision", "session", "nickname", "tasks",
                                    "messages", "pending", "policy", "version")}
-    return dict(result, candidates=candidates(state), can_rollback=bool(state["stack"]),
+    mode = "adaptive" if state.get("adaptive") else ("short" if state.get("feedback_window") == 3 else "stable")
+    return dict(result, candidates=candidates(state), can_rollback=bool(state["stack"]), memory_mode=mode,
                 model=bool(os.getenv("FIREFLY_BASE_URL", "").strip()), today=str(today),
                 quiet=muted(state, today))
 
@@ -186,6 +187,12 @@ def apply(state, event, today):
                      muted_session=False, surfaced=False, context_start=state["revision"])
     elif kind == "feedback":
         feedback(state, event)
+    elif kind == "memory_mode":
+        mode = event.get("mode")
+        if mode not in ("adaptive", "short", "stable"):
+            raise ValueError("请选择有效的反馈窗口")
+        state.update(adaptive=mode == "adaptive", feedback_window=3 if mode == "short" else 8)
+        note(state, "已调整用于生成建议的反馈范围。当前偏好仍然有效。")
     elif kind in ("adopt", "rollback", "set_style"):
         if kind != "rollback" and event.get("scene") not in SCENES:
             raise ValueError("请选择要改变的情境")
