@@ -29,7 +29,11 @@ jobs:
         run: |
           node --check firefly/ui/app.js
           node --check firefly/ui/plans.js
-          node --test tests/transport.test.cjs
+          node --check firefly/ui/studio.js
+          node --check firefly/ui/portrait.js
+          node --test tests/transport.test.cjs tests/portrait.test.cjs
+          node scripts/gallery.cjs
+          git diff --exit-code -- docs/portrait-gallery.svg
       - name: Check report inputs and generated lab
         run: |
           python -S scripts/build_explorer.py

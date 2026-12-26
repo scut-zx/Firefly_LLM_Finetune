@@ -1,5 +1,11 @@
 # 流萤 · 约定手账
 
+![使用助手工坊实际生成的晚舟、福尔摩斯、伊丽莎白、爱丽丝、诸葛亮和孙悟空](docs/portrait-gallery.svg)
+
+**只填一个名字，就可以试用一位有自己形象、说话习惯和手账的助手。** 运行 `python -m firefly --offline`，打开[助手工坊](http://localhost:8765/studio)，试试输入「晚舟」或「福尔摩斯」。原创形象和设定在本机生成，确认后才切换。七位已收录角色有可查出处，其他姓名默认按原创处理。
+
+[使用与数据边界](docs/studio.md) · [产品实验](docs/persona-product.md) · [竞品对照](docs/persona-market.md) · [角色卡兼容](docs/persona-open-source.md) · [同名处理](docs/persona-grounding.md) · [角色质量](docs/persona-quality.md)
+
 [最新研究与发布决定](docs/research.md) · [长程目标](docs/mission.md) · [公开评测集](docs/benchmark-atlas.md) · [为什么 192 个时点只有 24 对题](docs/inside-192.md)
 
 **研究分支的候选未获准替换线上逻辑。** 新增的 120 对语言题上，候选完整命中从 54 对提高到 60 对，100 对跨会话题从 37 对提高到 49 对。但它同时引入了 5 个旧版没有的误追问。默认保留原路由。读完[事先冻结的判据](docs/preregister.md)后，可以打开[研究台](http://localhost:8765/research#gate)逐条定位。CI 检查的是程序能否复现并拦住这次候选。

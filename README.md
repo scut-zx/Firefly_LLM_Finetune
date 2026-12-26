@@ -1,5 +1,11 @@
 # Firefly · 约定手账
 
+![Six portraits rendered from name-only cards](docs/portrait-gallery.svg)
+
+**[Create a companion from a name](docs/studio.md)** · [Open the local studio](http://localhost:8765/studio) · [Product study](docs/persona-product.md) · [Quality checks and failure cases](docs/persona-quality.md)
+
+Enter one name to preview a portrait, character background, speaking style, greeting and dialogue examples. The default path is local and deterministic. Seven curated identities include source links. Other names create original fictional assistants. A user can choose a namesake, edit the draft or explicitly send an original seed to a configured generic model. Each saved companion has a separate journal, plan, memo and feedback history. Export a Character Card V2 JSON and SVG separately.
+
 [Research review](docs/research.md) · [评测研究台](reports/research.html) · [长程目标与规划复核](docs/mission.md) · [公开基准选型](docs/benchmark-atlas.md)
 
 This follow-up to [PR #1](https://github.com/scut-zx/Firefly_LLM_Finetune/pull/1) separates a working product from experimental changes. The default router remains unchanged. A challenger improved strict pair accuracy on new Chinese examples but introduced five unwanted follow-ups and failed the predeclared promotion check. A passing CI check here verifies reproducibility and enforcement of that rejection.
