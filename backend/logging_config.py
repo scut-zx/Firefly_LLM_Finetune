@@ -8,7 +8,7 @@ JSON 格式结构化日志，按日轮转，记录每次请求的关键信息。
     - request_id: 请求唯一标识
     - level: 日志级别
     - message: 日志消息
-    - extra: 额外上下文 (user_message, response, rag_used, validation_score, etc.)
+    - extra: 输入输出字数、RAG 命中、校验分和延迟，不记录对话和异常正文
 
 用法:
     from backend.logging_config import setup_logging
@@ -18,7 +18,6 @@ JSON 格式结构化日志，按日轮转，记录每次请求的关键信息。
     logger.info("chat_request", extra={...})
 """
 
-import os
 import sys
 import json
 import logging
@@ -56,7 +55,6 @@ class JsonFormatter(logging.Formatter):
         if record.exc_info and record.exc_info[1]:
             log_entry["exception"] = {
                 "type": type(record.exc_info[1]).__name__,
-                "message": str(record.exc_info[1]),
             }
 
         return json.dumps(log_entry, ensure_ascii=False)
@@ -96,6 +94,7 @@ class DailyRotatingFileHandler(logging.Handler):
         except (ValueError, IOError):
             # 文件已关闭则重新打开
             self.file = None
+            self.current_date = None
             self._open_file()
             msg = self.format(record)
             self.file.write(msg + "\n")
@@ -127,7 +126,10 @@ def setup_logging(log_level: str = "INFO",
     """
     logger = logging.getLogger("firefly")
     logger.setLevel(getattr(logging, log_level.upper(), logging.INFO))
-    logger.handlers.clear()
+    for handler in logger.handlers[:]:
+        handler.close()
+        logger.removeHandler(handler)
+    logger.propagate = False
 
     # 添加 request_id filter
     req_filter = RequestIdFilter()
@@ -170,8 +172,8 @@ def log_chat_request(request_id: str, user_message: str,
     """记录聊天请求"""
     logger = get_logger()
     extra = {
-        "user_message": user_message[:200],
-        "response": response[:200],
+        "input_chars": len(user_message),
+        "output_chars": len(response),
         "rag_used": rag_used,
     }
     if validation_score is not None:
@@ -179,14 +181,14 @@ def log_chat_request(request_id: str, user_message: str,
     if generation_time_ms is not None:
         extra["generation_time_ms"] = generation_time_ms
 
-    logger.info("chat_request", extra={"type": "chat", **extra})
+    logger.info("chat_request", extra={"request_id": request_id, "extra_fields": extra})
 
 
 def log_error(request_id: str, error: Exception, context: dict = None):
     """记录错误"""
     logger = get_logger()
-    logger.error(
-        f"Error: {str(error)}",
-        exc_info=True,
-        extra={"type": "error", "context": context or {}},
-    )
+    fields = {"error_type": type(error).__name__}
+    mode = (context or {}).get("mode")
+    if mode in ("direct", "vllm"):
+        fields["mode"] = mode
+    logger.error("request_failed", extra={"request_id": request_id, "extra_fields": fields})
