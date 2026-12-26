@@ -11,6 +11,7 @@ let state = null;
 let busy = false;
 let guide = null;
 let formAction = null;
+const postEvent = eventSender(window.fetch.bind(window), () => crypto.randomUUID());
 
 // Keep user and model text as text, including data shown in dialogs and traces.
 function node(tag, text, cls) {
@@ -54,12 +55,9 @@ async function request(kind, args = {}) {
   setBusy(true, kind);
   $('error').hidden = $('form-error').hidden = true;
   try {
-    const res = kind
-      ? await fetch('/api/event', {
-          method: 'POST', headers: {'Content-Type': 'application/json'},
-          body: JSON.stringify({kind, revision: state.revision, ...args})
-        })
-      : await fetch('/api/state', {cache: 'no-store'});
+    const {res, data} = kind
+      ? await postEvent({kind, revision: state.revision, ...args})
+      : {res: await fetch('/api/state', {cache: 'no-store'})};
     if (res.status === 409) {
       $('modal').close();
       const fresh = await fetch('/api/state', {cache: 'no-store'});
@@ -70,7 +68,7 @@ async function request(kind, args = {}) {
       alertUser('手账已变更。已同步最新内容，请确认后再操作。');
       return false;
     }
-    const body = await res.json();
+    const body = kind ? data : await res.json();
     if (!res.ok) {
       alertUser(body.error || '操作未完成，请重新同步。');
       return false;

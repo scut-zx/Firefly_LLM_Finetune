@@ -1,6 +1,10 @@
 """Revisioned per-browser snapshots. Inference never holds a database transaction."""
+import hashlib
 import json
+import re
+import secrets
 import sqlite3
+import time
 from contextlib import closing
 from datetime import date
 from pathlib import Path
@@ -10,6 +14,25 @@ from .journal import apply, initial, public
 
 class Conflict(ValueError):
     pass
+
+
+LEASE_SECONDS = 60
+WAIT_SECONDS = 18
+RECEIPT_WINDOW = 256
+
+
+def _fingerprints(owner, event):
+    key = event["request_id"]
+    if not isinstance(key, str) or not re.fullmatch(r"[A-Za-z0-9_.:-]{1,128}", key):
+        raise ValueError("请求标识须为 1 至 128 位字母、数字、点、下划线、冒号或连字符")
+    # Hash the entire request, including the random ID and source revision. No
+    # message, title, nickname or client-provided identifier goes in the ledger.
+    try:
+        body = json.dumps([owner, event], sort_keys=True, allow_nan=False,
+                          separators=(",", ":")).encode()
+    except (TypeError, ValueError, RecursionError):
+        raise ValueError("请求无法转换为 JSON") from None
+    return hashlib.sha256(key.encode()).digest(), hashlib.sha256(body).digest()
 
 
 class Store:
@@ -22,6 +45,10 @@ class Store:
             db.execute("""CREATE TABLE IF NOT EXISTS transitions(
                 owner TEXT, revision INTEGER, session INTEGER, day TEXT,
                 action TEXT, version INTEGER, result TEXT, PRIMARY KEY(owner, revision))""")
+            db.execute("""CREATE TABLE IF NOT EXISTS requests(
+                owner TEXT NOT NULL, key BLOB NOT NULL, digest BLOB NOT NULL,
+                ticket BLOB, expires REAL, committed INTEGER,
+                PRIMARY KEY(owner, key))""")
 
     def connect(self):
         db = sqlite3.connect(str(self.path), timeout=5)
@@ -36,9 +63,65 @@ class Store:
     def read(self, owner):
         return public(self.snapshot(owner), self.clock())
 
+    def _claim(self, owner, key, digest, revision):
+        """Return a fencing token, or None for a previously committed event."""
+        end = time.monotonic() + WAIT_SECONDS
+        pause = 0.01
+        with closing(self.connect()) as db:
+            while True:
+                # Most contenders only read. Never hold a transaction while waiting.
+                row = db.execute("SELECT digest,committed,expires FROM requests "
+                                 "WHERE owner=? AND key=?", (owner, key)).fetchone()
+                if row:
+                    if row[0] != digest:
+                        raise Conflict("同一请求标识不能用于不同的操作或版本")
+                    if row[1] is not None:
+                        return None
+                    if time.monotonic() >= end:
+                        raise sqlite3.OperationalError("request in progress")
+                    if row[2] > time.time():
+                        time.sleep(pause)
+                        pause = min(0.1, pause * 2)
+                        continue
+                with db:
+                    db.execute("BEGIN IMMEDIATE")
+                    now = time.time()
+                    # Recheck after acquiring the writer lock. A winner may have
+                    # committed or renewed its claim after our initial SELECT.
+                    claimed = db.execute("SELECT 1 FROM requests WHERE owner=? AND key=? "
+                                         "AND (committed IS NOT NULL OR expires>?)",
+                                         (owner, key, now)).fetchone()
+                    if claimed:
+                        continue
+                    head = db.execute("SELECT revision FROM journals WHERE owner=?", (owner,)).fetchone()
+                    if (head[0] if head else 0) != revision:
+                        raise Conflict("另一页已更新，请刷新后重试")
+                    ticket = secrets.token_bytes(16)
+                    db.execute("DELETE FROM requests WHERE owner=? AND expires<=?", (owner, now))
+                    db.execute("INSERT INTO requests(owner,key,digest,ticket,expires) VALUES(?,?,?,?,?)",
+                               (owner, key, digest, ticket, now + LEASE_SECONDS))
+                    return ticket
+
     def write(self, owner, event):
         if not isinstance(event, dict) or type(event.get("revision")) is not int:
             raise ValueError("请求需提供当前版本")
+        if "request_id" not in event:
+            return self._write(owner, event)
+        key, digest = _fingerprints(owner, event)
+        ticket = self._claim(owner, key, digest, event["revision"])
+        if ticket is None:
+            # Never replay an old transcript or superseded state into the UI.
+            return self.read(owner)
+        try:
+            return self._write(owner, event, key, ticket)
+        except Exception:
+            # A failed transaction leaves no receipt. Never evict a new holder.
+            with closing(self.connect()) as db, db:
+                db.execute("DELETE FROM requests WHERE owner=? AND key=? AND ticket=?",
+                           (owner, key, ticket))
+            raise
+
+    def _write(self, owner, event, key=None, ticket=None):
         state = self.snapshot(owner)
         today = self.clock()
         revision = event["revision"]
@@ -65,8 +148,19 @@ class Store:
             row = db.execute("SELECT revision FROM journals WHERE owner=?", (owner,)).fetchone()
             if (row[0] if row else 0) != revision:
                 raise Conflict("期间发生了其他操作，本次写入未生效")
+            if ticket is not None:
+                fenced = db.execute("UPDATE requests SET committed=?,ticket=NULL,expires=NULL "
+                                    "WHERE owner=? AND key=? AND ticket=?",
+                                    (state["revision"], owner, key, ticket))
+                if fenced.rowcount != 1:
+                    raise Conflict("请求已被接管，本次写入未生效")
             db.execute("INSERT OR REPLACE INTO journals VALUES (?,?,?)",
                        (owner, state["revision"], json.dumps(state, ensure_ascii=False)))
+            # Every pending request for this owner was based on the previous
+            # revision. An erase retains at most its own acknowledgement.
+            cutoff = revision if kind == "erase" else state["revision"] - RECEIPT_WINDOW
+            db.execute("DELETE FROM requests WHERE owner=? AND (committed IS NULL OR committed<=?)",
+                       (owner, cutoff))
             if kind == "erase":
                 db.execute("DELETE FROM transitions WHERE owner=?", (owner,))
             else:

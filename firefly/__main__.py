@@ -14,10 +14,22 @@ from .store import Store, Conflict
 
 UI = Path(__file__).with_name("ui")
 ASSETS = {"/": ("index.html", "text/html"), "/style.css": ("style.css", "text/css"),
+          "/transport.js": ("transport.js", "application/javascript"),
           "/app.js": ("app.js", "application/javascript")}
 
 
+class LocalServer(ThreadingHTTPServer):
+    request_queue_size = 64
+
+
 class Handler(BaseHTTPRequestHandler):
+    def handle(self):
+        try:
+            super().handle()
+        except (ConnectionResetError, ConnectionAbortedError, BrokenPipeError):
+            # The browser may disconnect after commit. Same-ID retries read the receipt.
+            self.close_connection = True
+
     def log_message(self, *args):
         pass  # Never log the request target, cookie or body.
 
@@ -112,7 +124,7 @@ class Handler(BaseHTTPRequestHandler):
 
 def server(port, db):
     store = Store(db)
-    httpd = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    httpd = LocalServer(("127.0.0.1", port), Handler)
     httpd.store = store
     return httpd
 
