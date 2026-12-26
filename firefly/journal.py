@@ -29,6 +29,7 @@ def public(state, today):
                                    "messages", "pending", "policy", "version")}
     mode = "adaptive" if state.get("adaptive") else ("short" if state.get("feedback_window") == 3 else "stable")
     return dict(result, candidates=candidates(state), can_rollback=bool(state["stack"]), memory_mode=mode,
+                mission=state.get("mission"),
                 model=bool(os.getenv("FIREFLY_BASE_URL", "").strip()), today=str(today),
                 quiet=muted(state, today), quiet_dates=quiet_dates(state, today))
 
@@ -106,6 +107,14 @@ def quiet_scope(state, own, today):
             selected.update(when)
         else:
             session = True
+    return apply_quiet(state, selected, session, today)
+
+
+def apply_quiet(state, selected, session, today):
+    """Only narrow permissions, never clear a previously committed restriction."""
+    if type(session) is not bool or not isinstance(selected, set) or not selected.issubset(
+            {str(today + timedelta(days=n)) for n in range(3)}):
+        raise ValueError("无效的免打扰范围")
     if not selected and not session:
         return ""
     state["quiet_dates"] = sorted(set(quiet_dates(state, today)) | selected)
@@ -156,7 +165,50 @@ def active(state):
                   key=lambda t: (t["due"], t["id"]))
 
 
-def chat(state, text, today):
+_GENERIC_REWARD = re.compile(
+    r"^(?:流萤)?(?:那|还记得|记得|请问|我想知道)?(?:我们|我)?"
+    r"(?:上次|这次|上一份|最近|刚才|之前|昨天|那次)?(?:我们|我)?"
+    r"(?:(?:待办|任务|约定)?(?:都)?(?:完成|做完|打勾)(?:了|后|以后)?)?"
+    r"(?:说好(?:了)?|约好(?:了)?)?(?:的)?(?:奖励|庆祝|要)?"
+    r"(?:是|去|要|要去)?(?:吃|喝|做|去|怎么庆祝)?(?:什么|啥|呢|哪种|哪一个)(?:呀|啊|吗|呢)?$")
+
+
+def reward_answer(tasks, text):
+    """Resolve explicit references before looking at completion or recency."""
+    spans = []
+    for title in {t["title"] for t in tasks}:
+        for match in re.finditer(re.escape(title), text):
+            spans.append((*match.span(), title))
+    # Prefer the longest overlapping title. Disjoint mentions are separate
+    # references, even if one title is a substring of another.
+    occupied, names = set(), set()
+    for left, right, title in sorted(spans, key=lambda s: (s[0] - s[1], s[0], s[2])):
+        if occupied.isdisjoint(range(left, right)):
+            occupied.update(range(left, right))
+            names.add(title)
+    if names:
+        matches = [t for t in tasks if t["title"] in names]
+        if len(matches) != 1:
+            return "我找到了不止一份约定。请在手账里核对标题和日期，选中你想看的那一份。"
+        task = matches[0]
+        if task["status"] == "cancelled":
+            return "这份约定已取消，没有解锁奖励。"
+        if task["status"] != "done":
+            return "这份约定还没有确认完成。"
+        if not task["reward"]:
+            return "这份约定没有设置奖励。"
+    else:
+        # Never silently substitute a different task for an unknown named one.
+        if not _GENERIC_REWARD.fullmatch(re.sub(r"[\W_]+", "", text)):
+            return "我还没认出你说的是哪份约定。能用手账中的标题再问一次吗？"
+        recent = [t for t in tasks if t["reward"] and t["status"] == "done"]
+        if not recent:
+            return "手账里还没有完成后解锁的庆祝约定。"
+        task = max(recent, key=lambda x: x["closed"])
+    return f"上次完成「{task['title']}」时，说好要{task['reward']}。"
+
+
+def chat(state, text, today, *, candidate=None):
     proposal = draft(text, today)
     note(state, text, "user")
     if proposal:
@@ -169,18 +221,38 @@ def chat(state, text, today):
     tasks = active(state)
     own = own_text(text)
     cue = bool(RETURN.fullmatch(text))
-    route = parse(text) if not cue else dict(scene="chat", method="回访招呼",
-                                            override=None, blocked=False, suppress=False)
+    route_fn = candidate.parse if candidate else parse
+    route = route_fn(text) if not cue else dict(scene="chat", method="回访招呼",
+                                               override=None, blocked=False, suppress=False)
     if _MUTE_OFF.search(own):
         note(state, "设置没有变化。要恢复跟进，请在手账里关闭免打扰，或移除对应的单日设置。", "assistant")
         return
     scope = pause_text(text, own)
-    quiet_reply = quiet_scope(state, scope, today) if route["blocked"] or _PAUSE.search(scope) or _TOPIC.search(scope) else ""
+    if candidate and not cue:
+        selected, session = candidate.quiet_decision(text, today)
+        quiet_reply = apply_quiet(state, selected, session, today)
+    else:
+        quiet_reply = quiet_scope(state, scope, today) if route["blocked"] or _PAUSE.search(scope) or _TOPIC.search(scope) else ""
     if quiet_reply:
         route.update(blocked=True, suppress=True)
     # A reference to a past commitment is a legitimate read query. The
     # current-speaker filter intentionally ignores historical instructions.
     query = own_text(re.sub(r"^(?:上次|昨天|之前|前天|以前)(?:我们)?", "", text))
+    if not route["blocked"] and re.fullmatch(
+            r"(?:流萤，?)?(?:我们|我|我的)?(?:长期|长程|目标)?计划(?:的)?(?:下一步|进度|到哪了|做到哪了|还剩什么)(?:是|有)?(?:什么|怎么做|呢)?", query):
+        # This is a read, not a model call. Never feed evidence into chat history.
+        plan = state.get("mission")
+        status = plan.get("status") if plan else None
+        if status == "active":
+            remaining = [step["text"] for step in plan["steps"] if not step["evidence"]]
+            reply = ("当前计划还有 %d 步。下一步是%s" % (len(remaining), remaining[0])
+                     if remaining else "手账里没有剩余步骤。")
+        else:
+            reply = {"draft": "计划还在草稿中，等你确认。", "paused": "计划已暂停，准备好了再恢复。",
+                     "cancelled": "这份计划已取消。", "done": "你已确认完成这份计划里的全部步骤。"}.get(
+                         status, "你还没有制定计划，可以在「目标计划」里创建。")
+        note(state, reply, "assistant")
+        return
     if CHANGES.search(own) and not REWARD.search(own) and (tasks or state["pending"]):
         note(state, quiet_reply + "约定还没改动。请在对应的约定上确认操作，草稿也可以直接放弃。", "assistant")
         return
@@ -188,13 +260,7 @@ def chat(state, text, today):
         note(state, quiet_reply, "assistant")
         return
     if REWARD.search(query) and not route["blocked"] and route["override"] != "listen":
-        recent = [t for t in state["tasks"] if t["reward"] and t["status"] == "done"]
-        if recent:
-            t = max(recent, key=lambda x: x["closed"])
-            answer = f"上次完成「{t['title']}」时，说好要{t['reward']}。"
-        else:
-            answer = "手账里还没有完成后解锁的庆祝约定。"
-        note(state, answer, "assistant")
+        note(state, reward_answer(state["tasks"], text), "assistant")
         return
     if CHECK.search(query) and not route["blocked"] and route["override"] != "listen":
         titles = [f"{t['due']} · {t['title']}" for t in tasks[:5]]
@@ -262,17 +328,22 @@ def feedback(state, event):
                          [r for r in state["evidence"] if r["scene"] == key][-8:]]
 
 
-def apply(state, event, today):
+def apply(state, event, today, *, candidate=None):
     """Apply to an isolated snapshot. The store checks revision again on commit."""
     kind = event.get("kind")
     state["revision"] += 1
     if kind == "chat":
-        chat(state, field(event, "text", 1000), today)
+        # Candidate injection is only for isolated evaluation. The HTTP payload
+        # cannot opt itself into an unapproved strategy.
+        chat(state, field(event, "text", 1000), today, candidate=candidate)
     elif kind == "new_session":
         state.update(session=state["session"] + 1, messages=[], pending=None,
                      muted_session=False, surfaced=False, context_start=state["revision"])
     elif kind == "feedback":
         feedback(state, event)
+    elif isinstance(kind, str) and kind.startswith("plan_"):
+        from . import mission
+        mission.apply(state, event, today)
     elif kind == "memory_mode":
         mode = event.get("mode")
         if mode not in ("adaptive", "short", "stable"):
