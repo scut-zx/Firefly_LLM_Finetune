@@ -3,7 +3,7 @@ import os
 import re
 from datetime import date, timedelta
 
-from . import voice
+from . import studio, voice
 from .learning import candidates, change
 from .routing import DEFAULT, LABEL, SCENES, STYLES, decide
 from .intent import parse, own_text
@@ -29,6 +29,7 @@ def public(state, today):
                                    "messages", "pending", "policy", "version")}
     mode = "adaptive" if state.get("adaptive") else ("short" if state.get("feedback_window") == 3 else "stable")
     return dict(result, candidates=candidates(state), can_rollback=bool(state["stack"]), memory_mode=mode,
+                studio=studio.view(state),
                 mission=state.get("mission"),
                 model=bool(os.getenv("FIREFLY_BASE_URL", "").strip()), today=str(today),
                 quiet=muted(state, today), quiet_dates=quiet_dates(state, today))
@@ -209,6 +210,11 @@ def reward_answer(tasks, text):
 
 
 def chat(state, text, today, *, candidate=None):
+    card = studio.active_card(state)
+    if card:
+        text = re.sub(r"^" + re.escape(card["name"]) + r"[，,、：: ]+", "", text, count=1).strip() or "你好"
+    if studio.handle_memo(state, text):
+        return
     proposal = draft(text, today)
     note(state, text, "user")
     if proposal:
@@ -281,8 +287,13 @@ def chat(state, text, today, *, candidate=None):
         generated = dict(text=message, mode="offline", sources=[], warnings=[])
         style, reason = "ask", "本次会话首次回访到期约定"
     elif cue:
-        generated = dict(text=(state["nickname"] + "，" if state["nickname"] else "") +
-                         "你来啦。今天，想和我聊些什么？", mode="offline", sources=[], warnings=[])
+        salute = "你来啦。今天，想和我聊些什么？"
+        if card:
+            from .persona_chat import greeting
+            salute = ("你回来啦。想接着上次的话题聊，还是换个新的？" if state.get("met")
+                      else greeting(card))
+        generated = dict(text=(state["nickname"] + "，" if state["nickname"] else "") + salute,
+                         mode="offline", sources=[], warnings=[])
         style, reason = "ask", "回访问候"
     else:
         # Never include tool messages, expired turns, old task titles or other sessions.
@@ -290,12 +301,21 @@ def chat(state, text, today, *, candidate=None):
                   if m.get("trace", {}).get("dialogue") and m["id"] // 2 > state["context_start"]}
         history = [{"role": m["role"], "content": m["content"]} for m in state["messages"]
                    if m["id"] // 2 in usable]
-        generated = voice.respond(text, nickname=state["nickname"], style=style,
-                                  history=history[-6:], routed_text=own)
+        if card and (card["kind"] != "firefly" or card.get("customized")):
+            from . import persona_chat
+            generated = persona_chat.respond(text, card=card, nickname=state["nickname"], style=style,
+                                             history=history[-6:], memory=state.get("memo", ""))
+        else:
+            generated = voice.respond(text, nickname=state["nickname"], style=style,
+                                      history=history[-6:], routed_text=own)
         if quiet_reply:
             generated["text"] = quiet_reply + "\n" + generated["text"]
         if generated.get("fixed"):
-            note(state, generated["text"], "assistant")
+            if generated.get("local_memo"):
+                state["messages"][-1]["local_memo"] = True
+                note(state, generated["text"], "assistant", local_memo=True)
+            else:
+                note(state, generated["text"], "assistant")
             return
     protected = bool(route["override"] or route["blocked"] or cue or generated["sources"] or
                      re.search("我叫什么|我是谁|你是(不是)?AI|提醒我|叫醒|帮我(记|删|发|取消)", text))
@@ -336,11 +356,16 @@ def apply(state, event, today, *, candidate=None):
         # Candidate injection is only for isolated evaluation. The HTTP payload
         # cannot opt itself into an unapproved strategy.
         chat(state, field(event, "text", 1000), today, candidate=candidate)
+        if studio.active_card(state):
+            state["met"] = True
     elif kind == "new_session":
         state.update(session=state["session"] + 1, messages=[], pending=None,
                      muted_session=False, surfaced=False, context_start=state["revision"])
     elif kind == "feedback":
         feedback(state, event)
+    elif isinstance(kind, str) and kind.startswith("persona_"):
+        studio.apply(state, event)
+        return
     elif isinstance(kind, str) and kind.startswith("plan_"):
         from . import mission
         mission.apply(state, event, today)
@@ -418,8 +443,12 @@ def apply(state, event, today, *, candidate=None):
                 note(state, f"已取消「{title}」，不再跟进。")
     elif kind == "erase" and event.get("confirm") is True:
         revision = state["revision"]
+        book = state.get("_studio")
         state.clear()
         state.update(initial(), revision=revision)
+        if book:
+            book["preview"] = None
+            state["_studio"] = book
     else:
         raise ValueError("操作无效或缺少确认")
     if kind not in ("chat", "feedback"):

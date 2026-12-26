@@ -9,11 +9,14 @@ import sqlite3
 from http.cookies import CookieError, SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import parse_qs
 
 from .store import Store, Conflict
 
 UI = Path(__file__).with_name("ui")
 ASSETS = {"/": ("index.html", "text/html"), "/style.css": ("style.css", "text/css"),
+          "/studio": ("studio.html", "text/html"), "/studio.js": ("studio.js", "application/javascript"),
+          "/studio.css": ("studio.css", "text/css"), "/portrait.js": ("portrait.js", "application/javascript"),
           "/plans": ("plans.html", "text/html"), "/plans.js": ("plans.js", "application/javascript"),
           "/plans.css": ("plans.css", "text/css"),
           "/transport.js": ("transport.js", "application/javascript"),
@@ -96,6 +99,20 @@ class Handler(BaseHTTPRequestHandler):
             token = self.session_token() or secrets.token_hex(32)
             owner = hashlib.sha256(token.encode()).hexdigest()
             return self.reply(200, self.server.store.read(owner), token=token)
+        if path == "/api/card":
+            from . import studio
+            token = self.session_token()
+            if not token:
+                return self.reply(403, {"error": "请先打开自己的手账"})
+            owner = hashlib.sha256(token.encode()).hexdigest()
+            ids = parse_qs(self.path.partition("?")[2]).get("id", [])
+            if len(ids) != 1:
+                return self.reply(400, {"error": "请选择一张已保存的卡片"})
+            try:
+                card = studio.export(self.server.store.snapshot(owner), ids[0])
+            except ValueError:
+                return self.reply(404, {"error": "角色不存在"})
+            return self.reply(200, card)
         self.reply(404, {"error": "此路径不存在"})
 
     def do_POST(self):

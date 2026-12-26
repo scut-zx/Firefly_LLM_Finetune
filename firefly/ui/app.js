@@ -8,6 +8,8 @@ const firstTry = '今天面试没过，有点难过';
 const secondTry = '又失败了，真沮丧';
 const appointment = '约好明天练自我介绍，完成后吃蛋糕卷';
 let state = null;
+let renderedId = null;
+const currentName = () => state?.studio?.card?.name || '流萤';
 let busy = false;
 let guide = null;
 let formAction = null;
@@ -37,7 +39,7 @@ function setBusy(value, kind) {
   document.querySelectorAll('button').forEach(b => {
     b.disabled = busy || (!state && !['refresh', 'hide-error'].includes(b.dataset.do));
   });
-  $('mode').textContent = busy ? (kind === 'chat' ? '流萤正在回应…' : '正在同步…') :
+  $('mode').textContent = busy ? (kind === 'chat' ? currentName() + '正在回应…' : '正在同步…') :
     !state ? '暂时无法连接' : state.model ? '已配置模型接口 · 对话将发送至模型' : '离线体验 · 本地规则回复';
   updateSend();
 }
@@ -93,8 +95,10 @@ async function request(kind, args = {}) {
 function renderMessage(msg) {
   const item = node('article', undefined, msg.role);
   if (msg.role === 'assistant') {
-    const name = node('h3', '流萤');
-    name.prepend(document.querySelector('.mast .brand').cloneNode(true));
+    const name = node('h3', currentName());
+    const image = $('avatar').cloneNode(true);
+    image.removeAttribute('id');
+    name.prepend(image);
     item.append(name);
   }
   item.append(node('p', msg.content));
@@ -191,7 +195,32 @@ function renderCandidate(c) {
   el.append(button(c.eligible ? '预览并确认' : '查看依据', () => preview(c), c.eligible ? 'primary' : 'outline'));
   return el;
 }
+function renderIdentity() {
+  const {card,active,has_memo} = state.studio;
+  if (renderedId && renderedId !== active) {
+    $('draft').value = '';
+    guide = null;
+  }
+  renderedId = active;
+  document.title = card.name + ' · 约定手账';
+  $('assistant-name').textContent = $('display-name').textContent = card.name;
+  $('tagline').textContent = (card.customized ? '自定义 · ' :
+      card.kind === 'original' ? '同名原创 · ' : '角色扮演 · ') + card.tagline;
+  $('chat').setAttribute('aria-label', '与' + card.name + '对话');
+  $('draft').placeholder = '想和' + card.name + '说些什么？';
+  $('role-question').textContent = active === 'default' ? '流萤，你的家乡在哪里？' : '介绍一下你自己';
+  $('greeting-title').textContent = active === 'default' ? '今天，过得好吗？' : card.name;
+  $('greeting-body').textContent = active === 'default' ? '坐一会儿吧。\n我想听听你的故事。' : card.greeting;
+  $('memo-control').textContent = has_memo ? '查看或修改备忘' : '留一条备忘';
+  const image = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(portraitSVG(card));
+  for (const id of ['avatar', 'companion-image']) {
+    if ($(id).getAttribute('src') !== image) $(id).src = image;
+    $(id).hidden = false;
+  }
+  $('identity-card').hidden = false;
+}
 function render(kind) {
+  renderIdentity();
   const scroll = $('scroll');
   const bottom = scroll.scrollHeight - scroll.clientHeight - scroll.scrollTop;
   $('date').textContent = new Intl.DateTimeFormat('zh-CN', {
@@ -329,7 +358,7 @@ function privacy() {
     node('p', '记录保存在运行服务的机器上。浏览器 Cookie 用来识别这本手账。只展示当前对话最近 100 条消息，开启新对话会清空消息，保留称呼、约定和偏好。'),
     note('清除浏览器 Cookie 会失去当前手账的入口，无法代替清除数据。'),
     button('清除这本手账', () => dialog('确定清除全部记录？',
-      [node('p', '这本手账的所有对话、称呼、约定、反馈和偏好将被清除，不可撤销。')],
+      [node('p', currentName() + ' 的所有对话、称呼、约定、备忘、目标计划、反馈和偏好将被清除。保留角色卡和其他角色的手账。')],
       '确认清除', () => request('erase', {confirm: true}), true), 'danger outline')
   ]);
 }
@@ -349,11 +378,21 @@ function startGuide(type) {
   fill(type === 'task' ? appointment : firstTry);
   renderGuide();
 }
+function memo() {
+  const rows = [note('仅保存在当前助手的手账里。新备忘会替换上一条，不会成为训练数据。')];
+  if (state.studio.has_memo) {
+    rows.push(button('在聊天中查看', () => request('chat', {text:'我让你记住了什么？'}), 'choice'),
+      button('忘记这条备忘', () => dialog('移除本地备忘？', [note('同时清除专用备忘的查询记录，不影响其它对话。')],
+        '确认移除', () => request('chat', {text:'忘记这条记忆'}), true), 'danger'));
+  }
+  rows.push(field('新备忘', 'memo', '', 200, true));
+  dialog('留给' + currentName() + '的备忘', rows, '记住', v => request('chat',{text:'记住：' + v.memo}));
+}
 function help() {
-  dialog('选一件事，和流萤试试', [
+  dialog('选一件事，和' + currentName() + '试试', [
     button('从一句话记下约定　→', () => startGuide('task'), 'choice'),
     note('发送示例，再确认日期和奖励。之后可以改期、完成或取消。'),
-    button('让流萤学会先倾听　→', () => startGuide('stress'), 'choice'),
+    button('让' + currentName() + '学会先倾听　→', () => startGuide('stress'), 'choice'),
     note('跨两段对话选择「只倾听」，查看候选依据，确认后再试一次。'),
     note('示例只填入草稿。发送后会在本手账留下真实记录，已有反馈也会参与判断。')
   ]);
@@ -397,7 +436,7 @@ function newSession() {
 }
 
 const actions = {
-  help, explain, privacy, new: newSession, refresh: () => request(),
+  help, explain, privacy, memo, new: newSession, refresh: () => request(),
   'hide-error': () => { $('error').hidden = true; },
   dismiss: () => $('modal').close(),
   fill: b => fill(b.textContent.trim()),
@@ -434,4 +473,5 @@ $('compose').addEventListener('submit', e => {
   const text = $('draft').value.trim();
   if (text) request('chat', {text});
 });
+window.addEventListener('pageshow', e => { if (e.persisted) request(); });
 request();

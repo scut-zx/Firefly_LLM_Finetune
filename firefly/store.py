@@ -11,6 +11,7 @@ from pathlib import Path
 from threading import Event, Lock
 
 from .journal import apply, initial, public
+from .studio import active_id
 
 
 class Conflict(ValueError):
@@ -42,6 +43,7 @@ class Store:
         self._gate, self._flights = Lock(), {}
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with closing(self.connect()) as db, db:
+            db.execute("BEGIN IMMEDIATE")
             db.execute("""CREATE TABLE IF NOT EXISTS journals(
                 owner TEXT PRIMARY KEY, revision INTEGER NOT NULL, body TEXT NOT NULL)""")
             db.execute("""CREATE TABLE IF NOT EXISTS transitions(
@@ -51,6 +53,10 @@ class Store:
                 owner TEXT NOT NULL, key BLOB NOT NULL, digest BLOB NOT NULL,
                 ticket BLOB, expires REAL, committed INTEGER,
                 PRIMARY KEY(owner, key))""")
+            # Older snapshots and receipts belong to the original companion.
+            for table in ("transitions", "requests"):
+                if "profile" not in {r[1] for r in db.execute(f"PRAGMA table_info({table})")}:
+                    db.execute(f"ALTER TABLE {table} ADD COLUMN profile TEXT NOT NULL DEFAULT 'default'")
 
     def connect(self):
         db = sqlite3.connect(str(self.path), timeout=5)
@@ -168,22 +174,24 @@ class Store:
             if (row[0] if row else 0) != revision:
                 raise Conflict("期间发生了其他操作，本次写入未生效")
             if ticket is not None:
-                fenced = db.execute("UPDATE requests SET committed=?,ticket=NULL,expires=NULL "
+                fenced = db.execute("UPDATE requests SET committed=?,ticket=NULL,expires=NULL,profile=? "
                                     "WHERE owner=? AND key=? AND ticket=?",
-                                    (state["revision"], owner, key, ticket))
+                                    (state["revision"], active_id(state), owner, key, ticket))
                 if fenced.rowcount != 1:
                     raise Conflict("请求已被接管，本次写入未生效")
             db.execute("INSERT OR REPLACE INTO journals VALUES (?,?,?)",
                        (owner, state["revision"], json.dumps(state, ensure_ascii=False)))
-            # Every pending request for this owner was based on the previous
-            # revision. An erase retains at most its own acknowledgement.
-            cutoff = revision if kind == "erase" else state["revision"] - RECEIPT_WINDOW
+            # Stale requests cannot follow the user across profile switches.
+            cutoff = state["revision"] - RECEIPT_WINDOW
             db.execute("DELETE FROM requests WHERE owner=? AND (committed IS NULL OR committed<=?)",
                        (owner, cutoff))
-            if kind == "erase":
-                db.execute("DELETE FROM transitions WHERE owner=?", (owner,))
+            if kind in ("erase", "persona_delete"):
+                target = event["id"] if kind == "persona_delete" else active_id(state)
+                db.execute("DELETE FROM transitions WHERE owner=? AND profile=?", (owner, target))
+                db.execute("DELETE FROM requests WHERE owner=? AND profile=? AND committed<=?",
+                           (owner, target, revision))
             else:
-                db.execute("INSERT INTO transitions VALUES (?,?,?,?,?,?,?)",
+                db.execute("INSERT INTO transitions VALUES (?,?,?,?,?,?,?,?)",
                            (owner, state["revision"], state["session"], str(today), kind,
-                            state["version"], json.dumps(summary, ensure_ascii=False)))
+                            state["version"], json.dumps(summary, ensure_ascii=False), active_id(state)))
         return public(state, today)
