@@ -1,8 +1,18 @@
 # Firefly · 约定手账
 
-[中文使用指南](README_zh.md) · [离线实验台](reports/explorer.html) · [跨会话验收记录](reports/journal_replay.json) · [历史数据复核](docs/data-audit.md)
+[中文使用指南](README_zh.md) · [Harness 评测与失败分析](docs/harness-results.md) · [离线实验台](reports/explorer.html) · [历史数据复核](docs/data-audit.md)
 
 **When someone changes their mind, what should a character assistant remember?** Firefly keeps commitments separate from role knowledge. A correction can change one kind of conversation after review. The user can change that preference directly or reverse a release, without rewriting the history of completed tasks.
+
+“今天别催我，明天照常” and “明天别催我，今天照常” share almost every word. The assistant needs to change its behavior on opposite days. The local runtime resolves who is speaking and when a request applies, checks permission, records the change and exposes the evidence to the user.
+
+| Offline comparison | First journal | Current | Important limitation |
+|---|---:|---:|---|
+| Both sides correct on 64 synthetic [intent pairs](reports/pairs.json) | 16 | 31 | 20 repaired, 5 regressed. Missed suppression rose from 14 to 17 of 64. |
+| All eight return probes correct on 24 separate [calendar pairs](reports/acceptance.json) | 6 | 17 | 19 of 59 expected quiet probes still showed the task. Follow-ups default to off. |
+| Render calls for 12 eight-client [retry bursts](docs/transport.md) | 96 | 12 | Two paths of the same server, fixed 40 ms stub. Concurrent independent journals pay extra write costs. |
+
+The [feedback study](docs/drift.md) compares latest vote, three votes, eight votes and change-point detection. The detector did not beat the short window in any of eight simulated conditions. Both alternatives are opt-in.
 
 ## Try the local demo
 
@@ -25,10 +35,13 @@ python -m unittest discover -s tests
 python -m evaluation.journal_replay
 python -m evaluation.run_companion
 python -m evaluation.policy_stream
+python -m evaluation.pairs
+python -m evaluation.return_replay --output tmp/acceptance.json
+node --test tests/transport.test.cjs
 python scripts/build_explorer.py
 ```
 
-The 31-event [acceptance trace](reports/journal_replay.json) is scripted. The [84 synthetic utterances](docs/routing-results.md) test decisions before generation. The [sequential experiment](docs/policy-stream.md) shows that pooling feedback helps with isolated mistakes but adapts slowly to persistent changes. Neither result measures actual user satisfaction or LLM quality. Open the generated HTML locally for the interactive view.
+Add `--verify-baseline` to the return replay to re-run the old journal from the full Git history. The 31-event [acceptance trace](reports/journal_replay.json) is scripted. The [84 original utterances](docs/routing-results.md) are now development data. These checks do not measure actual user satisfaction or LLM quality. Open [the lab](http://localhost:8765/lab) or the generated HTML locally to inspect individual successes and failures.
 
 The original Qwen3 character training stack remains available. [Split audit](docs/data-audit.md), [SFT checks](docs/sft-input.md), [preference audit](docs/preferences.md) and [model evaluation checks](docs/eval-integrity.md) describe the data and evidence requirements. The [previous README](https://github.com/scut-zx/Firefly_LLM_Finetune/blob/c4612578d220f165256de094626009a5dcbb0a5c/README.md) and original project notes are historical. The old simulated report cannot substantiate a gain from DPO.
 

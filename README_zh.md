@@ -6,6 +6,8 @@
 
 ## 先跑一次
 
+第一次看项目，建议先读[对照实验与失败分析](docs/harness-results.md)。用户说“今天别催我，明天照常”和“明天别催我，今天照常”时，关键词几乎不变，正确的回访日期却相反。可以在[实验台](http://localhost:8765/lab)切换“04 成对盲测”“05 请求重试”“06 跨日验收”，查看逐题退化和请求耗时。
+
 Windows 可以双击根目录的 **启动手账.cmd**，也可以在项目根目录运行以下命令。Python 3.9 及以上，带 SQLite 即可。无需安装训练依赖，也不会启动 GPU。
 
 ```powershell
@@ -29,9 +31,11 @@ python -m firefly --offline
 
 “免打扰”默认开启。关闭后，仅当用户主动回来打招呼，例如“我回来啦”“早上好”，才可能提起最早到期的一件未完成约定。每天和每段对话分别至多一次，日期以服务器本地时间为准。说“今天别催我”当天跨会话生效，未指定日期的已识别拒绝在本段对话内有效。没有后台定时通知。改期、完成和取消通过具体卡片操作。
 
+可以直接指定免打扰日期，在右侧核对、移除。压缩日期和间接转述容易误判，请以界面列出的日期为准。用户可以在“偏好 v… · 说明”里切换最近 8 票、最近 3 票或实验性的变化检测。切换只重算候选，采纳仍需确认。[八种模拟条件](docs/drift.md)里，变化检测没有胜过固定三票，默认保留八票。
+
 ## 哪一部分会随反馈改变
 
-1. [路由](firefly/routing.py)用规则及 288 条独立编写的中文合成句做字符 TF-IDF 近邻判断，识别受挫、推进和日常。明确的当轮要求优先。分类可能出错。
+1. [分句路由](firefly/intent.py)结合说话者、时间、局部否定和临时指令判断情境，在弱信号下复用[首版](firefly/routing.py)的 288 条中文合成句和字符 TF-IDF 近邻。明确的当轮要求优先。分类可能出错。
 2. [约定状态机](firefly/journal.py)处理草稿、确认、改期、取消、完成和奖励。用户状态与角色知识分开。模型没有写权限。只有一般对话轮进入后续生成上下文，已识别的手账查询、草稿和自动问候留在本地。
 3. [反馈学习](firefly/learning.py)按手账和情境收集明确投票。同一情境在一段对话里只保留最后一票，最多看最近八段有票的对话。候选至少获得两个会话、四分之三支持，旧决策回放须改善。再枚举 3 情境 × 4 当轮要求 × 2 抑制状态 × 2 免打扰状态，检查其它情境、明示要求和跟进权限未被破坏。用户确认后发布，可回退最近 20 次调整。回放重复使用候选生成依据，只用于一致性检查。
 4. [生成层](firefly/voice.py)复用旧知识卡和角色校验器。网络出错、回复不合格时降级。选择规则可能误伤角色表达，真实回复是否尊重意图仍要盲评。
@@ -44,7 +48,9 @@ python -m firefly --offline
 | 问题 | 当前证据 | 不能推断什么 |
 |---|---|---|
 | 改期、拒绝、奖励、回退能否一起工作 | [31 个事件、17 项脚本验收](reports/journal_replay.json) | 功能通过率不能代替真实用户完成率 |
-| 路由听懂了吗 | [84 条独立合成题](docs/routing-results.md)，混合路由三项同时正确 55 条 | 没有覆盖全部口语、反讽或多轮歧义 |
+| 路由听懂了吗 | [64 对新题](reports/pairs.json)两侧全对从 16 到 31，旧 84 条已用于开发 | 漏抑制从 14/64 升至 17/64 |
+| 状态会影响未来吗 | [独立跨日验收](reports/acceptance.json)八次探针全对从 6/24 到 17/24 | 仍有 19/59 个应安静的时点误追问 |
+| 重发会多次调用模型吗 | [本机 HTTP 测量](docs/transport.md)12 轮八并发重试，替身调用 96 → 12 | 独立用户的写入更慢。租约过期不能承诺第三方仅计费一次 |
 | 为什么不直接跟随最后一次反馈 | [时序实验](docs/policy-stream.md)中，零散误按有利于累计投票，连续误按和偏好突变则更差 | 理想的用户确认行为是假设。没有证明自动建议比直接设置好 |
 | 原模型结果可靠程度 | [数据切分](docs/data-audit.md)、[偏好审计](docs/preferences.md)、[评估入口](docs/eval-integrity.md) | 原模拟报告无法支持真实模型准确率、人工胜率或在线 RL 成效 |
 
@@ -53,6 +59,9 @@ python -m unittest discover -s tests
 python -m evaluation.journal_replay
 python -m evaluation.run_companion
 python -m evaluation.policy_stream
+python -m evaluation.pairs
+python -m evaluation.return_replay
+node --test tests/transport.test.cjs
 python scripts/build_explorer.py
 python scripts/audit_splits.py
 python scripts/audit_preferences.py --output tmp/preferences.json
