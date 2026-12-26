@@ -1,12 +1,18 @@
 # 流萤 · 约定手账
 
+[最新研究与发布决定](docs/research.md) · [长程目标](docs/mission.md) · [公开评测集](docs/benchmark-atlas.md) · [为什么 192 个时点只有 24 对题](docs/inside-192.md)
+
+**研究分支的候选未获准替换线上逻辑。** 新增的 120 对语言题上，候选完整命中从 54 对提高到 60 对，100 对跨会话题从 37 对提高到 49 对。但它同时引入了 5 个旧版没有的误追问。默认保留原路由。读完[事先冻结的判据](docs/preregister.md)后，可以打开[研究台](http://localhost:8765/research#gate)逐条定位。CI 检查的是程序能否复现并拦住这次候选。
+
+本版还修复了按任务名读取奖励时串到其它事项的问题，并新增[长程目标计划](http://localhost:8765/plans)。可先记录第一步，再暂停和修订剩余步骤。新对话里问“计划的下一步”，只读取已确认的进度。规划员和复核员可以接入同一端点的不同模型，默认仅在本地拆解。
+
 一个本地角色助手，面向有长期目标、偶尔受挫、又不希望总被催促的人。这里最重要的区别是“这次听我说”和“以后我受挫时，先听我说”。前一句只管这一轮。后一句可以通过直接设置或多次反馈改变默认方式。
 
 [本机体验](http://localhost:8765/) · [离线实验台](reports/explorer.html) · [验收记录](reports/journal_replay.json) · [原版说明](https://github.com/scut-zx/Firefly_LLM_Finetune/blob/c4612578d220f165256de094626009a5dcbb0a5c/README_zh.md)
 
 ## 先跑一次
 
-第一次看项目，建议先读[对照实验与失败分析](docs/harness-results.md)。用户说“今天别催我，明天照常”和“明天别催我，今天照常”时，关键词几乎不变，正确的回访日期却相反。可以在[实验台](http://localhost:8765/lab)切换“04 成对盲测”“05 请求重试”“06 跨日验收”，查看逐题退化和请求耗时。
+前一轮手账见[PR #1 的对照与失败分析](docs/harness-results.md)。用户说“今天别催我，明天照常”和“明天别催我，今天照常”时，关键词几乎不变，正确的回访日期却相反。可以在[原实验台](http://localhost:8765/lab)查看旧题与请求耗时。
 
 Windows 可以双击根目录的 **启动手账.cmd**，也可以在项目根目录运行以下命令。Python 3.9 及以上，带 SQLite 即可。无需安装训练依赖，也不会启动 GPU。
 
@@ -43,7 +49,7 @@ python -m firefly --offline
 
 这是**用户确认的行为策略更新**，学习范围只有三个场景的默认陪伴方式。没有自动写代码、后台修改提示词、在线强化学习或自动训练私人数据。
 
-## 数据怎么解读
+## PR #1 的数据怎么解读
 
 | 问题 | 当前证据 | 不能推断什么 |
 |---|---|---|
@@ -63,6 +69,7 @@ python -m evaluation.pairs
 python -m evaluation.return_replay
 node --test tests/transport.test.cjs
 python scripts/build_explorer.py
+python scripts/build_research.py
 python scripts/audit_splits.py
 python scripts/audit_preferences.py --output tmp/preferences.json
 ```
@@ -73,4 +80,4 @@ python scripts/audit_preferences.py --output tmp/preferences.json
 
 这是本机单人原型，数据库默认位于 `local/journal.sqlite3`，未加密，不提供账号鉴权、跨设备同步或公网服务。在同一浏览器使用同一站点即共用一份手账。端点一经配置，部分输入、昵称、角色资料和最近对话可能发送到该端点。请勿输入第三方隐私或工作机密。
 
-[MIT](LICENSE) 适用于项目代码。项目为非官方同人研究，角色、第三方语料、模型和素材的使用范围需分别核对。本版界面使用原创静态夜景，没有移植竞品的美术、声音或角色模型。
+[MIT](LICENSE) 适用于项目代码。研究用[重排参数包](reports/reranker_weights.json)基于 Amazon Science 发布的 [PrefEval](https://github.com/amazon-science/PrefEval) 经过筛选、特征抽取与成对训练得到，单独标注为 [CC BY-NC 4.0](https://github.com/amazon-science/PrefEval/blob/50795054b5ff5f418d2b768a331d71e480f93331/LICENSE)，仅作非商业研究用途，未默认启用。原始基准数据与编码器权重不入库。项目为非官方同人研究，角色、第三方语料、模型和素材的使用范围需分别核对。
