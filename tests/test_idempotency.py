@@ -188,6 +188,45 @@ class ReceiptTests(unittest.TestCase):
             self.assertTrue(all(r == results[0] for r in results))
             self.assertEqual([(1,)], self.rows("SELECT revision FROM transitions"))
 
+    def test_local_waiter_wakes_on_error_and_rechecks_sqlite(self):
+        arrived, waiting = threading.Event(), threading.Event()
+
+        class Signal(threading.Event):
+            def wait(self, timeout=None):
+                waiting.set()
+                return super().wait(timeout)
+
+        def fail_then_recover(*args, **kwargs):
+            if not arrived.is_set():
+                arrived.set()
+                self.assertTrue(waiting.wait(5))
+                raise RuntimeError("leader failed")
+            return response()
+
+        with patch.object(store, "Event", Signal), patch.object(voice, "respond", fail_then_recover):
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                first = pool.submit(self.store.write, "alice", CHAT)
+                self.assertTrue(arrived.wait(5))
+                retry = pool.submit(self.store.write, "alice", CHAT)
+                with self.assertRaises(RuntimeError):
+                    first.result(timeout=5)
+                self.assertEqual(retry.result(timeout=5)["revision"], 1)
+        self.assertFalse(self.store._flights)
+        self.assertEqual([(1,)], self.rows("SELECT committed FROM requests"))
+
+    def test_stalled_local_signal_cannot_block_replay_or_lease_takeover(self):
+        key, digest = store._fingerprints("alice", CHAT)
+        stalled = threading.Event()
+        self.store._flights["alice", key, digest] = stalled
+        with patch.object(store, "LEASE_SECONDS", -1):
+            self.store._claim("alice", key, digest, 0)
+        with patch.object(stalled, "wait", return_value=False) as wait, \
+                patch.object(voice, "respond", return_value=response()) as model:
+            self.store.write("alice", CHAT)
+            wait.assert_called_once_with(0.5)
+            self.assertEqual(self.store.write("alice", CHAT)["revision"], 1)
+            self.assertEqual(model.call_count, 1)
+
     def test_processes_share_the_claim(self):
         ctx = multiprocessing.get_context("spawn")
         count, start = ctx.Value("i", 0), ctx.Barrier(4)

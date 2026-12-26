@@ -37,9 +37,10 @@ class TransportBenchTests(unittest.TestCase):
         self.check_invariants(bench.run(rounds=1))
 
     def test_report_accounting(self):
-        run = json.loads(bench.REPORT.read_text(encoding="utf8"))
-        self.assertGreaterEqual(run["config"]["rounds"], 10)
-        self.check_invariants(run)
+        for path in (bench.REPORT, bench.REPORT.with_name("transport_final.json")):
+            run = json.loads(path.read_text(encoding="utf8"))
+            self.assertGreaterEqual(run["config"]["rounds"], 10)
+            self.check_invariants(run)
 
     def test_nearest_rank(self):
         self.assertEqual(bench.percentile_ms(list(range(20, 0, -1))),

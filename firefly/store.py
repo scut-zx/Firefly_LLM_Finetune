@@ -8,6 +8,7 @@ import time
 from contextlib import closing
 from datetime import date
 from pathlib import Path
+from threading import Event, Lock
 
 from .journal import apply, initial, public
 
@@ -38,6 +39,7 @@ def _fingerprints(owner, event):
 class Store:
     def __init__(self, path, clock=date.today):
         self.path, self.clock = Path(path), clock
+        self._gate, self._flights = Lock(), {}
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with closing(self.connect()) as db, db:
             db.execute("""CREATE TABLE IF NOT EXISTS journals(
@@ -63,9 +65,9 @@ class Store:
     def read(self, owner):
         return public(self.snapshot(owner), self.clock())
 
-    def _claim(self, owner, key, digest, revision):
+    def _claim(self, owner, key, digest, revision, deadline=None):
         """Return a fencing token, or None for a previously committed event."""
-        end = time.monotonic() + WAIT_SECONDS
+        end = deadline if deadline is not None else time.monotonic() + WAIT_SECONDS
         pause = 0.01
         with closing(self.connect()) as db:
             while True:
@@ -108,7 +110,24 @@ class Store:
         if "request_id" not in event:
             return self._write(owner, event)
         key, digest = _fingerprints(owner, event)
-        ticket = self._claim(owner, key, digest, event["revision"])
+        slot, ready = (owner, key, digest), Event()
+        deadline = time.monotonic() + WAIT_SECONDS
+        with self._gate:
+            leader = self._flights.setdefault(slot, ready)
+        try:
+            # Short local bursts avoid SQLite write contention. The bounded wait
+            # cannot prevent lease takeover. Always check the durable record.
+            if leader is not ready:
+                leader.wait(min(0.5, WAIT_SECONDS))
+            return self._keyed_write(owner, event, key, digest, deadline)
+        finally:
+            if leader is ready:
+                with self._gate:
+                    self._flights.pop(slot)
+                    ready.set()
+
+    def _keyed_write(self, owner, event, key, digest, deadline):
+        ticket = self._claim(owner, key, digest, event["revision"], deadline)
         if ticket is None:
             # Never replay an old transcript or superseded state into the UI.
             return self.read(owner)
