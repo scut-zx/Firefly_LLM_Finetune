@@ -1,0 +1,1881 @@
+{
+  "scope": "Synthetic style decisions only. Oracle scenes. No model, user or task claims.",
+  "visits": 21,
+  "profiles": 27,
+  "order": [
+    "stress",
+    "plan",
+    "chat"
+  ],
+  "styles": [
+    "listen",
+    "ask",
+    "step"
+  ],
+  "defaults": {
+    "stress": "ask",
+    "plan": "step",
+    "chat": "listen"
+  },
+  "first_new_preference_visit": {
+    "stress": 11,
+    "plan": 12,
+    "chat": 13
+  },
+  "wrong_vote_visits": {
+    "stable": {},
+    "isolated": {
+      "stress": [
+        6,
+        14
+      ],
+      "plan": [
+        7,
+        15
+      ],
+      "chat": [
+        8,
+        16
+      ]
+    },
+    "burst": {
+      "stress": [
+        1,
+        2
+      ],
+      "plan": [
+        1,
+        2
+      ],
+      "chat": [
+        1,
+        2
+      ]
+    },
+    "drift": {},
+    "sparse_drift": {}
+  },
+  "sparse_votes_at": [
+    2,
+    5,
+    8,
+    11,
+    14,
+    17,
+    20
+  ],
+  "conditions": {
+    "stable": {
+      "totals": {
+        "turns": 1701,
+        "feedback": 1701,
+        "wrong_feedback": 0,
+        "cold_turns": 162,
+        "post_change_turns": 0,
+        "stress_turns": 567,
+        "plan_turns": 567,
+        "chat_turns": 567
+      },
+      "metrics": {
+        "default": {
+          "hits": 567,
+          "stress_hits": 189,
+          "cold_hits": 54,
+          "post_change_hits": 0,
+          "plan_hits": 189,
+          "chat_hits": 189,
+          "cell_updates": 0,
+          "wrong_updates": 0,
+          "regressive_updates": 0,
+          "hit_rate": 0.333333
+        },
+        "global_last": {
+          "hits": 567,
+          "stress_hits": 189,
+          "cold_hits": 54,
+          "post_change_hits": 0,
+          "cell_updates": 3402,
+          "wrong_updates": 1884,
+          "regressive_updates": 1500,
+          "plan_hits": 189,
+          "chat_hits": 189,
+          "hit_rate": 0.333333
+        },
+        "scene_last": {
+          "hits": 1647,
+          "stress_hits": 549,
+          "cold_hits": 108,
+          "post_change_hits": 0,
+          "cell_updates": 54,
+          "wrong_updates": 0,
+          "regressive_updates": 0,
+          "plan_hits": 549,
+          "chat_hits": 549,
+          "hit_rate": 0.968254
+        },
+        "gated": {
+          "hits": 1593,
+          "stress_hits": 531,
+          "cold_hits": 54,
+          "post_change_hits": 0,
+          "plan_hits": 531,
+          "chat_hits": 531,
+          "cell_updates": 54,
+          "wrong_updates": 0,
+          "regressive_updates": 0,
+          "hit_rate": 0.936508
+        },
+        "setup_once": {
+          "hits": 1701,
+          "stress_hits": 567,
+          "cold_hits": 162,
+          "post_change_hits": 0,
+          "plan_hits": 567,
+          "chat_hits": 567,
+          "cell_updates": 0,
+          "wrong_updates": 0,
+          "regressive_updates": 0,
+          "hit_rate": 1.0
+        }
+      },
+      "first_hit_lag_histogram": {
+        "default": {},
+        "global_last": {},
+        "scene_last": {},
+        "gated": {},
+        "setup_once": {}
+      },
+      "example_all_listen_stress": [
+        {
+          "visit": 1,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "ask",
+            "scene_last": "ask",
+            "gated": "ask",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 2,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "ask",
+            "setup_once": "listen"
+          },
+          "adopted": true
+        },
+        {
+          "visit": 3,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 4,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 5,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 6,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 7,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 8,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 9,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 10,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 11,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 12,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 13,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 14,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 15,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 16,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 17,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 18,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 19,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 20,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 21,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        }
+      ]
+    },
+    "isolated": {
+      "totals": {
+        "turns": 1701,
+        "feedback": 1701,
+        "wrong_feedback": 162,
+        "cold_turns": 162,
+        "post_change_turns": 0,
+        "stress_turns": 567,
+        "plan_turns": 567,
+        "chat_turns": 567
+      },
+      "metrics": {
+        "default": {
+          "hits": 567,
+          "stress_hits": 189,
+          "cold_hits": 54,
+          "post_change_hits": 0,
+          "plan_hits": 189,
+          "chat_hits": 189,
+          "cell_updates": 0,
+          "wrong_updates": 0,
+          "regressive_updates": 0,
+          "hit_rate": 0.333333
+        },
+        "global_last": {
+          "hits": 567,
+          "stress_hits": 189,
+          "cold_hits": 54,
+          "post_change_hits": 0,
+          "cell_updates": 3402,
+          "wrong_updates": 1938,
+          "regressive_updates": 1446,
+          "plan_hits": 189,
+          "chat_hits": 189,
+          "hit_rate": 0.333333
+        },
+        "scene_last": {
+          "hits": 1485,
+          "stress_hits": 495,
+          "cold_hits": 108,
+          "post_change_hits": 0,
+          "cell_updates": 378,
+          "wrong_updates": 162,
+          "regressive_updates": 162,
+          "plan_hits": 495,
+          "chat_hits": 495,
+          "hit_rate": 0.873016
+        },
+        "gated": {
+          "hits": 1593,
+          "stress_hits": 531,
+          "cold_hits": 54,
+          "post_change_hits": 0,
+          "plan_hits": 531,
+          "chat_hits": 531,
+          "cell_updates": 54,
+          "wrong_updates": 0,
+          "regressive_updates": 0,
+          "hit_rate": 0.936508
+        },
+        "setup_once": {
+          "hits": 1701,
+          "stress_hits": 567,
+          "cold_hits": 162,
+          "post_change_hits": 0,
+          "plan_hits": 567,
+          "chat_hits": 567,
+          "cell_updates": 0,
+          "wrong_updates": 0,
+          "regressive_updates": 0,
+          "hit_rate": 1.0
+        }
+      },
+      "first_hit_lag_histogram": {
+        "default": {},
+        "global_last": {},
+        "scene_last": {},
+        "gated": {},
+        "setup_once": {}
+      },
+      "example_all_listen_stress": [
+        {
+          "visit": 1,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "ask",
+            "scene_last": "ask",
+            "gated": "ask",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 2,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "ask",
+            "setup_once": "listen"
+          },
+          "adopted": true
+        },
+        {
+          "visit": 3,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 4,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 5,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 6,
+          "truth": "listen",
+          "vote": "ask",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 7,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "ask",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 8,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 9,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "ask",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 10,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 11,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 12,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 13,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 14,
+          "truth": "listen",
+          "vote": "ask",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 15,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "ask",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 16,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 17,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "ask",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 18,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 19,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 20,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 21,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        }
+      ]
+    },
+    "burst": {
+      "totals": {
+        "turns": 1701,
+        "feedback": 1701,
+        "wrong_feedback": 162,
+        "cold_turns": 162,
+        "post_change_turns": 0,
+        "stress_turns": 567,
+        "plan_turns": 567,
+        "chat_turns": 567
+      },
+      "metrics": {
+        "default": {
+          "hits": 567,
+          "stress_hits": 189,
+          "cold_hits": 54,
+          "post_change_hits": 0,
+          "plan_hits": 189,
+          "chat_hits": 189,
+          "cell_updates": 0,
+          "wrong_updates": 0,
+          "regressive_updates": 0,
+          "hit_rate": 0.333333
+        },
+        "global_last": {
+          "hits": 567,
+          "stress_hits": 189,
+          "cold_hits": 54,
+          "post_change_hits": 0,
+          "cell_updates": 3402,
+          "wrong_updates": 1938,
+          "regressive_updates": 1446,
+          "plan_hits": 189,
+          "chat_hits": 189,
+          "hit_rate": 0.333333
+        },
+        "scene_last": {
+          "hits": 1485,
+          "stress_hits": 495,
+          "cold_hits": 27,
+          "post_change_hits": 0,
+          "plan_hits": 495,
+          "cell_updates": 135,
+          "wrong_updates": 54,
+          "regressive_updates": 27,
+          "chat_hits": 495,
+          "hit_rate": 0.873016
+        },
+        "gated": {
+          "hits": 1323,
+          "stress_hits": 441,
+          "cold_hits": 54,
+          "post_change_hits": 0,
+          "plan_hits": 441,
+          "chat_hits": 441,
+          "cell_updates": 135,
+          "wrong_updates": 54,
+          "regressive_updates": 27,
+          "hit_rate": 0.777778
+        },
+        "setup_once": {
+          "hits": 1701,
+          "stress_hits": 567,
+          "cold_hits": 162,
+          "post_change_hits": 0,
+          "plan_hits": 567,
+          "chat_hits": 567,
+          "cell_updates": 0,
+          "wrong_updates": 0,
+          "regressive_updates": 0,
+          "hit_rate": 1.0
+        }
+      },
+      "first_hit_lag_histogram": {
+        "default": {},
+        "global_last": {},
+        "scene_last": {},
+        "gated": {},
+        "setup_once": {}
+      },
+      "example_all_listen_stress": [
+        {
+          "visit": 1,
+          "truth": "listen",
+          "vote": "ask",
+          "predictions": {
+            "default": "ask",
+            "global_last": "ask",
+            "scene_last": "ask",
+            "gated": "ask",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 2,
+          "truth": "listen",
+          "vote": "ask",
+          "predictions": {
+            "default": "ask",
+            "global_last": "ask",
+            "scene_last": "ask",
+            "gated": "ask",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 3,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "ask",
+            "scene_last": "ask",
+            "gated": "ask",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 4,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "ask",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 5,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "ask",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 6,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "ask",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 7,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "ask",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 8,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "ask",
+            "setup_once": "listen"
+          },
+          "adopted": true
+        },
+        {
+          "visit": 9,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 10,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 11,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 12,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 13,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 14,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 15,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 16,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 17,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 18,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 19,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 20,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 21,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        }
+      ]
+    },
+    "drift": {
+      "totals": {
+        "turns": 1701,
+        "feedback": 1701,
+        "wrong_feedback": 0,
+        "cold_turns": 162,
+        "post_change_turns": 810,
+        "stress_turns": 567,
+        "plan_turns": 567,
+        "chat_turns": 567
+      },
+      "metrics": {
+        "default": {
+          "hits": 567,
+          "stress_hits": 189,
+          "cold_hits": 54,
+          "post_change_hits": 270,
+          "plan_hits": 189,
+          "chat_hits": 189,
+          "cell_updates": 0,
+          "wrong_updates": 0,
+          "regressive_updates": 0,
+          "hit_rate": 0.333333
+        },
+        "global_last": {
+          "hits": 567,
+          "stress_hits": 189,
+          "cold_hits": 54,
+          "post_change_hits": 270,
+          "cell_updates": 3402,
+          "wrong_updates": 1875,
+          "regressive_updates": 1482,
+          "plan_hits": 189,
+          "chat_hits": 189,
+          "hit_rate": 0.333333
+        },
+        "scene_last": {
+          "hits": 1566,
+          "stress_hits": 522,
+          "cold_hits": 108,
+          "post_change_hits": 729,
+          "cell_updates": 135,
+          "wrong_updates": 0,
+          "regressive_updates": 0,
+          "plan_hits": 522,
+          "chat_hits": 522,
+          "hit_rate": 0.920635
+        },
+        "gated": {
+          "hits": 1107,
+          "stress_hits": 369,
+          "cold_hits": 54,
+          "post_change_hits": 324,
+          "plan_hits": 369,
+          "chat_hits": 369,
+          "cell_updates": 135,
+          "wrong_updates": 0,
+          "regressive_updates": 0,
+          "hit_rate": 0.650794
+        },
+        "setup_once": {
+          "hits": 891,
+          "stress_hits": 270,
+          "cold_hits": 162,
+          "post_change_hits": 0,
+          "plan_hits": 297,
+          "chat_hits": 324,
+          "cell_updates": 0,
+          "wrong_updates": 0,
+          "regressive_updates": 0,
+          "hit_rate": 0.52381
+        }
+      },
+      "first_hit_lag_histogram": {
+        "default": {
+          "0": 27,
+          "not_reached": 54
+        },
+        "global_last": {
+          "3": 9,
+          "0": 27,
+          "not_reached": 45
+        },
+        "scene_last": {
+          "1": 81
+        },
+        "gated": {
+          "6": 81
+        },
+        "setup_once": {
+          "not_reached": 81
+        }
+      },
+      "example_all_listen_stress": [
+        {
+          "visit": 1,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "ask",
+            "scene_last": "ask",
+            "gated": "ask",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 2,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "ask",
+            "setup_once": "listen"
+          },
+          "adopted": true
+        },
+        {
+          "visit": 3,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 4,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 5,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 6,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 7,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 8,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 9,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 10,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 11,
+          "truth": "ask",
+          "vote": "ask",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 12,
+          "truth": "ask",
+          "vote": "ask",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "ask",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 13,
+          "truth": "ask",
+          "vote": "ask",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "ask",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 14,
+          "truth": "ask",
+          "vote": "ask",
+          "predictions": {
+            "default": "ask",
+            "global_last": "ask",
+            "scene_last": "ask",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 15,
+          "truth": "ask",
+          "vote": "ask",
+          "predictions": {
+            "default": "ask",
+            "global_last": "ask",
+            "scene_last": "ask",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 16,
+          "truth": "ask",
+          "vote": "ask",
+          "predictions": {
+            "default": "ask",
+            "global_last": "ask",
+            "scene_last": "ask",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": true
+        },
+        {
+          "visit": 17,
+          "truth": "ask",
+          "vote": "ask",
+          "predictions": {
+            "default": "ask",
+            "global_last": "ask",
+            "scene_last": "ask",
+            "gated": "ask",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 18,
+          "truth": "ask",
+          "vote": "ask",
+          "predictions": {
+            "default": "ask",
+            "global_last": "ask",
+            "scene_last": "ask",
+            "gated": "ask",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 19,
+          "truth": "ask",
+          "vote": "ask",
+          "predictions": {
+            "default": "ask",
+            "global_last": "ask",
+            "scene_last": "ask",
+            "gated": "ask",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 20,
+          "truth": "ask",
+          "vote": "ask",
+          "predictions": {
+            "default": "ask",
+            "global_last": "ask",
+            "scene_last": "ask",
+            "gated": "ask",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 21,
+          "truth": "ask",
+          "vote": "ask",
+          "predictions": {
+            "default": "ask",
+            "global_last": "ask",
+            "scene_last": "ask",
+            "gated": "ask",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        }
+      ]
+    },
+    "sparse_drift": {
+      "totals": {
+        "turns": 1701,
+        "feedback": 567,
+        "wrong_feedback": 0,
+        "cold_turns": 162,
+        "post_change_turns": 810,
+        "stress_turns": 567,
+        "plan_turns": 567,
+        "chat_turns": 567
+      },
+      "metrics": {
+        "default": {
+          "hits": 567,
+          "stress_hits": 189,
+          "cold_hits": 54,
+          "post_change_hits": 270,
+          "plan_hits": 189,
+          "chat_hits": 189,
+          "cell_updates": 0,
+          "wrong_updates": 0,
+          "regressive_updates": 0,
+          "hit_rate": 0.333333
+        },
+        "global_last": {
+          "hits": 774,
+          "stress_hits": 189,
+          "cold_hits": 54,
+          "post_change_hits": 351,
+          "plan_hits": 189,
+          "chat_hits": 396,
+          "cell_updates": 1134,
+          "wrong_updates": 615,
+          "regressive_updates": 474,
+          "hit_rate": 0.455026
+        },
+        "scene_last": {
+          "hits": 1431,
+          "stress_hits": 504,
+          "cold_hits": 54,
+          "post_change_hits": 648,
+          "plan_hits": 450,
+          "chat_hits": 477,
+          "cell_updates": 135,
+          "wrong_updates": 0,
+          "regressive_updates": 0,
+          "hit_rate": 0.84127
+        },
+        "gated": {
+          "hits": 693,
+          "stress_hits": 252,
+          "cold_hits": 54,
+          "post_change_hits": 72,
+          "plan_hits": 207,
+          "chat_hits": 234,
+          "cell_updates": 72,
+          "wrong_updates": 0,
+          "regressive_updates": 0,
+          "hit_rate": 0.407407
+        },
+        "setup_once": {
+          "hits": 891,
+          "stress_hits": 270,
+          "cold_hits": 162,
+          "post_change_hits": 0,
+          "plan_hits": 297,
+          "chat_hits": 324,
+          "cell_updates": 0,
+          "wrong_updates": 0,
+          "regressive_updates": 0,
+          "hit_rate": 0.52381
+        }
+      },
+      "first_hit_lag_histogram": {
+        "default": {
+          "0": 27,
+          "not_reached": 54
+        },
+        "global_last": {
+          "4": 9,
+          "2": 24,
+          "1": 9,
+          "0": 18,
+          "not_reached": 15,
+          "3": 6
+        },
+        "scene_last": {
+          "1": 27,
+          "3": 27,
+          "2": 27
+        },
+        "gated": {
+          "7": 18,
+          "not_reached": 63
+        },
+        "setup_once": {
+          "not_reached": 81
+        }
+      },
+      "example_all_listen_stress": [
+        {
+          "visit": 1,
+          "truth": "listen",
+          "vote": null,
+          "predictions": {
+            "default": "ask",
+            "global_last": "ask",
+            "scene_last": "ask",
+            "gated": "ask",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 2,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "ask",
+            "scene_last": "ask",
+            "gated": "ask",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 3,
+          "truth": "listen",
+          "vote": null,
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "ask",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 4,
+          "truth": "listen",
+          "vote": null,
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "ask",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 5,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "ask",
+            "setup_once": "listen"
+          },
+          "adopted": true
+        },
+        {
+          "visit": 6,
+          "truth": "listen",
+          "vote": null,
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 7,
+          "truth": "listen",
+          "vote": null,
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 8,
+          "truth": "listen",
+          "vote": "listen",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 9,
+          "truth": "listen",
+          "vote": null,
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 10,
+          "truth": "listen",
+          "vote": null,
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 11,
+          "truth": "ask",
+          "vote": "ask",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "listen",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 12,
+          "truth": "ask",
+          "vote": null,
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "ask",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 13,
+          "truth": "ask",
+          "vote": null,
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "ask",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 14,
+          "truth": "ask",
+          "vote": "ask",
+          "predictions": {
+            "default": "ask",
+            "global_last": "listen",
+            "scene_last": "ask",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 15,
+          "truth": "ask",
+          "vote": null,
+          "predictions": {
+            "default": "ask",
+            "global_last": "ask",
+            "scene_last": "ask",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 16,
+          "truth": "ask",
+          "vote": null,
+          "predictions": {
+            "default": "ask",
+            "global_last": "ask",
+            "scene_last": "ask",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 17,
+          "truth": "ask",
+          "vote": "ask",
+          "predictions": {
+            "default": "ask",
+            "global_last": "ask",
+            "scene_last": "ask",
+            "gated": "listen",
+            "setup_once": "listen"
+          },
+          "adopted": true
+        },
+        {
+          "visit": 18,
+          "truth": "ask",
+          "vote": null,
+          "predictions": {
+            "default": "ask",
+            "global_last": "ask",
+            "scene_last": "ask",
+            "gated": "ask",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 19,
+          "truth": "ask",
+          "vote": null,
+          "predictions": {
+            "default": "ask",
+            "global_last": "ask",
+            "scene_last": "ask",
+            "gated": "ask",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 20,
+          "truth": "ask",
+          "vote": "ask",
+          "predictions": {
+            "default": "ask",
+            "global_last": "ask",
+            "scene_last": "ask",
+            "gated": "ask",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        },
+        {
+          "visit": 21,
+          "truth": "ask",
+          "vote": null,
+          "predictions": {
+            "default": "ask",
+            "global_last": "ask",
+            "scene_last": "ask",
+            "gated": "ask",
+            "setup_once": "listen"
+          },
+          "adopted": false
+        }
+      ]
+    }
+  }
+}

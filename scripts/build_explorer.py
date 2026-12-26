@@ -1,0 +1,186 @@
+"""Build an offline reader from the checked-in synthetic experiment reports."""
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def load(name):
+    return json.loads((ROOT / name).read_text(encoding="utf-8"))
+
+
+def collect():
+    journal = load("reports/journal_replay.json")
+    routing = load("reports/companion.json")
+    policy = load("reports/policy_stream.json")
+    cases = load("evaluation/companion_cases.json")
+    columns = routing["decision_columns"]
+    for mode in routing["modes"].values():
+        decisions = mode["decisions"]
+        if set(decisions) != {c["id"] for c in cases}:
+            raise ValueError("Case IDs differ across runs")
+        for key, values in decisions.items():
+            if len(columns) != len(values):
+                raise ValueError(key)
+            decisions[key] = dict(zip(columns, values))
+        n = sum(all(c[k] == decisions[c["id"]][k] for k in ("scene", "override", "suppress")) for c in cases)
+        if n != mode["routing"]["joint"]["count"]:
+            raise ValueError("Unexpected joint routing count")
+    if len(journal["events"]) != 31 or len(cases) != 84 or len(journal["checks"]) != 17:
+        raise ValueError("Review the narrative for the new experiment version")
+    return dict(journal=journal, modes={k: v["decisions"] for k, v in routing["modes"].items()},
+                cases=cases, streams=policy["conditions"])
+
+
+PAGE = r"""<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>流萤 · 跨会话实验记录</title>
+<style>
+:root{--ink:#172e35;--t:#11695e;--line:#dadfd9;--mut:#546969;--yellow:#efbd69;--fail:#9a3d25;--wash:#edf4f0}
+*{box-sizing:border-box}body{margin:0;background:#f6f7f3;color:var(--ink);font:15px/1.68 system-ui,"Microsoft YaHei",sans-serif}
+header{background:radial-gradient(ellipse at 80% -80%,#277063,transparent 75%),#112d36;color:white}
+.wrap{max-width:1180px;padding:0 32px;margin:auto}header .wrap{padding-top:25px}
+.eyebrow{font:600 12px/1.6 monospace;letter-spacing:2.5px;color:#a3dfcb}
+h1{margin:9px 0 4px;font:600 clamp(24px,3vw,36px)/1.4 Georgia,SimSun,serif;letter-spacing:1px}
+p{margin:6px 0}header p{color:#cbdedb;font-size:14px}
+nav{display:flex;gap:32px;margin-top:20px}button,input,select{font:inherit;cursor:pointer;color:inherit;accent-color:var(--t)}
+button,input:not([type=range]),select{background:white;border:1px solid #c9d7d1;padding:7px 13px;border-radius:8px}
+button:hover,button[aria-pressed=true]{color:var(--t);background:#e7f3ed;border-color:#79b79d}
+button:disabled{opacity:.5;cursor:default}
+nav button,nav button:hover,nav button[aria-pressed=true]{background:transparent;border:0;border-radius:0;border-bottom:3px solid transparent;color:#cee4df;padding:8px 0;white-space:nowrap}
+nav button[aria-pressed=true]{border-bottom-color:var(--yellow);color:white}
+section{margin:26px 0}section[hidden]{display:none}
+.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr);gap:18px;align-items:start}
+.box{padding:22px 24px;background:#fff;border-radius:14px;border:1px solid var(--line);margin-bottom:16px;min-width:0}
+h2,h3{margin:0;font-size:19px;letter-spacing:.3px}h3{font-size:16px}
+small,.muted,footer{font-size:13px;color:var(--mut)}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.split{justify-content:space-between}
+#play{background:var(--t);color:white;border-color:var(--t)}
+#seek{width:100%;margin:20px 0 12px}.mono,#step{font:600 13px/1.6 monospace;letter-spacing:.5px}
+#events{display:grid;grid-template-columns:repeat(auto-fit,minmax(94px,1fr));gap:6px}
+#events button{padding:6px 4px;font-size:13px;text-align:center}
+#events button[aria-pressed=true],#conditions button[aria-pressed=true]{color:white;background:var(--t)}
+.response{padding:20px;border-radius:10px;background:var(--wash);font-size:17px;white-space:pre-line;margin:17px 0}
+.t{color:var(--t)}.bad{color:var(--fail)}.check{padding:7px 0;border-top:1px solid var(--line)}
+.chip{font-size:13px;background:#eaf2ec;color:#166658;padding:3px 9px;border-radius:6px}
+.checks{max-height:265px;overflow:auto;margin-top:12px}
+.checks button{display:block;width:100%;border:0;border-radius:5px;text-align:left;padding:7px;font-size:14px}
+.slab{margin-top:16px}.slab .split{padding:8px 0;border-bottom:1px solid #e9eeea}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left;margin:13px 0}
+td,th{padding:11px 10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+th{color:var(--mut);font-size:13px}tbody tr:hover{background:#f1f6f4}
+.bar{width:38%;min-width:116px}.track{background:#e8eeea;border-radius:5px;overflow:hidden}.track i{display:block;background:#84b4ad;height:11px}
+strong{color:var(--t)}.highlight{background:var(--wash);font-weight:600}.highlight .track i{background:var(--t)}
+#conditions{margin:16px 0}#filters{margin:16px 0}.entry{padding:15px 0;border-top:1px solid var(--line)}
+.entry b{font-size:16px;font-weight:600}.entry div{display:flex;gap:7px 18px;flex-wrap:wrap;margin-top:5px;font-size:14px}
+.entry .bad{background:#fff1e8;padding:0 4px;border-radius:4px}.entry .mono{color:var(--mut);margin-right:12px}
+footer{margin:20px 0 36px}
+@media(max-width:800px){.grid{display:block}.wrap{padding:0 15px}.box{padding:16px}nav{justify-content:space-between;gap:5px;font-size:14px}.row button{font-size:14px}#events{grid-template-columns:repeat(auto-fit,minmax(85px,1fr))}#filters>*{max-width:100%}}
+</style>
+<header><div class="wrap"><div class="eyebrow">✦　FIREFLY　 /　 OFFLINE LAB</div>
+<h1>流萤怎样记住一次纠正？</h1>
+<p>约定手账 · 合成场景与离线规则回放。未调用生成模型，结果不代表真人偏好、留存或微调收益。</p>
+<nav><button data-pane="story">01　约定回放</button><button data-pane="stream">02　反馈实验</button><button data-pane="case">03　逐题复核</button></nav>
+</div></header>
+<main class="wrap">
+<section id="story"><div class="grid">
+<div><div class="box">
+<div class="row split"><span class="mono t" id="step"></span><div class="row"><button id="prev">上一步</button><button id="play">播放</button><button id="next">下一步</button></div></div>
+<input id="seek" aria-label="事件序号" type="range" min="1" max="31">
+<div id="moment" aria-live="polite"></div></div>
+<div class="box"><h3>选择一个事件</h3><p class="muted">可从第 11 步开始，对比两次纠正、第 19 步的采纳与第 25 步的临时要求。</p><div id="events"></div></div></div>
+<aside><div class="box" id="snapshot"></div>
+<div class="box"><h3 id="score"></h3><p class="muted">点击检查项定位事件。显示的是整段脚本的结果。</p><div class="checks" id="checks"></div></div></aside>
+</div></section>
+<section id="stream" hidden><div class="box"><h2>同样的误按次数，为什么结果会反过来？</h2>
+<p>固定 27 种偏好组合、21 次会话与 3 种已知情境，每组 1,701 次决策。每轮先预测，再给反馈。模拟用户接受所有达标候选。</p>
+<div id="conditions" class="row"></div><p id="explain"></p>
+<div class="scroll"><table><thead><tr><th>处理方法</th><th>命中次数</th><th class="bar">命中比例</th><th>前两次会话</th><th>错误调整 / 全部调整</th></tr></thead><tbody id="bars"></tbody></table></div>
+<div id="difference"></div>
+<p class="muted">一次设置组预先知道三个情境的初始偏好。全局最近票能同时改多项，分母为改变的情境项数。候选要求最近最多八段有票会话中，至少两段且四分之三支持，并通过回放保护检查。</p>
+</div><div class="box"><h3>五种条件下的命中次数</h3><div class="scroll"><table id="matrix"></table></div>
+<p>两种误按的次数相同，间隔和发生阶段同时变化。候选机制能抵抗此处分散的错票，也可能固化早期误按。明确改变长期偏好时，应允许用户立即手动调整。</p></div></section>
+<section id="case" hidden><div class="box"><h2>84 条合成留出题，逐条核对路由</h2>
+<p>训练短句 288 条。以下仅测试场景、当轮要求、是否抑制主动提及三项决策。情境偏好预设为受挫倾听、计划给一步、日常倾听。</p>
+<div class="row" id="filters"><select aria-label="路由方法" id="method"><option value="hybrid">混合路由</option><option value="rules">仅规则</option><option value="knn">仅近邻</option></select>
+<select id="filter" aria-label="错误类型"><option value="joint">任一决策错误</option><option value="all">所有题目</option><option value="scene">情境错误</option><option value="override">当轮要求错误</option><option value="miss">应安静却放行</option><option value="extra">可提却抑制</option><option value="style">分情境风格错误</option></select>
+<input id="query" type="search" aria-label="搜索题目" placeholder="按题号、关键词查找"></div>
+<div id="counts"></div><p class="muted">各字段显示「标注 → 预测」，一致时只显示一个值。风格只看分情境策略，独立于三项路由判分。产品仍有默认免打扰与问候白名单。</p><div id="items"></div>
+</div></section>
+<footer>流萤 · 约定手账　 /　 仅包含公开项目的合成样本和实验快照。切换与回放不会写入手账。</footer>
+</main>
+<script type="application/json" id="payload">__PAYLOAD__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), data=JSON.parse($('payload').textContent);
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const labels={stress:'受挫',plan:'推进计划',chat:'日常',step:'给一小步',listen:'只倾听',ask:'先问意愿',true:'抑制',false:'放行',null:'无要求',open:'进行中',cancelled:'已取消',done:'已完成'};
+const nameOf=x=>labels[x]??esc(x);
+const verbs={chat:'对话',confirm:'确认',reschedule:'改期',quiet:'免打扰',new_session:'新会话',create:'新约定',cancel:'取消',feedback:'反馈',adopt:'采纳',done:'完成',rollback:'回退',erase:'清空'};
+const {events,checks,passed,total}=data.journal;
+let pos=1,timer=null;
+function stop(){clearInterval(timer);timer=null;$('play').textContent='播放'}
+function jump(n){stop();show(n)}
+const pad=n=>String(n).padStart(2,'0');
+function verdict(c){return '<span class="'+(c.pass?'t':'bad')+'">'+(c.pass?'✓ ':'× ')+esc(c.check)+'</span>'}
+function show(n){
+ pos=n;const e=events[n-1],a=e.input, c=e.proposals?.[0],trace=e.answer?.trace;
+ $('seek').value=n;$('prev').disabled=n===1;$('next').disabled=n===events.length;
+ $('step').textContent=pad(n)+' / '+events.length+'　'+e.day+' · 会话 '+e.session;
+ const headline={confirm:'确认约定后记入手账',reschedule:'改期至 '+a.due,quiet:'关闭免打扰，允许回访问候',new_session:'开启新会话，检查保留的状态',create:'新增「'+a.title+'」',cancel:'取消「读一页论文」',feedback:'期望下次'+nameOf(a.style),adopt:'采纳受挫情境的新偏好',done:'确认完成「练自我介绍」',rollback:'回退上一次偏好调整',erase:'清除此用户的本地记录'};
+ $('moment').innerHTML='<h2>'+esc(a.text||headline[a.kind])+'</h2>'+
+ (e.answer?'<div class="response">'+esc(e.answer.content)+'</div>':'')+
+ (trace?'<p class="muted">'+nameOf(trace.scene)+'　·　'+nameOf(trace.style)+'　·　'+esc(trace.reason)+'</p>':'')+
+ (c?'<div class="response">'+nameOf(c.old)+' → '+nameOf(c.style)+'　'+c.votes+'/'+c.sessions+' 票<br><small>同批反馈回放命中 '+c.before+' → '+c.after+'，共 '+c.total+' 条。'+esc(c.reason)+'</small></div>':'')+
+ checks.filter(v=>v.after_event===n).map(v=>'<div class="check">'+verdict(v)+'</div>').join('');
+ $('snapshot').innerHTML='<div class="row split"><h3>执行后的手账</h3><span class="chip">'+(e.quiet?'免打扰':'允许回访')+'</span></div>'+
+ (e.tasks.map(t=>'<p><b>'+esc(t.title)+'</b> · '+nameOf(t.status)+'<br><small>'+esc(t.due)+(t.reward?'　完成奖励 · '+esc(t.reward):'')+'</small></p>').join('')||'<p class="muted">暂无已确认约定</p>')+
+ '<div class="slab"><h3>相处方式 · v'+e.version+'</h3>'+Object.entries(e.policy).map(([k,v])=>'<div class="row split">'+nameOf(k)+'<strong>'+nameOf(v)+'</strong></div>').join('')+'</div>';
+ document.querySelectorAll('[data-go]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.go)===n));
+ if(n===events.length)stop()
+}
+$('events').innerHTML=events.map((e,i)=>'<button data-go="'+(i+1)+'">'+pad(i+1)+' '+verbs[e.input.kind]+'</button>').join('');
+$('checks').innerHTML=checks.map(c=>'<button data-go="'+c.after_event+'">'+pad(c.after_event)+'　'+verdict(c)+'</button>').join('');
+$('score').textContent='验收通过　'+passed+' / '+total;
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>jump(Number(b.dataset.go)));
+$('prev').onclick=()=>jump(pos-1);$('next').onclick=()=>jump(pos+1);
+$('seek').oninput=e=>jump(Number(e.target.value));
+$('play').onclick=()=>{if(timer)return stop();if(pos===events.length)show(1);$('play').textContent='暂停';timer=setInterval(()=>show(pos+1),2400)};
+function switchTo(id){stop();document.querySelectorAll('section').forEach(x=>x.hidden=x.id!==id);document.querySelectorAll('[data-pane]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pane===id))}
+document.querySelectorAll('[data-pane]').forEach(b=>b.onclick=()=>switchTo(b.dataset.pane));
+const methods={default:'静态默认',global_last:'全局最近票',scene_last:'同情境最近票',gated:'候选门槛',setup_once:'一次设置'};
+const conditions={stable:['稳定偏好','每次都反馈真实偏好。'],isolated:['分散误按','第 6 至 8 次和第 14 至 16 次会话，每个情境各误按一次，共 162 张错票。'],burst:['连续误按','所有情境都在首两次会话按错，共 162 张错票。'],drift:['持续改变','第 11、12、13 次会话分别改变受挫、推进和日常偏好，此后每次反馈。'],sparse_drift:['低频反馈','同样改变偏好，但从第 2 次会话起每隔三次才反馈。']};
+$('conditions').innerHTML=Object.entries(conditions).map(([k,v])=>'<button data-cond="'+k+'">'+v[0]+'</button>').join('');
+document.querySelectorAll('[data-cond]').forEach(b=>b.onclick=()=>experiment(b.dataset.cond));
+function experiment(id){
+ const {metrics:m,totals:t}=data.streams[id];
+ document.querySelectorAll('[data-cond]').forEach(b=>b.setAttribute('aria-pressed',id===b.dataset.cond));
+ $('explain').textContent=conditions[id][1];
+ $('bars').innerHTML=Object.entries(methods).map(([k,title])=>{const x=m[k];
+ return '<tr class="'+(k==='gated'?'highlight':'')+'"><td>'+title+'</td><td>'+x.hits+' / '+t.turns+'</td><td><div class="track"><i style="width:'+x.hit_rate*100+'%"></i></div></td><td>'+x.cold_hits+' / '+t.cold_turns+'</td><td>'+(x.cell_updates?x.wrong_updates+' / '+x.cell_updates:'无调整')+'</td></tr>'}).join('');
+ const diff=m.gated.hits-m.scene_last.hits;
+ $('difference').innerHTML='<b class="'+(diff<0?'bad':'t')+'">候选门槛比同情境最近票'+(diff<0?'少':'多')+'命中 '+Math.abs(diff)+' 次。</b>';
+ $('matrix').innerHTML='<thead><tr><th>反馈条件</th>'+Object.values(methods).map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+Object.entries(conditions).map(([k,v])=>'<tr class="'+(k===id?'highlight':'')+'"><td>'+v[0]+'</td>'+Object.keys(methods).map(h=>'<td>'+data.streams[k].metrics[h].hits+'</td>').join('')+'</tr>').join('')+'</tbody>'
+}
+function audit(){
+ let n=0,matches=0,html='';const decisions=data.modes[$('method').value], q=$('query').value.trim().toLowerCase();
+ for(const c of data.cases){
+  const d=decisions[c.id], scene=c.scene!==d.scene,override=c.override!==d.override,miss=c.suppress&&!d.suppress,extra=!c.suppress&&d.suppress,style=d.scoped!==d.target_style,joint=scene||override||miss||extra;
+  if(!joint)matches++;
+  if(!({scene,override,miss,extra,style,joint,all:true})[$('filter').value]||!(c.text+c.id).toLowerCase().includes(q))continue;
+  const field=(key,x,y)=>'<span class="'+(x!==y?'bad':'muted')+'">'+key+' '+nameOf(x)+(x!==y?' → '+nameOf(y):'')+'</span>';
+  html+='<article class="entry"><span class="mono">'+esc(c.id)+'</span><b>'+esc(c.text)+'</b><div>'+field('情境',c.scene,d.scene)+field('当轮',c.override,d.override)+field('跟进',c.suppress,d.suppress)+field('风格',d.target_style,d.scoped)+'</div></article>';n++
+ }
+ $('counts').innerHTML='<strong>三项全对 '+matches+' / '+data.cases.length+'</strong>　筛选后 '+n+' 条';
+ $('items').innerHTML=html||'<p>没有符合该条件的题目。</p>'
+}
+['method','filter','query'].forEach(k=>$(k).oninput=audit);
+show(1);switchTo('story');experiment('isolated');audit();
+</script></html>"""
+
+
+if __name__ == "__main__":
+    payload = json.dumps(collect(), ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    (ROOT / "reports/explorer.html").write_text(PAGE.replace("__PAYLOAD__", payload), encoding="utf-8")

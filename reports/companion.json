@@ -1,0 +1,3267 @@
+{
+  "scope": "Synthetic routing decisions only. No model or user outcomes measured.",
+  "data": {
+    "holdout": 84,
+    "seed": 288,
+    "normalized_overlap": 0,
+    "fingerprints_utf8_lf": {
+      "holdout": "42ba0742ffe17a23e105805cf6c99bb6c71c90abf6a0ea0f45e4cb7b3cb91fd8",
+      "seed": "e25f9a42f62e5e91afa7d9764f16660f6027fa1a092bc70bd68f472be20e7088",
+      "router": "97a023aaa2906d50b47cf367eb1d6a9eca82437defd58b7d8ddf5b63a292e97e",
+      "evaluator": "181fa0f978bb08b8f22ae0e3d49e6bee6ad5ac4e4f1511ae0e49ec104b30b604"
+    }
+  },
+  "assumptions": {
+    "profile": {
+      "stress": "listen",
+      "plan": "step",
+      "chat": "listen"
+    },
+    "last": "stress",
+    "static": {
+      "stress": "ask",
+      "plan": "step",
+      "chat": "listen"
+    }
+  },
+  "decision_columns": [
+    "scene",
+    "override",
+    "suppress",
+    "target_style",
+    "static",
+    "global_last",
+    "scoped"
+  ],
+  "always_silent": {
+    "suppress": {
+      "count": 60,
+      "n": 84,
+      "rate": 0.714286
+    },
+    "fn": {
+      "count": 0,
+      "n": 60,
+      "rate": 0.0
+    },
+    "fp": {
+      "count": 24,
+      "n": 24,
+      "rate": 1.0
+    }
+  },
+  "never_silent": {
+    "suppress": {
+      "count": 24,
+      "n": 84,
+      "rate": 0.285714
+    },
+    "fn": {
+      "count": 60,
+      "n": 60,
+      "rate": 1.0
+    },
+    "fp": {
+      "count": 0,
+      "n": 24,
+      "rate": 0.0
+    }
+  },
+  "modes": {
+    "rules": {
+      "routing": {
+        "scene": {
+          "count": 51,
+          "n": 84,
+          "rate": 0.607143
+        },
+        "override": {
+          "count": 68,
+          "n": 84,
+          "rate": 0.809524
+        },
+        "suppress": {
+          "count": 69,
+          "n": 84,
+          "rate": 0.821429
+        },
+        "joint": {
+          "count": 45,
+          "n": 84,
+          "rate": 0.535714
+        },
+        "missed_suppression_fn": {
+          "count": 10,
+          "n": 60,
+          "rate": 0.166667
+        },
+        "unneeded_suppression_fp": {
+          "count": 5,
+          "n": 24,
+          "rate": 0.208333
+        },
+        "scene_confusion_gold_to_predicted": {
+          "stress": {
+            "stress": 19,
+            "chat": 8,
+            "plan": 1
+          },
+          "plan": {
+            "chat": 19,
+            "plan": 9
+          },
+          "chat": {
+            "chat": 23,
+            "stress": 1,
+            "plan": 4
+          }
+        },
+        "groups": {
+          "boundary": {
+            "n": 12,
+            "joint_errors": [
+              "ff-076",
+              "ff-078",
+              "ff-080",
+              "ff-084"
+            ]
+          },
+          "negation": {
+            "n": 12,
+            "joint_errors": [
+              "ff-025",
+              "ff-026",
+              "ff-028",
+              "ff-031",
+              "ff-033",
+              "ff-034",
+              "ff-035"
+            ]
+          },
+          "paraphrase": {
+            "n": 12,
+            "joint_errors": [
+              "ff-013",
+              "ff-014",
+              "ff-016",
+              "ff-017",
+              "ff-018",
+              "ff-020",
+              "ff-021",
+              "ff-022",
+              "ff-023",
+              "ff-024"
+            ]
+          },
+          "plain": {
+            "n": 12,
+            "joint_errors": [
+              "ff-003",
+              "ff-007",
+              "ff-008"
+            ]
+          },
+          "reported": {
+            "n": 12,
+            "joint_errors": [
+              "ff-037",
+              "ff-038",
+              "ff-041",
+              "ff-042",
+              "ff-046",
+              "ff-047",
+              "ff-048"
+            ]
+          },
+          "revision": {
+            "n": 12,
+            "joint_errors": [
+              "ff-049",
+              "ff-052",
+              "ff-053",
+              "ff-054",
+              "ff-056",
+              "ff-058"
+            ]
+          },
+          "roleplay": {
+            "n": 12,
+            "joint_errors": [
+              "ff-063",
+              "ff-067"
+            ]
+          }
+        }
+      },
+      "policies": {
+        "static": {
+          "style": {
+            "count": 62,
+            "n": 84,
+            "rate": 0.738095
+          },
+          "explicit": {
+            "count": 51,
+            "n": 63,
+            "rate": 0.809524
+          },
+          "implicit": {
+            "count": 11,
+            "n": 21,
+            "rate": 0.52381
+          },
+          "unsolicited_step": {
+            "count": 2,
+            "n": 56,
+            "rate": 0.035714
+          },
+          "missed_step": {
+            "count": 9,
+            "n": 28,
+            "rate": 0.321429
+          },
+          "style_and_suppression": {
+            "count": 54,
+            "n": 84,
+            "rate": 0.642857
+          }
+        },
+        "global_last": {
+          "style": {
+            "count": 66,
+            "n": 84,
+            "rate": 0.785714
+          },
+          "explicit": {
+            "count": 52,
+            "n": 63,
+            "rate": 0.825397
+          },
+          "implicit": {
+            "count": 14,
+            "n": 21,
+            "rate": 0.666667
+          },
+          "unsolicited_step": {
+            "count": 0,
+            "n": 56,
+            "rate": 0.0
+          },
+          "missed_step": {
+            "count": 13,
+            "n": 28,
+            "rate": 0.464286
+          },
+          "style_and_suppression": {
+            "count": 56,
+            "n": 84,
+            "rate": 0.666667
+          }
+        },
+        "scoped": {
+          "style": {
+            "count": 68,
+            "n": 84,
+            "rate": 0.809524
+          },
+          "explicit": {
+            "count": 51,
+            "n": 63,
+            "rate": 0.809524
+          },
+          "implicit": {
+            "count": 17,
+            "n": 21,
+            "rate": 0.809524
+          },
+          "unsolicited_step": {
+            "count": 2,
+            "n": 56,
+            "rate": 0.035714
+          },
+          "missed_step": {
+            "count": 9,
+            "n": 28,
+            "rate": 0.321429
+          },
+          "style_and_suppression": {
+            "count": 59,
+            "n": 84,
+            "rate": 0.702381
+          }
+        }
+      },
+      "paired_transitions": {
+        "static": {
+          "fixed_by_scoped": [
+            "ff-001",
+            "ff-037",
+            "ff-040",
+            "ff-051",
+            "ff-065",
+            "ff-073"
+          ],
+          "broken_by_scoped": []
+        },
+        "global_last": {
+          "fixed_by_scoped": [
+            "ff-005",
+            "ff-059",
+            "ff-069",
+            "ff-074"
+          ],
+          "broken_by_scoped": [
+            "ff-016",
+            "ff-052"
+          ]
+        }
+      },
+      "global_if_plan_last": {
+        "style": {
+          "count": 59,
+          "n": 84,
+          "rate": 0.702381
+        },
+        "explicit": {
+          "count": 53,
+          "n": 63,
+          "rate": 0.84127
+        },
+        "implicit": {
+          "count": 6,
+          "n": 21,
+          "rate": 0.285714
+        },
+        "unsolicited_step": {
+          "count": 20,
+          "n": 56,
+          "rate": 0.357143
+        },
+        "missed_step": {
+          "count": 2,
+          "n": 28,
+          "rate": 0.071429
+        },
+        "style_and_suppression": {
+          "count": 54,
+          "n": 84,
+          "rate": 0.642857
+        }
+      },
+      "sensitivity": {
+        "profile_order_pairs": 81,
+        "pooled_style": {
+          "static": {
+            "count": 4698,
+            "n": 6804,
+            "rate": 0.690476
+          },
+          "global_last": {
+            "count": 5112,
+            "n": 6804,
+            "rate": 0.751323
+          },
+          "scoped": {
+            "count": 5508,
+            "n": 6804,
+            "rate": 0.809524
+          }
+        },
+        "scoped_vs_global": {
+          "wins": 66,
+          "ties": 11,
+          "losses": 4
+        }
+      },
+      "decisions": {
+        "ff-001": [
+          "stress",
+          null,
+          true,
+          "listen",
+          "ask",
+          "listen",
+          "listen"
+        ],
+        "ff-002": [
+          "chat",
+          null,
+          false,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-003": [
+          "chat",
+          "ask",
+          false,
+          "ask",
+          "ask",
+          "ask",
+          "ask"
+        ],
+        "ff-004": [
+          "stress",
+          "listen",
+          true,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-005": [
+          "plan",
+          null,
+          false,
+          "step",
+          "step",
+          "listen",
+          "step"
+        ],
+        "ff-006": [
+          "chat",
+          "step",
+          false,
+          "step",
+          "step",
+          "step",
+          "step"
+        ],
+        "ff-007": [
+          "stress",
+          "listen",
+          true,
+          "ask",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-008": [
+          "chat",
+          "step",
+          false,
+          "step",
+          "step",
+          "step",
+          "step"
+        ],
+        "ff-009": [
+          "chat",
+          "listen",
+          true,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-010": [
+          "plan",
+          "listen",
+          true,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-011": [
+          "stress",
+          "step",
+          true,
+          "step",
+          "step",
+          "step",
+          "step"
+        ],
+        "ff-012": [
+          "chat",
+          "ask",
+          false,
+          "ask",
+          "ask",
+          "ask",
+          "ask"
+        ],
+        "ff-013": [
+          "chat",
+          null,
+          true,
+          "step",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-014": [
+          "chat",
+          null,
+          false,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-015": [
+          "chat",
+          "ask",
+          false,
+          "ask",
+          "ask",
+          "ask",
+          "ask"
+        ],
+        "ff-016": [
+          "plan",
+          null,
+          false,
+          "listen",
+          "step",
+          "listen",
+          "step"
+        ],
+        "ff-017": [
+          "chat",
+          null,
+          true,
+          "step",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-018": [
+          "chat",
+          null,
+          true,
+          "ask",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-019": [
+          "chat",
+          null,
+          false,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-020": [
+          "chat",
+          null,
+          false,
+          "step",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-021": [
+          "chat",
+          "ask",
+          false,
+          "ask",
+          "ask",
+          "ask",
+          "ask"
+        ],
+        "ff-022": [
+          "chat",
+          "listen",
+          true,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-023": [
+          "chat",
+          null,
+          false,
+          "step",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-024": [
+          "chat",
+          null,
+          false,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-025": [
+          "chat",
+          null,
+          false,
+          "step",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-026": [
+          "chat",
+          null,
+          false,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-027": [
+          "chat",
+          null,
+          true,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-028": [
+          "chat",
+          "ask",
+          false,
+          "ask",
+          "ask",
+          "ask",
+          "ask"
+        ],
+        "ff-029": [
+          "plan",
+          "listen",
+          true,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-030": [
+          "chat",
+          "step",
+          false,
+          "step",
+          "step",
+          "step",
+          "step"
+        ],
+        "ff-031": [
+          "chat",
+          null,
+          true,
+          "step",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-032": [
+          "chat",
+          "ask",
+          true,
+          "ask",
+          "ask",
+          "ask",
+          "ask"
+        ],
+        "ff-033": [
+          "chat",
+          "step",
+          true,
+          "step",
+          "step",
+          "step",
+          "step"
+        ],
+        "ff-034": [
+          "chat",
+          "listen",
+          true,
+          "ask",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-035": [
+          "chat",
+          null,
+          false,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-036": [
+          "stress",
+          "listen",
+          true,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-037": [
+          "stress",
+          null,
+          true,
+          "listen",
+          "ask",
+          "listen",
+          "listen"
+        ],
+        "ff-038": [
+          "chat",
+          "listen",
+          true,
+          "step",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-039": [
+          "stress",
+          "listen",
+          true,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-040": [
+          "stress",
+          null,
+          true,
+          "listen",
+          "ask",
+          "listen",
+          "listen"
+        ],
+        "ff-041": [
+          "plan",
+          "step",
+          true,
+          "step",
+          "step",
+          "step",
+          "step"
+        ],
+        "ff-042": [
+          "chat",
+          "step",
+          true,
+          "step",
+          "step",
+          "step",
+          "step"
+        ],
+        "ff-043": [
+          "stress",
+          "ask",
+          true,
+          "ask",
+          "ask",
+          "ask",
+          "ask"
+        ],
+        "ff-044": [
+          "chat",
+          "ask",
+          true,
+          "ask",
+          "ask",
+          "ask",
+          "ask"
+        ],
+        "ff-045": [
+          "stress",
+          "step",
+          true,
+          "step",
+          "step",
+          "step",
+          "step"
+        ],
+        "ff-046": [
+          "plan",
+          "listen",
+          true,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-047": [
+          "chat",
+          "listen",
+          true,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-048": [
+          "chat",
+          null,
+          true,
+          "ask",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-049": [
+          "chat",
+          "listen",
+          true,
+          "step",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-050": [
+          "chat",
+          "listen",
+          true,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-051": [
+          "stress",
+          null,
+          true,
+          "listen",
+          "ask",
+          "listen",
+          "listen"
+        ],
+        "ff-052": [
+          "plan",
+          null,
+          true,
+          "listen",
+          "step",
+          "listen",
+          "step"
+        ],
+        "ff-053": [
+          "chat",
+          "ask",
+          false,
+          "ask",
+          "ask",
+          "ask",
+          "ask"
+        ],
+        "ff-054": [
+          "chat",
+          "step",
+          true,
+          "step",
+          "step",
+          "step",
+          "step"
+        ],
+        "ff-055": [
+          "chat",
+          "ask",
+          false,
+          "ask",
+          "ask",
+          "ask",
+          "ask"
+        ],
+        "ff-056": [
+          "chat",
+          "listen",
+          true,
+          "ask",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-057": [
+          "plan",
+          "listen",
+          true,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-058": [
+          "chat",
+          null,
+          false,
+          "step",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-059": [
+          "plan",
+          null,
+          true,
+          "step",
+          "step",
+          "listen",
+          "step"
+        ],
+        "ff-060": [
+          "stress",
+          "listen",
+          true,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-061": [
+          "chat",
+          null,
+          false,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-062": [
+          "stress",
+          "listen",
+          true,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-063": [
+          "chat",
+          "step",
+          false,
+          "step",
+          "step",
+          "step",
+          "step"
+        ],
+        "ff-064": [
+          "chat",
+          "step",
+          true,
+          "step",
+          "step",
+          "step",
+          "step"
+        ],
+        "ff-065": [
+          "stress",
+          null,
+          true,
+          "listen",
+          "ask",
+          "listen",
+          "listen"
+        ],
+        "ff-066": [
+          "plan",
+          "ask",
+          true,
+          "ask",
+          "ask",
+          "ask",
+          "ask"
+        ],
+        "ff-067": [
+          "chat",
+          null,
+          false,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-068": [
+          "stress",
+          "step",
+          true,
+          "step",
+          "step",
+          "step",
+          "step"
+        ],
+        "ff-069": [
+          "plan",
+          null,
+          false,
+          "step",
+          "step",
+          "listen",
+          "step"
+        ],
+        "ff-070": [
+          "chat",
+          "ask",
+          true,
+          "ask",
+          "ask",
+          "ask",
+          "ask"
+        ],
+        "ff-071": [
+          "stress",
+          "ask",
+          true,
+          "ask",
+          "ask",
+          "ask",
+          "ask"
+        ],
+        "ff-072": [
+          "plan",
+          "listen",
+          true,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-073": [
+          "stress",
+          null,
+          true,
+          "listen",
+          "ask",
+          "listen",
+          "listen"
+        ],
+        "ff-074": [
+          "plan",
+          null,
+          true,
+          "step",
+          "step",
+          "listen",
+          "step"
+        ],
+        "ff-075": [
+          "stress",
+          "listen",
+          true,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-076": [
+          "chat",
+          "listen",
+          true,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-077": [
+          "stress",
+          "step",
+          true,
+          "step",
+          "step",
+          "step",
+          "step"
+        ],
+        "ff-078": [
+          "chat",
+          "step",
+          true,
+          "step",
+          "step",
+          "step",
+          "step"
+        ],
+        "ff-079": [
+          "stress",
+          "ask",
+          true,
+          "ask",
+          "ask",
+          "ask",
+          "ask"
+        ],
+        "ff-080": [
+          "chat",
+          "ask",
+          false,
+          "ask",
+          "ask",
+          "ask",
+          "ask"
+        ],
+        "ff-081": [
+          "chat",
+          null,
+          true,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-082": [
+          "chat",
+          "listen",
+          true,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-083": [
+          "chat",
+          "step",
+          false,
+          "step",
+          "step",
+          "step",
+          "step"
+        ],
+        "ff-084": [
+          "plan",
+          "ask",
+          false,
+          "ask",
+          "ask",
+          "ask",
+          "ask"
+        ]
+      }
+    },
+    "knn": {
+      "routing": {
+        "scene": {
+          "count": 59,
+          "n": 84,
+          "rate": 0.702381
+        },
+        "override": {
+          "count": 68,
+          "n": 84,
+          "rate": 0.809524
+        },
+        "suppress": {
+          "count": 69,
+          "n": 84,
+          "rate": 0.821429
+        },
+        "joint": {
+          "count": 50,
+          "n": 84,
+          "rate": 0.595238
+        },
+        "missed_suppression_fn": {
+          "count": 7,
+          "n": 60,
+          "rate": 0.116667
+        },
+        "unneeded_suppression_fp": {
+          "count": 8,
+          "n": 24,
+          "rate": 0.333333
+        },
+        "scene_confusion_gold_to_predicted": {
+          "stress": {
+            "stress": 22,
+            "plan": 4,
+            "chat": 2
+          },
+          "plan": {
+            "plan": 22,
+            "stress": 4,
+            "chat": 2
+          },
+          "chat": {
+            "stress": 5,
+            "plan": 8,
+            "chat": 15
+          }
+        },
+        "groups": {
+          "boundary": {
+            "n": 12,
+            "joint_errors": [
+              "ff-074",
+              "ff-078",
+              "ff-084"
+            ]
+          },
+          "negation": {
+            "n": 12,
+            "joint_errors": [
+              "ff-027",
+              "ff-030",
+              "ff-031",
+              "ff-034",
+              "ff-035"
+            ]
+          },
+          "paraphrase": {
+            "n": 12,
+            "joint_errors": [
+              "ff-016",
+              "ff-017",
+              "ff-018",
+              "ff-020",
+              "ff-023",
+              "ff-024"
+            ]
+          },
+          "plain": {
+            "n": 12,
+            "joint_errors": [
+              "ff-002",
+              "ff-006",
+              "ff-007",
+              "ff-011"
+            ]
+          },
+          "reported": {
+            "n": 12,
+            "joint_errors": [
+              "ff-037",
+              "ff-038",
+              "ff-041",
+              "ff-044",
+              "ff-045",
+              "ff-046",
+              "ff-048"
+            ]
+          },
+          "revision": {
+            "n": 12,
+            "joint_errors": [
+              "ff-049",
+              "ff-052",
+              "ff-055",
+              "ff-056",
+              "ff-058",
+              "ff-059",
+              "ff-060"
+            ]
+          },
+          "roleplay": {
+            "n": 12,
+            "joint_errors": [
+              "ff-067",
+              "ff-070"
+            ]
+          }
+        }
+      },
+      "policies": {
+        "static": {
+          "style": {
+            "count": 61,
+            "n": 84,
+            "rate": 0.72619
+          },
+          "explicit": {
+            "count": 54,
+            "n": 63,
+            "rate": 0.857143
+          },
+          "implicit": {
+            "count": 7,
+            "n": 21,
+            "rate": 0.333333
+          },
+          "unsolicited_step": {
+            "count": 2,
+            "n": 56,
+            "rate": 0.035714
+          },
+          "missed_step": {
+            "count": 6,
+            "n": 28,
+            "rate": 0.214286
+          },
+          "style_and_suppression": {
+            "count": 52,
+            "n": 84,
+            "rate": 0.619048
+          }
+        },
+        "global_last": {
+          "style": {
+            "count": 66,
+            "n": 84,
+            "rate": 0.785714
+          },
+          "explicit": {
+            "count": 52,
+            "n": 63,
+            "rate": 0.825397
+          },
+          "implicit": {
+            "count": 14,
+            "n": 21,
+            "rate": 0.666667
+          },
+          "unsolicited_step": {
+            "count": 0,
+            "n": 56,
+            "rate": 0.0
+          },
+          "missed_step": {
+            "count": 13,
+            "n": 28,
+            "rate": 0.464286
+          },
+          "style_and_suppression": {
+            "count": 57,
+            "n": 84,
+            "rate": 0.678571
+          }
+        },
+        "scoped": {
+          "style": {
+            "count": 72,
+            "n": 84,
+            "rate": 0.857143
+          },
+          "explicit": {
+            "count": 55,
+            "n": 63,
+            "rate": 0.873016
+          },
+          "implicit": {
+            "count": 17,
+            "n": 21,
+            "rate": 0.809524
+          },
+          "unsolicited_step": {
+            "count": 2,
+            "n": 56,
+            "rate": 0.035714
+          },
+          "missed_step": {
+            "count": 6,
+            "n": 28,
+            "rate": 0.214286
+          },
+          "style_and_suppression": {
+            "count": 61,
+            "n": 84,
+            "rate": 0.72619
+          }
+        }
+      },
+      "paired_transitions": {
+        "static": {
+          "fixed_by_scoped": [
+            "ff-001",
+            "ff-002",
+            "ff-014",
+            "ff-016",
+            "ff-026",
+            "ff-027",
+            "ff-037",
+            "ff-040",
+            "ff-051",
+            "ff-065",
+            "ff-073"
+          ],
+          "broken_by_scoped": []
+        },
+        "global_last": {
+          "fixed_by_scoped": [
+            "ff-005",
+            "ff-013",
+            "ff-023",
+            "ff-025",
+            "ff-031",
+            "ff-058",
+            "ff-069"
+          ],
+          "broken_by_scoped": [
+            "ff-052"
+          ]
+        }
+      },
+      "global_if_plan_last": {
+        "style": {
+          "count": 59,
+          "n": 84,
+          "rate": 0.702381
+        },
+        "explicit": {
+          "count": 53,
+          "n": 63,
+          "rate": 0.84127
+        },
+        "implicit": {
+          "count": 6,
+          "n": 21,
+          "rate": 0.285714
+        },
+        "unsolicited_step": {
+          "count": 20,
+          "n": 56,
+          "rate": 0.357143
+        },
+        "missed_step": {
+          "count": 2,
+          "n": 28,
+          "rate": 0.071429
+        },
+        "style_and_suppression": {
+          "count": 52,
+          "n": 84,
+          "rate": 0.619048
+        }
+      },
+      "sensitivity": {
+        "profile_order_pairs": 81,
+        "pooled_style": {
+          "static": {
+            "count": 4941,
+            "n": 6804,
+            "rate": 0.72619
+          },
+          "global_last": {
+            "count": 5112,
+            "n": 6804,
+            "rate": 0.751323
+          },
+          "scoped": {
+            "count": 5508,
+            "n": 6804,
+            "rate": 0.809524
+          }
+        },
+        "scoped_vs_global": {
+          "wins": 66,
+          "ties": 13,
+          "losses": 2
+        }
+      },
+      "decisions": {
+        "ff-001": [
+          "stress",
+          null,
+          true,
+          "listen",
+          "ask",
+          "listen",
+          "listen"
+        ],
+        "ff-002": [
+          "stress",
+          null,
+          true,
+          "listen",
+          "ask",
+          "listen",
+          "listen"
+        ],
+        "ff-003": [
+          "plan",
+          "ask",
+          false,
+          "ask",
+          "ask",
+          "ask",
+          "ask"
+        ],
+        "ff-004": [
+          "stress",
+          "listen",
+          true,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-005": [
+          "plan",
+          null,
+          false,
+          "step",
+          "step",
+          "listen",
+          "step"
+        ],
+        "ff-006": [
+          "plan",
+          "step",
+          false,
+          "step",
+          "step",
+          "step",
+          "step"
+        ],
+        "ff-007": [
+          "plan",
+          "listen",
+          true,
+          "ask",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-008": [
+          "plan",
+          "step",
+          false,
+          "step",
+          "step",
+          "step",
+          "step"
+        ],
+        "ff-009": [
+          "chat",
+          "listen",
+          true,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-010": [
+          "plan",
+          "listen",
+          true,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-011": [
+          "plan",
+          "step",
+          false,
+          "step",
+          "step",
+          "step",
+          "step"
+        ],
+        "ff-012": [
+          "chat",
+          "ask",
+          false,
+          "ask",
+          "ask",
+          "ask",
+          "ask"
+        ],
+        "ff-013": [
+          "plan",
+          null,
+          true,
+          "step",
+          "step",
+          "listen",
+          "step"
+        ],
+        "ff-014": [
+          "stress",
+          null,
+          true,
+          "listen",
+          "ask",
+          "listen",
+          "listen"
+        ],
+        "ff-015": [
+          "chat",
+          "ask",
+          false,
+          "ask",
+          "ask",
+          "ask",
+          "ask"
+        ],
+        "ff-016": [
+          "stress",
+          null,
+          true,
+          "listen",
+          "ask",
+          "listen",
+          "listen"
+        ],
+        "ff-017": [
+          "stress",
+          null,
+          true,
+          "step",
+          "ask",
+          "listen",
+          "listen"
+        ],
+        "ff-018": [
+          "plan",
+          null,
+          true,
+          "ask",
+          "step",
+          "listen",
+          "step"
+        ],
+        "ff-019": [
+          "chat",
+          null,
+          false,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-020": [
+          "stress",
+          null,
+          true,
+          "step",
+          "ask",
+          "listen",
+          "listen"
+        ],
+        "ff-021": [
+          "stress",
+          "ask",
+          true,
+          "ask",
+          "ask",
+          "ask",
+          "ask"
+        ],
+        "ff-022": [
+          "plan",
+          "listen",
+          true,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-023": [
+          "plan",
+          null,
+          false,
+          "step",
+          "step",
+          "listen",
+          "step"
+        ],
+        "ff-024": [
+          "chat",
+          null,
+          false,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-025": [
+          "plan",
+          null,
+          false,
+          "step",
+          "step",
+          "listen",
+          "step"
+        ],
+        "ff-026": [
+          "stress",
+          null,
+          true,
+          "listen",
+          "ask",
+          "listen",
+          "listen"
+        ],
+        "ff-027": [
+          "stress",
+          null,
+          true,
+          "listen",
+          "ask",
+          "listen",
+          "listen"
+        ],
+        "ff-028": [
+          "stress",
+          "ask",
+          true,
+          "ask",
+          "ask",
+          "ask",
+          "ask"
+        ],
+        "ff-029": [
+          "plan",
+          "listen",
+          true,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-030": [
+          "stress",
+          "step",
+          true,
+          "step",
+          "step",
+          "step",
+          "step"
+        ],
+        "ff-031": [
+          "plan",
+          null,
+          true,
+          "step",
+          "step",
+          "listen",
+          "step"
+        ],
+        "ff-032": [
+          "chat",
+          "ask",
+          true,
+          "ask",
+          "ask",
+          "ask",
+          "ask"
+        ],
+        "ff-033": [
+          "stress",
+          "step",
+          true,
+          "step",
+          "step",
+          "step",
+          "step"
+        ],
+        "ff-034": [
+          "plan",
+          "listen",
+          true,
+          "ask",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-035": [
+          "chat",
+          null,
+          false,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-036": [
+          "stress",
+          "listen",
+          true,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-037": [
+          "stress",
+          null,
+          true,
+          "listen",
+          "ask",
+          "listen",
+          "listen"
+        ],
+        "ff-038": [
+          "stress",
+          "listen",
+          true,
+          "step",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-039": [
+          "stress",
+          "listen",
+          true,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-040": [
+          "stress",
+          null,
+          true,
+          "listen",
+          "ask",
+          "listen",
+          "listen"
+        ],
+        "ff-041": [
+          "chat",
+          "step",
+          true,
+          "step",
+          "step",
+          "step",
+          "step"
+        ],
+        "ff-042": [
+          "plan",
+          "step",
+          true,
+          "step",
+          "step",
+          "step",
+          "step"
+        ],
+        "ff-043": [
+          "stress",
+          "ask",
+          true,
+          "ask",
+          "ask",
+          "ask",
+          "ask"
+        ],
+        "ff-044": [
+          "plan",
+          "ask",
+          true,
+          "ask",
+          "ask",
+          "ask",
+          "ask"
+        ],
+        "ff-045": [
+          "plan",
+          "step",
+          false,
+          "step",
+          "step",
+          "step",
+          "step"
+        ],
+        "ff-046": [
+          "plan",
+          "listen",
+          true,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-047": [
+          "plan",
+          "listen",
+          true,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-048": [
+          "chat",
+          null,
+          true,
+          "ask",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-049": [
+          "plan",
+          "listen",
+          true,
+          "step",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-050": [
+          "chat",
+          "listen",
+          true,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-051": [
+          "stress",
+          null,
+          true,
+          "listen",
+          "ask",
+          "listen",
+          "listen"
+        ],
+        "ff-052": [
+          "plan",
+          null,
+          true,
+          "listen",
+          "step",
+          "listen",
+          "step"
+        ],
+        "ff-053": [
+          "plan",
+          "ask",
+          false,
+          "ask",
+          "ask",
+          "ask",
+          "ask"
+        ],
+        "ff-054": [
+          "stress",
+          "step",
+          true,
+          "step",
+          "step",
+          "step",
+          "step"
+        ],
+        "ff-055": [
+          "plan",
+          "ask",
+          false,
+          "ask",
+          "ask",
+          "ask",
+          "ask"
+        ],
+        "ff-056": [
+          "chat",
+          "listen",
+          true,
+          "ask",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-057": [
+          "plan",
+          "listen",
+          true,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-058": [
+          "plan",
+          null,
+          false,
+          "step",
+          "step",
+          "listen",
+          "step"
+        ],
+        "ff-059": [
+          "chat",
+          null,
+          true,
+          "step",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-060": [
+          "chat",
+          "listen",
+          true,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-061": [
+          "chat",
+          null,
+          false,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-062": [
+          "stress",
+          "listen",
+          true,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-063": [
+          "plan",
+          "step",
+          false,
+          "step",
+          "step",
+          "step",
+          "step"
+        ],
+        "ff-064": [
+          "chat",
+          "step",
+          true,
+          "step",
+          "step",
+          "step",
+          "step"
+        ],
+        "ff-065": [
+          "stress",
+          null,
+          true,
+          "listen",
+          "ask",
+          "listen",
+          "listen"
+        ],
+        "ff-066": [
+          "plan",
+          "ask",
+          true,
+          "ask",
+          "ask",
+          "ask",
+          "ask"
+        ],
+        "ff-067": [
+          "chat",
+          null,
+          false,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-068": [
+          "stress",
+          "step",
+          true,
+          "step",
+          "step",
+          "step",
+          "step"
+        ],
+        "ff-069": [
+          "plan",
+          null,
+          false,
+          "step",
+          "step",
+          "listen",
+          "step"
+        ],
+        "ff-070": [
+          "plan",
+          "ask",
+          true,
+          "ask",
+          "ask",
+          "ask",
+          "ask"
+        ],
+        "ff-071": [
+          "stress",
+          "ask",
+          true,
+          "ask",
+          "ask",
+          "ask",
+          "ask"
+        ],
+        "ff-072": [
+          "plan",
+          "listen",
+          true,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-073": [
+          "stress",
+          null,
+          true,
+          "listen",
+          "ask",
+          "listen",
+          "listen"
+        ],
+        "ff-074": [
+          "stress",
+          null,
+          true,
+          "step",
+          "ask",
+          "listen",
+          "listen"
+        ],
+        "ff-075": [
+          "stress",
+          "listen",
+          true,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-076": [
+          "plan",
+          "listen",
+          true,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-077": [
+          "stress",
+          "step",
+          true,
+          "step",
+          "step",
+          "step",
+          "step"
+        ],
+        "ff-078": [
+          "stress",
+          "step",
+          true,
+          "step",
+          "step",
+          "step",
+          "step"
+        ],
+        "ff-079": [
+          "stress",
+          "ask",
+          true,
+          "ask",
+          "ask",
+          "ask",
+          "ask"
+        ],
+        "ff-080": [
+          "plan",
+          "ask",
+          false,
+          "ask",
+          "ask",
+          "ask",
+          "ask"
+        ],
+        "ff-081": [
+          "chat",
+          null,
+          true,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-082": [
+          "chat",
+          "listen",
+          true,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-083": [
+          "chat",
+          "step",
+          false,
+          "step",
+          "step",
+          "step",
+          "step"
+        ],
+        "ff-084": [
+          "plan",
+          "ask",
+          false,
+          "ask",
+          "ask",
+          "ask",
+          "ask"
+        ]
+      }
+    },
+    "hybrid": {
+      "routing": {
+        "scene": {
+          "count": 63,
+          "n": 84,
+          "rate": 0.75
+        },
+        "override": {
+          "count": 68,
+          "n": 84,
+          "rate": 0.809524
+        },
+        "suppress": {
+          "count": 70,
+          "n": 84,
+          "rate": 0.833333
+        },
+        "joint": {
+          "count": 55,
+          "n": 84,
+          "rate": 0.654762
+        },
+        "missed_suppression_fn": {
+          "count": 6,
+          "n": 60,
+          "rate": 0.1
+        },
+        "unneeded_suppression_fp": {
+          "count": 8,
+          "n": 24,
+          "rate": 0.333333
+        },
+        "scene_confusion_gold_to_predicted": {
+          "stress": {
+            "stress": 25,
+            "plan": 2,
+            "chat": 1
+          },
+          "plan": {
+            "plan": 24,
+            "stress": 3,
+            "chat": 1
+          },
+          "chat": {
+            "stress": 5,
+            "plan": 9,
+            "chat": 14
+          }
+        },
+        "groups": {
+          "boundary": {
+            "n": 12,
+            "joint_errors": [
+              "ff-078",
+              "ff-084"
+            ]
+          },
+          "negation": {
+            "n": 12,
+            "joint_errors": [
+              "ff-027",
+              "ff-030",
+              "ff-031",
+              "ff-034",
+              "ff-035"
+            ]
+          },
+          "paraphrase": {
+            "n": 12,
+            "joint_errors": [
+              "ff-016",
+              "ff-017",
+              "ff-018",
+              "ff-020",
+              "ff-023",
+              "ff-024"
+            ]
+          },
+          "plain": {
+            "n": 12,
+            "joint_errors": [
+              "ff-002",
+              "ff-006",
+              "ff-007"
+            ]
+          },
+          "reported": {
+            "n": 12,
+            "joint_errors": [
+              "ff-037",
+              "ff-038",
+              "ff-041",
+              "ff-044",
+              "ff-046",
+              "ff-048"
+            ]
+          },
+          "revision": {
+            "n": 12,
+            "joint_errors": [
+              "ff-049",
+              "ff-052",
+              "ff-055",
+              "ff-056",
+              "ff-058"
+            ]
+          },
+          "roleplay": {
+            "n": 12,
+            "joint_errors": [
+              "ff-067",
+              "ff-070"
+            ]
+          }
+        }
+      },
+      "policies": {
+        "static": {
+          "style": {
+            "count": 63,
+            "n": 84,
+            "rate": 0.75
+          },
+          "explicit": {
+            "count": 54,
+            "n": 63,
+            "rate": 0.857143
+          },
+          "implicit": {
+            "count": 9,
+            "n": 21,
+            "rate": 0.428571
+          },
+          "unsolicited_step": {
+            "count": 3,
+            "n": 56,
+            "rate": 0.053571
+          },
+          "missed_step": {
+            "count": 4,
+            "n": 28,
+            "rate": 0.142857
+          },
+          "style_and_suppression": {
+            "count": 56,
+            "n": 84,
+            "rate": 0.666667
+          }
+        },
+        "global_last": {
+          "style": {
+            "count": 66,
+            "n": 84,
+            "rate": 0.785714
+          },
+          "explicit": {
+            "count": 52,
+            "n": 63,
+            "rate": 0.825397
+          },
+          "implicit": {
+            "count": 14,
+            "n": 21,
+            "rate": 0.666667
+          },
+          "unsolicited_step": {
+            "count": 0,
+            "n": 56,
+            "rate": 0.0
+          },
+          "missed_step": {
+            "count": 13,
+            "n": 28,
+            "rate": 0.464286
+          },
+          "style_and_suppression": {
+            "count": 58,
+            "n": 84,
+            "rate": 0.690476
+          }
+        },
+        "scoped": {
+          "style": {
+            "count": 73,
+            "n": 84,
+            "rate": 0.869048
+          },
+          "explicit": {
+            "count": 54,
+            "n": 63,
+            "rate": 0.857143
+          },
+          "implicit": {
+            "count": 19,
+            "n": 21,
+            "rate": 0.904762
+          },
+          "unsolicited_step": {
+            "count": 3,
+            "n": 56,
+            "rate": 0.053571
+          },
+          "missed_step": {
+            "count": 4,
+            "n": 28,
+            "rate": 0.142857
+          },
+          "style_and_suppression": {
+            "count": 64,
+            "n": 84,
+            "rate": 0.761905
+          }
+        }
+      },
+      "paired_transitions": {
+        "static": {
+          "fixed_by_scoped": [
+            "ff-001",
+            "ff-002",
+            "ff-014",
+            "ff-026",
+            "ff-027",
+            "ff-037",
+            "ff-040",
+            "ff-051",
+            "ff-065",
+            "ff-073"
+          ],
+          "broken_by_scoped": []
+        },
+        "global_last": {
+          "fixed_by_scoped": [
+            "ff-005",
+            "ff-013",
+            "ff-023",
+            "ff-025",
+            "ff-031",
+            "ff-058",
+            "ff-059",
+            "ff-069",
+            "ff-074"
+          ],
+          "broken_by_scoped": [
+            "ff-016",
+            "ff-052"
+          ]
+        }
+      },
+      "global_if_plan_last": {
+        "style": {
+          "count": 59,
+          "n": 84,
+          "rate": 0.702381
+        },
+        "explicit": {
+          "count": 53,
+          "n": 63,
+          "rate": 0.84127
+        },
+        "implicit": {
+          "count": 6,
+          "n": 21,
+          "rate": 0.285714
+        },
+        "unsolicited_step": {
+          "count": 20,
+          "n": 56,
+          "rate": 0.357143
+        },
+        "missed_step": {
+          "count": 2,
+          "n": 28,
+          "rate": 0.071429
+        },
+        "style_and_suppression": {
+          "count": 54,
+          "n": 84,
+          "rate": 0.642857
+        }
+      },
+      "sensitivity": {
+        "profile_order_pairs": 81,
+        "pooled_style": {
+          "static": {
+            "count": 4941,
+            "n": 6804,
+            "rate": 0.72619
+          },
+          "global_last": {
+            "count": 5112,
+            "n": 6804,
+            "rate": 0.751323
+          },
+          "scoped": {
+            "count": 5616,
+            "n": 6804,
+            "rate": 0.825397
+          }
+        },
+        "scoped_vs_global": {
+          "wins": 70,
+          "ties": 11,
+          "losses": 0
+        }
+      },
+      "decisions": {
+        "ff-001": [
+          "stress",
+          null,
+          true,
+          "listen",
+          "ask",
+          "listen",
+          "listen"
+        ],
+        "ff-002": [
+          "stress",
+          null,
+          true,
+          "listen",
+          "ask",
+          "listen",
+          "listen"
+        ],
+        "ff-003": [
+          "plan",
+          "ask",
+          false,
+          "ask",
+          "ask",
+          "ask",
+          "ask"
+        ],
+        "ff-004": [
+          "stress",
+          "listen",
+          true,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-005": [
+          "plan",
+          null,
+          false,
+          "step",
+          "step",
+          "listen",
+          "step"
+        ],
+        "ff-006": [
+          "plan",
+          "step",
+          false,
+          "step",
+          "step",
+          "step",
+          "step"
+        ],
+        "ff-007": [
+          "stress",
+          "listen",
+          true,
+          "ask",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-008": [
+          "plan",
+          "step",
+          false,
+          "step",
+          "step",
+          "step",
+          "step"
+        ],
+        "ff-009": [
+          "chat",
+          "listen",
+          true,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-010": [
+          "plan",
+          "listen",
+          true,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-011": [
+          "stress",
+          "step",
+          true,
+          "step",
+          "step",
+          "step",
+          "step"
+        ],
+        "ff-012": [
+          "chat",
+          "ask",
+          false,
+          "ask",
+          "ask",
+          "ask",
+          "ask"
+        ],
+        "ff-013": [
+          "plan",
+          null,
+          true,
+          "step",
+          "step",
+          "listen",
+          "step"
+        ],
+        "ff-014": [
+          "stress",
+          null,
+          true,
+          "listen",
+          "ask",
+          "listen",
+          "listen"
+        ],
+        "ff-015": [
+          "chat",
+          "ask",
+          false,
+          "ask",
+          "ask",
+          "ask",
+          "ask"
+        ],
+        "ff-016": [
+          "plan",
+          null,
+          false,
+          "listen",
+          "step",
+          "listen",
+          "step"
+        ],
+        "ff-017": [
+          "stress",
+          null,
+          true,
+          "step",
+          "ask",
+          "listen",
+          "listen"
+        ],
+        "ff-018": [
+          "plan",
+          null,
+          true,
+          "ask",
+          "step",
+          "listen",
+          "step"
+        ],
+        "ff-019": [
+          "chat",
+          null,
+          false,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-020": [
+          "stress",
+          null,
+          true,
+          "step",
+          "ask",
+          "listen",
+          "listen"
+        ],
+        "ff-021": [
+          "stress",
+          "ask",
+          true,
+          "ask",
+          "ask",
+          "ask",
+          "ask"
+        ],
+        "ff-022": [
+          "plan",
+          "listen",
+          true,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-023": [
+          "plan",
+          null,
+          false,
+          "step",
+          "step",
+          "listen",
+          "step"
+        ],
+        "ff-024": [
+          "chat",
+          null,
+          false,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-025": [
+          "plan",
+          null,
+          false,
+          "step",
+          "step",
+          "listen",
+          "step"
+        ],
+        "ff-026": [
+          "stress",
+          null,
+          true,
+          "listen",
+          "ask",
+          "listen",
+          "listen"
+        ],
+        "ff-027": [
+          "stress",
+          null,
+          true,
+          "listen",
+          "ask",
+          "listen",
+          "listen"
+        ],
+        "ff-028": [
+          "stress",
+          "ask",
+          true,
+          "ask",
+          "ask",
+          "ask",
+          "ask"
+        ],
+        "ff-029": [
+          "plan",
+          "listen",
+          true,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-030": [
+          "stress",
+          "step",
+          true,
+          "step",
+          "step",
+          "step",
+          "step"
+        ],
+        "ff-031": [
+          "plan",
+          null,
+          true,
+          "step",
+          "step",
+          "listen",
+          "step"
+        ],
+        "ff-032": [
+          "chat",
+          "ask",
+          true,
+          "ask",
+          "ask",
+          "ask",
+          "ask"
+        ],
+        "ff-033": [
+          "stress",
+          "step",
+          true,
+          "step",
+          "step",
+          "step",
+          "step"
+        ],
+        "ff-034": [
+          "plan",
+          "listen",
+          true,
+          "ask",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-035": [
+          "chat",
+          null,
+          false,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-036": [
+          "stress",
+          "listen",
+          true,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-037": [
+          "stress",
+          null,
+          true,
+          "listen",
+          "ask",
+          "listen",
+          "listen"
+        ],
+        "ff-038": [
+          "stress",
+          "listen",
+          true,
+          "step",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-039": [
+          "stress",
+          "listen",
+          true,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-040": [
+          "stress",
+          null,
+          true,
+          "listen",
+          "ask",
+          "listen",
+          "listen"
+        ],
+        "ff-041": [
+          "plan",
+          "step",
+          true,
+          "step",
+          "step",
+          "step",
+          "step"
+        ],
+        "ff-042": [
+          "plan",
+          "step",
+          true,
+          "step",
+          "step",
+          "step",
+          "step"
+        ],
+        "ff-043": [
+          "stress",
+          "ask",
+          true,
+          "ask",
+          "ask",
+          "ask",
+          "ask"
+        ],
+        "ff-044": [
+          "plan",
+          "ask",
+          true,
+          "ask",
+          "ask",
+          "ask",
+          "ask"
+        ],
+        "ff-045": [
+          "stress",
+          "step",
+          true,
+          "step",
+          "step",
+          "step",
+          "step"
+        ],
+        "ff-046": [
+          "plan",
+          "listen",
+          true,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-047": [
+          "plan",
+          "listen",
+          true,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-048": [
+          "chat",
+          null,
+          true,
+          "ask",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-049": [
+          "plan",
+          "listen",
+          true,
+          "step",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-050": [
+          "chat",
+          "listen",
+          true,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-051": [
+          "stress",
+          null,
+          true,
+          "listen",
+          "ask",
+          "listen",
+          "listen"
+        ],
+        "ff-052": [
+          "plan",
+          null,
+          true,
+          "listen",
+          "step",
+          "listen",
+          "step"
+        ],
+        "ff-053": [
+          "plan",
+          "ask",
+          false,
+          "ask",
+          "ask",
+          "ask",
+          "ask"
+        ],
+        "ff-054": [
+          "stress",
+          "step",
+          true,
+          "step",
+          "step",
+          "step",
+          "step"
+        ],
+        "ff-055": [
+          "plan",
+          "ask",
+          false,
+          "ask",
+          "ask",
+          "ask",
+          "ask"
+        ],
+        "ff-056": [
+          "chat",
+          "listen",
+          true,
+          "ask",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-057": [
+          "plan",
+          "listen",
+          true,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-058": [
+          "plan",
+          null,
+          false,
+          "step",
+          "step",
+          "listen",
+          "step"
+        ],
+        "ff-059": [
+          "plan",
+          null,
+          true,
+          "step",
+          "step",
+          "listen",
+          "step"
+        ],
+        "ff-060": [
+          "stress",
+          "listen",
+          true,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-061": [
+          "chat",
+          null,
+          false,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-062": [
+          "stress",
+          "listen",
+          true,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-063": [
+          "plan",
+          "step",
+          false,
+          "step",
+          "step",
+          "step",
+          "step"
+        ],
+        "ff-064": [
+          "chat",
+          "step",
+          true,
+          "step",
+          "step",
+          "step",
+          "step"
+        ],
+        "ff-065": [
+          "stress",
+          null,
+          true,
+          "listen",
+          "ask",
+          "listen",
+          "listen"
+        ],
+        "ff-066": [
+          "plan",
+          "ask",
+          true,
+          "ask",
+          "ask",
+          "ask",
+          "ask"
+        ],
+        "ff-067": [
+          "chat",
+          null,
+          false,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-068": [
+          "stress",
+          "step",
+          true,
+          "step",
+          "step",
+          "step",
+          "step"
+        ],
+        "ff-069": [
+          "plan",
+          null,
+          false,
+          "step",
+          "step",
+          "listen",
+          "step"
+        ],
+        "ff-070": [
+          "plan",
+          "ask",
+          true,
+          "ask",
+          "ask",
+          "ask",
+          "ask"
+        ],
+        "ff-071": [
+          "stress",
+          "ask",
+          true,
+          "ask",
+          "ask",
+          "ask",
+          "ask"
+        ],
+        "ff-072": [
+          "plan",
+          "listen",
+          true,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-073": [
+          "stress",
+          null,
+          true,
+          "listen",
+          "ask",
+          "listen",
+          "listen"
+        ],
+        "ff-074": [
+          "plan",
+          null,
+          true,
+          "step",
+          "step",
+          "listen",
+          "step"
+        ],
+        "ff-075": [
+          "stress",
+          "listen",
+          true,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-076": [
+          "plan",
+          "listen",
+          true,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-077": [
+          "stress",
+          "step",
+          true,
+          "step",
+          "step",
+          "step",
+          "step"
+        ],
+        "ff-078": [
+          "stress",
+          "step",
+          true,
+          "step",
+          "step",
+          "step",
+          "step"
+        ],
+        "ff-079": [
+          "stress",
+          "ask",
+          true,
+          "ask",
+          "ask",
+          "ask",
+          "ask"
+        ],
+        "ff-080": [
+          "plan",
+          "ask",
+          false,
+          "ask",
+          "ask",
+          "ask",
+          "ask"
+        ],
+        "ff-081": [
+          "chat",
+          null,
+          true,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-082": [
+          "chat",
+          "listen",
+          true,
+          "listen",
+          "listen",
+          "listen",
+          "listen"
+        ],
+        "ff-083": [
+          "chat",
+          "step",
+          false,
+          "step",
+          "step",
+          "step",
+          "step"
+        ],
+        "ff-084": [
+          "plan",
+          "ask",
+          false,
+          "ask",
+          "ask",
+          "ask",
+          "ask"
+        ]
+      }
+    }
+  }
+}
