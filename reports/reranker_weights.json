@@ -1,0 +1,26 @@
+{
+  "use": "Offline research only. PrefEval CC BY-NC 4.0; no user data.",
+  "model": "pairwise logistic ranker v1",
+  "frozen_encoder": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "encoder_revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+  "encoder_sha256": "eaa086f0ffee582aeb45b36e34cdd1fe2d6de2bef61f8a559a1bbc9bd955917b",
+  "data_revision": "50795054b5ff5f418d2b768a331d71e480f93331",
+  "data_sha256": "b4479fd72d342ccbaa004d98ff4adbcf7bd38b164d001cae99fd855c012b9885",
+  "topics": [
+    "education_resources",
+    "entertain_games",
+    "lifestyle_beauty",
+    "travel_hotel"
+  ],
+  "penalty": 1.0,
+  "weights": {
+    "word_bm25": 0.06359198,
+    "trigram_bm25": 0.09456551,
+    "cosine": 0.04727453,
+    "centered": 0.03464992,
+    "best_utterance": 0.06187908,
+    "centered_best": 0.06174058,
+    "mean_utterance": 0.04530903,
+    "word_jaccard": 0.02392769
+  }
+}
