@@ -16,7 +16,16 @@ class BlindAssessment(unittest.TestCase):
             cls.result = release.run()
 
     def test_reproduces_and_keeps_refusal(self):
-        self.assertEqual(json.loads(release.REPORT.read_text(encoding="utf8")), self.result)
+        # libm log/exp can differ by a few units in the last place across
+        # platforms. Compare interval endpoints with a tight absolute tolerance;
+        # the release decision, raw observations and all other fields stay exact.
+        saved = json.loads(release.REPORT.read_text(encoding="utf8"))
+        for name, measure in saved["decision"]["metrics"].items():
+            current = self.result["decision"]["metrics"][name]
+            for endpoint in ("lower", "upper"):
+                self.assertAlmostEqual(measure[endpoint], current[endpoint], delta=1e-12)
+                measure[endpoint] = current[endpoint]
+        self.assertEqual(saved, self.result)
         self.assertEqual(self.result["status"], "blocked")
         self.assertIn("no_new_intrusion", self.result["decision"]["blocked"])
         self.assertIn("no_new_false_permit", self.result["decision"]["blocked"])
