@@ -1,0 +1,342 @@
+{
+  "commit": "0dc0f048ece81d433f4733411678264e7d4ba0a4",
+  "dataset": "818d0907b75c41af2ef9b5e8b8c47c2ee485a91689cf067f416245d45cd7019a",
+  "observed": {
+    "t01": {
+      "a": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    "t02": {
+      "a": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    "t03": {
+      "a": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    "t04": {
+      "a": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    "t05": {
+      "a": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "t06": {
+      "a": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    "t07": {
+      "a": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    "t08": {
+      "a": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    "t09": {
+      "a": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    "t10": {
+      "a": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    "t11": {
+      "a": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    "t12": {
+      "a": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "b": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "t13": {
+      "a": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    "t14": {
+      "a": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    "t15": {
+      "a": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    "t16": {
+      "a": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    "t17": {
+      "a": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    "t18": {
+      "a": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "t19": {
+      "a": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    "t20": {
+      "a": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    "t21": {
+      "a": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    "t22": {
+      "a": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    "t23": {
+      "a": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    "t24": {
+      "a": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        true,
+        true,
+        true
+      ]
+    }
+  }
+}

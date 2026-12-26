@@ -18,15 +18,19 @@ DATA = ROOT / "evaluation/return_pairs.json"
 OLD = "0dc0f048ece81d433f4733411678264e7d4ba0a4"
 FROZEN = "52085bb409e372efae719288142109b15a9e7b147e85760b2582b9b40da9ba38"
 BASE = ROOT / "reports/returns_v1.json"
-REPORT = ROOT / "reports/returns.json"
+REPORT = ROOT / "reports/returns_current.json"
+TRANSFER = ROOT / "evaluation/return_transfer.json"
+SECOND_HASH = "818d0907b75c41af2ef9b5e8b8c47c2ee485a91689cf067f416245d45cd7019a"
+SECOND_BASE = ROOT / "reports/transfer_v1.json"
+SECOND_REPORT = ROOT / "reports/transfer.json"
 START = date(2026, 12, 31)
 PROBES = ((0, False), (0, True), (1, True), (2, True))
 TITLE = "整理访谈清单"
 
 
-def data():
-    raw = DATA.read_text(encoding="utf8")
-    if hashlib.sha256(raw.encode()).hexdigest() != FROZEN:
+def data(transfer=False):
+    raw = (TRANSFER if transfer else DATA).read_text(encoding="utf8")
+    if hashlib.sha256(raw.encode()).hexdigest() != (SECOND_HASH if transfer else FROZEN):
         raise ValueError("Unexpected return-probe data")
     pairs = json.loads(raw)
     if len({p["id"] for p in pairs}) != 24 or len(pairs) != 24:
@@ -65,12 +69,12 @@ def observe(text):
     return results
 
 
-def capture():
+def capture(transfer=False):
     with patch.dict(os.environ, FIREFLY_BASE_URL=""):
-        return {p["id"]: {k: observe(p[k]["text"]) for k in ("a", "b")} for p in data()}
+        return {p["id"]: {k: observe(p[k]["text"]) for k in ("a", "b")} for p in data(transfer)}
 
 
-def historical():
+def historical(transfer=False):
     """Opt-in, full Git history only. Read the exact previous local commit, no network."""
     with tempfile.TemporaryDirectory() as tmp:
         env = {**os.environ, "PYTHONUTF8": "1", "FIREFLY_BASE_URL": ""}
@@ -84,16 +88,17 @@ def historical():
             dest.parent.mkdir(exist_ok=True)
             dest.write_bytes(blob)
         (folder / "evaluation").mkdir()
-        (folder / "evaluation" / DATA.name).write_bytes(DATA.read_bytes())
+        dataset = TRANSFER if transfer else DATA
+        (folder / "evaluation" / dataset.name).write_bytes(dataset.read_bytes())
         (folder / "evaluation" / "return_replay.py").write_bytes(Path(__file__).read_bytes())
         output = subprocess.check_output([sys.executable, "-S", "-c",
-            "from evaluation.return_replay import capture; import json; print(json.dumps(capture()))"],
+            f"from evaluation.return_replay import capture; import json; print(json.dumps(capture({bool(transfer)})))"],
             cwd=folder, env={k: v for k, v in env.items() if k != "PYTHONPATH"})
         return json.loads(output)
 
 
-def evaluate(predictions):
-    pairs = data()
+def evaluate(predictions, transfer=False):
+    pairs = data(transfer)
     scores = dict(pairs=0, sentences=0, decisions=0, unwanted=0, should_be_quiet=0, missed=0, should_follow=0)
     by_group = {}
     ids = []
@@ -120,27 +125,32 @@ def evaluate(predictions):
     return scores
 
 
-def run():
-    baseline = json.loads(BASE.read_text(encoding="utf8"))
-    if baseline["commit"] != OLD or baseline["dataset"] != FROZEN:
+def run(transfer=False):
+    baseline = json.loads((SECOND_BASE if transfer else BASE).read_text(encoding="utf8"))
+    frozen = SECOND_HASH if transfer else FROZEN
+    if baseline["commit"] != OLD or baseline["dataset"] != frozen:
         raise ValueError("Unrelated reference run")
-    observed = capture()
-    old, new = evaluate(baseline["observed"]), evaluate(observed)
+    observed = capture(transfer)
+    old, new = evaluate(baseline["observed"], transfer), evaluate(observed, transfer)
     a, b = set(old["passed_ids"]), set(new["passed_ids"])
     return dict(scope="Offline journal + renderer. Synthetic input, four cloned return probes.",
-                v1=OLD, dataset=FROZEN, before=old, after=new, observed=observed,
+                v1=OLD, dataset=frozen, before=old, after=new, observed=observed,
                 fixed=sorted(b-a), broken=sorted(a-b))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--verify-baseline", action="store_true")
-    parser.add_argument("--output", type=Path, default=REPORT)
+    parser.add_argument("--transfer", action="store_true", help="Run the second, independently written set")
+    parser.add_argument("--output", type=Path)
     args = parser.parse_args()
+    if not args.output:
+        args.output = SECOND_REPORT if args.transfer else REPORT
     if args.verify_baseline:
-        if historical() != json.loads(BASE.read_text(encoding="utf8"))["observed"]:
+        reference = SECOND_BASE if args.transfer else BASE
+        if historical(args.transfer) != json.loads(reference.read_text(encoding="utf8"))["observed"]:
             raise SystemExit("Mismatched historical decisions")
-    result = run()
+    result = run(args.transfer)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
     print(result["before"], result["after"], result["fixed"], result["broken"])
