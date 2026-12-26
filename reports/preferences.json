@@ -1,0 +1,1709 @@
+{
+  "approved_for_training": false,
+  "identical_exact": 2,
+  "inputs_sha256": {
+    "eval": "5da2a3ec3a26f926695991f33652467bb8d13204ed12d606ff7333cf8c64f33c",
+    "pairs": "bdc20e0f18b3cfc252eff8e3e3f5feb69132d8e4056e1678e14ba098bf795c87",
+    "test": "c7118471a618d804e10f6ab0e1f19b2f1e159df6f5c0797b79ca78ecf3dbe7e8",
+    "train": "eb195e86110ca98abf3885df6f42dc16d62aae707077ee07ebc14aacc767a134",
+    "val": "8176b846b9fac509636bd5aa0d8927844294098b12b3241bc3eae1a7512cfa07"
+  },
+  "length_counts": {
+    "longer": 1,
+    "shorter": 132,
+    "tie": 2
+  },
+  "pair_count": 135,
+  "reason_counts": {
+    "length_ratio": 48,
+    "length_unbalanced": 71,
+    "protected_prompt": 25,
+    "protected_response": 19,
+    "same_response": 2
+  },
+  "review_indices": [],
+  "rows": [
+    {
+      "index": 1,
+      "lengths": [
+        24,
+        37
+      ],
+      "reasons": [
+        "length_ratio"
+      ],
+      "strategy": "contrastive_manual"
+    },
+    {
+      "index": 2,
+      "lengths": [
+        31,
+        44
+      ],
+      "reasons": [
+        "length_ratio"
+      ],
+      "strategy": "contrastive_manual"
+    },
+    {
+      "index": 3,
+      "lengths": [
+        25,
+        34
+      ],
+      "reasons": [
+        "length_ratio"
+      ],
+      "strategy": "contrastive_manual"
+    },
+    {
+      "index": 4,
+      "lengths": [
+        27,
+        53
+      ],
+      "reasons": [
+        "length_ratio"
+      ],
+      "strategy": "contrastive_manual"
+    },
+    {
+      "index": 5,
+      "lengths": [
+        27,
+        40
+      ],
+      "reasons": [
+        "length_ratio"
+      ],
+      "strategy": "contrastive_manual"
+    },
+    {
+      "index": 6,
+      "lengths": [
+        32,
+        55
+      ],
+      "reasons": [
+        "length_ratio"
+      ],
+      "strategy": "contrastive_manual"
+    },
+    {
+      "index": 7,
+      "lengths": [
+        36,
+        33
+      ],
+      "overlap": [
+        "eval"
+      ],
+      "reasons": [
+        "protected_prompt"
+      ],
+      "strategy": "contrastive_manual"
+    },
+    {
+      "index": 8,
+      "lengths": [
+        38,
+        47
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "contrastive_manual"
+    },
+    {
+      "index": 9,
+      "lengths": [
+        42,
+        48
+      ],
+      "overlap": [
+        "test"
+      ],
+      "reasons": [
+        "protected_prompt"
+      ],
+      "strategy": "contrastive_manual"
+    },
+    {
+      "index": 10,
+      "lengths": [
+        40,
+        58
+      ],
+      "reasons": [
+        "length_ratio"
+      ],
+      "strategy": "contrastive_manual"
+    },
+    {
+      "index": 11,
+      "lengths": [
+        34,
+        55
+      ],
+      "reasons": [
+        "length_ratio"
+      ],
+      "strategy": "contrastive_manual"
+    },
+    {
+      "index": 12,
+      "lengths": [
+        39,
+        53
+      ],
+      "reasons": [
+        "length_ratio"
+      ],
+      "strategy": "contrastive_manual"
+    },
+    {
+      "index": 13,
+      "lengths": [
+        51,
+        88
+      ],
+      "reasons": [
+        "length_ratio"
+      ],
+      "strategy": "contrastive_manual"
+    },
+    {
+      "index": 14,
+      "lengths": [
+        35,
+        66
+      ],
+      "reasons": [
+        "length_ratio"
+      ],
+      "strategy": "contrastive_manual"
+    },
+    {
+      "index": 15,
+      "lengths": [
+        21,
+        65
+      ],
+      "reasons": [
+        "length_ratio"
+      ],
+      "strategy": "contrastive_manual"
+    },
+    {
+      "index": 16,
+      "lengths": [
+        54,
+        64
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 17,
+      "lengths": [
+        67,
+        89
+      ],
+      "reasons": [
+        "length_ratio"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 18,
+      "lengths": [
+        60,
+        72
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 19,
+      "lengths": [
+        81,
+        91
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 20,
+      "lengths": [
+        66,
+        88
+      ],
+      "reasons": [
+        "length_ratio"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 21,
+      "lengths": [
+        52,
+        62
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 22,
+      "lengths": [
+        43,
+        55
+      ],
+      "reasons": [
+        "length_ratio"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 23,
+      "lengths": [
+        107,
+        117
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 24,
+      "lengths": [
+        53,
+        64
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 25,
+      "lengths": [
+        73,
+        84
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 26,
+      "lengths": [
+        85,
+        97
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 27,
+      "lengths": [
+        70,
+        92
+      ],
+      "reasons": [
+        "length_ratio"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 28,
+      "lengths": [
+        65,
+        87
+      ],
+      "reasons": [
+        "length_ratio"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 29,
+      "lengths": [
+        68,
+        78
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 30,
+      "lengths": [
+        26,
+        38
+      ],
+      "reasons": [
+        "length_ratio"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 31,
+      "lengths": [
+        51,
+        61
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 32,
+      "lengths": [
+        49,
+        60
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 33,
+      "lengths": [
+        49,
+        61
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 34,
+      "lengths": [
+        63,
+        74
+      ],
+      "overlap": [
+        "test"
+      ],
+      "reasons": [
+        "protected_prompt",
+        "protected_response"
+      ],
+      "response_overlap": [
+        "test"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 35,
+      "lengths": [
+        51,
+        63
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 36,
+      "lengths": [
+        46,
+        57
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 37,
+      "lengths": [
+        70,
+        92
+      ],
+      "reasons": [
+        "length_ratio"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 38,
+      "lengths": [
+        65,
+        65
+      ],
+      "reasons": [
+        "same_response"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 39,
+      "lengths": [
+        68,
+        79
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 40,
+      "lengths": [
+        71,
+        83
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 41,
+      "lengths": [
+        52,
+        74
+      ],
+      "reasons": [
+        "length_ratio"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 42,
+      "lengths": [
+        50,
+        61
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 43,
+      "lengths": [
+        18,
+        19
+      ],
+      "overlap": [
+        "val"
+      ],
+      "reasons": [
+        "protected_prompt",
+        "protected_response"
+      ],
+      "response_overlap": [
+        "val"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 44,
+      "lengths": [
+        44,
+        54
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 45,
+      "lengths": [
+        43,
+        45
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 46,
+      "lengths": [
+        47,
+        50
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 47,
+      "lengths": [
+        48,
+        60
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 48,
+      "lengths": [
+        36,
+        48
+      ],
+      "reasons": [
+        "length_ratio"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 49,
+      "lengths": [
+        41,
+        53
+      ],
+      "reasons": [
+        "length_ratio"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 50,
+      "lengths": [
+        54,
+        66
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 51,
+      "lengths": [
+        83,
+        88
+      ],
+      "overlap": [
+        "val"
+      ],
+      "reasons": [
+        "protected_prompt"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 52,
+      "lengths": [
+        67,
+        70
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 53,
+      "lengths": [
+        47,
+        59
+      ],
+      "reasons": [
+        "length_ratio"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 54,
+      "lengths": [
+        73,
+        95
+      ],
+      "overlap": [
+        "eval"
+      ],
+      "reasons": [
+        "protected_prompt",
+        "length_ratio"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 55,
+      "lengths": [
+        83,
+        95
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 56,
+      "lengths": [
+        50,
+        62
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 57,
+      "lengths": [
+        40,
+        52
+      ],
+      "reasons": [
+        "length_ratio"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 58,
+      "lengths": [
+        82,
+        93
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 59,
+      "lengths": [
+        76,
+        87
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 60,
+      "lengths": [
+        60,
+        70
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 61,
+      "lengths": [
+        47,
+        69
+      ],
+      "overlap": [
+        "val"
+      ],
+      "reasons": [
+        "protected_prompt",
+        "protected_response",
+        "length_ratio"
+      ],
+      "response_overlap": [
+        "val"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 62,
+      "lengths": [
+        46,
+        56
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 63,
+      "lengths": [
+        46,
+        57
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 64,
+      "lengths": [
+        64,
+        74
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 65,
+      "lengths": [
+        65,
+        75
+      ],
+      "overlap": [
+        "val"
+      ],
+      "reasons": [
+        "protected_prompt"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 66,
+      "lengths": [
+        83,
+        95
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 67,
+      "lengths": [
+        43,
+        55
+      ],
+      "overlap": [
+        "test"
+      ],
+      "reasons": [
+        "protected_prompt",
+        "protected_response",
+        "length_ratio"
+      ],
+      "response_overlap": [
+        "test"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 68,
+      "lengths": [
+        40,
+        42
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 69,
+      "lengths": [
+        55,
+        77
+      ],
+      "overlap": [
+        "test"
+      ],
+      "reasons": [
+        "protected_prompt",
+        "length_ratio"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 70,
+      "lengths": [
+        92,
+        114
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 71,
+      "lengths": [
+        33,
+        45
+      ],
+      "overlap": [
+        "test"
+      ],
+      "reasons": [
+        "protected_prompt",
+        "protected_response",
+        "length_ratio"
+      ],
+      "response_overlap": [
+        "test"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 72,
+      "lengths": [
+        58,
+        80
+      ],
+      "overlap": [
+        "test"
+      ],
+      "reasons": [
+        "protected_prompt",
+        "protected_response",
+        "length_ratio"
+      ],
+      "response_overlap": [
+        "test"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 73,
+      "lengths": [
+        50,
+        53
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 74,
+      "lengths": [
+        45,
+        55
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 75,
+      "lengths": [
+        77,
+        99
+      ],
+      "overlap": [
+        "val"
+      ],
+      "reasons": [
+        "protected_prompt",
+        "protected_response",
+        "length_ratio"
+      ],
+      "response_overlap": [
+        "val"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 76,
+      "lengths": [
+        72,
+        94
+      ],
+      "reasons": [
+        "length_ratio"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 77,
+      "lengths": [
+        44,
+        45
+      ],
+      "overlap": [
+        "val"
+      ],
+      "reasons": [
+        "protected_prompt",
+        "protected_response"
+      ],
+      "response_overlap": [
+        "val"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 78,
+      "lengths": [
+        76,
+        88
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 79,
+      "lengths": [
+        71,
+        83
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 80,
+      "lengths": [
+        39,
+        43
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 81,
+      "lengths": [
+        105,
+        116
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 82,
+      "lengths": [
+        62,
+        72
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 83,
+      "lengths": [
+        80,
+        102
+      ],
+      "overlap": [
+        "test",
+        "val"
+      ],
+      "reasons": [
+        "protected_prompt",
+        "protected_response",
+        "length_ratio"
+      ],
+      "response_overlap": [
+        "val"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 84,
+      "lengths": [
+        73,
+        83
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 85,
+      "lengths": [
+        54,
+        55
+      ],
+      "overlap": [
+        "val"
+      ],
+      "reasons": [
+        "protected_prompt"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 86,
+      "lengths": [
+        51,
+        62
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 87,
+      "lengths": [
+        55,
+        66
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 88,
+      "lengths": [
+        57,
+        79
+      ],
+      "reasons": [
+        "length_ratio"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 89,
+      "lengths": [
+        58,
+        68
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 90,
+      "lengths": [
+        22,
+        34
+      ],
+      "overlap": [
+        "test"
+      ],
+      "reasons": [
+        "protected_prompt",
+        "protected_response",
+        "length_ratio"
+      ],
+      "response_overlap": [
+        "test"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 91,
+      "lengths": [
+        41,
+        44
+      ],
+      "overlap": [
+        "val"
+      ],
+      "reasons": [
+        "protected_prompt",
+        "protected_response"
+      ],
+      "response_overlap": [
+        "val"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 92,
+      "lengths": [
+        51,
+        62
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 93,
+      "lengths": [
+        70,
+        81
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 94,
+      "lengths": [
+        22,
+        33
+      ],
+      "reasons": [
+        "length_ratio"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 95,
+      "lengths": [
+        63,
+        85
+      ],
+      "overlap": [
+        "eval"
+      ],
+      "reasons": [
+        "protected_prompt",
+        "length_ratio"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 96,
+      "lengths": [
+        65,
+        69
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 97,
+      "lengths": [
+        79,
+        91
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 98,
+      "lengths": [
+        68,
+        80
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 99,
+      "lengths": [
+        25,
+        36
+      ],
+      "overlap": [
+        "val"
+      ],
+      "reasons": [
+        "protected_prompt",
+        "protected_response",
+        "length_ratio"
+      ],
+      "response_overlap": [
+        "val"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 100,
+      "lengths": [
+        65,
+        75
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 101,
+      "lengths": [
+        75,
+        87
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 102,
+      "lengths": [
+        58,
+        69
+      ],
+      "reasons": [
+        "protected_response"
+      ],
+      "response_overlap": [
+        "test"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 103,
+      "lengths": [
+        54,
+        65
+      ],
+      "overlap": [
+        "test"
+      ],
+      "reasons": [
+        "protected_prompt",
+        "protected_response"
+      ],
+      "response_overlap": [
+        "test"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 104,
+      "lengths": [
+        45,
+        57
+      ],
+      "reasons": [
+        "length_ratio"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 105,
+      "lengths": [
+        61,
+        83
+      ],
+      "reasons": [
+        "length_ratio"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 106,
+      "lengths": [
+        16,
+        26
+      ],
+      "reasons": [
+        "length_ratio"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 107,
+      "lengths": [
+        58,
+        69
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 108,
+      "lengths": [
+        58,
+        70
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 109,
+      "lengths": [
+        85,
+        107
+      ],
+      "reasons": [
+        "length_ratio"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 110,
+      "lengths": [
+        83,
+        93
+      ],
+      "overlap": [
+        "test"
+      ],
+      "reasons": [
+        "protected_prompt",
+        "protected_response"
+      ],
+      "response_overlap": [
+        "test"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 111,
+      "lengths": [
+        35,
+        37
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 112,
+      "lengths": [
+        59,
+        71
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 113,
+      "lengths": [
+        73,
+        85
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 114,
+      "lengths": [
+        96,
+        107
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 115,
+      "lengths": [
+        88,
+        98
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 116,
+      "lengths": [
+        49,
+        59
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 117,
+      "lengths": [
+        26,
+        36
+      ],
+      "overlap": [
+        "val"
+      ],
+      "reasons": [
+        "protected_prompt",
+        "protected_response",
+        "length_ratio"
+      ],
+      "response_overlap": [
+        "val"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 118,
+      "lengths": [
+        96,
+        107
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 119,
+      "lengths": [
+        56,
+        59
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 120,
+      "lengths": [
+        76,
+        77
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 121,
+      "lengths": [
+        75,
+        86
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 122,
+      "lengths": [
+        55,
+        55
+      ],
+      "reasons": [
+        "same_response"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 123,
+      "lengths": [
+        46,
+        57
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 124,
+      "lengths": [
+        39,
+        61
+      ],
+      "reasons": [
+        "length_ratio"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 125,
+      "lengths": [
+        50,
+        61
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 126,
+      "lengths": [
+        71,
+        81
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 127,
+      "lengths": [
+        73,
+        84
+      ],
+      "reasons": [
+        "protected_response"
+      ],
+      "response_overlap": [
+        "val"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 128,
+      "lengths": [
+        41,
+        52
+      ],
+      "reasons": [
+        "length_ratio"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 129,
+      "lengths": [
+        20,
+        42
+      ],
+      "reasons": [
+        "length_ratio"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 130,
+      "lengths": [
+        60,
+        72
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 131,
+      "lengths": [
+        34,
+        56
+      ],
+      "overlap": [
+        "test"
+      ],
+      "reasons": [
+        "protected_prompt",
+        "protected_response",
+        "length_ratio"
+      ],
+      "response_overlap": [
+        "test"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 132,
+      "lengths": [
+        90,
+        102
+      ],
+      "overlap": [
+        "test",
+        "val"
+      ],
+      "reasons": [
+        "protected_prompt",
+        "protected_response"
+      ],
+      "response_overlap": [
+        "val"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 133,
+      "lengths": [
+        72,
+        75
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 134,
+      "lengths": [
+        26,
+        48
+      ],
+      "reasons": [
+        "length_ratio"
+      ],
+      "strategy": "training_data_degraded"
+    },
+    {
+      "index": 135,
+      "lengths": [
+        62,
+        74
+      ],
+      "reasons": [
+        "length_unbalanced"
+      ],
+      "strategy": "training_data_degraded"
+    }
+  ],
+  "schema": 1,
+  "split_stats": {
+    "eval": {
+      "exact_chosen_qa": 0,
+      "exact_dpo_prompts": 3,
+      "exact_either_prompts": 5,
+      "exact_train_prompts": 5,
+      "exact_train_qa": 0,
+      "rows": 55
+    },
+    "test": {
+      "exact_chosen_qa": 8,
+      "exact_dpo_prompts": 13,
+      "exact_either_prompts": 32,
+      "exact_train_prompts": 26,
+      "exact_train_qa": 0,
+      "rows": 69
+    },
+    "val": {
+      "exact_chosen_qa": 9,
+      "exact_dpo_prompts": 13,
+      "exact_either_prompts": 23,
+      "exact_train_prompts": 18,
+      "exact_train_qa": 0,
+      "rows": 62
+    }
+  },
+  "strategy_counts": {
+    "contrastive_manual": 15,
+    "training_data_degraded": 120
+  },
+  "train_rows": 512,
+  "unique_train_prompts": 393
+}

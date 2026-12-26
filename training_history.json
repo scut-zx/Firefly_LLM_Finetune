@@ -57,7 +57,7 @@
       "final_loss": 0.139
     },
     "notes": "DPO: SFT v1 + DPO preference optimization. Beta=0.1, 135 pairs, 3 epochs. Rewards accuracy: 93.8%, margin: 3.89. 7 min on RTX 4060 Ti."
-  }
+  },
   {
     "version": "v3_sft",
     "method": "SFT",

@@ -1,0 +1,342 @@
+{
+  "lfs_revision": "c4612578d220f165256de094626009a5dcbb0a5c",
+  "seed": 42,
+  "v2": {
+    "grouping": {
+      "excluded": {
+        "empty_gpt_prefix": 0,
+        "heldout_augmentation": 52,
+        "probe_family": 11
+      },
+      "groups": 351,
+      "largest_group": 6
+    },
+    "historical": {
+      "counts": {
+        "test": 69,
+        "train": 512,
+        "val": 62
+      },
+      "dpo_identical_normalized": 2,
+      "dpo_identical_raw": 2,
+      "dpo_rows": 135,
+      "dpo_strategy": {
+        "contrastive_manual": 15,
+        "training_data_degraded": 120
+      },
+      "heldout_rows_matching_dpo": {
+        "test": 14,
+        "val": 14
+      },
+      "multi_turn_rows": {
+        "test": 0,
+        "train": 0,
+        "val": 0
+      },
+      "probe_hits_in_sft": 5,
+      "probe_hits_in_sft_or_dpo": 5,
+      "probe_rows": 55,
+      "rows_nonempty_input": {
+        "test": 0,
+        "train": 0,
+        "val": 0
+      },
+      "rows_with_empty_gpt_prefix": {
+        "test": 0,
+        "train": 0,
+        "val": 0
+      },
+      "split_overlap": {
+        "train_vs_test": {
+          "right_rows_any_shared_key": 44,
+          "right_rows_exact_answer": 6,
+          "right_rows_exact_pair": 0,
+          "right_rows_exact_question": 26,
+          "shared_key_counts": {
+            "a": 6,
+            "q": 24,
+            "template": 9,
+            "thread": 3
+          }
+        },
+        "train_vs_val": {
+          "right_rows_any_shared_key": 41,
+          "right_rows_exact_answer": 6,
+          "right_rows_exact_pair": 0,
+          "right_rows_exact_question": 18,
+          "shared_key_counts": {
+            "a": 6,
+            "q": 17,
+            "template": 10,
+            "thread": 6
+          }
+        },
+        "val_vs_test": {
+          "right_rows_any_shared_key": 9,
+          "right_rows_exact_answer": 1,
+          "right_rows_exact_pair": 0,
+          "right_rows_exact_question": 3,
+          "shared_key_counts": {
+            "a": 1,
+            "q": 3,
+            "template": 3,
+            "thread": 2
+          }
+        }
+      }
+    },
+    "input_sha256": {
+      "dpo": "bdc20e0f18b3cfc252eff8e3e3f5feb69132d8e4056e1678e14ba098bf795c87",
+      "pool": "d7a79da38bc492cb43fd3a9cabe8fc5bb5c766ebd658715c1feebe241faba04f",
+      "probes": "5da2a3ec3a26f926695991f33652467bb8d13204ed12d606ff7333cf8c64f33c",
+      "test": "c7118471a618d804e10f6ab0e1f19b2f1e159df6f5c0797b79ca78ecf3dbe7e8",
+      "train": "eb195e86110ca98abf3885df6f42dc16d62aae707077ee07ebc14aacc767a134",
+      "val": "8176b846b9fac509636bd5aa0d8927844294098b12b3241bc3eae1a7512cfa07"
+    },
+    "original_rows_covered_by_pool": 643,
+    "output_sha256": {
+      "dpo_preference_pairs_ready.json": "0e5286e5f597dbc466a16d3f0e63679ee0305f14767a5d97f05aa70f79931778",
+      "firefly_test.json": "040919eee0608fbd330b390ef03eb61dbc893446c4e9f76cd40bf30d54afb314",
+      "firefly_train.json": "1b5909784a911c495cb4a37159fc0d41e80109cc4ea37d50a6e5749fb4b8e71c",
+      "firefly_val.json": "551e6c5f0b2b70be1a7567edd9d55e4ac363abcbfab403a4a9180a762196ba58"
+    },
+    "pool_nonempty_input": 0,
+    "pool_rows": 643,
+    "pool_sources": {
+      "adversarial_probe": 20,
+      "back_translation": 160,
+      "difficulty_escalation": 40,
+      "multi_turn": 48,
+      "original": 294,
+      "template_augmentation": 81
+    },
+    "proposed": {
+      "counts": {
+        "test": 33,
+        "train": 513,
+        "val": 34
+      },
+      "dpo_identical_normalized": 0,
+      "dpo_identical_raw": 0,
+      "dpo_rows": 104,
+      "dpo_strategy": {
+        "contrastive_manual": 14,
+        "training_data_degraded": 90
+      },
+      "heldout_rows_matching_dpo": {
+        "test": 0,
+        "val": 0
+      },
+      "multi_turn_rows": {
+        "test": 0,
+        "train": 0,
+        "val": 0
+      },
+      "probe_hits_in_sft": 0,
+      "probe_hits_in_sft_or_dpo": 0,
+      "probe_rows": 55,
+      "rows_nonempty_input": {
+        "test": 0,
+        "train": 0,
+        "val": 0
+      },
+      "rows_with_empty_gpt_prefix": {
+        "test": 0,
+        "train": 0,
+        "val": 0
+      },
+      "split_overlap": {
+        "train_vs_test": {
+          "right_rows_any_shared_key": 0,
+          "right_rows_exact_answer": 0,
+          "right_rows_exact_pair": 0,
+          "right_rows_exact_question": 0,
+          "shared_key_counts": {}
+        },
+        "train_vs_val": {
+          "right_rows_any_shared_key": 0,
+          "right_rows_exact_answer": 0,
+          "right_rows_exact_pair": 0,
+          "right_rows_exact_question": 0,
+          "shared_key_counts": {}
+        },
+        "val_vs_test": {
+          "right_rows_any_shared_key": 0,
+          "right_rows_exact_answer": 0,
+          "right_rows_exact_pair": 0,
+          "right_rows_exact_question": 0,
+          "shared_key_counts": {}
+        }
+      }
+    }
+  },
+  "v3": {
+    "grouping": {
+      "excluded": {
+        "empty_gpt_prefix": 13,
+        "heldout_augmentation": 111,
+        "probe_family": 17
+      },
+      "groups": 704,
+      "largest_group": 15
+    },
+    "historical": {
+      "counts": {
+        "test": 70,
+        "train": 581,
+        "val": 60
+      },
+      "dpo_identical_normalized": 2,
+      "dpo_identical_raw": 2,
+      "dpo_rows": 135,
+      "dpo_strategy": {
+        "contrastive_manual": 15,
+        "training_data_degraded": 120
+      },
+      "heldout_rows_matching_dpo": {
+        "test": 16,
+        "val": 7
+      },
+      "multi_turn_rows": {
+        "test": 0,
+        "train": 73,
+        "val": 0
+      },
+      "probe_hits_in_sft": 4,
+      "probe_hits_in_sft_or_dpo": 5,
+      "probe_rows": 55,
+      "rows_nonempty_input": {
+        "test": 3,
+        "train": 15,
+        "val": 3
+      },
+      "rows_with_empty_gpt_prefix": {
+        "test": 0,
+        "train": 13,
+        "val": 0
+      },
+      "split_overlap": {
+        "train_vs_test": {
+          "right_rows_any_shared_key": 4,
+          "right_rows_exact_answer": 0,
+          "right_rows_exact_pair": 0,
+          "right_rows_exact_question": 2,
+          "shared_key_counts": {
+            "a": 3,
+            "q": 3
+          }
+        },
+        "train_vs_val": {
+          "right_rows_any_shared_key": 4,
+          "right_rows_exact_answer": 1,
+          "right_rows_exact_pair": 1,
+          "right_rows_exact_question": 4,
+          "shared_key_counts": {
+            "a": 2,
+            "q": 5
+          }
+        },
+        "val_vs_test": {
+          "right_rows_any_shared_key": 1,
+          "right_rows_exact_answer": 0,
+          "right_rows_exact_pair": 0,
+          "right_rows_exact_question": 1,
+          "shared_key_counts": {
+            "q": 1
+          }
+        }
+      }
+    },
+    "input_sha256": {
+      "dpo": "bdc20e0f18b3cfc252eff8e3e3f5feb69132d8e4056e1678e14ba098bf795c87",
+      "pool": "e9e8f749a839a05fe44faa182f78fbd00e6f634873082a21c639c41d78956579",
+      "probes": "5da2a3ec3a26f926695991f33652467bb8d13204ed12d606ff7333cf8c64f33c",
+      "test": "23449beeedc298577c7b19773b8e4445fe8dfece19a314091b1ecf7066cf9246",
+      "train": "d002e6af12a365501048b589752eb5931c8a74921a486b90d7629ad33b639ffa",
+      "val": "3af22533b7db0afe899c7455f4e9544ebc7722b98f7eac396ba0b4ef00c3ca6d"
+    },
+    "original_rows_covered_by_pool": 711,
+    "output_sha256": {
+      "dpo_preference_pairs_ready.json": "36cb7e9b05356daadc5fabdf975c54f786cb3dd10136e32d8c4cfcb8e2ab3fc1",
+      "firefly_test.json": "2e60da070608453ad8a105d88ac6654b16dfdf547a50d020e0f5dfef23fd4c7a",
+      "firefly_train.json": "a65db75359f2a7701c091d8afc2dfab501762fca8a32eae4120b3422f8718f64",
+      "firefly_val.json": "a91d08fc6571852a7e34ab3a5134375acc5a71568f198b28cda840c4a9e3d0d3"
+    },
+    "pool_nonempty_input": 29,
+    "pool_rows": 1371,
+    "pool_sources": {
+      "adversarial_probe": 20,
+      "back_translation": 200,
+      "casual_chat": 20,
+      "difficulty_escalation": 37,
+      "emotional_depth": 15,
+      "emotional_depth_variant": 4,
+      "modelscope": 344,
+      "modelscope_history": 73,
+      "original": 294,
+      "style_gentle": 96,
+      "style_phrase": 147,
+      "style_short": 40,
+      "template_augmentation": 81
+    },
+    "proposed": {
+      "counts": {
+        "test": 70,
+        "train": 1085,
+        "val": 75
+      },
+      "dpo_identical_normalized": 0,
+      "dpo_identical_raw": 0,
+      "dpo_rows": 106,
+      "dpo_strategy": {
+        "contrastive_manual": 14,
+        "training_data_degraded": 92
+      },
+      "heldout_rows_matching_dpo": {
+        "test": 0,
+        "val": 0
+      },
+      "multi_turn_rows": {
+        "test": 6,
+        "train": 44,
+        "val": 10
+      },
+      "probe_hits_in_sft": 0,
+      "probe_hits_in_sft_or_dpo": 0,
+      "probe_rows": 55,
+      "rows_nonempty_input": {
+        "test": 0,
+        "train": 0,
+        "val": 0
+      },
+      "rows_with_empty_gpt_prefix": {
+        "test": 0,
+        "train": 0,
+        "val": 0
+      },
+      "split_overlap": {
+        "train_vs_test": {
+          "right_rows_any_shared_key": 0,
+          "right_rows_exact_answer": 0,
+          "right_rows_exact_pair": 0,
+          "right_rows_exact_question": 0,
+          "shared_key_counts": {}
+        },
+        "train_vs_val": {
+          "right_rows_any_shared_key": 0,
+          "right_rows_exact_answer": 0,
+          "right_rows_exact_pair": 0,
+          "right_rows_exact_question": 0,
+          "shared_key_counts": {}
+        },
+        "val_vs_test": {
+          "right_rows_any_shared_key": 0,
+          "right_rows_exact_answer": 0,
+          "right_rows_exact_pair": 0,
+          "right_rows_exact_question": 0,
+          "shared_key_counts": {}
+        }
+      }
+    }
+  }
+}
