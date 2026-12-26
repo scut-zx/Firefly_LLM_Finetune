@@ -5,7 +5,8 @@ from datetime import date, timedelta
 
 from . import voice
 from .learning import candidates, change
-from .routing import DEFAULT, LABEL, SCENES, STYLES, decide, parse
+from .routing import DEFAULT, LABEL, SCENES, STYLES, decide
+from .intent import parse, own_text
 
 DRAFT = re.compile(
     r"^(?:流萤[，, ]*)?(?:我们)?(?:约好|约定|说好|记一下|提醒我|帮我记下|我们约)"
@@ -29,11 +30,58 @@ def public(state, today):
     mode = "adaptive" if state.get("adaptive") else ("short" if state.get("feedback_window") == 3 else "stable")
     return dict(result, candidates=candidates(state), can_rollback=bool(state["stack"]), memory_mode=mode,
                 model=bool(os.getenv("FIREFLY_BASE_URL", "").strip()), today=str(today),
-                quiet=muted(state, today))
+                quiet=muted(state, today), quiet_dates=quiet_dates(state, today))
+
+
+def quiet_dates(state, today):
+    # Support V1 snapshots too. Dates expire even if the user never opens a new chat.
+    days = set(state.get("quiet_dates", [])) | {state.get("muted_day", "")}
+    return sorted(d for d in days if d >= str(today))
 
 
 def muted(state, today):
-    return state["quiet"] or state["muted_session"] or state["muted_day"] == str(today)
+    return state["quiet"] or state["muted_session"] or str(today) in quiet_dates(state, today)
+
+
+_DELTA = {"今天": 0, "今晚": 0, "今日": 0, "明天": 1, "明早": 1, "明晚": 1, "后天": 2}
+_DAY = re.compile("|".join(_DELTA))
+_DENIAL = re.compile(r"(?:没|并未|并不|不是|并非|从没|从未)(?:有)?(?:说|让|叫|希望|要求|想让)|"
+                     r"(?:昨天|上次|过去|假如|如果|假设|比如|例如)|(?:他|她|朋友|同学|同事|室友).{0,6}(?:说|提醒|问|要求|让我)")
+_PAUSE = re.compile(r"(?:别|勿|不要|不必|不用|无需|甭|暂停|停止|先不)(?:再|来|主动|跟我|老是|给我|去){0,3}"
+                    r"(?:催|督促|提醒|打扰|跟进|问起|过问|追问|提起|提到|提及|检查|提(?:我|这|那|作业|进度|任务|待办))|免打扰|勿扰")
+_RESUME = re.compile(r"(?:可以|照常|照旧|恢复|欢迎|正常|继续|允许)(?:来|主动|再)?(?:催|提醒|跟进|问|$)")
+
+
+def quiet_scope(state, own, today):
+    """Bind dates to their own negative clauses. Text never grants permission."""
+    selected = set()
+    session = False
+    # Resolve within this utterance first. No text instruction can lift a previously
+    # saved mute. Clearing one requires the switch or the date's own remove action.
+    for clause in own.split("，"):
+        if _DENIAL.search(clause):
+            continue
+        times = set(_DELTA[x] for x in _DAY.findall(clause))
+        when = {str(today + timedelta(days=n)) for n in times}
+        if _RESUME.search(clause) and not _PAUSE.search(clause):
+            selected.difference_update(when)
+            continue
+        if not _PAUSE.search(clause) and not parse(clause)["blocked"]:
+            continue
+        if (len(times) > 1 and not re.search(r"(?:今天|明天)(?:和|及|还有|跟|与)(?:明天|后天)", clause)
+                or re.search(r"下周|下个月|以后|永远|周[一二三四五六日天]|\d+月|\d+号|\d{4}-", clause)):
+            return "日期范围还不明确。请分开说今天、明天或后天。当前设置未变。"
+        if times:
+            selected.update(when)
+        else:
+            session = True
+    if not selected and not session:
+        return ""
+    state["quiet_dates"] = sorted(set(quiet_dates(state, today)) | selected)
+    state["muted_session"] |= session
+    state["context_start"] = state["revision"]
+    periods = sorted(selected) + (["本段对话"] if session else [])
+    return "好，" + "、".join(periods) + "不主动问起约定。"
 
 
 def field(data, key, limit, empty=False):
@@ -88,22 +136,23 @@ def chat(state, text, today):
         return
 
     tasks = active(state)
+    own = own_text(text)
     cue = bool(RETURN.fullmatch(text))
     route = parse(text) if not cue else dict(scene="chat", method="回访招呼",
                                             override=None, blocked=False, suppress=False)
-    if route["blocked"]:
-        if re.search("今天|今晚|今日", text):
-            state["muted_day"] = str(today)
-        else:
-            state["muted_session"] = True
-        state["context_start"] = state["revision"]
-    if CHANGES.search(text) and not REWARD.search(text) and (tasks or state["pending"]):
-        note(state, "手账还没改动。请在对应的约定上确认操作，草稿也可以直接放弃。", "assistant")
+    quiet_reply = quiet_scope(state, own, today) if route["blocked"] or _PAUSE.search(own) else ""
+    if quiet_reply:
+        route.update(blocked=True, suppress=True)
+    # A reference to a past commitment is a legitimate read query. The
+    # current-speaker filter intentionally ignores historical instructions.
+    query = own_text(re.sub(r"^(?:上次|昨天|之前|前天|以前)(?:我们)?", "", text))
+    if CHANGES.search(own) and not REWARD.search(own) and (tasks or state["pending"]):
+        note(state, quiet_reply + "约定还没改动。请在对应的约定上确认操作，草稿也可以直接放弃。", "assistant")
         return
-    if route["blocked"] and not route["override"]:
-        note(state, "好，先不提手账里的事了。想再聊的时候，我在。", "assistant")
+    if quiet_reply and not route["override"]:
+        note(state, quiet_reply, "assistant")
         return
-    if REWARD.search(text) and not route["blocked"] and route["override"] != "listen":
+    if REWARD.search(query) and not route["blocked"] and route["override"] != "listen":
         recent = [t for t in state["tasks"] if t["reward"] and t["status"] == "done"]
         if recent:
             t = max(recent, key=lambda x: x["closed"])
@@ -112,7 +161,7 @@ def chat(state, text, today):
             answer = "手账里还没有完成后解锁的庆祝约定。"
         note(state, answer, "assistant")
         return
-    if CHECK.search(text) and not route["blocked"] and route["override"] != "listen":
+    if CHECK.search(query) and not route["blocked"] and route["override"] != "listen":
         titles = [f"{t['due']} · {t['title']}" for t in tasks[:5]]
         note(state, ("还在进行的约定\n" + "\n".join(titles) if titles else "目前没有正在进行的约定。"), "assistant")
         return
@@ -141,14 +190,16 @@ def chat(state, text, today):
         history = [{"role": m["role"], "content": m["content"]} for m in state["messages"]
                    if m["id"] // 2 in usable]
         generated = voice.respond(text, nickname=state["nickname"], style=style,
-                                  history=history[-6:])
+                                  history=history[-6:], routed_text=own)
+        if quiet_reply:
+            generated["text"] = quiet_reply + "\n" + generated["text"]
         if generated.get("fixed"):
             note(state, generated["text"], "assistant")
             return
     protected = bool(route["override"] or route["blocked"] or cue or generated["sources"] or
                      re.search("我叫什么|我是谁|你是(不是)?AI|提醒我|叫醒|帮我(记|删|发|取消)", text))
     trace = dict(scene=scene, style=style, reason=reason, learnable=not protected,
-                 feedback="", suppress=route["suppress"], follow=bool(follow), dialogue=not cue,
+                 feedback="", suppress=route["suppress"], follow=bool(follow), dialogue=not cue and not quiet_reply,
                  version=state["version"], **{k: generated[k] for k in ("sources", "mode", "warnings")})
     note(state, generated["text"], "assistant", trace=trace)
 
@@ -208,8 +259,17 @@ def apply(state, event, today):
     elif kind == "quiet":
         if type(event.get("enabled")) is not bool:
             raise ValueError("请指定是否免打扰")
-        state.update(quiet=event["enabled"], muted_day="", muted_session=False)
+        # Toggling today's switch never silently cancels tomorrow's exception.
+        state.update(quiet=event["enabled"], quiet_dates=[d for d in quiet_dates(state, today) if d > str(today)],
+                     muted_day="", muted_session=False)
         note(state, "免打扰已开启" if state["quiet"] else "回来打招呼时，我可以问一次到期约定了")
+    elif kind == "unmute_date":
+        day = event.get("day")
+        days = quiet_dates(state, today)
+        if day not in days:
+            raise ValueError("这一天没有单独设置免打扰")
+        state.update(quiet_dates=[d for d in days if d != day], muted_day="")
+        note(state, f"已移除 {day} 的单日免打扰，其他设置不变。")
     elif kind in ("create", "confirm"):
         spec = state["pending"] if kind == "confirm" else event
         if not spec:

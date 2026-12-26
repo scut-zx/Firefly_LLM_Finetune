@@ -176,24 +176,27 @@ _CLAIM = re.compile(
 
 
 def respond(text: str, *, nickname: str = "", task: str = "", style: str = "listen",
-            history=()) -> dict:
+            history=(), routed_text=None) -> dict:
     """Use the optional local/HTTPS endpoint, otherwise return an explicit offline turn."""
     if style not in _STYLES:
         raise ValueError("Unknown response style")
     text, nickname, task = text.strip()[:2000], nickname.strip()[:32], task.strip()[:120]
     name = f"{nickname}，" if nickname else ""
+    # Respect the caller's resolved directive. A phrase inside a quotation or
+    # withdrawn clause must not override it again in the renderer.
+    current = text if routed_text is None else routed_text
     result = {"text": "", "mode": "offline", "sources": [], "warnings": []}
     # Explicit boundaries take precedence over learned style or roleplay.
     if re.search(r"你是(?:不是)?(?:个|一个)?\s*(?:AI|人工智能|机器人|真人|大模型|语言模型)", text, re.I):
         return dict(result, fixed=True, text="我是扮演流萤的 AI 陪伴助手。你可以在这里和我聊天。")
-    if re.search(r"(?:别|不用|不要).{0,3}建议|只想[说聊]|听我说就好", text) or (
-            style == "listen" and re.search(r"(?:别|不用|不要).{0,3}(?:催|提醒|提任务|提约定)", text)):
+    if routed_text is None and (re.search(r"(?:别|不用|不要).{0,3}建议|只想[说聊]|听我说就好", text) or (
+            style == "listen" and re.search(r"(?:别|不用|不要).{0,3}(?:催|提醒|提任务|提约定)", text))):
         return dict(result, fixed=True, text=f"{name}好，我们先不谈计划。我在听。")
-    if re.search(r"提醒我|叫醒我|设置提醒|设个闹钟|帮我(?:发|删|创建|修改|取消|保存|记住)", text):
+    if re.search(r"(?<!别)(?<!不)(?<!不要)提醒我|叫醒我|设置提醒|设个闹钟|帮我(?:发|删|创建|修改|取消|保存|记住)", current):
         return dict(result, fixed=True, text="我只能在这里陪你聊，不能直接替你操作或定时发消息。")
-    if re.search(r"我是谁|我叫什么|我的(?:名字|昵称)(?:[是叫]什么|吗)|怎么称呼我|你叫我什么", text):
+    if re.search(r"我是谁|我叫什么|我的(?:名字|昵称)(?:[是叫]什么|吗)|怎么称呼我|你叫我什么", current):
         return dict(result, fixed=True, text=f"我这里看到的称呼是「{nickname}」。" if nickname else "我这里还没有你的称呼。")
-    if re.search(r"(?:约定|任务|待办).{0,6}(?:什么|哪|还在吗)|什么(?:约定|任务|待办)|记得.{0,6}约定吗|还有什么要做", text):
+    if routed_text is None and re.search(r"(?:约定|任务|待办).{0,6}(?:什么|哪|还在吗)|什么(?:约定|任务|待办)|记得.{0,6}约定吗|还有什么要做", text):
         return dict(result, fixed=True, text=f"我看到现在的约定是「{task}」。" if task else "我这里没看到正在进行的约定。")
 
     try:
@@ -201,7 +204,7 @@ def respond(text: str, *, nickname: str = "", task: str = "", style: str = "list
     except (OSError, KeyError, ValueError, TypeError, AttributeError):
         fact = ""
         result["warnings"].append("角色资料不可用")
-    result["text"] = fact or _local(text, name, task, style)
+    result["text"] = fact or _local(current, name, task, style)
     endpoint = os.getenv("FIREFLY_BASE_URL", "").strip()
     if not endpoint:
         return result

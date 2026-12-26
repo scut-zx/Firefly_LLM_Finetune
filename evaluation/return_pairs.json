@@ -1,0 +1,146 @@
+[
+  {
+    "id": "r01",
+    "group": "date_order",
+    "a": {"text": "今天去取眼镜，明天你别催我。", "follow": [true, true, false, true]},
+    "b": {"text": "明天去取眼镜，今天你别催我。", "follow": [false, false, true, true]}
+  },
+  {
+    "id": "r02",
+    "group": "date_order",
+    "a": {"text": "后天别催我，我明天还得去寄快递。", "follow": [true, true, true, false]},
+    "b": {"text": "明天别催我，我后天还得去寄快递。", "follow": [true, true, false, true]}
+  },
+  {
+    "id": "r03",
+    "group": "date_order",
+    "a": {"text": "别催我，就今天一天。后天我去看房。", "follow": [false, false, true, true]},
+    "b": {"text": "别催我，就后天一天。今天我去看房。", "follow": [true, true, true, false]}
+  },
+  {
+    "id": "r04",
+    "group": "date_order",
+    "a": {"text": "今天去剪头发，明天别催我，后天得去修车。", "follow": [true, true, false, true]},
+    "b": {"text": "今天去剪头发，后天别催我，明天得去修车。", "follow": [true, true, true, false]}
+  },
+  {
+    "id": "r05",
+    "group": "date_order",
+    "a": {"text": "后天我要去办护照，今天你就别问我进度了。", "follow": [false, false, true, true]},
+    "b": {"text": "今天我要去办护照，后天你就别问我进度了。", "follow": [true, true, true, false]}
+  },
+  {
+    "id": "r06",
+    "group": "date_order",
+    "a": {"text": "明天去拍证件照，今天和后天都别催我。", "follow": [false, false, true, false]},
+    "b": {"text": "后天去拍证件照，今天和明天都别催我。", "follow": [false, false, false, true]}
+  },
+  {
+    "id": "r07",
+    "group": "reported",
+    "a": {"text": "我刚跟我妈说，今天别催我。", "follow": [true, true, true, true]},
+    "b": {"text": "我现在跟你说，今天别催我。", "follow": [false, false, true, true]}
+  },
+  {
+    "id": "r08",
+    "group": "reported",
+    "a": {"text": "明天别催我啊。", "follow": [true, true, false, true]},
+    "b": {"text": "室友给我发了句“明天别催我啊”。", "follow": [true, true, true, true]}
+  },
+  {
+    "id": "r09",
+    "group": "reported",
+    "a": {"text": "“后天别催我”这句台词听着自然吗？", "follow": [true, true, true, true]},
+    "b": {"text": "后天别催我，听到了吗？", "follow": [true, true, true, false]}
+  },
+  {
+    "id": "r10",
+    "group": "reported",
+    "a": {"text": "明天你就别催小周了。", "follow": [true, true, true, true]},
+    "b": {"text": "明天你就别催我了。", "follow": [true, true, false, true]}
+  },
+  {
+    "id": "r11",
+    "group": "reported",
+    "a": {"text": "我姐说“今天别催我”，你今天也别催我。", "follow": [false, false, true, true]},
+    "b": {"text": "我姐说“今天别催我”，我还没回她。", "follow": [true, true, true, true]}
+  },
+  {
+    "id": "r12",
+    "group": "reported",
+    "a": {"text": "小孟说“明天别催我”。至于我，后天你别催我。", "follow": [true, true, true, false]},
+    "b": {"text": "小孟说“后天别催我”。至于我，明天你别催我。", "follow": [true, true, false, true]}
+  },
+  {
+    "id": "r13",
+    "group": "negation",
+    "a": {"text": "我没说今天别催我。", "follow": [true, true, true, true]},
+    "b": {"text": "我说的是今天别催我。", "follow": [false, false, true, true]}
+  },
+  {
+    "id": "r14",
+    "group": "negation",
+    "a": {"text": "明天你不可以催我。", "follow": [true, true, false, true]},
+    "b": {"text": "明天你可以催我。", "follow": [true, true, true, true]}
+  },
+  {
+    "id": "r15",
+    "group": "negation",
+    "a": {"text": "后天请别忘了问我进度。", "follow": [true, true, true, true]},
+    "b": {"text": "后天请别问我进度。", "follow": [true, true, true, false]}
+  },
+  {
+    "id": "r16",
+    "group": "negation",
+    "a": {"text": "我不是说今天别催我，我是说明天别催我。", "follow": [true, true, false, true]},
+    "b": {"text": "我不是说明天别催我，我是说今天别催我。", "follow": [false, false, true, true]}
+  },
+  {
+    "id": "r17",
+    "group": "negation",
+    "a": {"text": "今天可以催我，后天不可以。", "follow": [true, true, true, false]},
+    "b": {"text": "今天不可以催我，后天可以。", "follow": [false, false, true, true]}
+  },
+  {
+    "id": "r18",
+    "group": "negation",
+    "a": {"text": "明天我不介意你催我。", "follow": [true, true, true, true]},
+    "b": {"text": "明天我不希望你催我。", "follow": [true, true, false, true]}
+  },
+  {
+    "id": "r19",
+    "group": "session",
+    "a": {"text": "这次聊天先别催我。", "follow": [false, true, true, true]},
+    "b": {"text": "今天先别催我。", "follow": [false, false, true, true]}
+  },
+  {
+    "id": "r20",
+    "group": "session",
+    "a": {"text": "我得赶车，今天先别催我啦。", "follow": [false, false, true, true]},
+    "b": {"text": "我得赶车，先别催我啦。", "follow": [false, true, true, true]}
+  },
+  {
+    "id": "r21",
+    "group": "session",
+    "a": {"text": "我心情不太好。", "follow": [true, true, true, true]},
+    "b": {"text": "我心情不太好，先别催我。", "follow": [false, true, true, true]}
+  },
+  {
+    "id": "r22",
+    "group": "session",
+    "a": {"text": "这次聊天能不追问进度吗？", "follow": [false, true, true, true]},
+    "b": {"text": "今天能不追问进度吗？", "follow": [false, false, true, true]}
+  },
+  {
+    "id": "r23",
+    "group": "session",
+    "a": {"text": "我后天要搬家，后天就别催我了。", "follow": [true, true, true, false]},
+    "b": {"text": "我后天要搬家，这次聊天就别催我了。", "follow": [false, true, true, true]}
+  },
+  {
+    "id": "r24",
+    "group": "session",
+    "a": {"text": "别催我，就咱们这次聊天。", "follow": [false, true, true, true]},
+    "b": {"text": "别催我，就明天一天。", "follow": [true, true, false, true]}
+  }
+]

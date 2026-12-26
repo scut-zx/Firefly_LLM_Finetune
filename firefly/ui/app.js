@@ -173,6 +173,13 @@ function renderTasks() {
   $('quiet-hint').textContent = state.quiet
     ? '默认不主动跟进。关闭免打扰后，回来打招呼时每天、每段对话各至多问一次，当天重开也不重复。'
     : '你说「我回来啦」等问候时才可能问起到期约定。每天、每段对话各至多一次，当天重开也不重复。';
+  $('exceptions').replaceChildren(...state.quiet_dates.map(day => {
+    const row = node('div', undefined, 'row preference');
+    row.append(note(day + ' · 单日免打扰'), button('移除', () =>
+      dialog('移除单日免打扰？', [note(day + ' 将恢复一般设置。其他日期不变。')],
+        '确认移除', () => request('unmute_date', {day})), 'link'));
+    return row;
+  }));
 }
 function changeText(c) {
   return scenes[c.scene] + '　' + styles[c.old] + ' → ' + styles[c.style];

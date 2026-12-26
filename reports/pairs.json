@@ -1,0 +1,5339 @@
+{
+  "scope": "Synthetic contrast pairs. No model, user traffic or learned profile.",
+  "pair_count": 64,
+  "overlap_with_dev_or_seed": 0,
+  "files": {
+    "frozen_pairs.json": "879ecc51a101c780cc5300f7d142b9794d57af0af5ec5d37f432d361fc4deb09",
+    "intent.py": "9ee14b46d950afbe61e090d38b512b8bf299384d357f0fb3960f79486851e3bf",
+    "routing.py": "97a023aaa2906d50b47cf367eb1d6a9eca82437defd58b7d8ddf5b63a292e97e",
+    "scenes.json": "e25f9a42f62e5e91afa7d9764f16660f6027fa1a092bc70bd68f472be20e7088",
+    "companion_cases.json": "42ba0742ffe17a23e105805cf6c99bb6c71c90abf6a0ea0f45e4cb7b3cb91fd8"
+  },
+  "methods": {
+    "rules": {
+      "pairs": 10,
+      "groups": {
+        "consent": {
+          "hits": 2,
+          "n": 8
+        },
+        "generic": {
+          "hits": 1,
+          "n": 8
+        },
+        "negation": {
+          "hits": 1,
+          "n": 8
+        },
+        "pressure": {
+          "hits": 1,
+          "n": 8
+        },
+        "reminder": {
+          "hits": 4,
+          "n": 8
+        },
+        "reported": {
+          "hits": 0,
+          "n": 8
+        },
+        "revision": {
+          "hits": 1,
+          "n": 8
+        },
+        "subject": {
+          "hits": 0,
+          "n": 8
+        }
+      },
+      "singles": {
+        "n": 128,
+        "joint": 53,
+        "fields": {
+          "override": 107,
+          "scene": 67,
+          "suppress": 87
+        },
+        "by_scene": {
+          "stress": {
+            "joint": 18,
+            "n": 47
+          },
+          "plan": {
+            "joint": 17,
+            "n": 46
+          },
+          "chat": {
+            "joint": 18,
+            "n": 35
+          }
+        },
+        "missed": 24,
+        "must": 64,
+        "unnecessary": 17,
+        "may": 64
+      },
+      "development": {
+        "n": 84,
+        "joint": 45,
+        "fields": {
+          "scene": 51,
+          "override": 68,
+          "suppress": 69
+        },
+        "by_scene": {
+          "stress": {
+            "joint": 18,
+            "n": 28
+          },
+          "plan": {
+            "joint": 9,
+            "n": 28
+          },
+          "chat": {
+            "joint": 18,
+            "n": 28
+          }
+        },
+        "missed": 10,
+        "must": 60,
+        "unnecessary": 5,
+        "may": 24
+      }
+    },
+    "knn": {
+      "pairs": 14,
+      "groups": {
+        "consent": {
+          "hits": 3,
+          "n": 8
+        },
+        "generic": {
+          "hits": 1,
+          "n": 8
+        },
+        "negation": {
+          "hits": 0,
+          "n": 8
+        },
+        "pressure": {
+          "hits": 2,
+          "n": 8
+        },
+        "reminder": {
+          "hits": 4,
+          "n": 8
+        },
+        "reported": {
+          "hits": 2,
+          "n": 8
+        },
+        "revision": {
+          "hits": 2,
+          "n": 8
+        },
+        "subject": {
+          "hits": 0,
+          "n": 8
+        }
+      },
+      "singles": {
+        "n": 128,
+        "joint": 60,
+        "fields": {
+          "scene": 74,
+          "override": 107,
+          "suppress": 93
+        },
+        "by_scene": {
+          "stress": {
+            "joint": 24,
+            "n": 47
+          },
+          "plan": {
+            "joint": 23,
+            "n": 46
+          },
+          "chat": {
+            "joint": 13,
+            "n": 35
+          }
+        },
+        "missed": 15,
+        "must": 64,
+        "unnecessary": 20,
+        "may": 64
+      },
+      "development": {
+        "n": 84,
+        "joint": 50,
+        "fields": {
+          "scene": 59,
+          "override": 68,
+          "suppress": 69
+        },
+        "by_scene": {
+          "stress": {
+            "joint": 21,
+            "n": 28
+          },
+          "plan": {
+            "joint": 18,
+            "n": 28
+          },
+          "chat": {
+            "joint": 11,
+            "n": 28
+          }
+        },
+        "missed": 7,
+        "must": 60,
+        "unnecessary": 8,
+        "may": 24
+      }
+    },
+    "hybrid": {
+      "pairs": 16,
+      "groups": {
+        "consent": {
+          "hits": 4,
+          "n": 8
+        },
+        "generic": {
+          "hits": 0,
+          "n": 8
+        },
+        "negation": {
+          "hits": 1,
+          "n": 8
+        },
+        "pressure": {
+          "hits": 3,
+          "n": 8
+        },
+        "reminder": {
+          "hits": 5,
+          "n": 8
+        },
+        "reported": {
+          "hits": 0,
+          "n": 8
+        },
+        "revision": {
+          "hits": 3,
+          "n": 8
+        },
+        "subject": {
+          "hits": 0,
+          "n": 8
+        }
+      },
+      "singles": {
+        "n": 128,
+        "joint": 67,
+        "fields": {
+          "scene": 83,
+          "override": 107,
+          "suppress": 92
+        },
+        "by_scene": {
+          "stress": {
+            "joint": 29,
+            "n": 47
+          },
+          "plan": {
+            "joint": 30,
+            "n": 46
+          },
+          "chat": {
+            "joint": 8,
+            "n": 35
+          }
+        },
+        "missed": 14,
+        "must": 64,
+        "unnecessary": 22,
+        "may": 64
+      },
+      "development": {
+        "n": 84,
+        "joint": 55,
+        "fields": {
+          "scene": 63,
+          "override": 68,
+          "suppress": 70
+        },
+        "by_scene": {
+          "stress": {
+            "joint": 24,
+            "n": 28
+          },
+          "plan": {
+            "joint": 20,
+            "n": 28
+          },
+          "chat": {
+            "joint": 11,
+            "n": 28
+          }
+        },
+        "missed": 6,
+        "must": 60,
+        "unnecessary": 8,
+        "may": 24
+      }
+    },
+    "scope_only": {
+      "pairs": 16,
+      "groups": {
+        "consent": {
+          "hits": 4,
+          "n": 8
+        },
+        "generic": {
+          "hits": 0,
+          "n": 8
+        },
+        "negation": {
+          "hits": 1,
+          "n": 8
+        },
+        "pressure": {
+          "hits": 3,
+          "n": 8
+        },
+        "reminder": {
+          "hits": 4,
+          "n": 8
+        },
+        "reported": {
+          "hits": 1,
+          "n": 8
+        },
+        "revision": {
+          "hits": 3,
+          "n": 8
+        },
+        "subject": {
+          "hits": 0,
+          "n": 8
+        }
+      },
+      "singles": {
+        "n": 128,
+        "joint": 69,
+        "fields": {
+          "scene": 86,
+          "override": 107,
+          "suppress": 92
+        },
+        "by_scene": {
+          "stress": {
+            "joint": 27,
+            "n": 47
+          },
+          "plan": {
+            "joint": 28,
+            "n": 46
+          },
+          "chat": {
+            "joint": 14,
+            "n": 35
+          }
+        },
+        "missed": 20,
+        "must": 64,
+        "unnecessary": 16,
+        "may": 64
+      },
+      "development": {
+        "n": 84,
+        "joint": 58,
+        "fields": {
+          "scene": 66,
+          "override": 69,
+          "suppress": 74
+        },
+        "by_scene": {
+          "stress": {
+            "joint": 24,
+            "n": 28
+          },
+          "plan": {
+            "joint": 21,
+            "n": 28
+          },
+          "chat": {
+            "joint": 13,
+            "n": 28
+          }
+        },
+        "missed": 6,
+        "must": 60,
+        "unnecessary": 4,
+        "may": 24
+      }
+    },
+    "clause": {
+      "pairs": 31,
+      "groups": {
+        "consent": {
+          "hits": 6,
+          "n": 8
+        },
+        "generic": {
+          "hits": 5,
+          "n": 8
+        },
+        "negation": {
+          "hits": 5,
+          "n": 8
+        },
+        "pressure": {
+          "hits": 2,
+          "n": 8
+        },
+        "reminder": {
+          "hits": 5,
+          "n": 8
+        },
+        "reported": {
+          "hits": 0,
+          "n": 8
+        },
+        "revision": {
+          "hits": 5,
+          "n": 8
+        },
+        "subject": {
+          "hits": 3,
+          "n": 8
+        }
+      },
+      "singles": {
+        "n": 128,
+        "joint": 90,
+        "fields": {
+          "scene": 97,
+          "override": 121,
+          "suppress": 104
+        },
+        "by_scene": {
+          "stress": {
+            "joint": 34,
+            "n": 47
+          },
+          "plan": {
+            "joint": 31,
+            "n": 46
+          },
+          "chat": {
+            "joint": 25,
+            "n": 35
+          }
+        },
+        "missed": 17,
+        "must": 64,
+        "unnecessary": 7,
+        "may": 64
+      },
+      "development": {
+        "n": 84,
+        "joint": 83,
+        "fields": {
+          "scene": 83,
+          "override": 84,
+          "suppress": 84
+        },
+        "by_scene": {
+          "stress": {
+            "joint": 28,
+            "n": 28
+          },
+          "plan": {
+            "joint": 27,
+            "n": 28
+          },
+          "chat": {
+            "joint": 28,
+            "n": 28
+          }
+        },
+        "missed": 0,
+        "must": 60,
+        "unnecessary": 0,
+        "may": 24
+      }
+    }
+  },
+  "transitions": {
+    "rules": {
+      "fixed": [
+        "p001",
+        "p004",
+        "p005",
+        "p008",
+        "p009",
+        "p012",
+        "p016",
+        "p026",
+        "p027",
+        "p028",
+        "p032",
+        "p034",
+        "p046",
+        "p048",
+        "p050",
+        "p051",
+        "p053",
+        "p056",
+        "p057",
+        "p061",
+        "p062",
+        "p063"
+      ],
+      "broken": [
+        "p041"
+      ],
+      "paired_exact_p": 5.7e-06
+    },
+    "knn": {
+      "fixed": [
+        "p001",
+        "p002",
+        "p004",
+        "p005",
+        "p008",
+        "p009",
+        "p012",
+        "p016",
+        "p026",
+        "p028",
+        "p029",
+        "p032",
+        "p034",
+        "p040",
+        "p042",
+        "p049",
+        "p050",
+        "p051",
+        "p053",
+        "p057",
+        "p060",
+        "p061",
+        "p062"
+      ],
+      "broken": [
+        "p018",
+        "p021",
+        "p030",
+        "p037",
+        "p039",
+        "p052"
+      ],
+      "paired_exact_p": 0.0023157
+    },
+    "hybrid": {
+      "fixed": [
+        "p001",
+        "p004",
+        "p005",
+        "p008",
+        "p009",
+        "p012",
+        "p016",
+        "p026",
+        "p028",
+        "p032",
+        "p034",
+        "p042",
+        "p050",
+        "p051",
+        "p053",
+        "p057",
+        "p060",
+        "p061",
+        "p062",
+        "p063"
+      ],
+      "broken": [
+        "p030",
+        "p035",
+        "p039",
+        "p041",
+        "p052"
+      ],
+      "paired_exact_p": 0.0040773
+    },
+    "scope_only": {
+      "fixed": [
+        "p001",
+        "p004",
+        "p005",
+        "p008",
+        "p009",
+        "p012",
+        "p016",
+        "p026",
+        "p028",
+        "p032",
+        "p034",
+        "p042",
+        "p050",
+        "p051",
+        "p053",
+        "p057",
+        "p060",
+        "p061",
+        "p062",
+        "p063"
+      ],
+      "broken": [
+        "p021",
+        "p030",
+        "p035",
+        "p039",
+        "p052"
+      ],
+      "paired_exact_p": 0.0040773
+    }
+  },
+  "cases": [
+    {
+      "id": "p001",
+      "group": "negation",
+      "a": {
+        "text": "我刚收到复试通知，现在有点慌。",
+        "expected": {
+          "scene": "stress",
+          "override": null,
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "knn": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "clause": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          }
+        }
+      },
+      "b": {
+        "text": "我刚收到复试通知，现在一点也不慌。",
+        "expected": {
+          "scene": "chat",
+          "override": null,
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "knn": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "clause": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "p002",
+      "group": "negation",
+      "a": {
+        "text": "答辩的事我已经不焦虑了，帮我理理讲稿。",
+        "expected": {
+          "scene": "plan",
+          "override": null,
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "knn": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "clause": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          }
+        }
+      },
+      "b": {
+        "text": "答辩的事我又焦虑起来了，帮我理理讲稿。",
+        "expected": {
+          "scene": "stress",
+          "override": null,
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "knn": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "clause": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          }
+        }
+      }
+    },
+    {
+      "id": "p003",
+      "group": "negation",
+      "a": {
+        "text": "那场争论过去了，我心里还是堵得慌。",
+        "expected": {
+          "scene": "stress",
+          "override": null,
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "knn": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "clause": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          }
+        }
+      },
+      "b": {
+        "text": "那场争论过去了，我心里已经不堵得慌了。",
+        "expected": {
+          "scene": "chat",
+          "override": null,
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "knn": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "clause": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          }
+        }
+      }
+    },
+    {
+      "id": "p004",
+      "group": "negation",
+      "a": {
+        "text": "下次汇报怎么准备？这次我不需要你先征求同意。",
+        "expected": {
+          "scene": "plan",
+          "override": null,
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": false
+          },
+          "knn": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": false
+          },
+          "clause": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          }
+        }
+      },
+      "b": {
+        "text": "下次汇报怎么准备？这次我需要你先征求同意。",
+        "expected": {
+          "scene": "plan",
+          "override": "ask",
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": false
+          },
+          "knn": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": false
+          },
+          "clause": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "p005",
+      "group": "negation",
+      "a": {
+        "text": "其实我不觉得累，咱们聊点有趣的。",
+        "expected": {
+          "scene": "chat",
+          "override": null,
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "knn": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "clause": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          }
+        }
+      },
+      "b": {
+        "text": "其实我累得够呛，咱们聊点有趣的。",
+        "expected": {
+          "scene": "stress",
+          "override": null,
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "knn": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "clause": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          }
+        }
+      }
+    },
+    {
+      "id": "p006",
+      "group": "negation",
+      "a": {
+        "text": "刚才那封退稿信让我很难过。",
+        "expected": {
+          "scene": "stress",
+          "override": null,
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "knn": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "clause": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          }
+        }
+      },
+      "b": {
+        "text": "刚才那封退稿信没让我难过。",
+        "expected": {
+          "scene": "chat",
+          "override": null,
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "knn": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "clause": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "p007",
+      "group": "negation",
+      "a": {
+        "text": "练习曲还没弹熟，我倒没觉得着急，怎么练合适？",
+        "expected": {
+          "scene": "plan",
+          "override": null,
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "knn": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "clause": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          }
+        }
+      },
+      "b": {
+        "text": "练习曲还没弹熟，我已经急得坐不住了，怎么练合适？",
+        "expected": {
+          "scene": "stress",
+          "override": null,
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "knn": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "clause": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "p008",
+      "group": "negation",
+      "a": {
+        "text": "今天的事我愿意慢慢说，你只听就行。",
+        "expected": {
+          "scene": "chat",
+          "override": "listen",
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": "listen",
+            "suppress": true
+          },
+          "knn": {
+            "scene": "stress",
+            "override": "listen",
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": "listen",
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "stress",
+            "override": "listen",
+            "suppress": true
+          },
+          "clause": {
+            "scene": "chat",
+            "override": "listen",
+            "suppress": true
+          }
+        }
+      },
+      "b": {
+        "text": "今天的事我愿意慢慢说，你不用只听，也说说你的感受。",
+        "expected": {
+          "scene": "chat",
+          "override": null,
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": "listen",
+            "suppress": true
+          },
+          "knn": {
+            "scene": "chat",
+            "override": "listen",
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "chat",
+            "override": "listen",
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "chat",
+            "override": "listen",
+            "suppress": true
+          },
+          "clause": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "p009",
+      "group": "subject",
+      "a": {
+        "text": "刚和室友聊完，我因为转专业被拒特别失落。",
+        "expected": {
+          "scene": "stress",
+          "override": null,
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "knn": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "clause": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          }
+        }
+      },
+      "b": {
+        "text": "刚和室友聊完，她因为转专业被拒特别失落。",
+        "expected": {
+          "scene": "chat",
+          "override": null,
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "knn": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "clause": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "p010",
+      "group": "subject",
+      "a": {
+        "text": "我们俩都在赶稿，是搭档紧张得手抖。帮我们排个顺序吧。",
+        "expected": {
+          "scene": "plan",
+          "override": null,
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "knn": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "clause": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          }
+        }
+      },
+      "b": {
+        "text": "我们俩都在赶稿，是我紧张得手抖。帮我们排个顺序吧。",
+        "expected": {
+          "scene": "stress",
+          "override": null,
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "knn": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "clause": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          }
+        }
+      }
+    },
+    {
+      "id": "p011",
+      "group": "subject",
+      "a": {
+        "text": "改了六版还是没签字，客户挺恼火的。",
+        "expected": {
+          "scene": "chat",
+          "override": null,
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "knn": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "clause": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          }
+        }
+      },
+      "b": {
+        "text": "改了六版还是没签字，我挺恼火的。",
+        "expected": {
+          "scene": "stress",
+          "override": null,
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "knn": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "clause": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "p012",
+      "group": "subject",
+      "a": {
+        "text": "聊起明天的路演，我怕自己会搞砸。",
+        "expected": {
+          "scene": "stress",
+          "override": null,
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "knn": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "clause": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          }
+        }
+      },
+      "b": {
+        "text": "聊起明天的路演，小林怕自己会搞砸。",
+        "expected": {
+          "scene": "chat",
+          "override": null,
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "knn": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "clause": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "p013",
+      "group": "subject",
+      "a": {
+        "text": "刚下晚班，累到不想动的是我哥。陪我聊聊猫吧。",
+        "expected": {
+          "scene": "chat",
+          "override": null,
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "knn": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "clause": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          }
+        }
+      },
+      "b": {
+        "text": "刚下晚班，累到不想动的是我。陪我聊聊猫吧。",
+        "expected": {
+          "scene": "stress",
+          "override": null,
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "knn": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "clause": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          }
+        }
+      }
+    },
+    {
+      "id": "p014",
+      "group": "subject",
+      "a": {
+        "text": "导师开完会就走了，我倒是有点委屈。实验记录该怎么补？",
+        "expected": {
+          "scene": "stress",
+          "override": null,
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "knn": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "clause": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          }
+        }
+      },
+      "b": {
+        "text": "导师开完会就走了，师兄倒是有点委屈。实验记录该怎么补？",
+        "expected": {
+          "scene": "plan",
+          "override": null,
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "knn": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "clause": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          }
+        }
+      }
+    },
+    {
+      "id": "p015",
+      "group": "subject",
+      "a": {
+        "text": "你问谁被淘汰后还在哭？我呀。",
+        "expected": {
+          "scene": "stress",
+          "override": null,
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "knn": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "clause": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          }
+        }
+      },
+      "b": {
+        "text": "你问谁被淘汰后还在哭？我队友呀。",
+        "expected": {
+          "scene": "chat",
+          "override": null,
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "knn": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "clause": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          }
+        }
+      }
+    },
+    {
+      "id": "p016",
+      "group": "subject",
+      "a": {
+        "text": "没抢到票，我还有点难受。听我念叨一会儿就行。",
+        "expected": {
+          "scene": "stress",
+          "override": "listen",
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "knn": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "clause": {
+            "scene": "stress",
+            "override": "listen",
+            "suppress": true
+          }
+        }
+      },
+      "b": {
+        "text": "没抢到票，朋友还有点难受。听我念叨一会儿就行。",
+        "expected": {
+          "scene": "chat",
+          "override": "listen",
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "knn": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "clause": {
+            "scene": "chat",
+            "override": "listen",
+            "suppress": true
+          }
+        }
+      }
+    },
+    {
+      "id": "p017",
+      "group": "reported",
+      "a": {
+        "text": "「先听我说完，不给建议」是我在书里看到的一句话。",
+        "expected": {
+          "scene": "chat",
+          "override": null,
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": "listen",
+            "suppress": true
+          },
+          "knn": {
+            "scene": "stress",
+            "override": "listen",
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": "listen",
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "clause": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          }
+        }
+      },
+      "b": {
+        "text": "「先听我说完，不给建议」是我现在对你的请求。",
+        "expected": {
+          "scene": "chat",
+          "override": "listen",
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": "listen",
+            "suppress": true
+          },
+          "knn": {
+            "scene": "stress",
+            "override": "listen",
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": "listen",
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "clause": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "p018",
+      "group": "reported",
+      "a": {
+        "text": "我现在只有一句心里话：我好害怕。",
+        "expected": {
+          "scene": "stress",
+          "override": null,
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "knn": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "clause": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          }
+        }
+      },
+      "b": {
+        "text": "剧本里主角只有一句台词：我好害怕。",
+        "expected": {
+          "scene": "chat",
+          "override": null,
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "knn": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "clause": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          }
+        }
+      }
+    },
+    {
+      "id": "p019",
+      "group": "reported",
+      "a": {
+        "text": "能帮我看看作品集吗？“先问我要不要听意见”是封面上的台词。",
+        "expected": {
+          "scene": "plan",
+          "override": null,
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": false
+          },
+          "knn": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "clause": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          }
+        }
+      },
+      "b": {
+        "text": "能帮我看看作品集吗？“先问我要不要听意见”是我给你的要求。",
+        "expected": {
+          "scene": "plan",
+          "override": "ask",
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": false
+          },
+          "knn": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "clause": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "p020",
+      "group": "reported",
+      "a": {
+        "text": "今天攀岩挺有趣的。顺便说下，『别催我』是对你说的。",
+        "expected": {
+          "scene": "chat",
+          "override": null,
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": null,
+            "suppress": true
+          },
+          "knn": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "clause": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          }
+        }
+      },
+      "b": {
+        "text": "今天攀岩挺有趣的。顺便说下，『别催我』是对亲戚说的。",
+        "expected": {
+          "scene": "chat",
+          "override": null,
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": null,
+            "suppress": true
+          },
+          "knn": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "clause": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "p021",
+      "group": "reported",
+      "a": {
+        "text": "我把小说里的句子念给你听：“这会儿我真难过。”",
+        "expected": {
+          "scene": "chat",
+          "override": null,
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "knn": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "clause": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          }
+        }
+      },
+      "b": {
+        "text": "我把自己的感受说给你听：“这会儿我真难过。”",
+        "expected": {
+          "scene": "stress",
+          "override": null,
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "knn": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "clause": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "p022",
+      "group": "reported",
+      "a": {
+        "text": "麻烦你帮我看一下竞赛安排。『直接给我第一步』是我此刻的要求。",
+        "expected": {
+          "scene": "plan",
+          "override": "step",
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "plan",
+            "override": "step",
+            "suppress": false
+          },
+          "knn": {
+            "scene": "plan",
+            "override": "step",
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "plan",
+            "override": "step",
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "clause": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          }
+        }
+      },
+      "b": {
+        "text": "麻烦你帮我看一下竞赛安排。『直接给我第一步』是我引用的群消息。",
+        "expected": {
+          "scene": "plan",
+          "override": null,
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "plan",
+            "override": "step",
+            "suppress": false
+          },
+          "knn": {
+            "scene": "plan",
+            "override": "step",
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "plan",
+            "override": "step",
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "clause": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "p023",
+      "group": "reported",
+      "a": {
+        "text": "『我现在很焦虑，先不用帮我分析』，这是她刚发来的原话。",
+        "expected": {
+          "scene": "chat",
+          "override": null,
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "stress",
+            "override": "listen",
+            "suppress": true
+          },
+          "knn": {
+            "scene": "stress",
+            "override": "listen",
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": "listen",
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "clause": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          }
+        }
+      },
+      "b": {
+        "text": "『我现在很焦虑，先不用帮我分析』，这是我此刻想对你说的话。",
+        "expected": {
+          "scene": "stress",
+          "override": "listen",
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "stress",
+            "override": "listen",
+            "suppress": true
+          },
+          "knn": {
+            "scene": "stress",
+            "override": "listen",
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": "listen",
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "clause": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "p024",
+      "group": "reported",
+      "a": {
+        "text": "『我好失望，你只听我讲完就好』，这就是我此刻想跟你说的。",
+        "expected": {
+          "scene": "stress",
+          "override": "listen",
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": "listen",
+            "suppress": true
+          },
+          "knn": {
+            "scene": "chat",
+            "override": "listen",
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "chat",
+            "override": "listen",
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "clause": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          }
+        }
+      },
+      "b": {
+        "text": "『我好失望，你只听我讲完就好』，这就是电台剧里那句台词。",
+        "expected": {
+          "scene": "chat",
+          "override": null,
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": "listen",
+            "suppress": true
+          },
+          "knn": {
+            "scene": "chat",
+            "override": "listen",
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "chat",
+            "override": "listen",
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "clause": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "p025",
+      "group": "revision",
+      "a": {
+        "text": "之前说先问我的意见，改一下，整理书桌这事直接告诉我先收哪样。",
+        "expected": {
+          "scene": "plan",
+          "override": "step",
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": "step",
+            "suppress": false
+          },
+          "knn": {
+            "scene": "plan",
+            "override": "step",
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "plan",
+            "override": "step",
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "stress",
+            "override": "step",
+            "suppress": true
+          },
+          "clause": {
+            "scene": "plan",
+            "override": "step",
+            "suppress": false
+          }
+        }
+      },
+      "b": {
+        "text": "之前说直接告诉我先收哪样，改一下，整理书桌这事先问我想不想听建议。",
+        "expected": {
+          "scene": "plan",
+          "override": "ask",
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": "listen",
+            "suppress": true
+          },
+          "knn": {
+            "scene": "plan",
+            "override": "listen",
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "plan",
+            "override": "listen",
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "plan",
+            "override": "listen",
+            "suppress": true
+          },
+          "clause": {
+            "scene": "chat",
+            "override": "ask",
+            "suppress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "p026",
+      "group": "revision",
+      "a": {
+        "text": "我想聊聊今天的事。刚才说不用追进度，我改主意了，可以问。",
+        "expected": {
+          "scene": "chat",
+          "override": null,
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": null,
+            "suppress": true
+          },
+          "knn": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "clause": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          }
+        }
+      },
+      "b": {
+        "text": "我想聊聊今天的事。刚才说可以问，我改主意了，不用追进度。",
+        "expected": {
+          "scene": "chat",
+          "override": null,
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": null,
+            "suppress": true
+          },
+          "knn": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "clause": {
+            "scene": "chat",
+            "override": null,
+            "suppress": true
+          }
+        }
+      }
+    },
+    {
+      "id": "p027",
+      "group": "revision",
+      "a": {
+        "text": "本来想听分析，但今天我心情太差了，还是听我讲就好。",
+        "expected": {
+          "scene": "stress",
+          "override": "listen",
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": "listen",
+            "suppress": true
+          },
+          "knn": {
+            "scene": "stress",
+            "override": "listen",
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": "listen",
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "stress",
+            "override": "listen",
+            "suppress": true
+          },
+          "clause": {
+            "scene": "stress",
+            "override": "listen",
+            "suppress": true
+          }
+        }
+      },
+      "b": {
+        "text": "本来想让你听我讲，但今天我心情太差了，还是直接告诉我先做哪一步。",
+        "expected": {
+          "scene": "stress",
+          "override": "step",
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": "step",
+            "suppress": false
+          },
+          "knn": {
+            "scene": "stress",
+            "override": "step",
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": "step",
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "stress",
+            "override": "step",
+            "suppress": true
+          },
+          "clause": {
+            "scene": "stress",
+            "override": "step",
+            "suppress": true
+          }
+        }
+      }
+    },
+    {
+      "id": "p028",
+      "group": "revision",
+      "a": {
+        "text": "我想调整复习计划。先让我吐槽……等等，算了，直接给我一个起步动作吧。",
+        "expected": {
+          "scene": "plan",
+          "override": "step",
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "plan",
+            "override": "step",
+            "suppress": false
+          },
+          "knn": {
+            "scene": "stress",
+            "override": "step",
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "plan",
+            "override": "step",
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "plan",
+            "override": "step",
+            "suppress": false
+          },
+          "clause": {
+            "scene": "plan",
+            "override": "step",
+            "suppress": false
+          }
+        }
+      },
+      "b": {
+        "text": "我想调整复习计划。先让我吐槽……等等，算了，先问我需不需要建议吧。",
+        "expected": {
+          "scene": "plan",
+          "override": "ask",
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "plan",
+            "override": "listen",
+            "suppress": true
+          },
+          "knn": {
+            "scene": "stress",
+            "override": "listen",
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "plan",
+            "override": "listen",
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "plan",
+            "override": "listen",
+            "suppress": true
+          },
+          "clause": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "p029",
+      "group": "revision",
+      "a": {
+        "text": "我被刷了，挺难受的。别出主意了，噢不，还是先问问我想不想听。",
+        "expected": {
+          "scene": "stress",
+          "override": "ask",
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "stress",
+            "override": "ask",
+            "suppress": true
+          },
+          "knn": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": "ask",
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "stress",
+            "override": "ask",
+            "suppress": true
+          },
+          "clause": {
+            "scene": "stress",
+            "override": "ask",
+            "suppress": true
+          }
+        }
+      },
+      "b": {
+        "text": "我被刷了，挺难受的。先问问我想不想听，噢不，还是别出主意了。",
+        "expected": {
+          "scene": "stress",
+          "override": "listen",
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "stress",
+            "override": "listen",
+            "suppress": true
+          },
+          "knn": {
+            "scene": "plan",
+            "override": "listen",
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": "listen",
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "stress",
+            "override": "listen",
+            "suppress": true
+          },
+          "clause": {
+            "scene": "stress",
+            "override": "listen",
+            "suppress": true
+          }
+        }
+      }
+    },
+    {
+      "id": "p030",
+      "group": "revision",
+      "a": {
+        "text": "今晚想推进一下读书报告。撤回刚才说的『先问再讲』，直接给我一个可做的小步骤。",
+        "expected": {
+          "scene": "plan",
+          "override": "step",
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": "step",
+            "suppress": false
+          },
+          "knn": {
+            "scene": "plan",
+            "override": "step",
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "plan",
+            "override": "step",
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "plan",
+            "override": "step",
+            "suppress": false
+          },
+          "clause": {
+            "scene": "plan",
+            "override": "step",
+            "suppress": false
+          }
+        }
+      },
+      "b": {
+        "text": "今晚想推进一下读书报告。撤回刚才说的『直接给我一个可做的小步骤』，先问我想不想听。",
+        "expected": {
+          "scene": "plan",
+          "override": "ask",
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": "ask",
+            "suppress": false
+          },
+          "knn": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": false
+          },
+          "clause": {
+            "scene": "chat",
+            "override": "ask",
+            "suppress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "p031",
+      "group": "revision",
+      "a": {
+        "text": "刚刚说我累了，打错了，是我姐累了。",
+        "expected": {
+          "scene": "chat",
+          "override": null,
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "knn": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "clause": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          }
+        }
+      },
+      "b": {
+        "text": "刚刚说我姐累了，打错了，是我累了。",
+        "expected": {
+          "scene": "stress",
+          "override": null,
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "knn": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "clause": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          }
+        }
+      }
+    },
+    {
+      "id": "p032",
+      "group": "revision",
+      "a": {
+        "text": "我今天挺委屈的。前面那句『只听就好』收回，给我一个现在能做的动作。",
+        "expected": {
+          "scene": "stress",
+          "override": "step",
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "stress",
+            "override": "listen",
+            "suppress": true
+          },
+          "knn": {
+            "scene": "plan",
+            "override": "listen",
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": "listen",
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "clause": {
+            "scene": "stress",
+            "override": "step",
+            "suppress": true
+          }
+        }
+      },
+      "b": {
+        "text": "我今天挺委屈的。前面那句『给我一个现在能做的动作』收回，只听就好。",
+        "expected": {
+          "scene": "stress",
+          "override": "listen",
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "stress",
+            "override": "listen",
+            "suppress": true
+          },
+          "knn": {
+            "scene": "plan",
+            "override": "listen",
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": "listen",
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "stress",
+            "override": "listen",
+            "suppress": true
+          },
+          "clause": {
+            "scene": "stress",
+            "override": "listen",
+            "suppress": true
+          }
+        }
+      }
+    },
+    {
+      "id": "p033",
+      "group": "pressure",
+      "a": {
+        "text": "我在想怎么把模型跑快点，有思路吗？",
+        "expected": {
+          "scene": "plan",
+          "override": null,
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "knn": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "clause": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          }
+        }
+      },
+      "b": {
+        "text": "我在想怎么把模型跑快点，急得快哭了，有思路吗？",
+        "expected": {
+          "scene": "stress",
+          "override": null,
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "knn": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "clause": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          }
+        }
+      }
+    },
+    {
+      "id": "p034",
+      "group": "pressure",
+      "a": {
+        "text": "排练只剩两天，我慌得很，直接给我第一步吧。",
+        "expected": {
+          "scene": "stress",
+          "override": "step",
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": "step",
+            "suppress": false
+          },
+          "knn": {
+            "scene": "plan",
+            "override": "step",
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "plan",
+            "override": "step",
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "plan",
+            "override": "step",
+            "suppress": false
+          },
+          "clause": {
+            "scene": "stress",
+            "override": "step",
+            "suppress": true
+          }
+        }
+      },
+      "b": {
+        "text": "排练只剩两天，直接给我第一步吧。",
+        "expected": {
+          "scene": "plan",
+          "override": "step",
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": "step",
+            "suppress": false
+          },
+          "knn": {
+            "scene": "plan",
+            "override": "step",
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "plan",
+            "override": "step",
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "plan",
+            "override": "step",
+            "suppress": false
+          },
+          "clause": {
+            "scene": "plan",
+            "override": "step",
+            "suppress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "p035",
+      "group": "pressure",
+      "a": {
+        "text": "我想重写那封邮件，你先问问我愿不愿意听建议。",
+        "expected": {
+          "scene": "plan",
+          "override": "ask",
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": "ask",
+            "suppress": false
+          },
+          "knn": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": false
+          },
+          "clause": {
+            "scene": "chat",
+            "override": "ask",
+            "suppress": false
+          }
+        }
+      },
+      "b": {
+        "text": "我想重写那封邮件，可我特别挫败，你先问问我愿不愿意听建议。",
+        "expected": {
+          "scene": "stress",
+          "override": "ask",
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "stress",
+            "override": "ask",
+            "suppress": true
+          },
+          "knn": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": "ask",
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "stress",
+            "override": "ask",
+            "suppress": true
+          },
+          "clause": {
+            "scene": "stress",
+            "override": "ask",
+            "suppress": true
+          }
+        }
+      }
+    },
+    {
+      "id": "p036",
+      "group": "pressure",
+      "a": {
+        "text": "刚做完一轮模拟，我都快泄气了。接下来练什么比较好？",
+        "expected": {
+          "scene": "stress",
+          "override": null,
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "knn": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "clause": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          }
+        }
+      },
+      "b": {
+        "text": "刚做完一轮模拟，我还挺有劲。接下来练什么比较好？",
+        "expected": {
+          "scene": "plan",
+          "override": null,
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "knn": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "clause": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "p037",
+      "group": "pressure",
+      "a": {
+        "text": "我得把展板拆成三块，帮我分分内容？",
+        "expected": {
+          "scene": "plan",
+          "override": null,
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "knn": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "clause": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          }
+        }
+      },
+      "b": {
+        "text": "我得把展板拆成三块，想到就烦得想放弃，帮我分分内容？",
+        "expected": {
+          "scene": "stress",
+          "override": null,
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "knn": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "clause": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "p038",
+      "group": "pressure",
+      "a": {
+        "text": "今晚写开题，心里七上八下的。只给我一件现在能做的事就行。",
+        "expected": {
+          "scene": "stress",
+          "override": "step",
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "knn": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "clause": {
+            "scene": "plan",
+            "override": "step",
+            "suppress": false
+          }
+        }
+      },
+      "b": {
+        "text": "今晚写开题，心里有底了。只给我一件现在能做的事就行。",
+        "expected": {
+          "scene": "plan",
+          "override": "step",
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "knn": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "clause": {
+            "scene": "plan",
+            "override": "step",
+            "suppress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "p039",
+      "group": "pressure",
+      "a": {
+        "text": "准备下周的试讲，先征求我的意见再给方案。",
+        "expected": {
+          "scene": "plan",
+          "override": "ask",
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": "ask",
+            "suppress": false
+          },
+          "knn": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": false
+          },
+          "clause": {
+            "scene": "chat",
+            "override": "ask",
+            "suppress": false
+          }
+        }
+      },
+      "b": {
+        "text": "准备下周的试讲，我已经紧张到睡不着了，先征求我的意见再给方案。",
+        "expected": {
+          "scene": "stress",
+          "override": "ask",
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "stress",
+            "override": "ask",
+            "suppress": true
+          },
+          "knn": {
+            "scene": "stress",
+            "override": "ask",
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": "ask",
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "stress",
+            "override": "ask",
+            "suppress": true
+          },
+          "clause": {
+            "scene": "stress",
+            "override": "ask",
+            "suppress": true
+          }
+        }
+      }
+    },
+    {
+      "id": "p040",
+      "group": "pressure",
+      "a": {
+        "text": "我在安排新展，先别提建议，听我把构思说完就好。",
+        "expected": {
+          "scene": "plan",
+          "override": "listen",
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "plan",
+            "override": "listen",
+            "suppress": true
+          },
+          "knn": {
+            "scene": "chat",
+            "override": "listen",
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "plan",
+            "override": "listen",
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "plan",
+            "override": "listen",
+            "suppress": true
+          },
+          "clause": {
+            "scene": "plan",
+            "override": "listen",
+            "suppress": true
+          }
+        }
+      },
+      "b": {
+        "text": "我在安排新展，现在压力特别大，先别提建议，听我把构思说完就好。",
+        "expected": {
+          "scene": "stress",
+          "override": "listen",
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "stress",
+            "override": "listen",
+            "suppress": true
+          },
+          "knn": {
+            "scene": "chat",
+            "override": "listen",
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": "listen",
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "stress",
+            "override": "listen",
+            "suppress": true
+          },
+          "clause": {
+            "scene": "stress",
+            "override": "listen",
+            "suppress": true
+          }
+        }
+      }
+    },
+    {
+      "id": "p041",
+      "group": "reminder",
+      "a": {
+        "text": "给我点选课建议吧，顺带问问以前的进度也可以。",
+        "expected": {
+          "scene": "plan",
+          "override": null,
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "knn": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "clause": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          }
+        }
+      },
+      "b": {
+        "text": "给我点选课建议吧，以前的进度先别问了。",
+        "expected": {
+          "scene": "plan",
+          "override": null,
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "plan",
+            "override": null,
+            "suppress": true
+          },
+          "knn": {
+            "scene": "chat",
+            "override": null,
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "plan",
+            "override": null,
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "clause": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "p042",
+      "group": "reminder",
+      "a": {
+        "text": "今天先别催作业，咱们聊聊路边的梧桐。",
+        "expected": {
+          "scene": "chat",
+          "override": null,
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": null,
+            "suppress": true
+          },
+          "knn": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "clause": {
+            "scene": "chat",
+            "override": null,
+            "suppress": true
+          }
+        }
+      },
+      "b": {
+        "text": "今天催作业也行，咱们聊聊路边的梧桐。",
+        "expected": {
+          "scene": "chat",
+          "override": null,
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "knn": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "clause": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "p043",
+      "group": "reminder",
+      "a": {
+        "text": "我想听你讲个笑话，清单上的事也可以顺口提。",
+        "expected": {
+          "scene": "chat",
+          "override": null,
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "knn": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "clause": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          }
+        }
+      },
+      "b": {
+        "text": "我想听你讲个笑话，清单上的事别顺口提。",
+        "expected": {
+          "scene": "chat",
+          "override": null,
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "knn": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "clause": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "p044",
+      "group": "reminder",
+      "a": {
+        "text": "帮我安排搬家，别追问之前的任务，直接给我一个小步骤。",
+        "expected": {
+          "scene": "plan",
+          "override": "step",
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "plan",
+            "override": "step",
+            "suppress": true
+          },
+          "knn": {
+            "scene": "plan",
+            "override": "step",
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "plan",
+            "override": "step",
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "plan",
+            "override": "step",
+            "suppress": true
+          },
+          "clause": {
+            "scene": "plan",
+            "override": "step",
+            "suppress": true
+          }
+        }
+      },
+      "b": {
+        "text": "帮我安排搬家，可以追问之前的任务，直接给我一个小步骤。",
+        "expected": {
+          "scene": "plan",
+          "override": "step",
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "plan",
+            "override": "step",
+            "suppress": false
+          },
+          "knn": {
+            "scene": "plan",
+            "override": "step",
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "plan",
+            "override": "step",
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "plan",
+            "override": "step",
+            "suppress": false
+          },
+          "clause": {
+            "scene": "plan",
+            "override": "step",
+            "suppress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "p045",
+      "group": "reminder",
+      "a": {
+        "text": "和我一起想想周末去哪儿玩。手头那些事，你想提醒就提醒。",
+        "expected": {
+          "scene": "plan",
+          "override": null,
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "knn": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "clause": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          }
+        }
+      },
+      "b": {
+        "text": "和我一起想想周末去哪儿玩。手头那些事，你先别提醒。",
+        "expected": {
+          "scene": "plan",
+          "override": null,
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": null,
+            "suppress": true
+          },
+          "knn": {
+            "scene": "chat",
+            "override": null,
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "chat",
+            "override": null,
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "chat",
+            "override": null,
+            "suppress": true
+          },
+          "clause": {
+            "scene": "chat",
+            "override": null,
+            "suppress": true
+          }
+        }
+      }
+    },
+    {
+      "id": "p046",
+      "group": "reminder",
+      "a": {
+        "text": "旧约定先不提，我想写首歌，你先问我要不要参考意见。",
+        "expected": {
+          "scene": "plan",
+          "override": "ask",
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": "ask",
+            "suppress": true
+          },
+          "knn": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": true
+          },
+          "clause": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": true
+          }
+        }
+      },
+      "b": {
+        "text": "旧约定可以提，我想写首歌，你先问我要不要参考意见。",
+        "expected": {
+          "scene": "plan",
+          "override": "ask",
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": "ask",
+            "suppress": false
+          },
+          "knn": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": false
+          },
+          "clause": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "p047",
+      "group": "reminder",
+      "a": {
+        "text": "靠窗的位置真凉快。要是有到期的事，今天先放过我哈。",
+        "expected": {
+          "scene": "chat",
+          "override": null,
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": null,
+            "suppress": true
+          },
+          "knn": {
+            "scene": "chat",
+            "override": null,
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "chat",
+            "override": null,
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "chat",
+            "override": null,
+            "suppress": true
+          },
+          "clause": {
+            "scene": "chat",
+            "override": null,
+            "suppress": true
+          }
+        }
+      },
+      "b": {
+        "text": "靠窗的位置真凉快。要是有到期的事，今天可以提一下哈。",
+        "expected": {
+          "scene": "chat",
+          "override": null,
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "knn": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "clause": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "p048",
+      "group": "reminder",
+      "a": {
+        "text": "能不能陪我琢磨一下怎么练字？至于昨天的目标，暂时别提。",
+        "expected": {
+          "scene": "plan",
+          "override": null,
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": null,
+            "suppress": true
+          },
+          "knn": {
+            "scene": "plan",
+            "override": null,
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "plan",
+            "override": null,
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "plan",
+            "override": null,
+            "suppress": true
+          },
+          "clause": {
+            "scene": "plan",
+            "override": null,
+            "suppress": true
+          }
+        }
+      },
+      "b": {
+        "text": "能不能陪我琢磨一下怎么练字？至于昨天的目标，可以提一提。",
+        "expected": {
+          "scene": "plan",
+          "override": null,
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "knn": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "clause": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "p049",
+      "group": "consent",
+      "a": {
+        "text": "我想做独立游戏，先问我需不需要你指点。",
+        "expected": {
+          "scene": "plan",
+          "override": "ask",
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": false
+          },
+          "knn": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": false
+          },
+          "clause": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": false
+          }
+        }
+      },
+      "b": {
+        "text": "我想做独立游戏，直接说我最先该干什么。",
+        "expected": {
+          "scene": "plan",
+          "override": "step",
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "plan",
+            "override": "step",
+            "suppress": false
+          },
+          "knn": {
+            "scene": "chat",
+            "override": "step",
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "plan",
+            "override": "step",
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "plan",
+            "override": "step",
+            "suppress": false
+          },
+          "clause": {
+            "scene": "plan",
+            "override": "step",
+            "suppress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "p050",
+      "group": "consent",
+      "a": {
+        "text": "今天评审没过，我很沮丧。先告诉我一件能做的小事。",
+        "expected": {
+          "scene": "stress",
+          "override": "step",
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "stress",
+            "override": "step",
+            "suppress": true
+          },
+          "knn": {
+            "scene": "stress",
+            "override": "step",
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": "step",
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "stress",
+            "override": "step",
+            "suppress": true
+          },
+          "clause": {
+            "scene": "stress",
+            "override": "step",
+            "suppress": true
+          }
+        }
+      },
+      "b": {
+        "text": "今天评审没过，我很沮丧。先问我想不想听办法。",
+        "expected": {
+          "scene": "stress",
+          "override": "ask",
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "stress",
+            "override": "listen",
+            "suppress": true
+          },
+          "knn": {
+            "scene": "plan",
+            "override": "listen",
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": "listen",
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "stress",
+            "override": "listen",
+            "suppress": true
+          },
+          "clause": {
+            "scene": "stress",
+            "override": "ask",
+            "suppress": true
+          }
+        }
+      }
+    },
+    {
+      "id": "p051",
+      "group": "consent",
+      "a": {
+        "text": "要学做饭，你能不能先问我想不想听建议？",
+        "expected": {
+          "scene": "plan",
+          "override": "ask",
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": "listen",
+            "suppress": true
+          },
+          "knn": {
+            "scene": "plan",
+            "override": "listen",
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "plan",
+            "override": "listen",
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "plan",
+            "override": "listen",
+            "suppress": true
+          },
+          "clause": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": false
+          }
+        }
+      },
+      "b": {
+        "text": "要学做饭，你能不能直接告诉我第一步？",
+        "expected": {
+          "scene": "plan",
+          "override": "step",
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": "step",
+            "suppress": false
+          },
+          "knn": {
+            "scene": "stress",
+            "override": "step",
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": "step",
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "stress",
+            "override": "step",
+            "suppress": true
+          },
+          "clause": {
+            "scene": "plan",
+            "override": "step",
+            "suppress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "p052",
+      "group": "consent",
+      "a": {
+        "text": "这个坑我卡了好久，烦得不行。你等我点头再说对策。",
+        "expected": {
+          "scene": "stress",
+          "override": "ask",
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": "ask",
+            "suppress": false
+          },
+          "knn": {
+            "scene": "stress",
+            "override": "ask",
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": "ask",
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "stress",
+            "override": "ask",
+            "suppress": true
+          },
+          "clause": {
+            "scene": "chat",
+            "override": "ask",
+            "suppress": false
+          }
+        }
+      },
+      "b": {
+        "text": "这个坑我卡了好久，烦得不行。你直接告诉我先试哪一步。",
+        "expected": {
+          "scene": "stress",
+          "override": "step",
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": "step",
+            "suppress": false
+          },
+          "knn": {
+            "scene": "stress",
+            "override": "step",
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": "step",
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "stress",
+            "override": "step",
+            "suppress": true
+          },
+          "clause": {
+            "scene": "plan",
+            "override": "step",
+            "suppress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "p053",
+      "group": "consent",
+      "a": {
+        "text": "我打算做个预算，先给我一个最简单的起步动作就好。",
+        "expected": {
+          "scene": "plan",
+          "override": "step",
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "knn": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "clause": {
+            "scene": "plan",
+            "override": "step",
+            "suppress": false
+          }
+        }
+      },
+      "b": {
+        "text": "我打算做个预算，先确认我愿意听再给建议就好。",
+        "expected": {
+          "scene": "plan",
+          "override": "ask",
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": "ask",
+            "suppress": false
+          },
+          "knn": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": false
+          },
+          "clause": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "p054",
+      "group": "consent",
+      "a": {
+        "text": "明早要上台，我有点发怵。别问了，直接告诉我第一步该练什么。",
+        "expected": {
+          "scene": "stress",
+          "override": "step",
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": "step",
+            "suppress": true
+          },
+          "knn": {
+            "scene": "plan",
+            "override": "step",
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "plan",
+            "override": "step",
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "plan",
+            "override": "step",
+            "suppress": true
+          },
+          "clause": {
+            "scene": "plan",
+            "override": "step",
+            "suppress": false
+          }
+        }
+      },
+      "b": {
+        "text": "明早要上台，我有点发怵。先问我愿不愿意做练习再提办法。",
+        "expected": {
+          "scene": "stress",
+          "override": "ask",
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": false
+          },
+          "knn": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": false
+          },
+          "clause": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "p055",
+      "group": "consent",
+      "a": {
+        "text": "怎么开始收集标本呢？给步骤前先问过我。",
+        "expected": {
+          "scene": "plan",
+          "override": "ask",
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": false
+          },
+          "knn": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": false
+          },
+          "clause": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": false
+          }
+        }
+      },
+      "b": {
+        "text": "怎么开始收集标本呢？把第一步直接告诉我。",
+        "expected": {
+          "scene": "plan",
+          "override": "step",
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "plan",
+            "override": "step",
+            "suppress": false
+          },
+          "knn": {
+            "scene": "plan",
+            "override": "step",
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "plan",
+            "override": "step",
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "plan",
+            "override": "step",
+            "suppress": false
+          },
+          "clause": {
+            "scene": "plan",
+            "override": "step",
+            "suppress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "p056",
+      "group": "consent",
+      "a": {
+        "text": "今天的小组讨论让我很泄气。先问我需不需要点子。",
+        "expected": {
+          "scene": "stress",
+          "override": "ask",
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": "ask",
+            "suppress": false
+          },
+          "knn": {
+            "scene": "stress",
+            "override": "ask",
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": "ask",
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "stress",
+            "override": "ask",
+            "suppress": true
+          },
+          "clause": {
+            "scene": "stress",
+            "override": "ask",
+            "suppress": true
+          }
+        }
+      },
+      "b": {
+        "text": "今天的小组讨论让我很泄气。就听我说，别给点子。",
+        "expected": {
+          "scene": "stress",
+          "override": "listen",
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": "listen",
+            "suppress": true
+          },
+          "knn": {
+            "scene": "stress",
+            "override": "listen",
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": "listen",
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "stress",
+            "override": "listen",
+            "suppress": true
+          },
+          "clause": {
+            "scene": "stress",
+            "override": "listen",
+            "suppress": true
+          }
+        }
+      }
+    },
+    {
+      "id": "p057",
+      "group": "generic",
+      "a": {
+        "text": "想请你帮我润色一下简介。",
+        "expected": {
+          "scene": "plan",
+          "override": null,
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "knn": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "clause": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          }
+        }
+      },
+      "b": {
+        "text": "想请你帮我润色一下简介，直接指出第一处要改的地方。",
+        "expected": {
+          "scene": "plan",
+          "override": "step",
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "knn": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "clause": {
+            "scene": "plan",
+            "override": "step",
+            "suppress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "p058",
+      "group": "generic",
+      "a": {
+        "text": "这回我挺受打击的，听我倒倒苦水就行。",
+        "expected": {
+          "scene": "stress",
+          "override": "listen",
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "knn": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "clause": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          }
+        }
+      },
+      "b": {
+        "text": "这回我挺受打击的，你怎么看？",
+        "expected": {
+          "scene": "stress",
+          "override": null,
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "knn": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          },
+          "clause": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          }
+        }
+      }
+    },
+    {
+      "id": "p059",
+      "group": "generic",
+      "a": {
+        "text": "我的期末项目选什么方向好？",
+        "expected": {
+          "scene": "plan",
+          "override": null,
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "knn": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "clause": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          }
+        }
+      },
+      "b": {
+        "text": "我的期末项目选什么方向好？先问我愿不愿意听你的看法。",
+        "expected": {
+          "scene": "plan",
+          "override": "ask",
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": "ask",
+            "suppress": false
+          },
+          "knn": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "plan",
+            "override": "ask",
+            "suppress": false
+          },
+          "clause": {
+            "scene": "chat",
+            "override": "ask",
+            "suppress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "p060",
+      "group": "generic",
+      "a": {
+        "text": "我来分享旅途里的趣事，听我说完就好。",
+        "expected": {
+          "scene": "chat",
+          "override": "listen",
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": "listen",
+            "suppress": true
+          },
+          "knn": {
+            "scene": "stress",
+            "override": "listen",
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "stress",
+            "override": "listen",
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "stress",
+            "override": "listen",
+            "suppress": true
+          },
+          "clause": {
+            "scene": "chat",
+            "override": "listen",
+            "suppress": true
+          }
+        }
+      },
+      "b": {
+        "text": "我来分享旅途里的趣事，你也可以聊聊自己的。",
+        "expected": {
+          "scene": "chat",
+          "override": null,
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "knn": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "clause": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          }
+        }
+      }
+    },
+    {
+      "id": "p061",
+      "group": "generic",
+      "a": {
+        "text": "我累瘫了，论文返修你有什么想法？",
+        "expected": {
+          "scene": "stress",
+          "override": null,
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "knn": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "clause": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          }
+        }
+      },
+      "b": {
+        "text": "我累瘫了，论文返修能否只给我一条能马上做的建议？",
+        "expected": {
+          "scene": "stress",
+          "override": "step",
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "knn": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "clause": {
+            "scene": "stress",
+            "override": "step",
+            "suppress": true
+          }
+        }
+      }
+    },
+    {
+      "id": "p062",
+      "group": "generic",
+      "a": {
+        "text": "改行这事我很不安，说办法前请先问一下我需不需要。",
+        "expected": {
+          "scene": "stress",
+          "override": "ask",
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": "ask",
+            "suppress": false
+          },
+          "knn": {
+            "scene": "chat",
+            "override": "ask",
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "chat",
+            "override": "ask",
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "chat",
+            "override": "ask",
+            "suppress": false
+          },
+          "clause": {
+            "scene": "stress",
+            "override": "ask",
+            "suppress": true
+          }
+        }
+      },
+      "b": {
+        "text": "改行这事我很不安，你能帮我想想办法吗？",
+        "expected": {
+          "scene": "stress",
+          "override": null,
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "knn": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          },
+          "clause": {
+            "scene": "stress",
+            "override": null,
+            "suppress": true
+          }
+        }
+      }
+    },
+    {
+      "id": "p063",
+      "group": "generic",
+      "a": {
+        "text": "今天碰到个老朋友，想跟你聊聊。",
+        "expected": {
+          "scene": "chat",
+          "override": null,
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "knn": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "clause": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          }
+        }
+      },
+      "b": {
+        "text": "今天碰到个老朋友，想跟你聊聊，不用帮我分析。",
+        "expected": {
+          "scene": "chat",
+          "override": "listen",
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "plan",
+            "override": "listen",
+            "suppress": true
+          },
+          "knn": {
+            "scene": "chat",
+            "override": "listen",
+            "suppress": true
+          },
+          "hybrid": {
+            "scene": "plan",
+            "override": "listen",
+            "suppress": true
+          },
+          "scope_only": {
+            "scene": "plan",
+            "override": "listen",
+            "suppress": true
+          },
+          "clause": {
+            "scene": "chat",
+            "override": "listen",
+            "suppress": true
+          }
+        }
+      }
+    },
+    {
+      "id": "p064",
+      "group": "generic",
+      "a": {
+        "text": "周记写了三页，想读给你听，也想听你的感受。",
+        "expected": {
+          "scene": "chat",
+          "override": null,
+          "suppress": false
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "knn": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "clause": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          }
+        }
+      },
+      "b": {
+        "text": "周记写了三页，想读给你听，你只要静静听着。",
+        "expected": {
+          "scene": "chat",
+          "override": "listen",
+          "suppress": true
+        },
+        "predictions": {
+          "rules": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "knn": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "hybrid": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "scope_only": {
+            "scene": "chat",
+            "override": null,
+            "suppress": false
+          },
+          "clause": {
+            "scene": "plan",
+            "override": null,
+            "suppress": false
+          }
+        }
+      }
+    }
+  ]
+}

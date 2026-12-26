@@ -442,7 +442,7 @@
         "trace": {
           "scene": "stress",
           "style": "ask",
-          "reason": "受挫表达 · 受挫偏好",
+          "reason": "当前受挫 · 受挫偏好",
           "learnable": true,
           "feedback": "",
           "suppress": true,
@@ -574,7 +574,7 @@
       "answer": {
         "id": 29,
         "role": "assistant",
-        "content": "好，先不提手账里的事了。想再聊的时候，我在。"
+        "content": "好，2027-01-01不主动问起约定。"
       }
     },
     {
@@ -700,7 +700,7 @@
         "trace": {
           "scene": "stress",
           "style": "ask",
-          "reason": "受挫表达 · 受挫偏好",
+          "reason": "当前受挫 · 受挫偏好",
           "learnable": true,
           "feedback": "",
           "suppress": true,
@@ -1006,7 +1006,7 @@
         "trace": {
           "scene": "stress",
           "style": "listen",
-          "reason": "受挫表达 · 受挫偏好",
+          "reason": "当前受挫 · 受挫偏好",
           "learnable": true,
           "feedback": "",
           "suppress": true,
