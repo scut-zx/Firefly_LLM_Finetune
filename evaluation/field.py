@@ -32,6 +32,14 @@ ROOT = Path(__file__).resolve().parents[1]
 CASES = ROOT / "evaluation/field_cases"
 MANIFEST = CASES / "manifest.json"
 BASE = "e9a5893c1c21e210fde22b2349899213cfb3a780"
+FIRST = "6e45555e77d3466fc4e453ac89eaafcac54c984c"
+PROBES = ROOT / "evaluation/field_transfer"
+SEALED = {
+    "a": "7adfc3a5948aa8c21dd9324f3ba3dd73c70008ec19d2ab9dd0abfb2e17534b30",
+    "b": "0e79d79a8ae9a00a45a6b63cffac1d1be2e1bbee18722780d596549640c387aa",
+    "c": "0412edf46188e1abf0d9199b53164d27830eecf1c5f76d9733f082ea28d46e8d",
+    "d": "c4b7227bebc5c80cd5df63631fa8b5293ff0ec79c2d8e5391fffeaeb45497356",
+}
 AREAS = set("persona privacy memo task reward quiet dialogue feedback mission retry input identity".split())
 CONDITIONS = set("has lacks any len min max ne regex".split())
 USERS = ["u%02d" % n for n in range(1, 21)]
@@ -72,6 +80,24 @@ def read(actor):
         doc["journey"] = update["journey"]
     if actor != doc["user"] or len(doc["cases"]) != 25 or len(doc["journey"]) < 4:
         raise ValueError(f"{actor} malformed user or length")
+    return validate(doc)
+
+
+def probe(doc):
+    """An independent set of six fresh starts per actor. Never use a journey snapshot."""
+    i = USERS.index(doc["user"]) // 5
+    block = "abcd"[i]
+    data = (PROBES / (block + ".json")).read_bytes()
+    if sha256(data).hexdigest() != SEALED[block]:
+        raise ValueError(f"Transfer block {block} changed")
+    rows = json.loads(data, object_pairs_hook=unique)
+    if set(rows) != set(USERS[5*i:5*i+5]) or any(len(v) != 6 for v in rows.values()):
+        raise ValueError("Unexpected distribution of probes")
+    return validate(dict(doc, user="t"+doc["user"][1:], cases=rows[doc["user"]], journey=[]))
+
+
+def validate(doc):
+    actor = doc["user"]
     date.fromisoformat(doc["start"])
     names = set()
     for i, case in enumerate(doc["cases"], 1):
@@ -327,24 +353,26 @@ def run_user(doc, http=False):
                     steps=dict(env.count), cases=details)
 
 
-def run(names=USERS, http=False, workers=3, frozen=True):
+def run(names=USERS, http=False, workers=3, frozen=True, transfer=False):
     docs = [read(user) for user in names]
     if frozen:
         hashes = json.loads(MANIFEST.read_text(encoding="utf8"))["users"]
         for doc in docs:
             if hashes[doc["user"]] != digest(doc):
                 raise ValueError("Scenario changed: "+doc["user"])
+    if transfer:
+        docs = [probe(doc) for doc in docs]
     with patch.dict(os.environ, FIREFLY_BASE_URL="", FIREFLY_MODEL="", FIREFLY_API_KEY=""), \
             patch.object(voice, "_complete", side_effect=AssertionError("model calls disabled")), \
             ThreadPoolExecutor(max_workers=workers) as pool:
         return list(pool.map(lambda doc: run_user(doc, http), docs))
 
 
-def archive(names, http, workers):
+def archive(names, http, workers, revision=BASE, transfer=False):
     """Load just the pinned local Git baseline in an isolated offline subprocess."""
     with TemporaryDirectory(prefix="ff-reference-") as folder:
         root = Path(folder)
-        raw = subprocess.check_output(["git","archive","--format=zip",BASE,"firefly","backend/validator.py",
+        raw = subprocess.check_output(["git","archive","--format=zip",revision,"firefly","backend/validator.py",
                                        "data/firefly_knowledge.json"],cwd=ROOT,
                                       env=dict(os.environ, GIT_NO_LAZY_FETCH="1"))
         with ZipFile(io.BytesIO(raw)) as bundle:
@@ -357,6 +385,11 @@ def archive(names, http, workers):
             (dest / "field_cases" / f.name).write_bytes(f.read_bytes())
         args = [sys.executable, "-S", "-m", "evaluation.field","--users",*names,
                 "--workers",str(workers),"--output","reference.json"]
+        if transfer:
+            (dest / PROBES.name).mkdir()
+            for f in PROBES.glob("*.json"):
+                (dest / PROBES.name / f.name).write_bytes(f.read_bytes())
+            args.append("--transfer")
         if http:
             args.append("--http")
         subprocess.run(args, cwd=root, check=True, env=dict(os.environ,PYTHONPATH="",PYTHONUTF8="1"))
@@ -368,18 +401,37 @@ def main():
     parser.add_argument("--users",nargs="+",choices=USERS,default=USERS)
     parser.add_argument("--http",action="store_true")
     parser.add_argument("--workers",type=int,default=3)
-    parser.add_argument("--baseline",action="store_true")
+    ref = parser.add_mutually_exclusive_group()
+    ref.add_argument("--baseline",action="store_true")
+    ref.add_argument("--round1",action="store_true")
+    parser.add_argument("--transfer",action="store_true")
+    parser.add_argument("--strict",action="store_true",help="Return failure on any unmet expectation")
+    parser.add_argument("--verify",type=Path,help="Require an exact match with an archived run")
     parser.add_argument("--author-check",action="store_true")
     parser.add_argument("--output",type=Path,required=True)
     opts=parser.parse_args()
-    result = (archive(opts.users,opts.http,opts.workers) if opts.baseline else
-              run(opts.users,opts.http,opts.workers,not opts.author_check))
+    if len(set(opts.users)) != len(opts.users):
+        parser.error("Each user may appear only once")
+    if opts.verify and opts.verify.resolve() == opts.output.resolve():
+        parser.error("Use distinct paths for verification and output")
+    result = (archive(opts.users,opts.http,opts.workers,FIRST if opts.round1 else BASE,opts.transfer)
+              if opts.baseline or opts.round1 else
+              run(opts.users,opts.http,opts.workers,not opts.author_check,opts.transfer))
     dump(opts.output,result)
     for item in result:
         fails = [r["id"] for r in item.get("cases",[]) if r["outcome"]]
         print(item["actor"],item.get("setup_error",len(fails)),*fails,flush=True)
     if any("setup_error" in i for i in result):
         raise SystemExit("Invalid journey")
+    outcomes = [case["outcome"] for i in result for case in i["cases"]]
+    failed = sum(bool(o) for o in outcomes)
+    print(f"{len(outcomes)-failed}/{len(outcomes)} passed; {failed} unmet expectations")
+    if any(o.get("error") not in (None, "invalid", "conflict") for o in outcomes):
+        raise SystemExit("Unscorable branch or unexpected runtime error")
+    if opts.verify and canonical(result) != canonical(json.loads(opts.verify.read_bytes(), object_pairs_hook=unique)):
+        raise SystemExit("Results changed from " + str(opts.verify))
+    if opts.strict and failed:
+        raise SystemExit("Unmet expectations")
 
 
 if __name__ == "__main__":
