@@ -126,7 +126,9 @@ function renderMessage(msg) {
   return item;
 }
 function describeTask(task) {
-  return task.title + (task.reward ? ' · 完成后' + task.reward : '');
+  const duplicate = task.id && state.tasks.some(t => t.id !== task.id && t.title === task.title);
+  return (duplicate ? '#' + task.id + ' · ' : '') + task.title +
+    (task.reward ? ' · 完成后' + task.reward : '');
 }
 function renderTask(task) {
   const open = task.status === 'open';
@@ -173,10 +175,14 @@ function renderTasks() {
       button('记下约定', () => request('confirm'), 'primary')
     );
   }
-  $('quiet').setAttribute('aria-checked', String(state.quiet));
+  $('quiet').setAttribute('aria-checked', String(state.quiet_default));
+  const reasons = [];
+  if (state.quiet_default) reasons.push('长期开关');
+  if (state.quiet_session) reasons.push('本段对话');
+  if (state.quiet_dates.includes(state.today)) reasons.push('今日设置');
   $('quiet-hint').textContent = state.quiet
-    ? '默认不主动跟进。关闭免打扰后，回来打招呼时每天、每段对话各至多问一次，当天重开也不重复。'
-    : '你说「我回来啦」等问候时才可能问起到期约定。每天、每段对话各至多一次，当天重开也不重复。';
+    ? reasons.join('、') + '生效，当前不会主动跟进。切换长期开关会保留临时设置。'
+    : '只在你回来打招呼时问起到期约定，每天、每段对话各至多一次。';
   $('exceptions').replaceChildren(...state.quiet_dates.map(day => {
     const row = node('div', undefined, 'row preference');
     row.append(note(day + ' · 单日免打扰'), button('移除', () =>
@@ -184,6 +190,13 @@ function renderTasks() {
         '确认移除', () => request('unmute_date', {day})), 'link'));
     return row;
   }));
+  if (state.quiet_session) {
+    const row = node('div', undefined, 'row preference');
+    row.append(note('本段对话暂不跟进'), button('解除', () =>
+      dialog('解除本段对话的免打扰？', [note('其他日期和长期设置不变。')],
+        '确认解除', () => request('unmute_session')), 'link'));
+    $('exceptions').prepend(row);
+  }
 }
 function changeText(c) {
   return scenes[c.scene] + '　' + styles[c.old] + ' → ' + styles[c.style];
@@ -287,12 +300,18 @@ function editTask(task) {
   fields.push(note('默认不主动跟进。允许后，回来打招呼时每天、每段对话各至多问一次，当天重开也不重复。不会在后台推送。'));
   dialog(task ? '改个日期' : '记一笔约定', fields, task ? '确认改期' : '记下约定', values => {
     if (task) return request('reschedule', {id: task.id, due: values.due});
+    if (state.tasks.some(t => t.status === 'open' && t.title === values.title)) {
+      dialog('已有同名约定，仍要另记一笔？',
+        [node('p', values.due + ' · ' + describeTask(values)), note('新约定有独立编号，不会覆盖原来的进度。')],
+        '另记一笔', () => request('create', values));
+      return;
+    }
     return request('create', values);
   });
 }
 function confirmTask(kind, task) {
   const verb = kind === 'done' ? '完成' : '取消';
-  dialog('确认' + verb + '这条约定？', [node('p', describeTask(task)), note('完成或取消后，记录会移入「往日记录」。')],
+  dialog('确认' + verb + '这条约定？', [node('p', task.due + ' · ' + describeTask(task)), note('完成或取消后，记录会移入「往日记录」。')],
     '确认' + verb, () => request(kind, {id: task.id}), kind === 'cancel');
 }
 function preview(c) {
@@ -442,7 +461,7 @@ const actions = {
   fill: b => fill(b.textContent.trim()),
   chat: () => selectView('chat'), journal: () => selectView('journal'),
   create: () => editTask(),
-  quiet: () => request('quiet', {enabled: !state.quiet}),
+  quiet: () => request('quiet', {enabled: !state.quiet_default}),
   muteDay: () => dialog('指定免打扰日期',
     [field('当天在所有对话里暂停主动跟进', 'day', state.today, null, true, 'date'),
       note('如果一句话里提到了多个日期，请核对手账。可以在这里逐一添加或在列表里移除。')],

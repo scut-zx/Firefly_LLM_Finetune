@@ -145,6 +145,7 @@ def handle_memo(state, text):
         action = "已在本地记下这条备忘。可以问「我让你记住了什么？」或说「忘记这条记忆」。"
     elif _READ.fullmatch(text):
         value = state.get("memo")
+        note(state, text, "user", local_memo=True)
         note(state, "你让我记住的是「" + value + "」。" if value else "这本手账还没有备忘。", "assistant",
              local_memo=True)
         return True
