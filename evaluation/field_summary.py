@@ -6,7 +6,7 @@ from . import field
 
 
 REPORTS = field.ROOT / "reports"
-STAGES = ("before", "round1", "after")
+STAGES = ("before", "round1", "blind", "after")
 
 
 def load(name):
@@ -21,7 +21,8 @@ def counts(rows):
         }
     return dict(total=len(rows),
                 passed={key: sum(flags[i] for *_, flags in rows) for i, key in enumerate(STAGES)},
-                round1_vs_base=changes(0, 1), after_vs_round1=changes(1, 2), after_vs_base=changes(0, 2),
+                round1_vs_base=changes(0, 1), blind_vs_round1=changes(1, 2), blind_vs_base=changes(0, 2),
+                after_vs_blind=changes(2, 3), after_vs_base=changes(0, 3),
                 unresolved=[k for k, _, _, _, flags in rows if not flags[-1]])
 
 

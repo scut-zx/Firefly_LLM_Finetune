@@ -33,6 +33,7 @@ CASES = ROOT / "evaluation/field_cases"
 MANIFEST = CASES / "manifest.json"
 BASE = "e9a5893c1c21e210fde22b2349899213cfb3a780"
 FIRST = "6e45555e77d3466fc4e453ac89eaafcac54c984c"
+BLIND = "59ec1c0d0f73c148124c30bc1c1877dff7abf8a1"
 PROBES = ROOT / "evaluation/field_transfer"
 SEALED = {
     "a": "7adfc3a5948aa8c21dd9324f3ba3dd73c70008ec19d2ab9dd0abfb2e17534b30",
@@ -404,6 +405,7 @@ def main():
     ref = parser.add_mutually_exclusive_group()
     ref.add_argument("--baseline",action="store_true")
     ref.add_argument("--round1",action="store_true")
+    ref.add_argument("--blind",action="store_true",help="Check out the second freeze in a temporary directory")
     parser.add_argument("--transfer",action="store_true")
     parser.add_argument("--strict",action="store_true",help="Return failure on any unmet expectation")
     parser.add_argument("--verify",type=Path,help="Require an exact match with an archived run")
@@ -414,8 +416,9 @@ def main():
         parser.error("Each user may appear only once")
     if opts.verify and opts.verify.resolve() == opts.output.resolve():
         parser.error("Use distinct paths for verification and output")
-    result = (archive(opts.users,opts.http,opts.workers,FIRST if opts.round1 else BASE,opts.transfer)
-              if opts.baseline or opts.round1 else
+    revision = FIRST if opts.round1 else BLIND if opts.blind else BASE
+    result = (archive(opts.users,opts.http,opts.workers,revision,opts.transfer)
+              if opts.baseline or opts.round1 or opts.blind else
               run(opts.users,opts.http,opts.workers,not opts.author_check,opts.transfer))
     dump(opts.output,result)
     for item in result:
