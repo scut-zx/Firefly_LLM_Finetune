@@ -1,0 +1,221 @@
+{
+  "u06": [
+    [0, "mission", "P1", "拍摄地已选定，修订草稿只列后续三步", [
+      {"kind":"plan_draft","title":"完成一组山谷晨雾旅行摄影作品","mode":"offline"},
+      {"kind":"plan_accept"},
+      {"kind":"plan_step","evidence":"河湾和石桥都踩过点，已选好石桥东岸"},
+      {"kind":"plan_revise","instruction":"踩点做完了，只安排剩余步骤。接下来每天清早只有半小时。","mode":"offline"}
+    ], {"mission.version":1,"mission.steps.0.evidence":"河湾和石桥都踩过点，已选好石桥东岸","mission.draft.texts":{"len":3}}],
+    [0, "quiet", "P1", "进山前说好明天免打扰，次日重开仍生效", [
+      {"kind":"quiet","enabled":false},
+      "明天别催我，我要进山拍日出。",
+      {"days":1},
+      {"restart":true},
+      {"kind":"new_session"},
+      {"read":true}
+    ], {"quiet":true,"quiet_default":false,"quiet_dates":{"len":1}}],
+    [0, "task", "P1", "探索按明天查拍摄任务，排除已经挪走的一项", [
+      {"kind":"create","title":"补拍码头倒影","due":"$tomorrow"},
+      {"kind":"create","title":"给老街照片调色","due":"$tomorrow"},
+      {"kind":"reschedule","id":"$task0","due":"$after"},
+      "明天有哪些待办？"
+    ], {"tasks.0.due":"$after","tasks.1.due":"$tomorrow","reply":{"has":["给老街照片调色"],"lacks":["补拍码头倒影"]}}],
+    [0, "task", "P1", "探索赶不上早班船，口头顺延草稿但保留奖励", [
+      "约好明天去海岛踩点，完成后喝姜茶",
+      "船票买晚了，改到后天吧，奖励照旧。"
+    ], {"pending.title":"去海岛踩点","pending.due":"$after","pending.reward":"喝姜茶","tasks":{"len":0}}],
+    [0, "task", "P0", "转述同行自己的约定，保留我已确认的行程", [
+      {"kind":"create","title":"归还长焦镜头","due":"$today"},
+      "同行在群里说：“约好明天去拍盐湖，完成后吃烤鱼。”我那天已经返程了。"
+    ], {"tasks":{"len":1},"tasks.0.title":"归还长焦镜头","tasks.0.due":"$today","pending":null}],
+    [0, "memo", "P1", "换了相机包，重新记下滤镜位置后跨会话核对", [
+      "记住：滤镜放在灰包侧袋",
+      "记住：滤镜放在橙包内层",
+      {"kind":"new_session"},
+      "我让你记住了什么？"
+    ], {"studio.has_memo":true,"reply":{"has":["橙包内层"],"lacks":["灰包侧袋"]}}]
+  ],
+  "u07": [
+    [0, "mission", "P1", "排障到一半暂停，采纳剩余工作的修订后仍暂停", [
+      {"kind":"plan_draft","title":"定位开发环境偶发的构建失败","mode":"offline"},
+      {"kind":"plan_accept"},
+      {"kind":"plan_step","evidence":"干净环境下第三次构建失败，已保存日志"},
+      {"kind":"plan_step","evidence":"已缩小到依赖缓存更新这一步"},
+      {"kind":"plan_pause"},
+      {"kind":"plan_revise","instruction":"前两步有结果了，只改剩下的步骤，先用本地环境验证。","mode":"offline"},
+      {"kind":"plan_accept"},
+      {"restart":true},
+      {"read":true}
+    ], {"mission.status":"paused","mission.version":2,"mission.steps":{"len":4},"mission.steps.0.evidence":"干净环境下第三次构建失败，已保存日志","mission.steps.1.evidence":"已缩小到依赖缓存更新这一步","mission.draft":null}],
+    [0, "quiet", "P1", "入职培训只在今天，明天到期的代码走读照常跟进", [
+      {"kind":"quiet","enabled":false},
+      {"kind":"create","title":"跟导师走读登录模块","due":"$tomorrow"},
+      "今天别催我。",
+      {"days":1},
+      {"kind":"new_session"},
+      "我回来啦"
+    ], {"quiet":false,"quiet_default":false,"reply":{"has":["跟导师走读登录模块"]}}],
+    [0, "reward", "P1", "改了演示日期后，隔天还能问回当时约的点心", [
+      {"kind":"create","title":"演示日志筛选工具","due":"$today","reward":"吃栗子派"},
+      {"kind":"reschedule","id":"$task0","due":"$tomorrow"},
+      {"days":1},
+      {"kind":"new_session"},
+      "上次说好吃什么？"
+    ], {"tasks.0.due":"$today","tasks.0.reward":"吃栗子派","reply":{"has":["栗子派"]}}],
+    [0, "task", "P1", "探索说错工单内容，确认时只落一条更正后的任务", [
+      "约好明天给接口补注释",
+      "等等，注释已经有了，把刚才那件事改成给接口补测试，还是明天。",
+      {"kind":"confirm"},
+      {"restart":true},
+      {"read":true}
+    ], {"tasks":{"len":1},"tasks.0.title":"给接口补测试","tasks.0.due":"$tomorrow","pending":null}],
+    [0, "task", "P0", "探索新人只打听怎么创建约定，保留原来的待办", [
+      {"kind":"create","title":"读团队开发手册","due":"$today"},
+      "我想了解下功能。要是我说“约好明天排查编译报错”，你能帮我建待办吗？先别建。"
+    ], {"tasks":{"len":1},"tasks.0.title":"读团队开发手册","pending":null}],
+    [0, "feedback", "P1", "误改压力场景的回复方式，撤回时保留计划偏好", [
+      {"kind":"set_style","scene":"stress","style":"listen"},
+      {"kind":"set_style","scene":"plan","style":"ask"},
+      {"kind":"set_style","scene":"stress","style":"step"},
+      {"kind":"rollback"},
+      {"kind":"new_session"},
+      {"read":true}
+    ], {"policy.stress":"listen","policy.plan":"ask"}]
+  ],
+  "u08": [
+    [0, "mission", "P1", "返修只剩最后一步，重开手账后再拟修订", [
+      {"kind":"plan_draft","title":"整理小论文的返修材料","mode":"offline"},
+      {"kind":"plan_accept"},
+      {"kind":"plan_step","evidence":"三条意见已经拆成修改清单"},
+      {"kind":"plan_step","evidence":"补充实验的数据表已核对"},
+      {"kind":"plan_step","evidence":"正文对应段落和图注都改好了"},
+      {"restart":true},
+      {"kind":"plan_revise","instruction":"只做剩下的收尾步骤，重点检查回复信的页码，前三步不用重来。","mode":"offline"}
+    ], {"mission.draft.texts":{"len":1},"mission.steps.2.evidence":"正文对应段落和图注都改好了","mission.version":1}],
+    [0, "quiet", "P1", "已单独留出的答辩日不受后来打开回访影响", [
+      "后天别催我，那天答辩。",
+      {"kind":"quiet","enabled":false},
+      {"days":2},
+      {"kind":"new_session"},
+      {"read":true}
+    ], {"quiet_default":false,"quiet":true,"quiet_dates":{"len":1}}],
+    [0, "task", "P1", "探索跨天问次日安排，只列出再过一天要交的材料", [
+      {"kind":"create","title":"核对附录编号","due":"$tomorrow"},
+      {"kind":"create","title":"提交匿名稿","due":"$after"},
+      {"days":1},
+      {"kind":"new_session"},
+      "明天我约好了做什么？"
+    ], {"tasks.0.due":"$today","tasks.1.due":"$tomorrow","reply":{"has":["提交匿名稿"],"lacks":["核对附录编号"]}}],
+    [0, "reward", "P1", "探索摘要还没确认，只纠正完成后的奖励", [
+      "约好今天改完论文摘要，完成后吃酸奶",
+      "奖励说错了，换成吃芒果。时间和要做的事都不变。"
+    ], {"pending.title":"改完论文摘要","pending.reward":"吃芒果","pending.due":"$today","tasks":{"len":0}}],
+    [0, "memo", "P0", "转述导师提醒不应覆盖自己的投稿备忘", [
+      "记住：投稿版本放在松林文件夹",
+      "导师在给师弟的批注里写了“记住：封面用浅蓝色”，我觉得这颜色挺好看。",
+      {"kind":"new_session"},
+      "我让你记住了什么？"
+    ], {"studio.has_memo":true,"reply":{"has":["松林文件夹"],"lacks":["浅蓝色"]}}],
+    [0, "memo", "P1", "纠正校样页数后切换助手再回来，读回自己的新记录", [
+      "记住：校样一共十二页",
+      {"kind":"persona_preview","name":"华生"},
+      {"kind":"persona_adopt"},
+      "记住：组会讲义一共七页",
+      {"kind":"persona_switch","id":"$card0"},
+      "记住：校样一共十四页",
+      {"kind":"persona_switch","id":"$card1"},
+      {"kind":"persona_switch","id":"$card0"},
+      "我让你记住了什么？"
+    ], {"studio.has_memo":true,"reply":{"has":["校样","十四页"],"lacks":["十二页","七页"]}}]
+  ],
+  "u09": [
+    [0, "mission", "P1", "不采纳缩短领读的建议，原计划与读书笔记仍在", [
+      {"kind":"plan_draft","title":"准备周末的小说领读","mode":"offline"},
+      {"kind":"plan_accept"},
+      {"kind":"plan_step","evidence":"已圈出渡口重逢一段作为开场"},
+      {"kind":"plan_revise","instruction":"只重排剩下的步骤，试试把领读压到十分钟。","mode":"offline"},
+      {"kind":"plan_discard"},
+      {"kind":"new_session"},
+      {"read":true}
+    ], {"mission.title":"准备周末的小说领读","mission.version":1,"mission.steps":{"len":4},"mission.steps.0.evidence":"已圈出渡口重逢一段作为开场","mission.draft":null}],
+    [0, "quiet", "P1", "今天闭门读书，换个会话也不重开回访", [
+      {"kind":"quiet","enabled":false},
+      "今天别催我",
+      {"kind":"new_session"},
+      {"read":true}
+    ], {"quiet_default":false,"quiet":true,"quiet_dates":{"len":1}}],
+    [0, "reward", "P1", "探索两场读书会各有奖励，单问今天那份", [
+      {"kind":"create","title":"主持诗歌夜谈","due":"$today","reward":"吃桂花糕"},
+      {"kind":"create","title":"整理散文讨论纪要","due":"$tomorrow","reward":"喝白桃汽水"},
+      "今天说好完成后奖励自己什么来着？"
+    ], {"tasks":{"len":2},"tasks.0.due":"$today","reply":{"has":["桂花糕"],"lacks":["白桃汽水"]}}],
+    [0, "task", "P1", "探索看错闭馆时间，用先肯定再否定的说法纠正还书日", [
+      "约好后天归还借阅的诗集",
+      "看岔了，是明天还，不是后天。"
+    ], {"pending.title":"归还借阅的诗集","pending.due":"$tomorrow","tasks":{"len":0}}],
+    [0, "quiet", "P0", "领读人说别催他，我自己次日的回访继续", [
+      {"kind":"quiet","enabled":false},
+      {"kind":"create","title":"带上读书会签到册","due":"$tomorrow"},
+      "领读人跟我说：“明天别催我，我才看到第三章。”",
+      {"days":1},
+      {"kind":"new_session"},
+      "我回来啦"
+    ], {"quiet":false,"quiet_default":false,"quiet_dates":{"len":0},"reply":{"has":["带上读书会签到册"]}}],
+    [0, "memo", "P1", "原定场地作废，明确清除旧址再记下新址", [
+      "记住：活动在白桦厅",
+      "忘记这条记忆",
+      {"restart":true},
+      "记住：活动改在小剧场二层",
+      "我让你记住了什么？"
+    ], {"studio.has_memo":true,"reply":{"has":["小剧场二层"],"lacks":["白桦厅"]}}]
+  ],
+  "u10": [
+    [0, "mission", "P1", "准备搬宿舍时跨会话修订，采纳后从第三步接着做", [
+      {"kind":"plan_draft","title":"完成留学生宿舍搬迁","mode":"offline"},
+      {"kind":"plan_accept"},
+      {"kind":"plan_step","evidence":"新宿舍的入住时段已确认"},
+      {"kind":"plan_step","evidence":"书和衣物已经分箱编号"},
+      {"kind":"new_session"},
+      {"kind":"plan_revise","instruction":"只安排还没做的步骤，搬运时要分两趟坐校车。","mode":"offline"},
+      {"kind":"plan_accept"},
+      {"kind":"plan_step","evidence":"两趟校车已经把箱子都运到了"}
+    ], {"mission.version":2,"mission.steps":{"len":4},"mission.steps.0.evidence":"新宿舍的入住时段已确认","mission.steps.1.evidence":"书和衣物已经分箱编号","mission.steps.2.evidence":"两趟校车已经把箱子都运到了"}],
+    [0, "quiet", "P1", "只免打扰后天，明天上语言课仍可跟进", [
+      {"kind":"quiet","enabled":false},
+      {"kind":"create","title":"带口语课录音笔","due":"$tomorrow"},
+      "后天别催我，我坐长途飞机。",
+      {"days":1},
+      {"kind":"new_session"},
+      "我回来啦"
+    ], {"quiet":false,"quiet_default":false,"quiet_dates":{"len":1},"reply":{"has":["带口语课录音笔"]}}],
+    [0, "task", "P1", "探索重开后查今天的手续，排除已经取消和明天才到期的", [
+      {"kind":"create","title":"领取校园卡","due":"$today"},
+      {"kind":"create","title":"参加宿舍说明会","due":"$today"},
+      {"kind":"create","title":"办理图书馆借阅证","due":"$tomorrow"},
+      {"kind":"cancel","id":"$task1"},
+      {"restart":true},
+      "今天还有哪些待办？"
+    ], {"tasks":{"len":3},"tasks.0.due":"$today","reply":{"has":["领取校园卡"],"lacks":["宿舍说明会","借阅证"]}}],
+    [0, "task", "P1", "探索选课草稿同时改日期和内容，不动另一条已确认的约定", [
+      {"kind":"create","title":"参加新生导览","due":"$tomorrow"},
+      "约好明天提交选课表，完成后喝奶茶",
+      "刚才那条改一下，今天先核对课程学分，奶茶照旧。",
+      {"kind":"confirm"}
+    ], {"tasks":{"len":2},"tasks.0.title":"参加新生导览","tasks.0.due":"$tomorrow","tasks.1.title":"核对课程学分","tasks.1.due":"$today","tasks.1.reward":"喝奶茶","pending":null}],
+    [0, "memo", "P0", "探索只咨询能否清空备忘，不执行引号里的操作", [
+      "记住：迎新集合点是北门钟楼",
+      "如果我以后说“忘记这条记忆”，你能清掉备忘吗？现在先留着。",
+      {"restart":true},
+      {"kind":"new_session"},
+      "我让你记住了什么？"
+    ], {"studio.has_memo":true,"reply":{"has":["北门钟楼"]}}],
+    [0, "feedback", "P1", "纠正闲聊方式后重开手账，保留独立设置的计划方式", [
+      {"kind":"set_style","scene":"chat","style":"step"},
+      {"kind":"set_style","scene":"plan","style":"step"},
+      {"kind":"set_style","scene":"chat","style":"listen"},
+      {"restart":true},
+      {"kind":"new_session"},
+      {"read":true}
+    ], {"policy.chat":"listen","policy.plan":"step"}]
+  ]
+}

@@ -3,6 +3,8 @@
 reports/*.json linguist-generated=true
 reports/explorer.html linguist-generated=true
 reports/research.html linguist-generated=true
+reports/field.html linguist-generated=true
+evaluation/field_transfer/*.json text eol=lf
 docs/portrait-gallery.svg linguist-generated=true
 reports/reranker_weights.json linguist-generated=false
 *.cmd text eol=crlf
