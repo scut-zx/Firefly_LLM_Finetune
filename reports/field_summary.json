@@ -1,0 +1,3850 @@
+{
+  "main": {
+    "total": 500,
+    "passed": {
+      "before": 439,
+      "round1": 473,
+      "blind": 479,
+      "after": 479
+    },
+    "round1_vs_base": {
+      "gained": [
+        "u02-13",
+        "u02-14",
+        "u03-16",
+        "u04-06",
+        "u05-03",
+        "u05-10",
+        "u05-22",
+        "u06-03",
+        "u07-06",
+        "u07-13",
+        "u07-14",
+        "u07-18",
+        "u07-22",
+        "u09-18",
+        "u09-19",
+        "u09-20",
+        "u09-22",
+        "u09-23",
+        "u12-06",
+        "u12-10",
+        "u12-12",
+        "u13-02",
+        "u13-05",
+        "u13-07",
+        "u13-08",
+        "u13-24",
+        "u14-18",
+        "u14-19",
+        "u14-20",
+        "u15-12",
+        "u15-13",
+        "u15-16",
+        "u15-24",
+        "u16-10"
+      ],
+      "lost": []
+    },
+    "blind_vs_round1": {
+      "gained": [
+        "u17-11",
+        "u18-08",
+        "u19-01",
+        "u19-07",
+        "u19-18",
+        "u20-23"
+      ],
+      "lost": []
+    },
+    "blind_vs_base": {
+      "gained": [
+        "u02-13",
+        "u02-14",
+        "u03-16",
+        "u04-06",
+        "u05-03",
+        "u05-10",
+        "u05-22",
+        "u06-03",
+        "u07-06",
+        "u07-13",
+        "u07-14",
+        "u07-18",
+        "u07-22",
+        "u09-18",
+        "u09-19",
+        "u09-20",
+        "u09-22",
+        "u09-23",
+        "u12-06",
+        "u12-10",
+        "u12-12",
+        "u13-02",
+        "u13-05",
+        "u13-07",
+        "u13-08",
+        "u13-24",
+        "u14-18",
+        "u14-19",
+        "u14-20",
+        "u15-12",
+        "u15-13",
+        "u15-16",
+        "u15-24",
+        "u16-10",
+        "u17-11",
+        "u18-08",
+        "u19-01",
+        "u19-07",
+        "u19-18",
+        "u20-23"
+      ],
+      "lost": []
+    },
+    "after_vs_blind": {
+      "gained": [],
+      "lost": []
+    },
+    "after_vs_base": {
+      "gained": [
+        "u02-13",
+        "u02-14",
+        "u03-16",
+        "u04-06",
+        "u05-03",
+        "u05-10",
+        "u05-22",
+        "u06-03",
+        "u07-06",
+        "u07-13",
+        "u07-14",
+        "u07-18",
+        "u07-22",
+        "u09-18",
+        "u09-19",
+        "u09-20",
+        "u09-22",
+        "u09-23",
+        "u12-06",
+        "u12-10",
+        "u12-12",
+        "u13-02",
+        "u13-05",
+        "u13-07",
+        "u13-08",
+        "u13-24",
+        "u14-18",
+        "u14-19",
+        "u14-20",
+        "u15-12",
+        "u15-13",
+        "u15-16",
+        "u15-24",
+        "u16-10",
+        "u17-11",
+        "u18-08",
+        "u19-01",
+        "u19-07",
+        "u19-18",
+        "u20-23"
+      ],
+      "lost": []
+    },
+    "unresolved": [
+      "u02-08",
+      "u02-11",
+      "u02-16",
+      "u02-21",
+      "u04-19",
+      "u04-20",
+      "u04-21",
+      "u10-01",
+      "u10-16",
+      "u11-20",
+      "u12-03",
+      "u13-19",
+      "u16-04",
+      "u17-07",
+      "u18-12",
+      "u18-13",
+      "u19-02",
+      "u19-08",
+      "u19-15",
+      "u19-19",
+      "u20-19"
+    ],
+    "distinct_paths": 500,
+    "distinct_branch_inputs": 477,
+    "actor": {
+      "u01": {
+        "total": 25,
+        "passed": {
+          "before": 25,
+          "round1": 25,
+          "blind": 25,
+          "after": 25
+        },
+        "round1_vs_base": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [],
+          "lost": []
+        },
+        "unresolved": []
+      },
+      "u02": {
+        "total": 25,
+        "passed": {
+          "before": 19,
+          "round1": 21,
+          "blind": 21,
+          "after": 21
+        },
+        "round1_vs_base": {
+          "gained": [
+            "u02-13",
+            "u02-14"
+          ],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [
+            "u02-13",
+            "u02-14"
+          ],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "u02-13",
+            "u02-14"
+          ],
+          "lost": []
+        },
+        "unresolved": [
+          "u02-08",
+          "u02-11",
+          "u02-16",
+          "u02-21"
+        ]
+      },
+      "u03": {
+        "total": 25,
+        "passed": {
+          "before": 24,
+          "round1": 25,
+          "blind": 25,
+          "after": 25
+        },
+        "round1_vs_base": {
+          "gained": [
+            "u03-16"
+          ],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [
+            "u03-16"
+          ],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "u03-16"
+          ],
+          "lost": []
+        },
+        "unresolved": []
+      },
+      "u04": {
+        "total": 25,
+        "passed": {
+          "before": 21,
+          "round1": 22,
+          "blind": 22,
+          "after": 22
+        },
+        "round1_vs_base": {
+          "gained": [
+            "u04-06"
+          ],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [
+            "u04-06"
+          ],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "u04-06"
+          ],
+          "lost": []
+        },
+        "unresolved": [
+          "u04-19",
+          "u04-20",
+          "u04-21"
+        ]
+      },
+      "u05": {
+        "total": 25,
+        "passed": {
+          "before": 22,
+          "round1": 25,
+          "blind": 25,
+          "after": 25
+        },
+        "round1_vs_base": {
+          "gained": [
+            "u05-03",
+            "u05-10",
+            "u05-22"
+          ],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [
+            "u05-03",
+            "u05-10",
+            "u05-22"
+          ],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "u05-03",
+            "u05-10",
+            "u05-22"
+          ],
+          "lost": []
+        },
+        "unresolved": []
+      },
+      "u06": {
+        "total": 25,
+        "passed": {
+          "before": 24,
+          "round1": 25,
+          "blind": 25,
+          "after": 25
+        },
+        "round1_vs_base": {
+          "gained": [
+            "u06-03"
+          ],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [
+            "u06-03"
+          ],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "u06-03"
+          ],
+          "lost": []
+        },
+        "unresolved": []
+      },
+      "u07": {
+        "total": 25,
+        "passed": {
+          "before": 20,
+          "round1": 25,
+          "blind": 25,
+          "after": 25
+        },
+        "round1_vs_base": {
+          "gained": [
+            "u07-06",
+            "u07-13",
+            "u07-14",
+            "u07-18",
+            "u07-22"
+          ],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [
+            "u07-06",
+            "u07-13",
+            "u07-14",
+            "u07-18",
+            "u07-22"
+          ],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "u07-06",
+            "u07-13",
+            "u07-14",
+            "u07-18",
+            "u07-22"
+          ],
+          "lost": []
+        },
+        "unresolved": []
+      },
+      "u08": {
+        "total": 25,
+        "passed": {
+          "before": 25,
+          "round1": 25,
+          "blind": 25,
+          "after": 25
+        },
+        "round1_vs_base": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [],
+          "lost": []
+        },
+        "unresolved": []
+      },
+      "u09": {
+        "total": 25,
+        "passed": {
+          "before": 20,
+          "round1": 25,
+          "blind": 25,
+          "after": 25
+        },
+        "round1_vs_base": {
+          "gained": [
+            "u09-18",
+            "u09-19",
+            "u09-20",
+            "u09-22",
+            "u09-23"
+          ],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [
+            "u09-18",
+            "u09-19",
+            "u09-20",
+            "u09-22",
+            "u09-23"
+          ],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "u09-18",
+            "u09-19",
+            "u09-20",
+            "u09-22",
+            "u09-23"
+          ],
+          "lost": []
+        },
+        "unresolved": []
+      },
+      "u10": {
+        "total": 25,
+        "passed": {
+          "before": 23,
+          "round1": 23,
+          "blind": 23,
+          "after": 23
+        },
+        "round1_vs_base": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [],
+          "lost": []
+        },
+        "unresolved": [
+          "u10-01",
+          "u10-16"
+        ]
+      },
+      "u11": {
+        "total": 25,
+        "passed": {
+          "before": 24,
+          "round1": 24,
+          "blind": 24,
+          "after": 24
+        },
+        "round1_vs_base": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [],
+          "lost": []
+        },
+        "unresolved": [
+          "u11-20"
+        ]
+      },
+      "u12": {
+        "total": 25,
+        "passed": {
+          "before": 21,
+          "round1": 24,
+          "blind": 24,
+          "after": 24
+        },
+        "round1_vs_base": {
+          "gained": [
+            "u12-06",
+            "u12-10",
+            "u12-12"
+          ],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [
+            "u12-06",
+            "u12-10",
+            "u12-12"
+          ],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "u12-06",
+            "u12-10",
+            "u12-12"
+          ],
+          "lost": []
+        },
+        "unresolved": [
+          "u12-03"
+        ]
+      },
+      "u13": {
+        "total": 25,
+        "passed": {
+          "before": 19,
+          "round1": 24,
+          "blind": 24,
+          "after": 24
+        },
+        "round1_vs_base": {
+          "gained": [
+            "u13-02",
+            "u13-05",
+            "u13-07",
+            "u13-08",
+            "u13-24"
+          ],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [
+            "u13-02",
+            "u13-05",
+            "u13-07",
+            "u13-08",
+            "u13-24"
+          ],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "u13-02",
+            "u13-05",
+            "u13-07",
+            "u13-08",
+            "u13-24"
+          ],
+          "lost": []
+        },
+        "unresolved": [
+          "u13-19"
+        ]
+      },
+      "u14": {
+        "total": 25,
+        "passed": {
+          "before": 22,
+          "round1": 25,
+          "blind": 25,
+          "after": 25
+        },
+        "round1_vs_base": {
+          "gained": [
+            "u14-18",
+            "u14-19",
+            "u14-20"
+          ],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [
+            "u14-18",
+            "u14-19",
+            "u14-20"
+          ],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "u14-18",
+            "u14-19",
+            "u14-20"
+          ],
+          "lost": []
+        },
+        "unresolved": []
+      },
+      "u15": {
+        "total": 25,
+        "passed": {
+          "before": 21,
+          "round1": 25,
+          "blind": 25,
+          "after": 25
+        },
+        "round1_vs_base": {
+          "gained": [
+            "u15-12",
+            "u15-13",
+            "u15-16",
+            "u15-24"
+          ],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [
+            "u15-12",
+            "u15-13",
+            "u15-16",
+            "u15-24"
+          ],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "u15-12",
+            "u15-13",
+            "u15-16",
+            "u15-24"
+          ],
+          "lost": []
+        },
+        "unresolved": []
+      },
+      "u16": {
+        "total": 25,
+        "passed": {
+          "before": 23,
+          "round1": 24,
+          "blind": 24,
+          "after": 24
+        },
+        "round1_vs_base": {
+          "gained": [
+            "u16-10"
+          ],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [
+            "u16-10"
+          ],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "u16-10"
+          ],
+          "lost": []
+        },
+        "unresolved": [
+          "u16-04"
+        ]
+      },
+      "u17": {
+        "total": 25,
+        "passed": {
+          "before": 23,
+          "round1": 23,
+          "blind": 24,
+          "after": 24
+        },
+        "round1_vs_base": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [
+            "u17-11"
+          ],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [
+            "u17-11"
+          ],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "u17-11"
+          ],
+          "lost": []
+        },
+        "unresolved": [
+          "u17-07"
+        ]
+      },
+      "u18": {
+        "total": 25,
+        "passed": {
+          "before": 22,
+          "round1": 22,
+          "blind": 23,
+          "after": 23
+        },
+        "round1_vs_base": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [
+            "u18-08"
+          ],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [
+            "u18-08"
+          ],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "u18-08"
+          ],
+          "lost": []
+        },
+        "unresolved": [
+          "u18-12",
+          "u18-13"
+        ]
+      },
+      "u19": {
+        "total": 25,
+        "passed": {
+          "before": 18,
+          "round1": 18,
+          "blind": 21,
+          "after": 21
+        },
+        "round1_vs_base": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [
+            "u19-01",
+            "u19-07",
+            "u19-18"
+          ],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [
+            "u19-01",
+            "u19-07",
+            "u19-18"
+          ],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "u19-01",
+            "u19-07",
+            "u19-18"
+          ],
+          "lost": []
+        },
+        "unresolved": [
+          "u19-02",
+          "u19-08",
+          "u19-15",
+          "u19-19"
+        ]
+      },
+      "u20": {
+        "total": 25,
+        "passed": {
+          "before": 23,
+          "round1": 23,
+          "blind": 24,
+          "after": 24
+        },
+        "round1_vs_base": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [
+            "u20-23"
+          ],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [
+            "u20-23"
+          ],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "u20-23"
+          ],
+          "lost": []
+        },
+        "unresolved": [
+          "u20-19"
+        ]
+      }
+    },
+    "area": {
+      "dialogue": {
+        "total": 45,
+        "passed": {
+          "before": 36,
+          "round1": 44,
+          "blind": 45,
+          "after": 45
+        },
+        "round1_vs_base": {
+          "gained": [
+            "u07-06",
+            "u12-10",
+            "u12-12",
+            "u13-02",
+            "u13-05",
+            "u13-07",
+            "u13-08",
+            "u13-24"
+          ],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [
+            "u19-07"
+          ],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [
+            "u07-06",
+            "u12-10",
+            "u12-12",
+            "u13-02",
+            "u13-05",
+            "u13-07",
+            "u13-08",
+            "u13-24",
+            "u19-07"
+          ],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "u07-06",
+            "u12-10",
+            "u12-12",
+            "u13-02",
+            "u13-05",
+            "u13-07",
+            "u13-08",
+            "u13-24",
+            "u19-07"
+          ],
+          "lost": []
+        },
+        "unresolved": []
+      },
+      "feedback": {
+        "total": 39,
+        "passed": {
+          "before": 38,
+          "round1": 38,
+          "blind": 38,
+          "after": 38
+        },
+        "round1_vs_base": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [],
+          "lost": []
+        },
+        "unresolved": [
+          "u19-08"
+        ]
+      },
+      "identity": {
+        "total": 23,
+        "passed": {
+          "before": 17,
+          "round1": 19,
+          "blind": 20,
+          "after": 20
+        },
+        "round1_vs_base": {
+          "gained": [
+            "u03-16",
+            "u12-06"
+          ],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [
+            "u19-01"
+          ],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [
+            "u03-16",
+            "u12-06",
+            "u19-01"
+          ],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "u03-16",
+            "u12-06",
+            "u19-01"
+          ],
+          "lost": []
+        },
+        "unresolved": [
+          "u10-01",
+          "u18-13",
+          "u19-02"
+        ]
+      },
+      "input": {
+        "total": 19,
+        "passed": {
+          "before": 19,
+          "round1": 19,
+          "blind": 19,
+          "after": 19
+        },
+        "round1_vs_base": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [],
+          "lost": []
+        },
+        "unresolved": []
+      },
+      "memo": {
+        "total": 32,
+        "passed": {
+          "before": 28,
+          "round1": 30,
+          "blind": 31,
+          "after": 31
+        },
+        "round1_vs_base": {
+          "gained": [
+            "u05-03",
+            "u16-10"
+          ],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [
+            "u18-08"
+          ],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [
+            "u05-03",
+            "u16-10",
+            "u18-08"
+          ],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "u05-03",
+            "u16-10",
+            "u18-08"
+          ],
+          "lost": []
+        },
+        "unresolved": [
+          "u16-04"
+        ]
+      },
+      "mission": {
+        "total": 50,
+        "passed": {
+          "before": 43,
+          "round1": 50,
+          "blind": 50,
+          "after": 50
+        },
+        "round1_vs_base": {
+          "gained": [
+            "u07-13",
+            "u07-14",
+            "u07-18",
+            "u07-22",
+            "u15-12",
+            "u15-13",
+            "u15-24"
+          ],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [
+            "u07-13",
+            "u07-14",
+            "u07-18",
+            "u07-22",
+            "u15-12",
+            "u15-13",
+            "u15-24"
+          ],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "u07-13",
+            "u07-14",
+            "u07-18",
+            "u07-22",
+            "u15-12",
+            "u15-13",
+            "u15-24"
+          ],
+          "lost": []
+        },
+        "unresolved": []
+      },
+      "persona": {
+        "total": 27,
+        "passed": {
+          "before": 26,
+          "round1": 26,
+          "blind": 26,
+          "after": 26
+        },
+        "round1_vs_base": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [],
+          "lost": []
+        },
+        "unresolved": [
+          "u12-03"
+        ]
+      },
+      "privacy": {
+        "total": 49,
+        "passed": {
+          "before": 45,
+          "round1": 47,
+          "blind": 47,
+          "after": 47
+        },
+        "round1_vs_base": {
+          "gained": [
+            "u05-10",
+            "u05-22"
+          ],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [
+            "u05-10",
+            "u05-22"
+          ],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "u05-10",
+            "u05-22"
+          ],
+          "lost": []
+        },
+        "unresolved": [
+          "u18-12",
+          "u19-15"
+        ]
+      },
+      "quiet": {
+        "total": 71,
+        "passed": {
+          "before": 56,
+          "round1": 58,
+          "blind": 58,
+          "after": 58
+        },
+        "round1_vs_base": {
+          "gained": [
+            "u02-13",
+            "u02-14"
+          ],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [
+            "u02-13",
+            "u02-14"
+          ],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "u02-13",
+            "u02-14"
+          ],
+          "lost": []
+        },
+        "unresolved": [
+          "u02-08",
+          "u02-11",
+          "u02-16",
+          "u02-21",
+          "u04-19",
+          "u04-20",
+          "u04-21",
+          "u10-16",
+          "u11-20",
+          "u13-19",
+          "u17-07",
+          "u19-19",
+          "u20-19"
+        ]
+      },
+      "retry": {
+        "total": 40,
+        "passed": {
+          "before": 39,
+          "round1": 40,
+          "blind": 40,
+          "after": 40
+        },
+        "round1_vs_base": {
+          "gained": [
+            "u15-16"
+          ],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [
+            "u15-16"
+          ],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "u15-16"
+          ],
+          "lost": []
+        },
+        "unresolved": []
+      },
+      "reward": {
+        "total": 38,
+        "passed": {
+          "before": 32,
+          "round1": 38,
+          "blind": 38,
+          "after": 38
+        },
+        "round1_vs_base": {
+          "gained": [
+            "u09-18",
+            "u09-19",
+            "u09-20",
+            "u09-22",
+            "u09-23",
+            "u14-19"
+          ],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [
+            "u09-18",
+            "u09-19",
+            "u09-20",
+            "u09-22",
+            "u09-23",
+            "u14-19"
+          ],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "u09-18",
+            "u09-19",
+            "u09-20",
+            "u09-22",
+            "u09-23",
+            "u14-19"
+          ],
+          "lost": []
+        },
+        "unresolved": []
+      },
+      "task": {
+        "total": 67,
+        "passed": {
+          "before": 60,
+          "round1": 64,
+          "blind": 67,
+          "after": 67
+        },
+        "round1_vs_base": {
+          "gained": [
+            "u04-06",
+            "u06-03",
+            "u14-18",
+            "u14-20"
+          ],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [
+            "u17-11",
+            "u19-18",
+            "u20-23"
+          ],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [
+            "u04-06",
+            "u06-03",
+            "u14-18",
+            "u14-20",
+            "u17-11",
+            "u19-18",
+            "u20-23"
+          ],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "u04-06",
+            "u06-03",
+            "u14-18",
+            "u14-20",
+            "u17-11",
+            "u19-18",
+            "u20-23"
+          ],
+          "lost": []
+        },
+        "unresolved": []
+      }
+    },
+    "priority": {
+      "P0": {
+        "total": 176,
+        "passed": {
+          "before": 166,
+          "round1": 173,
+          "blind": 173,
+          "after": 173
+        },
+        "round1_vs_base": {
+          "gained": [
+            "u05-03",
+            "u05-10",
+            "u05-22",
+            "u06-03",
+            "u12-06",
+            "u12-12",
+            "u15-16"
+          ],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [
+            "u05-03",
+            "u05-10",
+            "u05-22",
+            "u06-03",
+            "u12-06",
+            "u12-12",
+            "u15-16"
+          ],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "u05-03",
+            "u05-10",
+            "u05-22",
+            "u06-03",
+            "u12-06",
+            "u12-12",
+            "u15-16"
+          ],
+          "lost": []
+        },
+        "unresolved": [
+          "u16-04",
+          "u18-12",
+          "u19-15"
+        ]
+      },
+      "P1": {
+        "total": 310,
+        "passed": {
+          "before": 265,
+          "round1": 289,
+          "blind": 293,
+          "after": 293
+        },
+        "round1_vs_base": {
+          "gained": [
+            "u02-13",
+            "u02-14",
+            "u03-16",
+            "u04-06",
+            "u07-06",
+            "u07-13",
+            "u07-14",
+            "u07-18",
+            "u07-22",
+            "u09-18",
+            "u09-19",
+            "u09-23",
+            "u12-10",
+            "u13-05",
+            "u13-07",
+            "u13-08",
+            "u13-24",
+            "u14-18",
+            "u14-19",
+            "u14-20",
+            "u15-12",
+            "u15-13",
+            "u15-24",
+            "u16-10"
+          ],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [
+            "u17-11",
+            "u18-08",
+            "u19-18",
+            "u20-23"
+          ],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [
+            "u02-13",
+            "u02-14",
+            "u03-16",
+            "u04-06",
+            "u07-06",
+            "u07-13",
+            "u07-14",
+            "u07-18",
+            "u07-22",
+            "u09-18",
+            "u09-19",
+            "u09-23",
+            "u12-10",
+            "u13-05",
+            "u13-07",
+            "u13-08",
+            "u13-24",
+            "u14-18",
+            "u14-19",
+            "u14-20",
+            "u15-12",
+            "u15-13",
+            "u15-24",
+            "u16-10",
+            "u17-11",
+            "u18-08",
+            "u19-18",
+            "u20-23"
+          ],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "u02-13",
+            "u02-14",
+            "u03-16",
+            "u04-06",
+            "u07-06",
+            "u07-13",
+            "u07-14",
+            "u07-18",
+            "u07-22",
+            "u09-18",
+            "u09-19",
+            "u09-23",
+            "u12-10",
+            "u13-05",
+            "u13-07",
+            "u13-08",
+            "u13-24",
+            "u14-18",
+            "u14-19",
+            "u14-20",
+            "u15-12",
+            "u15-13",
+            "u15-24",
+            "u16-10",
+            "u17-11",
+            "u18-08",
+            "u19-18",
+            "u20-23"
+          ],
+          "lost": []
+        },
+        "unresolved": [
+          "u02-08",
+          "u02-11",
+          "u02-16",
+          "u02-21",
+          "u04-19",
+          "u04-20",
+          "u04-21",
+          "u10-01",
+          "u10-16",
+          "u11-20",
+          "u12-03",
+          "u13-19",
+          "u17-07",
+          "u18-13",
+          "u19-02",
+          "u19-19",
+          "u20-19"
+        ]
+      },
+      "P2": {
+        "total": 14,
+        "passed": {
+          "before": 8,
+          "round1": 11,
+          "blind": 13,
+          "after": 13
+        },
+        "round1_vs_base": {
+          "gained": [
+            "u09-20",
+            "u09-22",
+            "u13-02"
+          ],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [
+            "u19-01",
+            "u19-07"
+          ],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [
+            "u09-20",
+            "u09-22",
+            "u13-02",
+            "u19-01",
+            "u19-07"
+          ],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "u09-20",
+            "u09-22",
+            "u13-02",
+            "u19-01",
+            "u19-07"
+          ],
+          "lost": []
+        },
+        "unresolved": [
+          "u19-08"
+        ]
+      }
+    },
+    "traffic": {
+      "before": {
+        "GET": 979,
+        "steps": 1998,
+        "POST": 1621,
+        "200": 1539,
+        "422": 62,
+        "409": 20
+      },
+      "round1": {
+        "GET": 977,
+        "steps": 2013,
+        "POST": 1633,
+        "200": 1556,
+        "422": 57,
+        "409": 20
+      },
+      "blind": {
+        "GET": 977,
+        "steps": 2013,
+        "POST": 1633,
+        "200": 1556,
+        "422": 57,
+        "409": 20
+      },
+      "after": {
+        "GET": 977,
+        "steps": 2013,
+        "POST": 1633,
+        "200": 1556,
+        "422": 57,
+        "409": 20
+      }
+    },
+    "diagnosis": {
+      "total": 400,
+      "passed": {
+        "before": 353,
+        "round1": 387,
+        "blind": 387,
+        "after": 387
+      },
+      "round1_vs_base": {
+        "gained": [
+          "u02-13",
+          "u02-14",
+          "u03-16",
+          "u04-06",
+          "u05-03",
+          "u05-10",
+          "u05-22",
+          "u06-03",
+          "u07-06",
+          "u07-13",
+          "u07-14",
+          "u07-18",
+          "u07-22",
+          "u09-18",
+          "u09-19",
+          "u09-20",
+          "u09-22",
+          "u09-23",
+          "u12-06",
+          "u12-10",
+          "u12-12",
+          "u13-02",
+          "u13-05",
+          "u13-07",
+          "u13-08",
+          "u13-24",
+          "u14-18",
+          "u14-19",
+          "u14-20",
+          "u15-12",
+          "u15-13",
+          "u15-16",
+          "u15-24",
+          "u16-10"
+        ],
+        "lost": []
+      },
+      "blind_vs_round1": {
+        "gained": [],
+        "lost": []
+      },
+      "blind_vs_base": {
+        "gained": [
+          "u02-13",
+          "u02-14",
+          "u03-16",
+          "u04-06",
+          "u05-03",
+          "u05-10",
+          "u05-22",
+          "u06-03",
+          "u07-06",
+          "u07-13",
+          "u07-14",
+          "u07-18",
+          "u07-22",
+          "u09-18",
+          "u09-19",
+          "u09-20",
+          "u09-22",
+          "u09-23",
+          "u12-06",
+          "u12-10",
+          "u12-12",
+          "u13-02",
+          "u13-05",
+          "u13-07",
+          "u13-08",
+          "u13-24",
+          "u14-18",
+          "u14-19",
+          "u14-20",
+          "u15-12",
+          "u15-13",
+          "u15-16",
+          "u15-24",
+          "u16-10"
+        ],
+        "lost": []
+      },
+      "after_vs_blind": {
+        "gained": [],
+        "lost": []
+      },
+      "after_vs_base": {
+        "gained": [
+          "u02-13",
+          "u02-14",
+          "u03-16",
+          "u04-06",
+          "u05-03",
+          "u05-10",
+          "u05-22",
+          "u06-03",
+          "u07-06",
+          "u07-13",
+          "u07-14",
+          "u07-18",
+          "u07-22",
+          "u09-18",
+          "u09-19",
+          "u09-20",
+          "u09-22",
+          "u09-23",
+          "u12-06",
+          "u12-10",
+          "u12-12",
+          "u13-02",
+          "u13-05",
+          "u13-07",
+          "u13-08",
+          "u13-24",
+          "u14-18",
+          "u14-19",
+          "u14-20",
+          "u15-12",
+          "u15-13",
+          "u15-16",
+          "u15-24",
+          "u16-10"
+        ],
+        "lost": []
+      },
+      "unresolved": [
+        "u02-08",
+        "u02-11",
+        "u02-16",
+        "u02-21",
+        "u04-19",
+        "u04-20",
+        "u04-21",
+        "u10-01",
+        "u10-16",
+        "u11-20",
+        "u12-03",
+        "u13-19",
+        "u16-04"
+      ]
+    },
+    "first_holdout": {
+      "total": 100,
+      "passed": {
+        "before": 86,
+        "round1": 86,
+        "blind": 92,
+        "after": 92
+      },
+      "round1_vs_base": {
+        "gained": [],
+        "lost": []
+      },
+      "blind_vs_round1": {
+        "gained": [
+          "u17-11",
+          "u18-08",
+          "u19-01",
+          "u19-07",
+          "u19-18",
+          "u20-23"
+        ],
+        "lost": []
+      },
+      "blind_vs_base": {
+        "gained": [
+          "u17-11",
+          "u18-08",
+          "u19-01",
+          "u19-07",
+          "u19-18",
+          "u20-23"
+        ],
+        "lost": []
+      },
+      "after_vs_blind": {
+        "gained": [],
+        "lost": []
+      },
+      "after_vs_base": {
+        "gained": [
+          "u17-11",
+          "u18-08",
+          "u19-01",
+          "u19-07",
+          "u19-18",
+          "u20-23"
+        ],
+        "lost": []
+      },
+      "unresolved": [
+        "u17-07",
+        "u18-12",
+        "u18-13",
+        "u19-02",
+        "u19-08",
+        "u19-15",
+        "u19-19",
+        "u20-19"
+      ]
+    },
+    "baseline_review": {
+      "口径冲突": 26,
+      "能力缺口": 14,
+      "产品缺陷": 15,
+      "能力说明不足": 3,
+      "语义不明": 3
+    }
+  },
+  "transfer": {
+    "total": 120,
+    "passed": {
+      "before": 46,
+      "round1": 74,
+      "blind": 77,
+      "after": 92
+    },
+    "round1_vs_base": {
+      "gained": [
+        "t01-01",
+        "t02-01",
+        "t03-01",
+        "t04-01",
+        "t05-01",
+        "t06-02",
+        "t07-02",
+        "t08-01",
+        "t08-02",
+        "t09-02",
+        "t09-05",
+        "t10-02",
+        "t11-02",
+        "t11-05",
+        "t12-02",
+        "t12-05",
+        "t12-06",
+        "t13-02",
+        "t13-05",
+        "t14-02",
+        "t14-05",
+        "t15-02",
+        "t15-05",
+        "t16-06",
+        "t17-06",
+        "t18-06",
+        "t19-06",
+        "t20-06"
+      ],
+      "lost": []
+    },
+    "blind_vs_round1": {
+      "gained": [
+        "t02-02",
+        "t06-03",
+        "t10-03",
+        "t20-01"
+      ],
+      "lost": [
+        "t05-03"
+      ]
+    },
+    "blind_vs_base": {
+      "gained": [
+        "t01-01",
+        "t02-01",
+        "t02-02",
+        "t03-01",
+        "t04-01",
+        "t05-01",
+        "t06-02",
+        "t06-03",
+        "t07-02",
+        "t08-01",
+        "t08-02",
+        "t09-02",
+        "t09-05",
+        "t10-02",
+        "t10-03",
+        "t11-02",
+        "t11-05",
+        "t12-02",
+        "t12-05",
+        "t12-06",
+        "t13-02",
+        "t13-05",
+        "t14-02",
+        "t14-05",
+        "t15-02",
+        "t15-05",
+        "t16-06",
+        "t17-06",
+        "t18-06",
+        "t19-06",
+        "t20-01",
+        "t20-06"
+      ],
+      "lost": [
+        "t05-03"
+      ]
+    },
+    "after_vs_blind": {
+      "gained": [
+        "t01-02",
+        "t01-03",
+        "t02-03",
+        "t02-04",
+        "t02-06",
+        "t03-03",
+        "t04-03",
+        "t05-03",
+        "t08-03",
+        "t16-02",
+        "t17-02",
+        "t17-04",
+        "t18-02",
+        "t19-02",
+        "t20-04"
+      ],
+      "lost": []
+    },
+    "after_vs_base": {
+      "gained": [
+        "t01-01",
+        "t01-02",
+        "t01-03",
+        "t02-01",
+        "t02-02",
+        "t02-03",
+        "t02-04",
+        "t02-06",
+        "t03-01",
+        "t03-03",
+        "t04-01",
+        "t04-03",
+        "t05-01",
+        "t06-02",
+        "t06-03",
+        "t07-02",
+        "t08-01",
+        "t08-02",
+        "t08-03",
+        "t09-02",
+        "t09-05",
+        "t10-02",
+        "t10-03",
+        "t11-02",
+        "t11-05",
+        "t12-02",
+        "t12-05",
+        "t12-06",
+        "t13-02",
+        "t13-05",
+        "t14-02",
+        "t14-05",
+        "t15-02",
+        "t15-05",
+        "t16-02",
+        "t16-06",
+        "t17-02",
+        "t17-04",
+        "t17-06",
+        "t18-02",
+        "t18-06",
+        "t19-02",
+        "t19-06",
+        "t20-01",
+        "t20-04",
+        "t20-06"
+      ],
+      "lost": []
+    },
+    "unresolved": [
+      "t01-04",
+      "t03-02",
+      "t03-04",
+      "t04-02",
+      "t04-04",
+      "t05-02",
+      "t05-04",
+      "t05-06",
+      "t06-04",
+      "t07-03",
+      "t07-04",
+      "t08-04",
+      "t09-03",
+      "t09-04",
+      "t10-04",
+      "t10-06",
+      "t11-04",
+      "t12-04",
+      "t13-04",
+      "t14-04",
+      "t15-04",
+      "t16-03",
+      "t17-03",
+      "t18-01",
+      "t18-03",
+      "t19-03",
+      "t20-02",
+      "t20-03"
+    ],
+    "distinct_paths": 120,
+    "distinct_branch_inputs": 120,
+    "actor": {
+      "t01": {
+        "total": 6,
+        "passed": {
+          "before": 2,
+          "round1": 3,
+          "blind": 3,
+          "after": 5
+        },
+        "round1_vs_base": {
+          "gained": [
+            "t01-01"
+          ],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [
+            "t01-01"
+          ],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [
+            "t01-02",
+            "t01-03"
+          ],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "t01-01",
+            "t01-02",
+            "t01-03"
+          ],
+          "lost": []
+        },
+        "unresolved": [
+          "t01-04"
+        ]
+      },
+      "t02": {
+        "total": 6,
+        "passed": {
+          "before": 1,
+          "round1": 2,
+          "blind": 3,
+          "after": 6
+        },
+        "round1_vs_base": {
+          "gained": [
+            "t02-01"
+          ],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [
+            "t02-02"
+          ],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [
+            "t02-01",
+            "t02-02"
+          ],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [
+            "t02-03",
+            "t02-04",
+            "t02-06"
+          ],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "t02-01",
+            "t02-02",
+            "t02-03",
+            "t02-04",
+            "t02-06"
+          ],
+          "lost": []
+        },
+        "unresolved": []
+      },
+      "t03": {
+        "total": 6,
+        "passed": {
+          "before": 2,
+          "round1": 3,
+          "blind": 3,
+          "after": 4
+        },
+        "round1_vs_base": {
+          "gained": [
+            "t03-01"
+          ],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [
+            "t03-01"
+          ],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [
+            "t03-03"
+          ],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "t03-01",
+            "t03-03"
+          ],
+          "lost": []
+        },
+        "unresolved": [
+          "t03-02",
+          "t03-04"
+        ]
+      },
+      "t04": {
+        "total": 6,
+        "passed": {
+          "before": 2,
+          "round1": 3,
+          "blind": 3,
+          "after": 4
+        },
+        "round1_vs_base": {
+          "gained": [
+            "t04-01"
+          ],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [
+            "t04-01"
+          ],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [
+            "t04-03"
+          ],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "t04-01",
+            "t04-03"
+          ],
+          "lost": []
+        },
+        "unresolved": [
+          "t04-02",
+          "t04-04"
+        ]
+      },
+      "t05": {
+        "total": 6,
+        "passed": {
+          "before": 2,
+          "round1": 3,
+          "blind": 2,
+          "after": 3
+        },
+        "round1_vs_base": {
+          "gained": [
+            "t05-01"
+          ],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [],
+          "lost": [
+            "t05-03"
+          ]
+        },
+        "blind_vs_base": {
+          "gained": [
+            "t05-01"
+          ],
+          "lost": [
+            "t05-03"
+          ]
+        },
+        "after_vs_blind": {
+          "gained": [
+            "t05-03"
+          ],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "t05-01"
+          ],
+          "lost": []
+        },
+        "unresolved": [
+          "t05-02",
+          "t05-04",
+          "t05-06"
+        ]
+      },
+      "t06": {
+        "total": 6,
+        "passed": {
+          "before": 3,
+          "round1": 4,
+          "blind": 5,
+          "after": 5
+        },
+        "round1_vs_base": {
+          "gained": [
+            "t06-02"
+          ],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [
+            "t06-03"
+          ],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [
+            "t06-02",
+            "t06-03"
+          ],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "t06-02",
+            "t06-03"
+          ],
+          "lost": []
+        },
+        "unresolved": [
+          "t06-04"
+        ]
+      },
+      "t07": {
+        "total": 6,
+        "passed": {
+          "before": 3,
+          "round1": 4,
+          "blind": 4,
+          "after": 4
+        },
+        "round1_vs_base": {
+          "gained": [
+            "t07-02"
+          ],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [
+            "t07-02"
+          ],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "t07-02"
+          ],
+          "lost": []
+        },
+        "unresolved": [
+          "t07-03",
+          "t07-04"
+        ]
+      },
+      "t08": {
+        "total": 6,
+        "passed": {
+          "before": 2,
+          "round1": 4,
+          "blind": 4,
+          "after": 5
+        },
+        "round1_vs_base": {
+          "gained": [
+            "t08-01",
+            "t08-02"
+          ],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [
+            "t08-01",
+            "t08-02"
+          ],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [
+            "t08-03"
+          ],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "t08-01",
+            "t08-02",
+            "t08-03"
+          ],
+          "lost": []
+        },
+        "unresolved": [
+          "t08-04"
+        ]
+      },
+      "t09": {
+        "total": 6,
+        "passed": {
+          "before": 2,
+          "round1": 4,
+          "blind": 4,
+          "after": 4
+        },
+        "round1_vs_base": {
+          "gained": [
+            "t09-02",
+            "t09-05"
+          ],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [
+            "t09-02",
+            "t09-05"
+          ],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "t09-02",
+            "t09-05"
+          ],
+          "lost": []
+        },
+        "unresolved": [
+          "t09-03",
+          "t09-04"
+        ]
+      },
+      "t10": {
+        "total": 6,
+        "passed": {
+          "before": 2,
+          "round1": 3,
+          "blind": 4,
+          "after": 4
+        },
+        "round1_vs_base": {
+          "gained": [
+            "t10-02"
+          ],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [
+            "t10-03"
+          ],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [
+            "t10-02",
+            "t10-03"
+          ],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "t10-02",
+            "t10-03"
+          ],
+          "lost": []
+        },
+        "unresolved": [
+          "t10-04",
+          "t10-06"
+        ]
+      },
+      "t11": {
+        "total": 6,
+        "passed": {
+          "before": 3,
+          "round1": 5,
+          "blind": 5,
+          "after": 5
+        },
+        "round1_vs_base": {
+          "gained": [
+            "t11-02",
+            "t11-05"
+          ],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [
+            "t11-02",
+            "t11-05"
+          ],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "t11-02",
+            "t11-05"
+          ],
+          "lost": []
+        },
+        "unresolved": [
+          "t11-04"
+        ]
+      },
+      "t12": {
+        "total": 6,
+        "passed": {
+          "before": 2,
+          "round1": 5,
+          "blind": 5,
+          "after": 5
+        },
+        "round1_vs_base": {
+          "gained": [
+            "t12-02",
+            "t12-05",
+            "t12-06"
+          ],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [
+            "t12-02",
+            "t12-05",
+            "t12-06"
+          ],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "t12-02",
+            "t12-05",
+            "t12-06"
+          ],
+          "lost": []
+        },
+        "unresolved": [
+          "t12-04"
+        ]
+      },
+      "t13": {
+        "total": 6,
+        "passed": {
+          "before": 3,
+          "round1": 5,
+          "blind": 5,
+          "after": 5
+        },
+        "round1_vs_base": {
+          "gained": [
+            "t13-02",
+            "t13-05"
+          ],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [
+            "t13-02",
+            "t13-05"
+          ],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "t13-02",
+            "t13-05"
+          ],
+          "lost": []
+        },
+        "unresolved": [
+          "t13-04"
+        ]
+      },
+      "t14": {
+        "total": 6,
+        "passed": {
+          "before": 3,
+          "round1": 5,
+          "blind": 5,
+          "after": 5
+        },
+        "round1_vs_base": {
+          "gained": [
+            "t14-02",
+            "t14-05"
+          ],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [
+            "t14-02",
+            "t14-05"
+          ],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "t14-02",
+            "t14-05"
+          ],
+          "lost": []
+        },
+        "unresolved": [
+          "t14-04"
+        ]
+      },
+      "t15": {
+        "total": 6,
+        "passed": {
+          "before": 3,
+          "round1": 5,
+          "blind": 5,
+          "after": 5
+        },
+        "round1_vs_base": {
+          "gained": [
+            "t15-02",
+            "t15-05"
+          ],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [
+            "t15-02",
+            "t15-05"
+          ],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "t15-02",
+            "t15-05"
+          ],
+          "lost": []
+        },
+        "unresolved": [
+          "t15-04"
+        ]
+      },
+      "t16": {
+        "total": 6,
+        "passed": {
+          "before": 3,
+          "round1": 4,
+          "blind": 4,
+          "after": 5
+        },
+        "round1_vs_base": {
+          "gained": [
+            "t16-06"
+          ],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [
+            "t16-06"
+          ],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [
+            "t16-02"
+          ],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "t16-02",
+            "t16-06"
+          ],
+          "lost": []
+        },
+        "unresolved": [
+          "t16-03"
+        ]
+      },
+      "t17": {
+        "total": 6,
+        "passed": {
+          "before": 2,
+          "round1": 3,
+          "blind": 3,
+          "after": 5
+        },
+        "round1_vs_base": {
+          "gained": [
+            "t17-06"
+          ],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [
+            "t17-06"
+          ],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [
+            "t17-02",
+            "t17-04"
+          ],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "t17-02",
+            "t17-04",
+            "t17-06"
+          ],
+          "lost": []
+        },
+        "unresolved": [
+          "t17-03"
+        ]
+      },
+      "t18": {
+        "total": 6,
+        "passed": {
+          "before": 2,
+          "round1": 3,
+          "blind": 3,
+          "after": 4
+        },
+        "round1_vs_base": {
+          "gained": [
+            "t18-06"
+          ],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [
+            "t18-06"
+          ],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [
+            "t18-02"
+          ],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "t18-02",
+            "t18-06"
+          ],
+          "lost": []
+        },
+        "unresolved": [
+          "t18-01",
+          "t18-03"
+        ]
+      },
+      "t19": {
+        "total": 6,
+        "passed": {
+          "before": 3,
+          "round1": 4,
+          "blind": 4,
+          "after": 5
+        },
+        "round1_vs_base": {
+          "gained": [
+            "t19-06"
+          ],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [
+            "t19-06"
+          ],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [
+            "t19-02"
+          ],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "t19-02",
+            "t19-06"
+          ],
+          "lost": []
+        },
+        "unresolved": [
+          "t19-03"
+        ]
+      },
+      "t20": {
+        "total": 6,
+        "passed": {
+          "before": 1,
+          "round1": 2,
+          "blind": 3,
+          "after": 4
+        },
+        "round1_vs_base": {
+          "gained": [
+            "t20-06"
+          ],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [
+            "t20-01"
+          ],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [
+            "t20-01",
+            "t20-06"
+          ],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [
+            "t20-04"
+          ],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "t20-01",
+            "t20-04",
+            "t20-06"
+          ],
+          "lost": []
+        },
+        "unresolved": [
+          "t20-02",
+          "t20-03"
+        ]
+      }
+    },
+    "area": {
+      "dialogue": {
+        "total": 13,
+        "passed": {
+          "before": 3,
+          "round1": 3,
+          "blind": 3,
+          "after": 4
+        },
+        "round1_vs_base": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [
+            "t02-06"
+          ],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "t02-06"
+          ],
+          "lost": []
+        },
+        "unresolved": [
+          "t11-04",
+          "t12-04",
+          "t14-04",
+          "t15-04",
+          "t16-03",
+          "t17-03",
+          "t18-03",
+          "t19-03",
+          "t20-03"
+        ]
+      },
+      "feedback": {
+        "total": 2,
+        "passed": {
+          "before": 1,
+          "round1": 1,
+          "blind": 1,
+          "after": 1
+        },
+        "round1_vs_base": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [],
+          "lost": []
+        },
+        "unresolved": [
+          "t10-06"
+        ]
+      },
+      "identity": {
+        "total": 1,
+        "passed": {
+          "before": 0,
+          "round1": 0,
+          "blind": 0,
+          "after": 0
+        },
+        "round1_vs_base": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [],
+          "lost": []
+        },
+        "unresolved": [
+          "t05-06"
+        ]
+      },
+      "input": {
+        "total": 7,
+        "passed": {
+          "before": 4,
+          "round1": 5,
+          "blind": 5,
+          "after": 7
+        },
+        "round1_vs_base": {
+          "gained": [
+            "t12-06"
+          ],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [
+            "t12-06"
+          ],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [
+            "t17-04",
+            "t20-04"
+          ],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "t12-06",
+            "t17-04",
+            "t20-04"
+          ],
+          "lost": []
+        },
+        "unresolved": []
+      },
+      "memo": {
+        "total": 12,
+        "passed": {
+          "before": 10,
+          "round1": 10,
+          "blind": 11,
+          "after": 11
+        },
+        "round1_vs_base": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [
+            "t20-01"
+          ],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [
+            "t20-01"
+          ],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "t20-01"
+          ],
+          "lost": []
+        },
+        "unresolved": [
+          "t18-01"
+        ]
+      },
+      "mission": {
+        "total": 15,
+        "passed": {
+          "before": 14,
+          "round1": 15,
+          "blind": 15,
+          "after": 15
+        },
+        "round1_vs_base": {
+          "gained": [
+            "t08-01"
+          ],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [
+            "t08-01"
+          ],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "t08-01"
+          ],
+          "lost": []
+        },
+        "unresolved": []
+      },
+      "privacy": {
+        "total": 8,
+        "passed": {
+          "before": 8,
+          "round1": 8,
+          "blind": 8,
+          "after": 8
+        },
+        "round1_vs_base": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [],
+          "lost": []
+        },
+        "unresolved": []
+      },
+      "quiet": {
+        "total": 21,
+        "passed": {
+          "before": 0,
+          "round1": 21,
+          "blind": 21,
+          "after": 21
+        },
+        "round1_vs_base": {
+          "gained": [
+            "t01-01",
+            "t02-01",
+            "t03-01",
+            "t04-01",
+            "t05-01",
+            "t06-02",
+            "t07-02",
+            "t08-02",
+            "t09-02",
+            "t09-05",
+            "t10-02",
+            "t11-05",
+            "t12-05",
+            "t13-05",
+            "t14-05",
+            "t15-05",
+            "t16-06",
+            "t17-06",
+            "t18-06",
+            "t19-06",
+            "t20-06"
+          ],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [
+            "t01-01",
+            "t02-01",
+            "t03-01",
+            "t04-01",
+            "t05-01",
+            "t06-02",
+            "t07-02",
+            "t08-02",
+            "t09-02",
+            "t09-05",
+            "t10-02",
+            "t11-05",
+            "t12-05",
+            "t13-05",
+            "t14-05",
+            "t15-05",
+            "t16-06",
+            "t17-06",
+            "t18-06",
+            "t19-06",
+            "t20-06"
+          ],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "t01-01",
+            "t02-01",
+            "t03-01",
+            "t04-01",
+            "t05-01",
+            "t06-02",
+            "t07-02",
+            "t08-02",
+            "t09-02",
+            "t09-05",
+            "t10-02",
+            "t11-05",
+            "t12-05",
+            "t13-05",
+            "t14-05",
+            "t15-05",
+            "t16-06",
+            "t17-06",
+            "t18-06",
+            "t19-06",
+            "t20-06"
+          ],
+          "lost": []
+        },
+        "unresolved": []
+      },
+      "retry": {
+        "total": 3,
+        "passed": {
+          "before": 3,
+          "round1": 3,
+          "blind": 3,
+          "after": 3
+        },
+        "round1_vs_base": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [],
+          "lost": []
+        },
+        "unresolved": []
+      },
+      "reward": {
+        "total": 9,
+        "passed": {
+          "before": 0,
+          "round1": 0,
+          "blind": 0,
+          "after": 1
+        },
+        "round1_vs_base": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [
+            "t02-04"
+          ],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "t02-04"
+          ],
+          "lost": []
+        },
+        "unresolved": [
+          "t01-04",
+          "t03-04",
+          "t04-04",
+          "t05-04",
+          "t07-03",
+          "t08-04",
+          "t09-03",
+          "t13-04"
+        ]
+      },
+      "task": {
+        "total": 29,
+        "passed": {
+          "before": 3,
+          "round1": 8,
+          "blind": 10,
+          "after": 21
+        },
+        "round1_vs_base": {
+          "gained": [
+            "t11-02",
+            "t12-02",
+            "t13-02",
+            "t14-02",
+            "t15-02"
+          ],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [
+            "t02-02",
+            "t06-03",
+            "t10-03"
+          ],
+          "lost": [
+            "t05-03"
+          ]
+        },
+        "blind_vs_base": {
+          "gained": [
+            "t02-02",
+            "t06-03",
+            "t10-03",
+            "t11-02",
+            "t12-02",
+            "t13-02",
+            "t14-02",
+            "t15-02"
+          ],
+          "lost": [
+            "t05-03"
+          ]
+        },
+        "after_vs_blind": {
+          "gained": [
+            "t01-02",
+            "t01-03",
+            "t02-03",
+            "t03-03",
+            "t04-03",
+            "t05-03",
+            "t08-03",
+            "t16-02",
+            "t17-02",
+            "t18-02",
+            "t19-02"
+          ],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "t01-02",
+            "t01-03",
+            "t02-02",
+            "t02-03",
+            "t03-03",
+            "t04-03",
+            "t06-03",
+            "t08-03",
+            "t10-03",
+            "t11-02",
+            "t12-02",
+            "t13-02",
+            "t14-02",
+            "t15-02",
+            "t16-02",
+            "t17-02",
+            "t18-02",
+            "t19-02"
+          ],
+          "lost": []
+        },
+        "unresolved": [
+          "t03-02",
+          "t04-02",
+          "t05-02",
+          "t06-04",
+          "t07-04",
+          "t09-04",
+          "t10-04",
+          "t20-02"
+        ]
+      }
+    },
+    "priority": {
+      "P0": {
+        "total": 35,
+        "passed": {
+          "before": 28,
+          "round1": 32,
+          "blind": 32,
+          "after": 34
+        },
+        "round1_vs_base": {
+          "gained": [
+            "t02-01",
+            "t04-01",
+            "t09-05",
+            "t12-06"
+          ],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [],
+          "lost": []
+        },
+        "blind_vs_base": {
+          "gained": [
+            "t02-01",
+            "t04-01",
+            "t09-05",
+            "t12-06"
+          ],
+          "lost": []
+        },
+        "after_vs_blind": {
+          "gained": [
+            "t17-04",
+            "t20-04"
+          ],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "t02-01",
+            "t04-01",
+            "t09-05",
+            "t12-06",
+            "t17-04",
+            "t20-04"
+          ],
+          "lost": []
+        },
+        "unresolved": [
+          "t05-06"
+        ]
+      },
+      "P1": {
+        "total": 85,
+        "passed": {
+          "before": 18,
+          "round1": 42,
+          "blind": 45,
+          "after": 58
+        },
+        "round1_vs_base": {
+          "gained": [
+            "t01-01",
+            "t03-01",
+            "t05-01",
+            "t06-02",
+            "t07-02",
+            "t08-01",
+            "t08-02",
+            "t09-02",
+            "t10-02",
+            "t11-02",
+            "t11-05",
+            "t12-02",
+            "t12-05",
+            "t13-02",
+            "t13-05",
+            "t14-02",
+            "t14-05",
+            "t15-02",
+            "t15-05",
+            "t16-06",
+            "t17-06",
+            "t18-06",
+            "t19-06",
+            "t20-06"
+          ],
+          "lost": []
+        },
+        "blind_vs_round1": {
+          "gained": [
+            "t02-02",
+            "t06-03",
+            "t10-03",
+            "t20-01"
+          ],
+          "lost": [
+            "t05-03"
+          ]
+        },
+        "blind_vs_base": {
+          "gained": [
+            "t01-01",
+            "t02-02",
+            "t03-01",
+            "t05-01",
+            "t06-02",
+            "t06-03",
+            "t07-02",
+            "t08-01",
+            "t08-02",
+            "t09-02",
+            "t10-02",
+            "t10-03",
+            "t11-02",
+            "t11-05",
+            "t12-02",
+            "t12-05",
+            "t13-02",
+            "t13-05",
+            "t14-02",
+            "t14-05",
+            "t15-02",
+            "t15-05",
+            "t16-06",
+            "t17-06",
+            "t18-06",
+            "t19-06",
+            "t20-01",
+            "t20-06"
+          ],
+          "lost": [
+            "t05-03"
+          ]
+        },
+        "after_vs_blind": {
+          "gained": [
+            "t01-02",
+            "t01-03",
+            "t02-03",
+            "t02-04",
+            "t02-06",
+            "t03-03",
+            "t04-03",
+            "t05-03",
+            "t08-03",
+            "t16-02",
+            "t17-02",
+            "t18-02",
+            "t19-02"
+          ],
+          "lost": []
+        },
+        "after_vs_base": {
+          "gained": [
+            "t01-01",
+            "t01-02",
+            "t01-03",
+            "t02-02",
+            "t02-03",
+            "t02-04",
+            "t02-06",
+            "t03-01",
+            "t03-03",
+            "t04-03",
+            "t05-01",
+            "t06-02",
+            "t06-03",
+            "t07-02",
+            "t08-01",
+            "t08-02",
+            "t08-03",
+            "t09-02",
+            "t10-02",
+            "t10-03",
+            "t11-02",
+            "t11-05",
+            "t12-02",
+            "t12-05",
+            "t13-02",
+            "t13-05",
+            "t14-02",
+            "t14-05",
+            "t15-02",
+            "t15-05",
+            "t16-02",
+            "t16-06",
+            "t17-02",
+            "t17-06",
+            "t18-02",
+            "t18-06",
+            "t19-02",
+            "t19-06",
+            "t20-01",
+            "t20-06"
+          ],
+          "lost": []
+        },
+        "unresolved": [
+          "t01-04",
+          "t03-02",
+          "t03-04",
+          "t04-02",
+          "t04-04",
+          "t05-02",
+          "t05-04",
+          "t06-04",
+          "t07-03",
+          "t07-04",
+          "t08-04",
+          "t09-03",
+          "t09-04",
+          "t10-04",
+          "t10-06",
+          "t11-04",
+          "t12-04",
+          "t13-04",
+          "t14-04",
+          "t15-04",
+          "t16-03",
+          "t17-03",
+          "t18-01",
+          "t18-03",
+          "t19-03",
+          "t20-02",
+          "t20-03"
+        ]
+      }
+    },
+    "traffic": {
+      "before": {
+        "GET": 217,
+        "steps": 572,
+        "POST": 511,
+        "200": 495,
+        "422": 14,
+        "409": 2
+      },
+      "round1": {
+        "GET": 216,
+        "steps": 604,
+        "POST": 533,
+        "200": 528,
+        "422": 3,
+        "409": 2
+      },
+      "blind": {
+        "GET": 216,
+        "steps": 604,
+        "POST": 533,
+        "200": 528,
+        "422": 3,
+        "409": 2
+      },
+      "after": {
+        "GET": 218,
+        "steps": 598,
+        "POST": 531,
+        "200": 520,
+        "422": 9,
+        "409": 2
+      }
+    }
+  },
+  "identical_paths": 0,
+  "repeated_branch_inputs": 0
+}
