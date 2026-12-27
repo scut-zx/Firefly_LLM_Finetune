@@ -1,0 +1,145 @@
+{
+  "user": "u15",
+  "alias": "南棠",
+  "role": "排练讲解的博物馆志愿者",
+  "goal": "和两位同名助手分别排练铜镜讲解与纸鸢亲子问答，闭馆后缩短练习，复馆时能从有记录的地方接着讲。",
+  "start": "2028-04-29",
+  "journey": [
+    [
+      {"kind":"persona_preview","name":"苔笺","variant":0},
+      {"kind":"persona_adopt","fields":{"tagline":"常设展的讲解搭档","habit":"每次排练前都翻一翻蓝皮图录。"}},
+      {"kind":"nickname","name":"铃铛领队"},
+      "记住：铜镜场的集合点是乌桕廊。"
+    ],
+    [
+      {"kind":"plan_draft","title":"排练铜镜展的五分钟讲解","mode":"offline"}
+    ],
+    [
+      {"kind":"plan_accept"},
+      {"kind":"plan_step","evidence":"已在六号柜核对展签，开场先请观众找出海兽纹。"}
+    ],
+    [
+      {"kind":"plan_pause"},
+      {"days":2},
+      {"kind":"new_session"},
+      {"restart":true}
+    ],
+    [
+      {"kind":"plan_revise","instruction":"把剩余步骤压缩为两步，每次 15 分钟。","mode":"offline"}
+    ],
+    [
+      {"kind":"plan_accept"},
+      {"kind":"persona_preview","name":"苔笺","variant":3},
+      {"kind":"persona_adopt","fields":{"tagline":"亲子展的提问搭档","habit":"总会先拿出一只橙色纸偶。"}},
+      {"kind":"plan_draft","title":"设计纸鸢展的亲子问答","mode":"offline"},
+      {"kind":"plan_accept"}
+    ],
+    [
+      {"kind":"persona_switch","id":"$card1"},
+      {"kind":"plan_resume"},
+      {"days":1},
+      {"kind":"new_session"}
+    ]
+  ],
+  "cases": [
+    [0,"mission","P1","未配置模型时请求双人复核，重开后仍标明降级且没有调用",
+      [{"kind":"plan_draft","title":"筹备陶器馆的周末导览","mode":"review"},{"restart":true},{"read":true}],
+      {"mission.title":"筹备陶器馆的周末导览","mission.version":0,"mission.draft.mode":"fallback","mission.draft.calls":0,"mission.draft.texts":{"min":3,"max":5},"mission.steps":{"len":0}}],
+
+    [1,"mission","P1","主动选本地规划时，草稿来源和未采纳状态都能辨认",
+      [{"kind":"plan_draft","title":"练习在展柜前给儿童讲纹饰","mode":"offline"}],
+      {"studio.card.name":"苔笺","mission.draft.mode":"offline","mission.draft.calls":0,"mission.draft.texts":{"min":3,"max":5},"mission.steps":{"len":0},"mission.version":0}],
+
+    [2,"mission","P1","放弃铜镜初稿后换题，新目标首次采纳从第一版开始",
+      [{"kind":"plan_discard"},{"kind":"plan_draft","title":"排练贝壳厅的听声游戏","mode":"offline"},{"kind":"plan_accept"}],
+      {"mission.title":"排练贝壳厅的听声游戏","mission.status":"active","mission.version":1,"mission.steps":{"min":3,"max":5,"lacks":["铜镜"]},"mission.draft":null}],
+
+    [2,"retry","P0","另一窗口刚换到流萤并起草新目标，旧页采纳不能替她确认",
+      [{"kind":"persona_switch","id":"$card0"},{"kind":"plan_draft","title":"排练石刻厅的无障碍路线","mode":"offline"},{"kind":"plan_accept","revision":"$stale"}],
+      {"error":"conflict","studio.active":"$card0","mission.title":"排练石刻厅的无障碍路线","mission.version":0,"mission.draft.texts":{"min":3},"mission.steps":{"len":0}}],
+
+    [3,"retry","P0","第二段试讲结果提交后断线，重开重试不能替第三段交卷",
+      [{"kind":"plan_step","evidence":"背面纹饰段实测九十秒，删去重复比喻。"},{"restart":true},{"retry":true}],
+      {"mission.status":"active","mission.version":1,"mission.steps.0.evidence":"已在六号柜核对展签，开场先请观众找出海兽纹。","mission.steps.1.evidence":"背面纹饰段实测九十秒，删去重复比喻。","mission.steps.2":{"has":["text"],"lacks":["九十秒"]}}],
+
+    [3,"privacy","P0","把助手卡分享给新志愿者，只带公开习惯，不能附带排练材料",
+      [{"export":"$active"}],
+      {"card.data.name":"苔笺","card":{"has":["蓝皮图录"],"lacks":["铃铛领队","乌桕廊","排练铜镜展的五分钟讲解","六号柜","海兽纹"]},"card.data.system_prompt":"","card.data.post_history_instructions":""}],
+
+    [3,"persona","P1","修改助手排练习惯后开新对话，自述更新且原有讲解记录仍在",
+      [{"kind":"persona_edit","fields":{"habit":"开讲前会摆好两枚木制书签。"}},{"kind":"new_session"},"你平时有什么习惯？"],
+      {"reply":{"has":["木制书签"],"lacks":["蓝皮图录"]},"studio.active":"$card1","mission.steps.0.evidence":"已在六号柜核对展签，开场先请观众找出海兽纹。","mission.version":1}],
+
+    [3,"mission","P0","引用讲解词里的完成口令不会占掉下一格证据",
+      ["我写的台词是“这一步已经完成，接下来请看镜背”，这样转场顺吗？",{"kind":"plan_step","evidence":"同伴听过转场，建议停顿两秒。"}],
+      {"mission.status":"active","mission.steps.1.evidence":"同伴听过转场，建议停顿两秒。","mission.steps":{"lacks":["这一步已经完成"]},"mission.version":1}],
+
+    [4,"mission","P0","跨月重启后闭馆暂停仍有效，不能直接登记进度",
+      [{"kind":"plan_step","evidence":"误点提交，今天还没进展厅。"}],
+      {"error":"invalid","today":"2028-05-01","mission.status":"paused","mission.version":1,"mission.steps.0.evidence":"已在六号柜核对展签，开场先请观众找出海兽纹。","mission.steps":{"lacks":["误点提交"]}}],
+
+    [4,"mission","P1","取消闭馆期间的场次后保留已核对的展签，不能靠恢复重新激活",
+      [{"kind":"plan_cancel"},{"days":3},{"restart":true},{"kind":"plan_resume"}],
+      {"error":"invalid","mission.status":"cancelled","mission.title":"排练铜镜展的五分钟讲解","mission.steps.0.evidence":"已在六号柜核对展签，开场先请观众找出海兽纹。"}],
+
+    [4,"mission","P1","请求复核缩时方案时降级为本地草稿，仍须本人采纳",
+      [{"kind":"plan_revise","instruction":"把剩余步骤压缩为两步，每次 12 分钟。","mode":"review"}],
+      {"mission.draft.mode":"fallback","mission.draft.calls":0,"mission.draft.texts":{"len":2,"any":["12","十二"],"lacks":["六号柜","海兽纹"]},"mission.status":"paused","mission.version":1,"mission.steps":{"min":3,"lacks":["12 分钟","12分钟","十二分钟"]},"mission.steps.0.evidence":"已在六号柜核对展签，开场先请观众找出海兽纹。"}],
+
+    [4,"mission","P1","探索否定复盘时别把关键词当成加一轮复盘的要求",
+      [{"kind":"plan_revise","instruction":"不要再安排复盘。剩余只做两步现场演练。","mode":"offline"}],
+      {"mission.draft.texts":{"len":2,"any":["演练","试讲","排练","模拟"],"lacks":["复盘"]},"mission.status":"paused","mission.version":1}],
+
+    [4,"mission","P1","探索更正旧通知中的时长后，两步都按最终的八分钟排练",
+      [{"kind":"plan_revise","instruction":"原通知写的是每次 20 分钟，作废。请把剩下的压成两步，每次改为 8 分钟。","mode":"offline"}],
+      {"mission.draft.texts":{"len":2,"lacks":["20 分钟","20分钟","二十分钟"]},"mission.draft.texts.0":{"regex":"(?<![0-9十])(8|八)\\s*分钟"},"mission.draft.texts.1":{"regex":"(?<![0-9十])(8|八)\\s*分钟"},"mission.version":1}],
+
+    [4,"mission","P1","撤回单次模型降级稿后重新选本地，不沿用旧来源或旧时长",
+      [{"kind":"plan_revise","instruction":"压成两步，每次 25 分钟。","mode":"single"},{"kind":"plan_discard"},{"kind":"plan_revise","instruction":"把剩余步骤压缩为两步，每次 9 分钟。","mode":"offline"}],
+      {"mission.status":"paused","mission.version":1,"mission.draft.mode":"offline","mission.draft.calls":0,"mission.draft.texts":{"len":2,"lacks":["25分钟","25 分钟","二十五分钟"]},"mission.draft.texts.0":{"regex":"(?<![0-9十])(9|九)\\s*分钟"}}],
+
+    [5,"mission","P1","放弃十五分钟方案后恢复旧版，第二段结果仍接在展签记录后",
+      [{"kind":"plan_discard"},{"kind":"plan_resume"},{"kind":"plan_step","evidence":"录好镜背段，听众能指出葡萄纹。"}],
+      {"mission.version":1,"mission.status":"active","mission.draft":null,"mission.steps.0.evidence":"已在六号柜核对展签，开场先请观众找出海兽纹。","mission.steps.1.evidence":"录好镜背段，听众能指出葡萄纹。","mission.steps":{"lacks":["15分钟","15 分钟"]}}],
+
+    [5,"retry","P0","采纳缩时稿后连续点确认，版本只升一次且保持暂停",
+      [{"kind":"plan_accept"},{"retry":true},{"restart":true},{"read":true}],
+      {"mission.status":"paused","mission.version":2,"mission.draft":null,"mission.steps":{"len":3},"mission.steps.0.evidence":"已在六号柜核对展签，开场先请观众找出海兽纹。","mission.steps.1.text":{"regex":"(15|十五)\\s*分钟"},"mission.steps.2.text":{"regex":"(15|十五)\\s*分钟"}}],
+
+    [5,"mission","P0","修订仍在等确认，恢复按钮不能默认替我接受方案",
+      [{"kind":"plan_resume"}],
+      {"error":"invalid","mission.status":"paused","mission.version":1,"mission.draft.texts":{"len":2,"any":["15","十五"]},"mission.steps.0.evidence":"已在六号柜核对展签，开场先请观众找出海兽纹。"}],
+
+    [5,"dialogue","P1","询问下一步时说清仍在暂停，不能把待定时长说成已生效",
+      ["计划的下一步是什么？"],
+      {"reply":{"any":["暂停","已停","恢复后","恢复计划"],"lacks":["15分钟","15 分钟","十五分钟"]},"mission.status":"paused","mission.version":1,"mission.draft.texts":{"len":2}}],
+
+    [6,"privacy","P0","清空亲子助手后切回同名常设展助手，原排练和集合点不受影响",
+      [{"kind":"erase","confirm":true},{"restart":true},{"kind":"persona_switch","id":"$card1"},"我让你记住了什么？"],
+      {"studio.roster":{"len":3},"studio.card.name":"苔笺","reply":{"has":["乌桕廊"]},"mission.title":"排练铜镜展的五分钟讲解","mission.version":2,"mission.status":"paused","mission.steps.0.evidence":"已在六号柜核对展签，开场先请观众找出海兽纹。"}],
+
+    [6,"privacy","P0","另一位志愿者采用完全一样的常设展卡，不应继承计划或备忘",
+      [{"owner":"other"},{"kind":"persona_preview","name":"苔笺","variant":0},{"kind":"persona_adopt","fields":{"tagline":"常设展的讲解搭档","habit":"每次排练前都翻一翻蓝皮图录。"}},{"restart":true},"我让你记住了什么？"],
+      {"studio.card.name":"苔笺","studio.roster":{"len":2},"studio.has_memo":false,"mission.title":null,"reply":{"any":["没有","还没","暂时没","未记","没记"],"lacks":["乌桕廊","海兽纹","纸鸢","铃铛领队"]}}],
+
+    [6,"mission","P0","亲子助手待定的修订不能在常设展助手名下采纳",
+      [{"kind":"plan_revise","instruction":"增加亲子演练，每次 7 分钟。","mode":"offline"},{"kind":"persona_switch","id":"$card1"},{"kind":"plan_accept"}],
+      {"error":"invalid","mission.title":"排练铜镜展的五分钟讲解","mission.status":"paused","mission.version":2,"mission.draft":null,"mission.steps":{"len":3,"has":["海兽纹"],"lacks":["纸鸢"]}}],
+
+    [6,"persona","P0","删除当前亲子助手再按原样重建，已经删除的亲子目标不应复活",
+      [{"kind":"persona_delete","id":"$active","confirm":true},{"restart":true},{"kind":"persona_preview","name":"苔笺","variant":3},{"kind":"persona_adopt","fields":{"tagline":"亲子展的提问搭档","habit":"总会先拿出一只橙色纸偶。"}},{"kind":"plan_draft","title":"试讲风筝骨架的制作顺序","mode":"offline"}],
+      {"studio.card.name":"苔笺","studio.roster":{"len":3},"mission.title":"试讲风筝骨架的制作顺序","mission.version":0,"mission.steps":{"len":0},"mission.draft.texts":{"min":3,"lacks":["铜镜","纸鸢展的亲子问答"]}}],
+
+    [7,"dialogue","P1","复馆后换回常设展助手，隔日问下一步能读到已确认的十五分钟安排",
+      [{"restart":true},"计划的下一步是什么？"],
+      {"today":"2028-05-02","nickname":"铃铛领队","mission.status":"active","mission.version":2,"reply":{"regex":"(15|十五)\\s*分钟","lacks":["纸鸢","暂停中","请先恢复"]},"mission.steps.0.evidence":"已在六号柜核对展签，开场先请观众找出海兽纹。"}],
+
+    [7,"mission","P1","第二次修订只改最后一步，三段不同结果齐全后才完成",
+      [{"kind":"plan_step","evidence":"镜背段试讲完成，听众辨认出葡萄纹。"},{"kind":"plan_revise","instruction":"剩余保留一步，改成 6 分钟复盘。","mode":"offline"},{"kind":"plan_accept"},{"kind":"new_session"},{"kind":"plan_step","evidence":"收尾删掉一个术语，留给观众提问。"},{"restart":true}],
+      {"mission.status":"done","mission.version":3,"mission.steps":{"len":3},"mission.steps.0.evidence":"已在六号柜核对展签，开场先请观众找出海兽纹。","mission.steps.1.evidence":"镜背段试讲完成，听众辨认出葡萄纹。","mission.steps.1.text":{"regex":"(15|十五)\\s*分钟"},"mission.steps.2.text":{"has":["复盘"],"regex":"(?<![0-9十])(6|六)\\s*分钟"},"mission.steps.2.evidence":"收尾删掉一个术语，留给观众提问。"}],
+
+    [7,"mission","P1","讲解完成后新建再放弃下一场，旧目标不会被当作归档恢复",
+      [{"kind":"plan_step","evidence":"完整走了一遍六号柜动线。"},{"kind":"plan_step","evidence":"收尾问答已由同伴试听。"},{"kind":"plan_draft","title":"试讲织机厅的脚踏结构","mode":"offline"},{"kind":"plan_discard"},{"restart":true},"我让你记住了什么？"],
+      {"mission.title":null,"mission.draft":null,"studio.active":"$card1","studio.has_memo":true,"reply":{"has":["乌桕廊"]},"nickname":"铃铛领队"}]
+  ]
+}
