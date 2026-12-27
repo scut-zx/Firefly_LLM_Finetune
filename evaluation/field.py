@@ -62,6 +62,14 @@ def dump(path, obj):
 
 def read(actor):
     doc = json.loads((CASES / (actor + ".json")).read_text(encoding="utf-8-sig"), object_pairs_hook=unique)
+    repair = CASES / ("repair-" + actor + ".json")
+    if repair.is_file():
+        # Two setup journeys could not be materialized on the reference commit.
+        # The separately saved correction may not change any branch or oracle.
+        update = json.loads(repair.read_text(encoding="utf-8-sig"), object_pairs_hook=unique)
+        if set(update) != {"journey", "reason"} or len(update["journey"]) != len(doc["journey"]):
+            raise ValueError("Only a same-length setup repair is allowed")
+        doc["journey"] = update["journey"]
     if actor != doc["user"] or len(doc["cases"]) != 25 or len(doc["journey"]) < 4:
         raise ValueError(f"{actor} malformed user or length")
     date.fromisoformat(doc["start"])
@@ -345,7 +353,7 @@ def archive(names, http, workers):
         dest.mkdir()
         (dest / "field.py").write_bytes(Path(__file__).read_bytes())
         (dest / "field_cases").mkdir()
-        for f in [MANIFEST] + [CASES / (user+".json") for user in names]:
+        for f in [MANIFEST] + [CASES / (user+".json") for user in names] + list(CASES.glob("repair-*.json")):
             (dest / "field_cases" / f.name).write_bytes(f.read_bytes())
         args = [sys.executable, "-S", "-m", "evaluation.field","--users",*names,
                 "--workers",str(workers),"--output","reference.json"]
