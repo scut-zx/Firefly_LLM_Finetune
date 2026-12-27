@@ -27,11 +27,16 @@ _DRAINED = re.compile(
 _DEVICE = re.compile(r"手机|电池|耳机|电脑|平板|设备|电车|电费|电表|电源|充电[宝器]|相机")
 _INDIRECT = re.compile(
     r"如果|假如|假设|要是|万一|一旦|担心|害怕|不是|并非|不觉得|以前|昨天|曾经|当时|上次|说|转述|问|听见")
+_DECLINE_STEP = re.compile(
+    r"(?:请你?|你)?(?:现在|这回|今天)?(?:先)?(?:别|不要|不用|不必|无需)(?:再|急着)?"
+    r"(?:给我|帮我|替我|为我)?(?:安排|规划|布置|建议|拆解|设计)(?:下一步|行动步骤)(?:了|吧)?")
 
 
 def _normalize(part, device):
-    if _VENT.fullmatch(part):
+    if _VENT.fullmatch(part) or _DECLINE_STEP.fullmatch(part):
         return "只听我说"
+    if re.fullmatch(r"(?:现在|这次|接下来)?我(?:现在)?想听一[个条]建议[了吧]?", part):
+        return "只给我一个建议"
     if _INDIRECT.search(part):
         return part
     if not device and _DRAINED.search(part):

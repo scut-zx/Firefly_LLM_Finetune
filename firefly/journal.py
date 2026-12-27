@@ -157,11 +157,11 @@ def due_date(when, today):
 def draft(text, today):
     # A reported plan must never create a draft. Only consider a new, explicit
     # first-person request addressed to this assistant outside paired quotes.
-    if re.search(r"我(?:想|要)?(?:和|跟)你(?:约好|约定|说好)", text):
+    if re.search(r"(?:我(?:想|要)?(?:和|跟)你|咱们)(?:约好|约定|说好)", text):
         clean = _PREFERRED_QUOTE.sub("。", text).rstrip("。！ ")
         tail = re.split(r"[。！？；\n]", clean)[-1].strip(" ，,")
-        if re.match(r"^我(?:想|要)?(?:和|跟)你(?:约好|约定|说好)", tail):
-            text = re.sub(r"^我(?:想|要)?(?:和|跟)你", "", tail)
+        if re.match(r"^(?:我(?:想|要)?(?:和|跟)你|咱们)(?:约好|约定|说好)", tail):
+            text = re.sub(r"^(?:我(?:想|要)?(?:和|跟)你|咱们)", "", tail)
     text, corrected = draft_dates.split_correction(text)
     match = DRAFT.fullmatch(text.rstrip("。！! "))
     if not match:
@@ -239,8 +239,10 @@ def chat(state, text, today, *, candidate=None):
     if studio.handle_memo(state, text):
         return
     name = preferences.nickname(text)
-    if name:
-        if os.getenv("FIREFLY_BASE_URL", "").strip():
+    if name is not None:
+        if not name:
+            note(state, "称呼没有改变。若要改称呼，请点「设置称呼」或当前称呼。我不能定时叫你。", "assistant")
+        elif os.getenv("FIREFLY_BASE_URL", "").strip():
             note(state, "已启用模型接口，称呼可能发给模型。请点「设置称呼」或当前称呼，确认后保存。", "assistant")
         else:
             state.update(nickname=name, context_start=state["revision"])
@@ -251,6 +253,9 @@ def chat(state, text, today, *, candidate=None):
     if proposal:
         if state["pending"]:
             raise ValueError("请先确认或放弃上一份草稿")
+        if draft_dates.has_alternatives(proposal["title"]) or draft_dates.has_alternatives(proposal["reward"]):
+            note(state, "这里有不同的日期。请先选择一个日期和事项，再告诉我一条约定。", "assistant")
+            return
         state["pending"] = proposal
         note(state, "先核对一下这份草稿吧。确认后才会记入手账，我不会在后台发通知。", "assistant")
         return
@@ -263,7 +268,8 @@ def chat(state, text, today, *, candidate=None):
                 return
             due = due_date(when, today)
             state["pending"]["due"] = due
-            note(state, f"草稿的日期改为 {due}，其他内容保留。请核对后再确认。", "assistant")
+            next_action = "请点「编辑草稿」核对其余改动。" if state["pending"].get("needs_review") else "请核对后再确认。"
+            note(state, f"草稿的日期改为 {due}，其他内容保留。" + next_action, "assistant")
             return
 
     tasks = active(state)
@@ -287,6 +293,10 @@ def chat(state, text, today, *, candidate=None):
             quiet_reply = quiet_scope(state, scope, today) if route["blocked"] or _PAUSE.search(scope) or _TOPIC.search(scope) else ""
     if quiet_reply:
         route.update(blocked=True, suppress=True)
+    if state["pending"] and draft_dates.needs_review(text):
+        state["pending"]["needs_review"] = True
+        note(state, quiet_reply + "我没能确认要改哪些内容。草稿保留原值，请点「编辑草稿」核对后再保存。", "assistant")
+        return
     # A reference to a past commitment is a legitimate read query. The
     # current-speaker filter intentionally ignores historical instructions.
     query = own_text(re.sub(r"^(?:上次|昨天|之前|前天|以前)(?:我们)?", "", text))
@@ -306,7 +316,9 @@ def chat(state, text, today, *, candidate=None):
         note(state, reply, "assistant")
         return
     if CHANGES.search(own) and not REWARD.search(own) and (tasks or state["pending"]):
-        note(state, quiet_reply + "约定还没改动。请在对应的约定上确认操作，草稿也可以直接放弃。", "assistant")
+        help_text = ("可以点「编辑草稿」核对事项、日期和奖励，再确认。" if state["pending"]
+                     else "请在对应的约定上确认操作。")
+        note(state, quiet_reply + "约定还没改动。" + help_text, "assistant")
         return
     if quiet_reply and not route["override"]:
         note(state, quiet_reply, "assistant")
@@ -483,10 +495,18 @@ def apply(state, event, today, *, candidate=None):
             raise ValueError("这一天没有单独设置免打扰")
         state.update(quiet_dates=[d for d in days if d != day], muted_day="")
         note(state, f"已移除 {day} 的单日免打扰，其他设置不变。")
+    elif kind == "edit_draft":
+        if not state["pending"]:
+            raise ValueError("没有可编辑的草稿")
+        state["pending"] = dict(title=field(event, "title", 80), due=future(event.get("due"), today),
+                                reward=field(event, "reward", 60, True))
+        note(state, "已更新草稿。请核对，确认后才会记入手账。")
     elif kind in ("create", "confirm"):
         spec = state["pending"] if kind == "confirm" else event
         if not spec:
             raise ValueError("没有可确认的草稿")
+        if kind == "confirm" and spec.get("needs_review"):
+            raise ValueError("修改尚未核对。请先点「编辑草稿」核对并更新，再记下约定。")
         due = future(spec.get("due"), today)
         title = field(spec, "title", 80)
         reward = field({"reward": spec.get("reward", "")}, "reward", 60, True)

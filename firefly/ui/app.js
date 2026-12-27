@@ -170,11 +170,13 @@ function renderTasks() {
   $('pending').replaceChildren();
   $('pending').hidden = !state.pending;
   if (state.pending) {
+    const review = state.pending.needs_review;
     $('pending').append(
-      node('span', '待确认 · ' + state.pending.due + '　' + describeTask(state.pending)),
-      button('放弃', () => request('discard')),
-      button('记下约定', () => request('confirm'), 'primary')
+      node('span', (review ? '需核对原稿' : '待确认') + ' · ' + state.pending.due + '　' + describeTask(state.pending)),
+      button('编辑草稿', editDraft, review ? 'primary' : ''),
+      button('放弃', () => request('discard'))
     );
+    if (!review) $('pending').append(button('记下约定', () => request('confirm'), 'primary'));
   }
   $('quiet').setAttribute('aria-checked', String(state.quiet_default));
   const reasons = [];
@@ -292,6 +294,16 @@ function field(label, name, value, max, required, type = 'text') {
   input.value = value;
   el.append(input);
   return el;
+}
+function editDraft() {
+  const draft = state.pending;
+  if (!draft) return;
+  dialog('编辑草稿', [
+    field('想完成什么？', 'title', draft.title, 80, true),
+    field('约定日期', 'due', draft.due, null, true, 'date'),
+    field('完成后的奖励（可选）', 'reward', draft.reward, 60, false),
+    note('只更新这份草稿。核对后点「记下约定」才会加入手账。')
+  ], '更新草稿', values => request('edit_draft', values));
 }
 function editTask(task) {
   const fields = task ? [node('p', describeTask(task))] : [field('想完成什么？', 'title', '', 80, true)];

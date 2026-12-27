@@ -60,6 +60,14 @@ def answer(state: dict, text: str, today: date) -> Optional[str]:
     previous = state.pop("_reward_query", [])
     query = own_text(re.sub(r"^(?:上次|昨天|之前|前天|以前)(?:我们)?", "", text))
     short = re.sub(r"\s+", "", text) if previous else ""
+    by_id = re.fullmatch(r"[#＃]([0-9]{1,18})[。!！]?", short)
+    if by_id:
+        key = int(by_id[1])
+        if key in previous:
+            item = next((t for t in state["tasks"] if t["id"] == key), None)
+            if item:
+                return journal.reward_answer([item], item["title"])
+        return "这个编号不在刚才的备选中，请核对后再问一次。"
     followup = _DATE.search(short) and _FOLLOWUP.fullmatch(re.sub(r"[，,。！？!?]", "", _DATE.sub("@", short)))
     if not followup and not journal.REWARD.search(query):
         return None
@@ -108,4 +116,9 @@ def answer(state: dict, text: str, today: date) -> Optional[str]:
         if len(choices) > 1:
             options = "、".join(choices[:5]) + ("等" if len(choices) > 5 else "")
             return f"「{matches[0]['title']}」约在{options}。你想问哪一天的那份？"
+        labels = {"open": "未完成", "done": "已完成", "cancelled": "已取消"}
+        ids = "、".join(f"#{t['id']}（{labels[t['status']]}）" for t in matches[:5])
+        if len(matches) > 5:
+            ids += "等，更多编号见手账"
+        return f"{choices[0]} 有同名约定，{ids}。你指哪一份？请直接回复 # 加编号。"
     return journal.reward_answer(matches, matches[0]["title"])

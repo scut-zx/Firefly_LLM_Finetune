@@ -20,7 +20,7 @@ _OWNER = r"(?:我们?的?)?(?:在?手账[里上中]?的?)?"
 _LOCATION = r"(?:在[\u4e00-\u9fff]{0,4}(?:馆|室|站|店|校|院|园|厂|社|队|部|公司|单位|家)里?的?)?"
 _HEAD = re.compile(
     r"(?:(?:流萤|Firefly)[,:]?)?(?:请问|我想问问?|我想知道|请你?|麻烦你?)?,?"
-    r"(?P<read>(?:我想|帮我|给我)?(?:看一下|查一下|看看|查看|查查|列出|告诉我))?"
+    r"(?P<read>(?:我只?想|帮我|给我)?只?(?:看一下|查一下|看看|查看|查查|列出|告诉我|看|列|报),?)?"
     rf"{_OWNER}(?P<scope>{_SCOPE})?", re.I)
 _NOUN = r"(?:约定|任务|待办(?:事项)?|安排|日程)"
 _WHICH = r"(?:什么|啥|哪些|哪几[条件个项]?)"
@@ -28,10 +28,22 @@ _EACH = r"(?:分别|各自?|都)?"
 _QUESTION = re.compile(
     rf"还?(?:有|剩下?)?{_WHICH}{_NOUN}|还?有(?:没有{_NOUN}|{_NOUN}吗)"
     rf"|{_NOUN}{_EACH}还?(?:是|有|剩下?)?{_WHICH}|{_NOUN}还在吗"
-    rf"|(?:约定|约好)了?(?:要做)?{_WHICH}"
+    rf"|(?:约定|约好)了?(?:要?做)?{_WHICH}"
     rf"|还?有{_WHICH}(?:事[情项]?)?(?:需要|要)做的?"
     rf"|还?(?:需要|要|得)(?:做|完成|处理){_WHICH}(?:事[情项]?|{_NOUN})?"
     rf"|(?:你)?还?记得{_OWNER}约定吗")
+
+# Due and open are the only filters represented by the supplied active rows.
+# Match modifiers in their grammatical slots, never by deleting words globally.
+_OPEN = r"(?:(?:还|尚)?(?:没(?:有)?|未)(?:做完?|完成|处理|打勾)|还?(?:需要|要)我?(?:做|完成|处理))"
+_FILTER = rf"(?:(?:到期|截止)(?:[、,]?的?{_OPEN})?|{_OPEN})的?"
+_DATED_QUESTION = re.compile(
+    rf"{_FILTER}{_NOUN}?,?{_EACH}还?(?:是|有|剩下?)?{_WHICH}"
+    rf"|还?有(?:{_WHICH}|没有){_FILTER}{_NOUN}吗?|还?有{_FILTER}{_NOUN}吗"
+    rf"|(?:{_FILTER})?{_NOUN}(?:里|中)?,?{_WHICH}{_OPEN}")
+_LIST_AGAIN = re.compile(
+    rf"[,。?!;](?:请|帮我)?(?:把(?:那天|当天)(?:{_FILTER})?{_NOUN}?)?"
+    rf"(?:只|都)?(?:列(?:出来|出|一下)?|报|说)(?:(?P<day>{_DAY})(?:{_FILTER}|的){_NOUN}?)?吧?$")
 
 
 def _query(text: str):
@@ -44,7 +56,16 @@ def _query(text: str):
     body = text[head.end():].rstrip("?!.。")
     if scope:
         body = re.sub(rf"^,?的?{_OWNER}{_LOCATION}{_EACH}", "", body)
+        # A request to list the same day may repeat its date. Never merge two
+        # different constraints or discard a trailing command.
+        if extra := _LIST_AGAIN.search(body):
+            if extra["day"] and extra["day"] != scope:
+                return None
+            body = body[:extra.start()]
     body = re.sub(r"(?:来着)?[呢呀啊]?$", "", body)
+    if scope and (_DATED_QUESTION.fullmatch(body) or (
+            (head["read"] or text.endswith("?")) and re.fullmatch(rf"{_FILTER}{_NOUN}", body))):
+        return scope
     if _QUESTION.fullmatch(body) or (
             (head["read"] or text.endswith("?")) and re.fullmatch(_NOUN, body)):
         return scope or ""

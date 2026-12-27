@@ -5,7 +5,7 @@ import os
 import re
 import unicodedata
 
-from . import capabilities, intent, voice
+from . import capabilities, conversation, voice
 from .mission import _SECRET
 from .routing import STYLES
 
@@ -267,7 +267,7 @@ def respond(text: str, *, card: dict, nickname: str = "", style: str = "listen",
         if query == _compact(item["user"]).strip(".,!?。") and not _unsafe(item["assistant"]):
             return dict(fixed(item["assistant"]), sources=[f"persona/examples/{i}"])
 
-    route = intent.parse(text)
+    route = conversation.parse(text)
     style = route["override"] or ("listen" if route["blocked"] else style)
     example = _example(card, style)
     if _unsafe(example):

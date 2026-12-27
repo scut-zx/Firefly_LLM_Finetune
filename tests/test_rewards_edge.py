@@ -85,6 +85,18 @@ class RewardQueryTests(unittest.TestCase):
         self.ask("跑步的奖励呢？")
         self.ask("2月28日游泳的奖励呢？")
 
+    def test_same_title_same_day_offers_bounded_one_turn_id_choice(self):
+        self.state["tasks"][1]["due"] = self.state["tasks"][0]["due"]
+        prompt = self.ask("2月28日跑步的奖励呢？")
+        self.assertIn("#1", prompt)
+        self.assertIn("#2", prompt)
+        self.assertNotIn("#3", prompt)
+        self.ask("#2", "吃曲奇")
+        self.assertIsNone(rewards.answer(self.state, "#1", TODAY))
+        self.ask("2月28日跑步的奖励呢？")
+        self.ask("#4")  # Real task outside the offered choices.
+        self.assertIsNone(rewards.answer(self.state, "#1", TODAY))
+
     def test_explicit_completion_day_is_not_unrestricted_recency(self):
         self.state["tasks"][1]["closed"] = 10
         self.ask("上次说好吃什么？", "吃曲奇")

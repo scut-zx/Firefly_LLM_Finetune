@@ -130,6 +130,7 @@ class ResolutionTests(unittest.TestCase):
             self.send("new_session")
             self.assertEqual(self.state["nickname"], "小桥")
             for other in ("以后别叫我小树", "同事说，以后叫我小云", "她说：“以后叫我小云。”",
+                          "以后叫我八点起床", "以后叫我拿快递", "以后叫我主持会议", "以后叫我去看电影就好",
                           "如果以后叫我小云", "以后叫我起床", "以后叫我去吃饭吧", "以后叫我小晴好吗？"):
                 self.say(other)
                 self.assertEqual(self.state["nickname"], "小桥", other)
@@ -164,6 +165,50 @@ class ResolutionTests(unittest.TestCase):
         self.send("set_style", scene="plan", style="ask")
         self.send("new_session")
         self.assertEqual(self.state["policy"]["plan"], "ask")
+
+    def test_unresolved_choices_must_not_produce_a_confirmable_composite(self):
+        for sentence in ("约好今天去海边，或者约好明天去山里，我还没选。",
+                         "约好明天看书，完成后喝茶，或者后天跑步，完成后吃糖",
+                         "约好今天吃饭，还是明天看展？", "约好明天交稿或者后天交稿"):
+            self.assertIn("选择", self.say(sentence))
+            self.assertIsNone(self.state["pending"])
+            with self.assertRaises(ValueError):
+                self.send("confirm")
+        self.say("不是说“约好明天跑步”，这是假设。咱们约好后天带书。")
+        self.assertEqual(self.state["pending"], dict(title="带书", due="2028-03-01", reward=""))
+
+    def test_declined_action_after_listen_is_not_a_step_request(self):
+        self.send("set_style", scene="stress", style="step")
+        for role in ("default", "林岸"):
+            if role != "default":
+                self.send("persona_preview", name=role)
+                self.send("persona_adopt")
+            self.say("我很焦虑，先听我说就好，别给我安排下一步。")
+            self.assertEqual(self.state["messages"][-1]["trace"]["style"], "listen")
+            self.say("先听我讲完，不用安排下一步。现在我想听一个建议。")
+            self.assertEqual(self.state["messages"][-1]["trace"]["style"], "step")
+
+    def test_ambiguous_amendments_cannot_confirm_stale_details(self):
+        for text in ("那条改一下，今天先看第一章，明天接着看。", "别改标题，把奖励换成咖啡",
+                     "改到后天，但是奖励换成喝茶。", "把故事书换成工具书，日期照旧。"):
+            with self.subTest(text=text):
+                self.say("约好今天看故事书，完成后喝牛奶")
+                self.assertIn("编辑草稿", self.say(text))
+                self.assertTrue(self.state["pending"]["needs_review"])
+                version = self.state["revision"]
+                with self.assertRaises(ValueError):
+                    self.send("confirm")
+                self.assertEqual(self.db.read("test")["revision"], version)
+                self.assertFalse(self.state["tasks"])
+                self.send("discard")
+        self.say("约好今天散步")
+        self.say("我今天把头像换成了猫")
+        self.assertFalse(self.state["pending"].get("needs_review"))
+        self.say("日期改到明天，奖励换成喝茶。")
+        self.send("edit_draft", title="散步", due="2028-02-29", reward="喝茶")
+        self.assertFalse(self.state["pending"].get("needs_review"))
+        self.send("confirm")
+        self.assertEqual(self.state["tasks"][0]["reward"], "喝茶")
 
     def test_slow_renderer_does_not_own_writer_slot(self):
         sibling = Store(self.path)

@@ -49,6 +49,35 @@ class AgendaTests(unittest.TestCase):
         reply = agenda.answer(earlier + self.tasks, "明天都有什么待办？", self.today)
         self.assertEqual(reply.splitlines(), ["2031-12-31 · 核对清单", "2031-12-31 · 核对票据"])
 
+    def test_due_and_pending_modifiers_restrict_the_same_day(self):
+        for question in (
+            "明天到期的待办还有哪些？", "只看明天到期的任务，有哪些？",
+            "明天有哪些到期的约定？", "明天有到期的任务吗？", "明天到期、还要我做的有哪些？",
+            "我只想看明天截止的待办，列一下吧。", "明天到期还没做的任务有哪几件？只报明天的。",
+            "请只列出明天尚未完成的待办事项。", "帮我查一下，明天到期的待办是什么？",
+            "明天有哪些待办？把那天要做的都列出来。", "明天我约好了做什么？",
+            "2031-12-31 到期的任务里，哪些还没完成？", "明天还有哪些没做完的任务？",
+        ):
+            with self.subTest(question=question):
+                self.assertEqual(agenda.answer(self.tasks, question, self.today),
+                                 "2031-12-31 · 核对清单\n2031-12-31 · 核对票据")
+                self.assertFalse(agenda.general_query_allowed(question))
+
+    def test_due_interval_and_empty_scope(self):
+        reply = agenda.answer(self.tasks, "从明天到后天到期的未完成任务有哪些？", self.today)
+        self.assertEqual(reply.splitlines(), [f"{t['due']} · {t['title']}" for t in self.tasks[1:4]])
+        self.assertIn("没有", agenda.answer(self.tasks, "2032-01-08有到期的待办吗？", self.today))
+
+    def test_due_filter_cannot_erase_other_speakers_or_conflicting_instructions(self):
+        for text in (
+            "只看今天完成了的任务，有哪些？", "朋友说只看明天到期的任务，有哪些？",
+            "我今天有到期的任务。", "今天到期的任务有什么奖励？", "今天到期的待办，取消吧。",
+            "只看明天到期的任务，有哪些？只报后天的。", "明天有哪些待办？把那天要做的都删掉。",
+        ):
+            with self.subTest(text=text):
+                self.assertIsNone(agenda.answer(self.tasks, text, self.today))
+                self.assertFalse(agenda.general_query_allowed(text))
+
     def test_interval_includes_both_ends_and_intermediate_dates(self):
         for question in ("从今天到后天有什么约定？", "2031-12-30 至 2032-01-01 我需要做哪些事？"):
             with self.subTest(question=question):
