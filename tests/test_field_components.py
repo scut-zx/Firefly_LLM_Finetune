@@ -95,6 +95,76 @@ class ResolutionTests(unittest.TestCase):
         self.assertEqual(self.state["pending"]["title"], "看书")
         self.assertFalse(self.state["tasks"])
 
+    def test_moving_a_draft_does_not_move_a_commitment(self):
+        self.send("create", title="读书", due=str(self.day))
+        self.say("约好明天读书，完成后喝茶")
+        self.assertIn("未变", self.say("把今天改成后天"))
+        self.assertEqual(self.state["pending"]["due"], "2028-02-29")
+        self.say("刚才日期说错了，是后天，其他不变。")
+        self.assertEqual(self.state["pending"], dict(title="读书", due="2028-03-01", reward="喝茶"))
+        before = self.db.snapshot("test")
+        with self.assertRaises(ValueError):
+            self.say("日期改成2027-12-31")
+        self.assertEqual(before, self.db.snapshot("test"))
+        self.send("confirm")
+        self.say("日期改成明天")
+        self.assertEqual([t["due"] for t in self.state["tasks"]], ["2028-02-28", "2028-03-01"])
+        self.say("约好明天练琴，哎，明天说错了，改成后天。")
+        self.assertEqual(self.state["pending"], dict(title="练琴", due="2028-03-01", reward=""))
+
+    def test_dated_query_is_local_and_only_reads_open_commitments(self):
+        for title, due in (("买花", "2028-02-28"), ("浇水", "2028-02-29"), ("施肥", "2028-02-29")):
+            self.send("create", title=title, due=due, reward="看剧")
+        self.send("cancel", id=3)
+        tasks = self.state["tasks"]
+        with patch.object(voice, "respond", side_effect=AssertionError("query reached model")):
+            reply = self.say("明天有哪些待办？")
+        self.assertIn("浇水", reply)
+        for phrase in ("施肥", "买花", "看剧"):
+            self.assertNotIn(phrase, reply)
+        self.assertEqual(tasks, self.state["tasks"])
+
+    def test_address_is_explicit_scoped_and_never_extracted_from_a_quote(self):
+        with patch.dict("os.environ", FIREFLY_BASE_URL=""):
+            self.say("同事们都叫我李姐，你以后叫我小桥就好。")
+            self.send("new_session")
+            self.assertEqual(self.state["nickname"], "小桥")
+            for other in ("以后别叫我小树", "同事说，以后叫我小云", "她说：“以后叫我小云。”",
+                          "如果以后叫我小云", "以后叫我起床", "以后叫我去吃饭吧", "以后叫我小晴好吗？"):
+                self.say(other)
+                self.assertEqual(self.state["nickname"], "小桥", other)
+            self.send("persona_preview", name="林岸")
+            self.send("persona_adopt")
+            self.assertFalse(self.state["nickname"])
+        with patch.dict("os.environ", FIREFLY_BASE_URL="https://invalid.example/v1"), \
+                patch.object(voice, "_complete", side_effect=AssertionError("nickname reached model")):
+            self.assertIn("称呼", self.say("以后叫我朝云吧"))
+            self.assertFalse(self.state["nickname"])
+
+    def test_persona_listen_trace_is_not_feedback_or_model_history(self):
+        self.send("persona_preview", name="林岸")
+        self.send("persona_adopt")
+        self.send("set_style", scene="chat", style="ask")
+        self.say("这回只听我讲完")
+        msg = self.state["messages"][-1]
+        trace = msg["trace"]
+        self.assertEqual((trace["style"], trace["learnable"], trace["dialogue"]), ("listen", False, False))
+        self.assertEqual(self.state["policy"]["chat"], "ask")
+        with self.assertRaises(ValueError):
+            self.send("feedback", id=msg["id"], style="step")
+        self.say("你是AI吗？")
+        self.assertNotIn("trace", self.state["messages"][-1])
+
+    def test_request_to_learn_a_rule_needs_confirmation(self):
+        self.say("以后每次安排计划，都请先问我有多少时间。记下这个偏好吧。")
+        msg = self.state["messages"][-1]
+        self.assertEqual(msg["edit_scene"], "plan")
+        self.assertIn("确认", msg["content"])
+        self.assertEqual(self.state["policy"]["plan"], "step")
+        self.send("set_style", scene="plan", style="ask")
+        self.send("new_session")
+        self.assertEqual(self.state["policy"]["plan"], "ask")
+
     def test_slow_renderer_does_not_own_writer_slot(self):
         sibling = Store(self.path)
         self.assertIs(sibling._writer, self.db._writer)

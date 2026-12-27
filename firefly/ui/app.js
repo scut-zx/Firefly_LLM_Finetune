@@ -102,6 +102,7 @@ function renderMessage(msg) {
     item.append(name);
   }
   item.append(node('p', msg.content));
+  if (msg.edit_scene === 'plan') item.append(button('查看计划偏好', () => editPreference('plan')));
   const t = msg.trace;
   if (!t) return item;
   const meta = node('div', undefined, 'trace');

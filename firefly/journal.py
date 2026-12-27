@@ -3,15 +3,13 @@ import os
 import re
 from datetime import date, timedelta
 
-from . import date_scope, rewards, studio, voice
+from . import agenda, date_scope, draft_dates, preferences, rewards, studio, voice
 from .learning import candidates, change
 from .routing import DEFAULT, LABEL, SCENES, STYLES, decide
 from .intent import parse, own_text
 from .conversation import parse as parse_conversation
 
-DRAFT = re.compile(
-    r"^(?:流萤[，, ]*)?(?:我们)?(?:约好|约定|说好|记一下|提醒我|帮我记下|我们约)"
-    r"[，,：: ]*(今天|明天|后天|\d{4}-\d{2}-\d{2})[，, ]*(.+)$")
+DRAFT = draft_dates.DRAFT
 CHECK = re.compile(r"(?:约定|任务|待办).{0,6}(?:什么|哪|还在吗|还记得吗)|(?:什么|哪些|哪几[个条项]?|查看|看看|查一下).{0,4}(?:约定|任务|待办)|"
                    r"记得.{0,6}约定吗|还有什么要做|约好.{0,5}什么|查一下约定")
 CHANGES = re.compile(r"取消|改期|改到|改成|推迟|提前到|算了不|删掉|划掉|不要了|不做了|标记完成|打勾")
@@ -149,6 +147,13 @@ def future(raw, today):
         raise ValueError("请选择今天或之后的有效日期") from None
 
 
+def due_date(when, today):
+    days = ("今天", "明天", "后天")
+    if when in days:
+        return str(today + timedelta(days=days.index(when)))
+    return future(when, today)
+
+
 def draft(text, today):
     # A reported plan must never create a draft. Only consider a new, explicit
     # first-person request addressed to this assistant outside paired quotes.
@@ -157,13 +162,13 @@ def draft(text, today):
         tail = re.split(r"[。！？；\n]", clean)[-1].strip(" ，,")
         if re.match(r"^我(?:想|要)?(?:和|跟)你(?:约好|约定|说好)", tail):
             text = re.sub(r"^我(?:想|要)?(?:和|跟)你", "", tail)
+    text, corrected = draft_dates.split_correction(text)
     match = DRAFT.fullmatch(text.rstrip("。！! "))
     if not match:
         return None
     when, title = match.groups()
-    days = ("今天", "明天", "后天")
-    due = str(today + timedelta(days=days.index(when))) if when in days else future(when, today)
-    pieces = re.split(r"[，,]\s*(?:做完|结束|完成|打勾)(?:之)?后", title, maxsplit=1)
+    due = due_date(corrected or when, today)
+    pieces = draft_dates.REWARD.split(title, maxsplit=1)
     return dict(title=field({"title": pieces[0]}, "title", 80), due=due,
                 reward=field({"reward": pieces[1] if len(pieces) == 2 else ""}, "reward", 60, True))
 
@@ -231,11 +236,15 @@ def chat(state, text, today, *, candidate=None):
     card = studio.active_card(state)
     if card:
         text = re.sub(r"^" + re.escape(card["name"]) + r"[，,、：: ]+", "", text, count=1).strip() or "你好"
-    else:
-        # Strip only a direct address before an explicit local memo command.
-        text = re.sub(r"^(?:流萤|Firefly)[，,、：: ]+(?=(?:请|帮我)?记住[：:]|忘记这条记忆|我让你记住)",
-                      "", text, count=1, flags=re.I)
     if studio.handle_memo(state, text):
+        return
+    name = preferences.nickname(text)
+    if name:
+        if os.getenv("FIREFLY_BASE_URL", "").strip():
+            note(state, "已启用模型接口，称呼可能发给模型。请点「设置称呼」或当前称呼，确认后保存。", "assistant")
+        else:
+            state.update(nickname=name, context_start=state["revision"])
+            note(state, f"好，以后在这本手账里叫你「{name}」。点称呼可以修改或清空。", "assistant")
         return
     proposal = draft(text, today)
     note(state, text, "user")
@@ -245,6 +254,17 @@ def chat(state, text, today, *, candidate=None):
         state["pending"] = proposal
         note(state, "先核对一下这份草稿吧。确认后才会记入手账，我不会在后台发通知。", "assistant")
         return
+    if state["pending"]:
+        when = draft_dates.correction(text)
+        if when:
+            original = draft_dates.original_day(text)
+            if original and due_date(original, today) != state["pending"]["due"]:
+                note(state, "原日期和这份草稿不一致。请先核对，草稿未变。", "assistant")
+                return
+            due = due_date(when, today)
+            state["pending"]["due"] = due
+            note(state, f"草稿的日期改为 {due}，其他内容保留。请核对后再确认。", "assistant")
+            return
 
     tasks = active(state)
     own = own_text(text)
@@ -292,13 +312,22 @@ def chat(state, text, today, *, candidate=None):
         note(state, quiet_reply, "assistant")
         return
     if not route["blocked"] and route["override"] != "listen":
+        if preferences.wants_plan_rule(text):
+            note(state, "目前可以在给建议前先问你的意愿，还不能固定每次问可用时间。"
+                 "长期偏好没有改变，请在「推进计划时」选择并确认。", "assistant", edit_scene="plan")
+            return
+        dated = agenda.answer(tasks, text, today)
+        if dated is not None:
+            note(state, dated, "assistant")
+            return
         if previous_reward:
             state["_reward_query"] = previous_reward
         answer = rewards.answer(state, text, today)
         if answer is not None:
             note(state, answer, "assistant")
             return
-    if CHECK.search(query) and not route["blocked"] and route["override"] != "listen":
+    if (CHECK.search(query) and agenda.general_query_allowed(text)
+            and not route["blocked"] and route["override"] != "listen"):
         titles = [f"{t['due']} · {t['title']}" for t in tasks[:5]]
         note(state, ("还在进行的约定\n" + "\n".join(titles) if titles else "目前没有正在进行的约定。"), "assistant")
         return
@@ -344,6 +373,11 @@ def chat(state, text, today, *, candidate=None):
             if generated.get("local_memo"):
                 state["messages"][-1]["local_memo"] = True
                 note(state, generated["text"], "assistant", local_memo=True)
+            elif generated.get("applied_style"):
+                trace = dict(scene=scene, style=generated["applied_style"], reason="本轮按要求在本地回应",
+                             learnable=False, feedback="", suppress=True, follow=False, dialogue=False,
+                             version=state["version"], **{k: generated[k] for k in ("sources", "mode", "warnings")})
+                note(state, generated["text"], "assistant", trace=trace)
             else:
                 note(state, generated["text"], "assistant")
             return

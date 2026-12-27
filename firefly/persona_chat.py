@@ -278,7 +278,7 @@ def respond(text: str, *, card: dict, nickname: str = "", style: str = "listen",
     local = _local(text, local_card, style, example, route["scene"], history, memory)
     result["text"] = name + local
     if route["blocked"] or route["override"] == "listen":
-        return fixed(result["text"])
+        return dict(fixed(result["text"]), applied_style=style)
     endpoint = os.getenv("FIREFLY_BASE_URL", "").strip()
     if not endpoint or result["warnings"] or _SECRET.search(text) or re.search(r"备忘|记忆", text):
         return result

@@ -9,6 +9,17 @@ MAX_PERSONAS = 8
 DEFAULT = "default"
 _MEMO = re.compile(r"^(?:请|帮我)?记住[：:]\s*(.*)$", re.S)
 _READ = re.compile(r"^(?:你还?记得什么|我让你记住了?什么|我的备忘(?:是什么)?|查看备忘|看看备忘|读出备忘)[?？。!！]*$")
+_WHEN = r"(?:上次|之前|先前|刚才|刚刚|昨天|前天|以前|那次)"
+_NAMED_READ = re.compile(
+    r"(?:请问|告诉我|能告诉我)?(?:你?还?记得)?"
+    rf"(?:{_WHEN}我?|我{_WHEN}?)?"
+    r"(?:(?:拜托|托|请|让|叫)你(?:帮我|替我)?|你(?:帮我|替我))"
+    r"(?:记住|记下|记录|保存|记)(?:过|了)?的"
+    r"(?![\w-]*(?:不是|并非|不要|不必|不用|别说|别提|别告诉))"
+    # Leave generic questions to the existing persona memory reader.
+    r"(?!(?:事情?|内容|是?什么|哪些|啥)[吗呢])(?P<key>[\w-]+?)"
+    r"(?:是(?:什么|啥|多少)(?:来着)?[吗呢呀啊]?|吗|呢)[?？。!！]*")
+_NAMED_MEMO = re.compile(r"(?P<key>[\w-]+?)[ \t]*(?:是|[:：=＝])[ \t]*[^，,。；;\n]+")
 _FORGET = re.compile(r"^(?:请)?(?:忘记这条记忆|忘记备忘|清除备忘|忘掉备忘|删掉备忘)[?？。!！]*$")
 
 
@@ -139,14 +150,22 @@ def apply(state, event):
 def handle_memo(state, text):
     """An explicit, local-only slot. Never enter retrieval, feedback or API history."""
     from .journal import field, note
+    if active_id(state) == DEFAULT:
+        text = re.sub(r"^(?:流萤|Firefly)[，,、：: ]+", "", text, count=1, flags=re.I)
     seen = _MEMO.fullmatch(text)
+    named = _NAMED_READ.fullmatch(text)
     if seen:
         value = field({"memo": seen.group(1)}, "memo", 200)
         action = "已在本地记下这条备忘。可以问「我让你记住了什么？」或说「忘记这条记忆」。"
-    elif _READ.fullmatch(text):
-        value = state.get("memo")
+    elif named or _READ.fullmatch(text):
+        value = state.get("memo", "")
+        if named:
+            # Never substitute the whole slot for a missing key, or echo a second clause.
+            item = _NAMED_MEMO.match(value)
+            value = item[0].strip() if item and item["key"] == named["key"] else ""
+        missing = "这个角色没有这项备忘。" if named else "这本手账还没有备忘。"
         note(state, text, "user", local_memo=True)
-        note(state, "你让我记住的是「" + value + "」。" if value else "这本手账还没有备忘。", "assistant",
+        note(state, "你让我记住的是「" + value + "」。" if value else missing, "assistant",
              local_memo=True)
         return True
     elif _FORGET.fullmatch(text):
