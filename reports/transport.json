@@ -1,0 +1,2447 @@
+{
+  "scope": "Loopback HTTP, synthetic turns, fixed-delay renderer, temporary SQLite",
+  "environment": {
+    "os": "Windows",
+    "python": "3.9.21",
+    "sqlite": "3.45.3",
+    "backlog": 64
+  },
+  "config": {
+    "rounds": 12,
+    "fanout": 8,
+    "delay_ms": 40,
+    "order": "alternate paths each round",
+    "percentile": "nearest rank"
+  },
+  "summary": {
+    "burst": {
+      "revision_only": {
+        "rounds": 12,
+        "commits": 12,
+        "render_calls": 96,
+        "calls_per_commit": 8.0,
+        "disconnected": 0,
+        "statuses": {
+          "409": 84,
+          "200": 12
+        },
+        "decision_checks": 12,
+        "post_ms": {
+          "n": 96,
+          "p50": 87.32,
+          "p95": 150.502
+        },
+        "success_ms": {
+          "n": 12,
+          "p50": 64.567,
+          "p95": 71.174
+        }
+      },
+      "with_request_id": {
+        "rounds": 12,
+        "commits": 12,
+        "render_calls": 12,
+        "calls_per_commit": 1.0,
+        "disconnected": 0,
+        "statuses": {
+          "200": 96
+        },
+        "decision_checks": 12,
+        "post_ms": {
+          "n": 96,
+          "p50": 118.787,
+          "p95": 200.304
+        },
+        "success_ms": {
+          "n": 96,
+          "p50": 118.787,
+          "p95": 200.304
+        }
+      }
+    },
+    "lost_reply": {
+      "revision_only": {
+        "rounds": 12,
+        "commits": 12,
+        "render_calls": 12,
+        "calls_per_commit": 1.0,
+        "disconnected": 12,
+        "statuses": {
+          "409": 12
+        },
+        "decision_checks": 12,
+        "post_ms": {
+          "n": 12,
+          "p50": 2.228,
+          "p95": 16.658
+        },
+        "success_ms": null
+      },
+      "with_request_id": {
+        "rounds": 12,
+        "commits": 12,
+        "render_calls": 12,
+        "calls_per_commit": 1.0,
+        "disconnected": 12,
+        "statuses": {
+          "200": 12
+        },
+        "decision_checks": 12,
+        "post_ms": {
+          "n": 12,
+          "p50": 2.397,
+          "p95": 16.701
+        },
+        "success_ms": {
+          "n": 12,
+          "p50": 2.397,
+          "p95": 16.701
+        }
+      }
+    },
+    "different_owners": {
+      "revision_only": {
+        "rounds": 12,
+        "commits": 96,
+        "render_calls": 96,
+        "calls_per_commit": 1.0,
+        "disconnected": 0,
+        "statuses": {
+          "200": 96
+        },
+        "decision_checks": 96,
+        "post_ms": {
+          "n": 96,
+          "p50": 117.314,
+          "p95": 184.569
+        },
+        "success_ms": {
+          "n": 96,
+          "p50": 117.314,
+          "p95": 184.569
+        }
+      },
+      "with_request_id": {
+        "rounds": 12,
+        "commits": 96,
+        "render_calls": 96,
+        "calls_per_commit": 1.0,
+        "disconnected": 0,
+        "statuses": {
+          "200": 96
+        },
+        "decision_checks": 96,
+        "post_ms": {
+          "n": 96,
+          "p50": 217.477,
+          "p95": 333.998
+        },
+        "success_ms": {
+          "n": 96,
+          "p50": 217.477,
+          "p95": 333.998
+        }
+      }
+    }
+  },
+  "trials": {
+    "burst": {
+      "revision_only": [
+        {
+          "owners": 1,
+          "commits": 1,
+          "render_calls": 8,
+          "disconnected": 0,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 409,
+              "ms": 111.62
+            },
+            {
+              "status": 409,
+              "ms": 81.328
+            },
+            {
+              "status": 200,
+              "ms": 60.573
+            },
+            {
+              "status": 409,
+              "ms": 127.797
+            },
+            {
+              "status": 409,
+              "ms": 82.013
+            },
+            {
+              "status": 409,
+              "ms": 96.334
+            },
+            {
+              "status": 409,
+              "ms": 66.639
+            },
+            {
+              "status": 409,
+              "ms": 66.032
+            }
+          ]
+        },
+        {
+          "owners": 1,
+          "commits": 1,
+          "render_calls": 8,
+          "disconnected": 0,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 409,
+              "ms": 134.115
+            },
+            {
+              "status": 409,
+              "ms": 72.171
+            },
+            {
+              "status": 409,
+              "ms": 102.824
+            },
+            {
+              "status": 409,
+              "ms": 149.904
+            },
+            {
+              "status": 409,
+              "ms": 118.171
+            },
+            {
+              "status": 409,
+              "ms": 165.389
+            },
+            {
+              "status": 409,
+              "ms": 87.848
+            },
+            {
+              "status": 200,
+              "ms": 65.311
+            }
+          ]
+        },
+        {
+          "owners": 1,
+          "commits": 1,
+          "render_calls": 8,
+          "disconnected": 0,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 409,
+              "ms": 90.964
+            },
+            {
+              "status": 409,
+              "ms": 62.294
+            },
+            {
+              "status": 200,
+              "ms": 56.163
+            },
+            {
+              "status": 409,
+              "ms": 74.698
+            },
+            {
+              "status": 409,
+              "ms": 60.071
+            },
+            {
+              "status": 409,
+              "ms": 61.293
+            },
+            {
+              "status": 409,
+              "ms": 105.947
+            },
+            {
+              "status": 409,
+              "ms": 60.496
+            }
+          ]
+        },
+        {
+          "owners": 1,
+          "commits": 1,
+          "render_calls": 8,
+          "disconnected": 0,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 409,
+              "ms": 117.591
+            },
+            {
+              "status": 409,
+              "ms": 86.998
+            },
+            {
+              "status": 409,
+              "ms": 148.234
+            },
+            {
+              "status": 409,
+              "ms": 132.449
+            },
+            {
+              "status": 409,
+              "ms": 117.828
+            },
+            {
+              "status": 409,
+              "ms": 102.398
+            },
+            {
+              "status": 200,
+              "ms": 67.198
+            },
+            {
+              "status": 409,
+              "ms": 71.432
+            }
+          ]
+        },
+        {
+          "owners": 1,
+          "commits": 1,
+          "render_calls": 8,
+          "disconnected": 0,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 409,
+              "ms": 120.623
+            },
+            {
+              "status": 409,
+              "ms": 73.748
+            },
+            {
+              "status": 409,
+              "ms": 135.467
+            },
+            {
+              "status": 409,
+              "ms": 74.251
+            },
+            {
+              "status": 409,
+              "ms": 89.633
+            },
+            {
+              "status": 200,
+              "ms": 69.802
+            },
+            {
+              "status": 409,
+              "ms": 150.502
+            },
+            {
+              "status": 409,
+              "ms": 105.395
+            }
+          ]
+        },
+        {
+          "owners": 1,
+          "commits": 1,
+          "render_calls": 8,
+          "disconnected": 0,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 409,
+              "ms": 73.674
+            },
+            {
+              "status": 200,
+              "ms": 67.139
+            },
+            {
+              "status": 409,
+              "ms": 72.953
+            },
+            {
+              "status": 409,
+              "ms": 149.248
+            },
+            {
+              "status": 409,
+              "ms": 88.48
+            },
+            {
+              "status": 409,
+              "ms": 134.034
+            },
+            {
+              "status": 409,
+              "ms": 104.267
+            },
+            {
+              "status": 409,
+              "ms": 119.349
+            }
+          ]
+        },
+        {
+          "owners": 1,
+          "commits": 1,
+          "render_calls": 8,
+          "disconnected": 0,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 200,
+              "ms": 64.436
+            },
+            {
+              "status": 409,
+              "ms": 70.832
+            },
+            {
+              "status": 409,
+              "ms": 101.213
+            },
+            {
+              "status": 409,
+              "ms": 70.508
+            },
+            {
+              "status": 409,
+              "ms": 71.741
+            },
+            {
+              "status": 409,
+              "ms": 118.782
+            },
+            {
+              "status": 409,
+              "ms": 87.32
+            },
+            {
+              "status": 409,
+              "ms": 86.446
+            }
+          ]
+        },
+        {
+          "owners": 1,
+          "commits": 1,
+          "render_calls": 8,
+          "disconnected": 0,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 409,
+              "ms": 162.327
+            },
+            {
+              "status": 409,
+              "ms": 85.306
+            },
+            {
+              "status": 409,
+              "ms": 101.653
+            },
+            {
+              "status": 409,
+              "ms": 146.735
+            },
+            {
+              "status": 409,
+              "ms": 118.055
+            },
+            {
+              "status": 409,
+              "ms": 134.068
+            },
+            {
+              "status": 200,
+              "ms": 69.74
+            },
+            {
+              "status": 409,
+              "ms": 133.416
+            }
+          ]
+        },
+        {
+          "owners": 1,
+          "commits": 1,
+          "render_calls": 8,
+          "disconnected": 0,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 200,
+              "ms": 64.567
+            },
+            {
+              "status": 409,
+              "ms": 69.478
+            },
+            {
+              "status": 409,
+              "ms": 115.578
+            },
+            {
+              "status": 409,
+              "ms": 84.316
+            },
+            {
+              "status": 409,
+              "ms": 70.198
+            },
+            {
+              "status": 409,
+              "ms": 85.0
+            },
+            {
+              "status": 409,
+              "ms": 130.35
+            },
+            {
+              "status": 409,
+              "ms": 100.256
+            }
+          ]
+        },
+        {
+          "owners": 1,
+          "commits": 1,
+          "render_calls": 8,
+          "disconnected": 0,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 409,
+              "ms": 116.548
+            },
+            {
+              "status": 409,
+              "ms": 102.215
+            },
+            {
+              "status": 200,
+              "ms": 71.174
+            },
+            {
+              "status": 409,
+              "ms": 132.072
+            },
+            {
+              "status": 409,
+              "ms": 147.52
+            },
+            {
+              "status": 409,
+              "ms": 162.921
+            },
+            {
+              "status": 409,
+              "ms": 86.006
+            },
+            {
+              "status": 409,
+              "ms": 178.131
+            }
+          ]
+        },
+        {
+          "owners": 1,
+          "commits": 1,
+          "render_calls": 8,
+          "disconnected": 0,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 409,
+              "ms": 67.282
+            },
+            {
+              "status": 200,
+              "ms": 62.22
+            },
+            {
+              "status": 409,
+              "ms": 66.096
+            },
+            {
+              "status": 409,
+              "ms": 95.425
+            },
+            {
+              "status": 409,
+              "ms": 80.811
+            },
+            {
+              "status": 409,
+              "ms": 111.054
+            },
+            {
+              "status": 409,
+              "ms": 81.157
+            },
+            {
+              "status": 409,
+              "ms": 65.965
+            }
+          ]
+        },
+        {
+          "owners": 1,
+          "commits": 1,
+          "render_calls": 8,
+          "disconnected": 0,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 409,
+              "ms": 122.576
+            },
+            {
+              "status": 409,
+              "ms": 62.526
+            },
+            {
+              "status": 409,
+              "ms": 74.087
+            },
+            {
+              "status": 409,
+              "ms": 62.81
+            },
+            {
+              "status": 409,
+              "ms": 90.147
+            },
+            {
+              "status": 409,
+              "ms": 106.234
+            },
+            {
+              "status": 409,
+              "ms": 61.102
+            },
+            {
+              "status": 200,
+              "ms": 52.288
+            }
+          ]
+        }
+      ],
+      "with_request_id": [
+        {
+          "owners": 1,
+          "commits": 1,
+          "render_calls": 1,
+          "disconnected": 0,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 200,
+              "ms": 122.63
+            },
+            {
+              "status": 200,
+              "ms": 137.045
+            },
+            {
+              "status": 200,
+              "ms": 121.838
+            },
+            {
+              "status": 200,
+              "ms": 151.137
+            },
+            {
+              "status": 200,
+              "ms": 122.492
+            },
+            {
+              "status": 200,
+              "ms": 137.366
+            },
+            {
+              "status": 200,
+              "ms": 137.213
+            },
+            {
+              "status": 200,
+              "ms": 111.689
+            }
+          ]
+        },
+        {
+          "owners": 1,
+          "commits": 1,
+          "render_calls": 1,
+          "disconnected": 0,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 200,
+              "ms": 89.322
+            },
+            {
+              "status": 200,
+              "ms": 103.658
+            },
+            {
+              "status": 200,
+              "ms": 79.774
+            },
+            {
+              "status": 200,
+              "ms": 102.058
+            },
+            {
+              "status": 200,
+              "ms": 117.442
+            },
+            {
+              "status": 200,
+              "ms": 89.536
+            },
+            {
+              "status": 200,
+              "ms": 103.628
+            },
+            {
+              "status": 200,
+              "ms": 89.906
+            }
+          ]
+        },
+        {
+          "owners": 1,
+          "commits": 1,
+          "render_calls": 1,
+          "disconnected": 0,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 200,
+              "ms": 135.966
+            },
+            {
+              "status": 200,
+              "ms": 122.107
+            },
+            {
+              "status": 200,
+              "ms": 120.926
+            },
+            {
+              "status": 200,
+              "ms": 86.974
+            },
+            {
+              "status": 200,
+              "ms": 136.562
+            },
+            {
+              "status": 200,
+              "ms": 121.85
+            },
+            {
+              "status": 200,
+              "ms": 136.535
+            },
+            {
+              "status": 200,
+              "ms": 105.864
+            }
+          ]
+        },
+        {
+          "owners": 1,
+          "commits": 1,
+          "render_calls": 1,
+          "disconnected": 0,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 200,
+              "ms": 125.826
+            },
+            {
+              "status": 200,
+              "ms": 114.323
+            },
+            {
+              "status": 200,
+              "ms": 103.303
+            },
+            {
+              "status": 200,
+              "ms": 115.524
+            },
+            {
+              "status": 200,
+              "ms": 115.573
+            },
+            {
+              "status": 200,
+              "ms": 114.995
+            },
+            {
+              "status": 200,
+              "ms": 115.04
+            },
+            {
+              "status": 200,
+              "ms": 114.686
+            }
+          ]
+        },
+        {
+          "owners": 1,
+          "commits": 1,
+          "render_calls": 1,
+          "disconnected": 0,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 200,
+              "ms": 216.961
+            },
+            {
+              "status": 200,
+              "ms": 184.451
+            },
+            {
+              "status": 200,
+              "ms": 200.304
+            },
+            {
+              "status": 200,
+              "ms": 216.869
+            },
+            {
+              "status": 200,
+              "ms": 217.415
+            },
+            {
+              "status": 200,
+              "ms": 184.82
+            },
+            {
+              "status": 200,
+              "ms": 200.315
+            },
+            {
+              "status": 200,
+              "ms": 178.094
+            }
+          ]
+        },
+        {
+          "owners": 1,
+          "commits": 1,
+          "render_calls": 1,
+          "disconnected": 0,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 200,
+              "ms": 155.544
+            },
+            {
+              "status": 200,
+              "ms": 125.026
+            },
+            {
+              "status": 200,
+              "ms": 143.154
+            },
+            {
+              "status": 200,
+              "ms": 141.404
+            },
+            {
+              "status": 200,
+              "ms": 110.769
+            },
+            {
+              "status": 200,
+              "ms": 125.199
+            },
+            {
+              "status": 200,
+              "ms": 125.282
+            },
+            {
+              "status": 200,
+              "ms": 86.01
+            }
+          ]
+        },
+        {
+          "owners": 1,
+          "commits": 1,
+          "render_calls": 1,
+          "disconnected": 0,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 200,
+              "ms": 117.366
+            },
+            {
+              "status": 200,
+              "ms": 118.146
+            },
+            {
+              "status": 200,
+              "ms": 118.04
+            },
+            {
+              "status": 200,
+              "ms": 115.49
+            },
+            {
+              "status": 200,
+              "ms": 118.439
+            },
+            {
+              "status": 200,
+              "ms": 116.135
+            },
+            {
+              "status": 200,
+              "ms": 129.022
+            },
+            {
+              "status": 200,
+              "ms": 91.846
+            }
+          ]
+        },
+        {
+          "owners": 1,
+          "commits": 1,
+          "render_calls": 1,
+          "disconnected": 0,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 200,
+              "ms": 118.787
+            },
+            {
+              "status": 200,
+              "ms": 102.928
+            },
+            {
+              "status": 200,
+              "ms": 79.583
+            },
+            {
+              "status": 200,
+              "ms": 102.784
+            },
+            {
+              "status": 200,
+              "ms": 118.819
+            },
+            {
+              "status": 200,
+              "ms": 119.517
+            },
+            {
+              "status": 200,
+              "ms": 146.909
+            },
+            {
+              "status": 200,
+              "ms": 131.646
+            }
+          ]
+        },
+        {
+          "owners": 1,
+          "commits": 1,
+          "render_calls": 1,
+          "disconnected": 0,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 200,
+              "ms": 118.77
+            },
+            {
+              "status": 200,
+              "ms": 108.053
+            },
+            {
+              "status": 200,
+              "ms": 108.349
+            },
+            {
+              "status": 200,
+              "ms": 88.479
+            },
+            {
+              "status": 200,
+              "ms": 88.654
+            },
+            {
+              "status": 200,
+              "ms": 120.8
+            },
+            {
+              "status": 200,
+              "ms": 107.897
+            },
+            {
+              "status": 200,
+              "ms": 84.121
+            }
+          ]
+        },
+        {
+          "owners": 1,
+          "commits": 1,
+          "render_calls": 1,
+          "disconnected": 0,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 200,
+              "ms": 79.031
+            },
+            {
+              "status": 200,
+              "ms": 146.275
+            },
+            {
+              "status": 200,
+              "ms": 115.281
+            },
+            {
+              "status": 200,
+              "ms": 129.316
+            },
+            {
+              "status": 200,
+              "ms": 145.518
+            },
+            {
+              "status": 200,
+              "ms": 129.144
+            },
+            {
+              "status": 200,
+              "ms": 114.6
+            },
+            {
+              "status": 200,
+              "ms": 146.76
+            }
+          ]
+        },
+        {
+          "owners": 1,
+          "commits": 1,
+          "render_calls": 1,
+          "disconnected": 0,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 200,
+              "ms": 101.216
+            },
+            {
+              "status": 200,
+              "ms": 158.55
+            },
+            {
+              "status": 200,
+              "ms": 91.436
+            },
+            {
+              "status": 200,
+              "ms": 128.715
+            },
+            {
+              "status": 200,
+              "ms": 143.518
+            },
+            {
+              "status": 200,
+              "ms": 101.088
+            },
+            {
+              "status": 200,
+              "ms": 143.562
+            },
+            {
+              "status": 200,
+              "ms": 100.362
+            }
+          ]
+        },
+        {
+          "owners": 1,
+          "commits": 1,
+          "render_calls": 1,
+          "disconnected": 0,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 200,
+              "ms": 90.96
+            },
+            {
+              "status": 200,
+              "ms": 85.209
+            },
+            {
+              "status": 200,
+              "ms": 90.287
+            },
+            {
+              "status": 200,
+              "ms": 135.588
+            },
+            {
+              "status": 200,
+              "ms": 123.549
+            },
+            {
+              "status": 200,
+              "ms": 122.795
+            },
+            {
+              "status": 200,
+              "ms": 122.969
+            },
+            {
+              "status": 200,
+              "ms": 123.475
+            }
+          ]
+        }
+      ]
+    },
+    "lost_reply": {
+      "revision_only": [
+        {
+          "owners": 1,
+          "commits": 1,
+          "render_calls": 1,
+          "disconnected": 1,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 409,
+              "ms": 16.439
+            }
+          ]
+        },
+        {
+          "owners": 1,
+          "commits": 1,
+          "render_calls": 1,
+          "disconnected": 1,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 409,
+              "ms": 1.408
+            }
+          ]
+        },
+        {
+          "owners": 1,
+          "commits": 1,
+          "render_calls": 1,
+          "disconnected": 1,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 409,
+              "ms": 16.658
+            }
+          ]
+        },
+        {
+          "owners": 1,
+          "commits": 1,
+          "render_calls": 1,
+          "disconnected": 1,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 409,
+              "ms": 2.482
+            }
+          ]
+        },
+        {
+          "owners": 1,
+          "commits": 1,
+          "render_calls": 1,
+          "disconnected": 1,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 409,
+              "ms": 16.608
+            }
+          ]
+        },
+        {
+          "owners": 1,
+          "commits": 1,
+          "render_calls": 1,
+          "disconnected": 1,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 409,
+              "ms": 2.215
+            }
+          ]
+        },
+        {
+          "owners": 1,
+          "commits": 1,
+          "render_calls": 1,
+          "disconnected": 1,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 409,
+              "ms": 14.701
+            }
+          ]
+        },
+        {
+          "owners": 1,
+          "commits": 1,
+          "render_calls": 1,
+          "disconnected": 1,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 409,
+              "ms": 4.139
+            }
+          ]
+        },
+        {
+          "owners": 1,
+          "commits": 1,
+          "render_calls": 1,
+          "disconnected": 1,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 409,
+              "ms": 2.228
+            }
+          ]
+        },
+        {
+          "owners": 1,
+          "commits": 1,
+          "render_calls": 1,
+          "disconnected": 1,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 409,
+              "ms": 1.409
+            }
+          ]
+        },
+        {
+          "owners": 1,
+          "commits": 1,
+          "render_calls": 1,
+          "disconnected": 1,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 409,
+              "ms": 2.118
+            }
+          ]
+        },
+        {
+          "owners": 1,
+          "commits": 1,
+          "render_calls": 1,
+          "disconnected": 1,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 409,
+              "ms": 1.617
+            }
+          ]
+        }
+      ],
+      "with_request_id": [
+        {
+          "owners": 1,
+          "commits": 1,
+          "render_calls": 1,
+          "disconnected": 1,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 200,
+              "ms": 1.774
+            }
+          ]
+        },
+        {
+          "owners": 1,
+          "commits": 1,
+          "render_calls": 1,
+          "disconnected": 1,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 200,
+              "ms": 2.985
+            }
+          ]
+        },
+        {
+          "owners": 1,
+          "commits": 1,
+          "render_calls": 1,
+          "disconnected": 1,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 200,
+              "ms": 14.601
+            }
+          ]
+        },
+        {
+          "owners": 1,
+          "commits": 1,
+          "render_calls": 1,
+          "disconnected": 1,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 200,
+              "ms": 2.267
+            }
+          ]
+        },
+        {
+          "owners": 1,
+          "commits": 1,
+          "render_calls": 1,
+          "disconnected": 1,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 200,
+              "ms": 2.008
+            }
+          ]
+        },
+        {
+          "owners": 1,
+          "commits": 1,
+          "render_calls": 1,
+          "disconnected": 1,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 200,
+              "ms": 2.251
+            }
+          ]
+        },
+        {
+          "owners": 1,
+          "commits": 1,
+          "render_calls": 1,
+          "disconnected": 1,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 200,
+              "ms": 3.042
+            }
+          ]
+        },
+        {
+          "owners": 1,
+          "commits": 1,
+          "render_calls": 1,
+          "disconnected": 1,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 200,
+              "ms": 2.222
+            }
+          ]
+        },
+        {
+          "owners": 1,
+          "commits": 1,
+          "render_calls": 1,
+          "disconnected": 1,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 200,
+              "ms": 2.803
+            }
+          ]
+        },
+        {
+          "owners": 1,
+          "commits": 1,
+          "render_calls": 1,
+          "disconnected": 1,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 200,
+              "ms": 2.397
+            }
+          ]
+        },
+        {
+          "owners": 1,
+          "commits": 1,
+          "render_calls": 1,
+          "disconnected": 1,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 200,
+              "ms": 16.701
+            }
+          ]
+        },
+        {
+          "owners": 1,
+          "commits": 1,
+          "render_calls": 1,
+          "disconnected": 1,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 200,
+              "ms": 6.764
+            }
+          ]
+        }
+      ]
+    },
+    "different_owners": {
+      "revision_only": [
+        {
+          "owners": 8,
+          "commits": 8,
+          "render_calls": 8,
+          "disconnected": 0,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 200,
+              "ms": 173.176
+            },
+            {
+              "status": 200,
+              "ms": 69.982
+            },
+            {
+              "status": 200,
+              "ms": 94.832
+            },
+            {
+              "status": 200,
+              "ms": 126.92
+            },
+            {
+              "status": 200,
+              "ms": 81.251
+            },
+            {
+              "status": 200,
+              "ms": 112.02
+            },
+            {
+              "status": 200,
+              "ms": 142.99
+            },
+            {
+              "status": 200,
+              "ms": 50.764
+            }
+          ]
+        },
+        {
+          "owners": 8,
+          "commits": 8,
+          "render_calls": 8,
+          "disconnected": 0,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 200,
+              "ms": 142.017
+            },
+            {
+              "status": 200,
+              "ms": 69.059
+            },
+            {
+              "status": 200,
+              "ms": 172.237
+            },
+            {
+              "status": 200,
+              "ms": 95.943
+            },
+            {
+              "status": 200,
+              "ms": 80.45
+            },
+            {
+              "status": 200,
+              "ms": 126.005
+            },
+            {
+              "status": 200,
+              "ms": 113.395
+            },
+            {
+              "status": 200,
+              "ms": 190.173
+            }
+          ]
+        },
+        {
+          "owners": 8,
+          "commits": 8,
+          "render_calls": 8,
+          "disconnected": 0,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 200,
+              "ms": 124.864
+            },
+            {
+              "status": 200,
+              "ms": 94.984
+            },
+            {
+              "status": 200,
+              "ms": 139.013
+            },
+            {
+              "status": 200,
+              "ms": 168.984
+            },
+            {
+              "status": 200,
+              "ms": 78.684
+            },
+            {
+              "status": 200,
+              "ms": 108.457
+            },
+            {
+              "status": 200,
+              "ms": 64.179
+            },
+            {
+              "status": 200,
+              "ms": 155.263
+            }
+          ]
+        },
+        {
+          "owners": 8,
+          "commits": 8,
+          "render_calls": 8,
+          "disconnected": 0,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 200,
+              "ms": 62.651
+            },
+            {
+              "status": 200,
+              "ms": 141.128
+            },
+            {
+              "status": 200,
+              "ms": 92.267
+            },
+            {
+              "status": 200,
+              "ms": 122.106
+            },
+            {
+              "status": 200,
+              "ms": 166.036
+            },
+            {
+              "status": 200,
+              "ms": 153.45
+            },
+            {
+              "status": 200,
+              "ms": 184.569
+            },
+            {
+              "status": 200,
+              "ms": 106.815
+            }
+          ]
+        },
+        {
+          "owners": 8,
+          "commits": 8,
+          "render_calls": 8,
+          "disconnected": 0,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 200,
+              "ms": 111.849
+            },
+            {
+              "status": 200,
+              "ms": 95.688
+            },
+            {
+              "status": 200,
+              "ms": 76.788
+            },
+            {
+              "status": 200,
+              "ms": 125.934
+            },
+            {
+              "status": 200,
+              "ms": 61.481
+            },
+            {
+              "status": 200,
+              "ms": 140.587
+            },
+            {
+              "status": 200,
+              "ms": 171.797
+            },
+            {
+              "status": 200,
+              "ms": 157.635
+            }
+          ]
+        },
+        {
+          "owners": 8,
+          "commits": 8,
+          "render_calls": 8,
+          "disconnected": 0,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 200,
+              "ms": 127.405
+            },
+            {
+              "status": 200,
+              "ms": 142.864
+            },
+            {
+              "status": 200,
+              "ms": 188.326
+            },
+            {
+              "status": 200,
+              "ms": 67.478
+            },
+            {
+              "status": 200,
+              "ms": 96.163
+            },
+            {
+              "status": 200,
+              "ms": 82.145
+            },
+            {
+              "status": 200,
+              "ms": 158.654
+            },
+            {
+              "status": 200,
+              "ms": 112.288
+            }
+          ]
+        },
+        {
+          "owners": 8,
+          "commits": 8,
+          "render_calls": 8,
+          "disconnected": 0,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 200,
+              "ms": 113.163
+            },
+            {
+              "status": 200,
+              "ms": 190.828
+            },
+            {
+              "status": 200,
+              "ms": 69.315
+            },
+            {
+              "status": 200,
+              "ms": 97.515
+            },
+            {
+              "status": 200,
+              "ms": 129.791
+            },
+            {
+              "status": 200,
+              "ms": 159.508
+            },
+            {
+              "status": 200,
+              "ms": 83.365
+            },
+            {
+              "status": 200,
+              "ms": 145.006
+            }
+          ]
+        },
+        {
+          "owners": 8,
+          "commits": 8,
+          "render_calls": 8,
+          "disconnected": 0,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 200,
+              "ms": 114.682
+            },
+            {
+              "status": 200,
+              "ms": 57.141
+            },
+            {
+              "status": 200,
+              "ms": 130.662
+            },
+            {
+              "status": 200,
+              "ms": 161.173
+            },
+            {
+              "status": 200,
+              "ms": 99.587
+            },
+            {
+              "status": 200,
+              "ms": 83.683
+            },
+            {
+              "status": 200,
+              "ms": 145.407
+            },
+            {
+              "status": 200,
+              "ms": 70.637
+            }
+          ]
+        },
+        {
+          "owners": 8,
+          "commits": 8,
+          "render_calls": 8,
+          "disconnected": 0,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 200,
+              "ms": 114.916
+            },
+            {
+              "status": 200,
+              "ms": 98.984
+            },
+            {
+              "status": 200,
+              "ms": 54.922
+            },
+            {
+              "status": 200,
+              "ms": 145.162
+            },
+            {
+              "status": 200,
+              "ms": 130.053
+            },
+            {
+              "status": 200,
+              "ms": 178.099
+            },
+            {
+              "status": 200,
+              "ms": 160.943
+            },
+            {
+              "status": 200,
+              "ms": 82.163
+            }
+          ]
+        },
+        {
+          "owners": 8,
+          "commits": 8,
+          "render_calls": 8,
+          "disconnected": 0,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 200,
+              "ms": 122.805
+            },
+            {
+              "status": 200,
+              "ms": 65.08
+            },
+            {
+              "status": 200,
+              "ms": 167.906
+            },
+            {
+              "status": 200,
+              "ms": 152.92
+            },
+            {
+              "status": 200,
+              "ms": 106.91
+            },
+            {
+              "status": 200,
+              "ms": 136.836
+            },
+            {
+              "status": 200,
+              "ms": 74.662
+            },
+            {
+              "status": 200,
+              "ms": 93.12
+            }
+          ]
+        },
+        {
+          "owners": 8,
+          "commits": 8,
+          "render_calls": 8,
+          "disconnected": 0,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 200,
+              "ms": 117.314
+            },
+            {
+              "status": 200,
+              "ms": 84.672
+            },
+            {
+              "status": 200,
+              "ms": 131.011
+            },
+            {
+              "status": 200,
+              "ms": 55.675
+            },
+            {
+              "status": 200,
+              "ms": 101.743
+            },
+            {
+              "status": 200,
+              "ms": 180.078
+            },
+            {
+              "status": 200,
+              "ms": 163.506
+            },
+            {
+              "status": 200,
+              "ms": 148.435
+            }
+          ]
+        },
+        {
+          "owners": 8,
+          "commits": 8,
+          "render_calls": 8,
+          "disconnected": 0,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 200,
+              "ms": 193.591
+            },
+            {
+              "status": 200,
+              "ms": 131.196
+            },
+            {
+              "status": 200,
+              "ms": 176.448
+            },
+            {
+              "status": 200,
+              "ms": 77.036
+            },
+            {
+              "status": 200,
+              "ms": 116.5
+            },
+            {
+              "status": 200,
+              "ms": 160.165
+            },
+            {
+              "status": 200,
+              "ms": 146.15
+            },
+            {
+              "status": 200,
+              "ms": 103.263
+            }
+          ]
+        }
+      ],
+      "with_request_id": [
+        {
+          "owners": 8,
+          "commits": 8,
+          "render_calls": 8,
+          "disconnected": 0,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 200,
+              "ms": 261.422
+            },
+            {
+              "status": 200,
+              "ms": 248.499
+            },
+            {
+              "status": 200,
+              "ms": 199.396
+            },
+            {
+              "status": 200,
+              "ms": 230.403
+            },
+            {
+              "status": 200,
+              "ms": 184.428
+            },
+            {
+              "status": 200,
+              "ms": 338.264
+            },
+            {
+              "status": 200,
+              "ms": 290.376
+            },
+            {
+              "status": 200,
+              "ms": 123.097
+            }
+          ]
+        },
+        {
+          "owners": 8,
+          "commits": 8,
+          "render_calls": 8,
+          "disconnected": 0,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 200,
+              "ms": 222.525
+            },
+            {
+              "status": 200,
+              "ms": 206.397
+            },
+            {
+              "status": 200,
+              "ms": 317.455
+            },
+            {
+              "status": 200,
+              "ms": 160.198
+            },
+            {
+              "status": 200,
+              "ms": 192.387
+            },
+            {
+              "status": 200,
+              "ms": 145.141
+            },
+            {
+              "status": 200,
+              "ms": 237.177
+            },
+            {
+              "status": 200,
+              "ms": 99.384
+            }
+          ]
+        },
+        {
+          "owners": 8,
+          "commits": 8,
+          "render_calls": 8,
+          "disconnected": 0,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 200,
+              "ms": 297.526
+            },
+            {
+              "status": 200,
+              "ms": 205.339
+            },
+            {
+              "status": 200,
+              "ms": 112.687
+            },
+            {
+              "status": 200,
+              "ms": 238.499
+            },
+            {
+              "status": 200,
+              "ms": 175.159
+            },
+            {
+              "status": 200,
+              "ms": 266.575
+            },
+            {
+              "status": 200,
+              "ms": 282.096
+            },
+            {
+              "status": 200,
+              "ms": 142.525
+            }
+          ]
+        },
+        {
+          "owners": 8,
+          "commits": 8,
+          "render_calls": 8,
+          "disconnected": 0,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 200,
+              "ms": 270.392
+            },
+            {
+              "status": 200,
+              "ms": 217.477
+            },
+            {
+              "status": 200,
+              "ms": 235.191
+            },
+            {
+              "status": 200,
+              "ms": 251.089
+            },
+            {
+              "status": 200,
+              "ms": 159.517
+            },
+            {
+              "status": 200,
+              "ms": 186.438
+            },
+            {
+              "status": 200,
+              "ms": 124.81
+            },
+            {
+              "status": 200,
+              "ms": 298.101
+            }
+          ]
+        },
+        {
+          "owners": 8,
+          "commits": 8,
+          "render_calls": 8,
+          "disconnected": 0,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 200,
+              "ms": 203.788
+            },
+            {
+              "status": 200,
+              "ms": 186.236
+            },
+            {
+              "status": 200,
+              "ms": 279.367
+            },
+            {
+              "status": 200,
+              "ms": 171.619
+            },
+            {
+              "status": 200,
+              "ms": 226.535
+            },
+            {
+              "status": 200,
+              "ms": 262.474
+            },
+            {
+              "status": 200,
+              "ms": 309.762
+            },
+            {
+              "status": 200,
+              "ms": 108.85
+            }
+          ]
+        },
+        {
+          "owners": 8,
+          "commits": 8,
+          "render_calls": 8,
+          "disconnected": 0,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 200,
+              "ms": 241.439
+            },
+            {
+              "status": 200,
+              "ms": 209.367
+            },
+            {
+              "status": 200,
+              "ms": 271.643
+            },
+            {
+              "status": 200,
+              "ms": 179.733
+            },
+            {
+              "status": 200,
+              "ms": 302.241
+            },
+            {
+              "status": 200,
+              "ms": 256.33
+            },
+            {
+              "status": 200,
+              "ms": 287.284
+            },
+            {
+              "status": 200,
+              "ms": 148.618
+            }
+          ]
+        },
+        {
+          "owners": 8,
+          "commits": 8,
+          "render_calls": 8,
+          "disconnected": 0,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 200,
+              "ms": 306.625
+            },
+            {
+              "status": 200,
+              "ms": 123.791
+            },
+            {
+              "status": 200,
+              "ms": 262.054
+            },
+            {
+              "status": 200,
+              "ms": 185.835
+            },
+            {
+              "status": 200,
+              "ms": 216.56
+            },
+            {
+              "status": 200,
+              "ms": 277.736
+            },
+            {
+              "status": 200,
+              "ms": 199.42
+            },
+            {
+              "status": 200,
+              "ms": 246.109
+            }
+          ]
+        },
+        {
+          "owners": 8,
+          "commits": 8,
+          "render_calls": 8,
+          "disconnected": 0,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 200,
+              "ms": 173.447
+            },
+            {
+              "status": 200,
+              "ms": 189.928
+            },
+            {
+              "status": 200,
+              "ms": 242.767
+            },
+            {
+              "status": 200,
+              "ms": 141.041
+            },
+            {
+              "status": 200,
+              "ms": 219.408
+            },
+            {
+              "status": 200,
+              "ms": 333.998
+            },
+            {
+              "status": 200,
+              "ms": 280.18
+            },
+            {
+              "status": 200,
+              "ms": 112.213
+            }
+          ]
+        },
+        {
+          "owners": 8,
+          "commits": 8,
+          "render_calls": 8,
+          "disconnected": 0,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 200,
+              "ms": 128.904
+            },
+            {
+              "status": 200,
+              "ms": 174.87
+            },
+            {
+              "status": 200,
+              "ms": 271.792
+            },
+            {
+              "status": 200,
+              "ms": 206.728
+            },
+            {
+              "status": 200,
+              "ms": 190.568
+            },
+            {
+              "status": 200,
+              "ms": 300.743
+            },
+            {
+              "status": 200,
+              "ms": 143.646
+            },
+            {
+              "status": 200,
+              "ms": 287.149
+            }
+          ]
+        },
+        {
+          "owners": 8,
+          "commits": 8,
+          "render_calls": 8,
+          "disconnected": 0,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 200,
+              "ms": 115.491
+            },
+            {
+              "status": 200,
+              "ms": 335.789
+            },
+            {
+              "status": 200,
+              "ms": 162.785
+            },
+            {
+              "status": 200,
+              "ms": 179.68
+            },
+            {
+              "status": 200,
+              "ms": 209.976
+            },
+            {
+              "status": 200,
+              "ms": 304.624
+            },
+            {
+              "status": 200,
+              "ms": 224.261
+            },
+            {
+              "status": 200,
+              "ms": 148.0
+            }
+          ]
+        },
+        {
+          "owners": 8,
+          "commits": 8,
+          "render_calls": 8,
+          "disconnected": 0,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 200,
+              "ms": 256.363
+            },
+            {
+              "status": 200,
+              "ms": 178.857
+            },
+            {
+              "status": 200,
+              "ms": 240.013
+            },
+            {
+              "status": 200,
+              "ms": 286.357
+            },
+            {
+              "status": 200,
+              "ms": 209.977
+            },
+            {
+              "status": 200,
+              "ms": 225.968
+            },
+            {
+              "status": 200,
+              "ms": 334.204
+            },
+            {
+              "status": 200,
+              "ms": 194.983
+            }
+          ]
+        },
+        {
+          "owners": 8,
+          "commits": 8,
+          "render_calls": 8,
+          "disconnected": 0,
+          "decision": "stress/ask/no_follow",
+          "post": [
+            {
+              "status": 200,
+              "ms": 215.567
+            },
+            {
+              "status": 200,
+              "ms": 199.174
+            },
+            {
+              "status": 200,
+              "ms": 361.237
+            },
+            {
+              "status": 200,
+              "ms": 262.106
+            },
+            {
+              "status": 200,
+              "ms": 231.704
+            },
+            {
+              "status": 200,
+              "ms": 137.732
+            },
+            {
+              "status": 200,
+              "ms": 310.103
+            },
+            {
+              "status": 200,
+              "ms": 124.418
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

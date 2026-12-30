@@ -1,3 +1,5 @@
+> **历史存档 · c4612578**　以下为原版记录。历史数字未经本版验证，模拟结果不能当作实测或简历指标。请先看[新版说明](README_zh.md)和[数据核验](docs/data-audit.md)。
+
 # Changelog
 
 All notable changes to the Firefly Character AI Assistant project.

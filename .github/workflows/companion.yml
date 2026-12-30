@@ -1,0 +1,39 @@
+name: Companion regressions
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - name: Test offline Python path, including replay and temporary HTTP services
+        run: python -S -m unittest discover -s tests
+      - name: Test browser request retries
+        run: |
+          node --check firefly/ui/app.js
+          node --test tests/transport.test.cjs
+      - name: Check report inputs and generated lab
+        run: |
+          python -S scripts/build_explorer.py
+          git diff --exit-code -- reports/explorer.html
+      - name: Check SFT inputs without loading a model
+        run: |
+          python -S scripts/audit_splits.py --output tmp/ci --report tmp/ci-summary.json
+          python -S scripts/train_firefly_lora.py --dry_run --data tmp/ci/v2/firefly_train.json --eval_data tmp/ci/v2/firefly_val.json

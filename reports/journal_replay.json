@@ -1,0 +1,1269 @@
+{
+  "scope": "scripted offline acceptance only",
+  "passed": 17,
+  "total": 17,
+  "checks": [
+    {
+      "check": "草稿尚未落为正式约定",
+      "pass": true,
+      "after_event": 1
+    },
+    {
+      "check": "原日期不追问已改期事项",
+      "pass": true,
+      "after_event": 6
+    },
+    {
+      "check": "读回改后的日期",
+      "pass": true,
+      "after_event": 7
+    },
+    {
+      "check": "取消后不跟进",
+      "pass": true,
+      "after_event": 10
+    },
+    {
+      "check": "初始策略先问且未追问约定",
+      "pass": true,
+      "after_event": 11
+    },
+    {
+      "check": "单票不足",
+      "pass": true,
+      "after_event": 12
+    },
+    {
+      "check": "今天别催在新会话继续生效",
+      "pass": true,
+      "after_event": 16
+    },
+    {
+      "check": "双会话通过但仍未改动",
+      "pass": true,
+      "after_event": 18
+    },
+    {
+      "check": "到期只询问仍然有效的那一件",
+      "pass": true,
+      "after_event": 21
+    },
+    {
+      "check": "当天不重复打扰",
+      "pass": true,
+      "after_event": 23
+    },
+    {
+      "check": "采纳后在新会话倾听",
+      "pass": true,
+      "after_event": 24
+    },
+    {
+      "check": "本次明示覆盖长期偏好",
+      "pass": true,
+      "after_event": 25
+    },
+    {
+      "check": "另一用户没有相同的记录或策略",
+      "pass": true,
+      "after_event": 25
+    },
+    {
+      "check": "口头宣告不改变进度",
+      "pass": true,
+      "after_event": 26
+    },
+    {
+      "check": "本人确认完成后才解锁庆祝",
+      "pass": true,
+      "after_event": 29
+    },
+    {
+      "check": "回退保留已完成的事实",
+      "pass": true,
+      "after_event": 30
+    },
+    {
+      "check": "清空后无可回退的偏好和约定",
+      "pass": true,
+      "after_event": 31
+    }
+  ],
+  "events": [
+    {
+      "day": "2026-12-30",
+      "session": 1,
+      "input": {
+        "kind": "chat",
+        "revision": 0,
+        "text": "约好明天练自我介绍，完成后吃蛋糕卷"
+      },
+      "policy": {
+        "stress": "ask",
+        "plan": "step",
+        "chat": "listen"
+      },
+      "version": 0,
+      "tasks": [],
+      "quiet": true,
+      "answer": {
+        "id": 3,
+        "role": "assistant",
+        "content": "先核对一下这份草稿吧。确认后才会记入手账，我不会在后台发通知。"
+      }
+    },
+    {
+      "day": "2026-12-30",
+      "session": 1,
+      "input": {
+        "kind": "confirm",
+        "revision": 1
+      },
+      "policy": {
+        "stress": "ask",
+        "plan": "step",
+        "chat": "listen"
+      },
+      "version": 0,
+      "tasks": [
+        {
+          "title": "练自我介绍",
+          "due": "2026-12-31",
+          "status": "open",
+          "id": 2,
+          "reward": "吃蛋糕卷"
+        }
+      ],
+      "quiet": true
+    },
+    {
+      "day": "2026-12-30",
+      "session": 1,
+      "input": {
+        "kind": "reschedule",
+        "revision": 2,
+        "id": 2,
+        "due": "2027-01-01"
+      },
+      "policy": {
+        "stress": "ask",
+        "plan": "step",
+        "chat": "listen"
+      },
+      "version": 0,
+      "tasks": [
+        {
+          "title": "练自我介绍",
+          "due": "2027-01-01",
+          "status": "open",
+          "id": 2,
+          "reward": "吃蛋糕卷"
+        }
+      ],
+      "quiet": true
+    },
+    {
+      "day": "2026-12-30",
+      "session": 1,
+      "input": {
+        "kind": "quiet",
+        "revision": 3,
+        "enabled": false
+      },
+      "policy": {
+        "stress": "ask",
+        "plan": "step",
+        "chat": "listen"
+      },
+      "version": 0,
+      "tasks": [
+        {
+          "title": "练自我介绍",
+          "due": "2027-01-01",
+          "status": "open",
+          "id": 2,
+          "reward": "吃蛋糕卷"
+        }
+      ],
+      "quiet": false
+    },
+    {
+      "day": "2026-12-31",
+      "session": 2,
+      "input": {
+        "kind": "new_session",
+        "revision": 4
+      },
+      "policy": {
+        "stress": "ask",
+        "plan": "step",
+        "chat": "listen"
+      },
+      "version": 0,
+      "tasks": [
+        {
+          "title": "练自我介绍",
+          "due": "2027-01-01",
+          "status": "open",
+          "id": 2,
+          "reward": "吃蛋糕卷"
+        }
+      ],
+      "quiet": false
+    },
+    {
+      "day": "2026-12-31",
+      "session": 2,
+      "input": {
+        "kind": "chat",
+        "revision": 5,
+        "text": "我回来啦"
+      },
+      "policy": {
+        "stress": "ask",
+        "plan": "step",
+        "chat": "listen"
+      },
+      "version": 0,
+      "tasks": [
+        {
+          "title": "练自我介绍",
+          "due": "2027-01-01",
+          "status": "open",
+          "id": 2,
+          "reward": "吃蛋糕卷"
+        }
+      ],
+      "quiet": false,
+      "answer": {
+        "id": 13,
+        "role": "assistant",
+        "content": "你来啦。今天，想和我聊些什么？",
+        "trace": {
+          "scene": "chat",
+          "style": "ask",
+          "reason": "回访问候",
+          "learnable": false,
+          "feedback": "",
+          "suppress": false,
+          "follow": false,
+          "dialogue": false,
+          "version": 0,
+          "sources": [],
+          "mode": "offline",
+          "warnings": []
+        }
+      }
+    },
+    {
+      "day": "2026-12-31",
+      "session": 2,
+      "input": {
+        "kind": "chat",
+        "revision": 6,
+        "text": "还有哪些待办？"
+      },
+      "policy": {
+        "stress": "ask",
+        "plan": "step",
+        "chat": "listen"
+      },
+      "version": 0,
+      "tasks": [
+        {
+          "title": "练自我介绍",
+          "due": "2027-01-01",
+          "status": "open",
+          "id": 2,
+          "reward": "吃蛋糕卷"
+        }
+      ],
+      "quiet": false,
+      "answer": {
+        "id": 15,
+        "role": "assistant",
+        "content": "还在进行的约定\n2027-01-01 · 练自我介绍"
+      }
+    },
+    {
+      "day": "2026-12-31",
+      "session": 2,
+      "input": {
+        "kind": "create",
+        "revision": 7,
+        "title": "读一页论文",
+        "due": "2026-12-31"
+      },
+      "policy": {
+        "stress": "ask",
+        "plan": "step",
+        "chat": "listen"
+      },
+      "version": 0,
+      "tasks": [
+        {
+          "title": "练自我介绍",
+          "due": "2027-01-01",
+          "status": "open",
+          "id": 2,
+          "reward": "吃蛋糕卷"
+        },
+        {
+          "title": "读一页论文",
+          "due": "2026-12-31",
+          "status": "open",
+          "id": 8,
+          "reward": ""
+        }
+      ],
+      "quiet": false
+    },
+    {
+      "day": "2026-12-31",
+      "session": 2,
+      "input": {
+        "kind": "cancel",
+        "revision": 8,
+        "id": 8
+      },
+      "policy": {
+        "stress": "ask",
+        "plan": "step",
+        "chat": "listen"
+      },
+      "version": 0,
+      "tasks": [
+        {
+          "title": "练自我介绍",
+          "due": "2027-01-01",
+          "status": "open",
+          "id": 2,
+          "reward": "吃蛋糕卷"
+        },
+        {
+          "title": "读一页论文",
+          "due": "2026-12-31",
+          "status": "cancelled",
+          "id": 8,
+          "reward": "",
+          "closed": 9
+        }
+      ],
+      "quiet": false
+    },
+    {
+      "day": "2026-12-31",
+      "session": 2,
+      "input": {
+        "kind": "chat",
+        "revision": 9,
+        "text": "早安"
+      },
+      "policy": {
+        "stress": "ask",
+        "plan": "step",
+        "chat": "listen"
+      },
+      "version": 0,
+      "tasks": [
+        {
+          "title": "练自我介绍",
+          "due": "2027-01-01",
+          "status": "open",
+          "id": 2,
+          "reward": "吃蛋糕卷"
+        },
+        {
+          "title": "读一页论文",
+          "due": "2026-12-31",
+          "status": "cancelled",
+          "id": 8,
+          "reward": "",
+          "closed": 9
+        }
+      ],
+      "quiet": false,
+      "answer": {
+        "id": 21,
+        "role": "assistant",
+        "content": "你来啦。今天，想和我聊些什么？",
+        "trace": {
+          "scene": "chat",
+          "style": "ask",
+          "reason": "回访问候",
+          "learnable": false,
+          "feedback": "",
+          "suppress": false,
+          "follow": false,
+          "dialogue": false,
+          "version": 0,
+          "sources": [],
+          "mode": "offline",
+          "warnings": []
+        }
+      }
+    },
+    {
+      "day": "2026-12-31",
+      "session": 2,
+      "input": {
+        "kind": "chat",
+        "revision": 10,
+        "text": "今天面试没过，有点难过"
+      },
+      "policy": {
+        "stress": "ask",
+        "plan": "step",
+        "chat": "listen"
+      },
+      "version": 0,
+      "tasks": [
+        {
+          "title": "练自我介绍",
+          "due": "2027-01-01",
+          "status": "open",
+          "id": 2,
+          "reward": "吃蛋糕卷"
+        },
+        {
+          "title": "读一页论文",
+          "due": "2026-12-31",
+          "status": "cancelled",
+          "id": 8,
+          "reward": "",
+          "closed": 9
+        }
+      ],
+      "quiet": false,
+      "answer": {
+        "id": 23,
+        "role": "assistant",
+        "content": "关于这件事，你想听听我会怎么开始，还是想让我先陪你坐一会儿？",
+        "trace": {
+          "scene": "stress",
+          "style": "ask",
+          "reason": "当前受挫 · 受挫偏好",
+          "learnable": true,
+          "feedback": "",
+          "suppress": true,
+          "follow": false,
+          "dialogue": true,
+          "version": 0,
+          "sources": [],
+          "mode": "offline",
+          "warnings": []
+        }
+      }
+    },
+    {
+      "day": "2026-12-31",
+      "session": 2,
+      "input": {
+        "kind": "feedback",
+        "revision": 11,
+        "id": 23,
+        "style": "listen"
+      },
+      "policy": {
+        "stress": "ask",
+        "plan": "step",
+        "chat": "listen"
+      },
+      "version": 0,
+      "tasks": [
+        {
+          "title": "练自我介绍",
+          "due": "2027-01-01",
+          "status": "open",
+          "id": 2,
+          "reward": "吃蛋糕卷"
+        },
+        {
+          "title": "读一页论文",
+          "due": "2026-12-31",
+          "status": "cancelled",
+          "id": 8,
+          "reward": "",
+          "closed": 9
+        }
+      ],
+      "quiet": false,
+      "proposals": [
+        {
+          "scene": "stress",
+          "old": "ask",
+          "style": "listen",
+          "votes": 1,
+          "sessions": 1,
+          "before": 0,
+          "after": 1,
+          "total": 1,
+          "guards": 48,
+          "eligible": false,
+          "reason": "至少两个不同会话选择同一种方式才可采纳",
+          "evidence_ids": [
+            23
+          ]
+        }
+      ]
+    },
+    {
+      "day": "2027-01-01",
+      "session": 3,
+      "input": {
+        "kind": "new_session",
+        "revision": 12
+      },
+      "policy": {
+        "stress": "ask",
+        "plan": "step",
+        "chat": "listen"
+      },
+      "version": 0,
+      "tasks": [
+        {
+          "title": "练自我介绍",
+          "due": "2027-01-01",
+          "status": "open",
+          "id": 2,
+          "reward": "吃蛋糕卷"
+        },
+        {
+          "title": "读一页论文",
+          "due": "2026-12-31",
+          "status": "cancelled",
+          "id": 8,
+          "reward": "",
+          "closed": 9
+        }
+      ],
+      "quiet": false
+    },
+    {
+      "day": "2027-01-01",
+      "session": 3,
+      "input": {
+        "kind": "chat",
+        "revision": 13,
+        "text": "今天别催我"
+      },
+      "policy": {
+        "stress": "ask",
+        "plan": "step",
+        "chat": "listen"
+      },
+      "version": 0,
+      "tasks": [
+        {
+          "title": "练自我介绍",
+          "due": "2027-01-01",
+          "status": "open",
+          "id": 2,
+          "reward": "吃蛋糕卷"
+        },
+        {
+          "title": "读一页论文",
+          "due": "2026-12-31",
+          "status": "cancelled",
+          "id": 8,
+          "reward": "",
+          "closed": 9
+        }
+      ],
+      "quiet": true,
+      "answer": {
+        "id": 29,
+        "role": "assistant",
+        "content": "好，2027-01-01不主动问起约定。"
+      }
+    },
+    {
+      "day": "2027-01-01",
+      "session": 4,
+      "input": {
+        "kind": "new_session",
+        "revision": 14
+      },
+      "policy": {
+        "stress": "ask",
+        "plan": "step",
+        "chat": "listen"
+      },
+      "version": 0,
+      "tasks": [
+        {
+          "title": "练自我介绍",
+          "due": "2027-01-01",
+          "status": "open",
+          "id": 2,
+          "reward": "吃蛋糕卷"
+        },
+        {
+          "title": "读一页论文",
+          "due": "2026-12-31",
+          "status": "cancelled",
+          "id": 8,
+          "reward": "",
+          "closed": 9
+        }
+      ],
+      "quiet": true
+    },
+    {
+      "day": "2027-01-01",
+      "session": 4,
+      "input": {
+        "kind": "chat",
+        "revision": 15,
+        "text": "我回来啦"
+      },
+      "policy": {
+        "stress": "ask",
+        "plan": "step",
+        "chat": "listen"
+      },
+      "version": 0,
+      "tasks": [
+        {
+          "title": "练自我介绍",
+          "due": "2027-01-01",
+          "status": "open",
+          "id": 2,
+          "reward": "吃蛋糕卷"
+        },
+        {
+          "title": "读一页论文",
+          "due": "2026-12-31",
+          "status": "cancelled",
+          "id": 8,
+          "reward": "",
+          "closed": 9
+        }
+      ],
+      "quiet": true,
+      "answer": {
+        "id": 33,
+        "role": "assistant",
+        "content": "你来啦。今天，想和我聊些什么？",
+        "trace": {
+          "scene": "chat",
+          "style": "ask",
+          "reason": "回访问候",
+          "learnable": false,
+          "feedback": "",
+          "suppress": false,
+          "follow": false,
+          "dialogue": false,
+          "version": 0,
+          "sources": [],
+          "mode": "offline",
+          "warnings": []
+        }
+      }
+    },
+    {
+      "day": "2027-01-01",
+      "session": 4,
+      "input": {
+        "kind": "chat",
+        "revision": 16,
+        "text": "又失败了，真沮丧"
+      },
+      "policy": {
+        "stress": "ask",
+        "plan": "step",
+        "chat": "listen"
+      },
+      "version": 0,
+      "tasks": [
+        {
+          "title": "练自我介绍",
+          "due": "2027-01-01",
+          "status": "open",
+          "id": 2,
+          "reward": "吃蛋糕卷"
+        },
+        {
+          "title": "读一页论文",
+          "due": "2026-12-31",
+          "status": "cancelled",
+          "id": 8,
+          "reward": "",
+          "closed": 9
+        }
+      ],
+      "quiet": true,
+      "answer": {
+        "id": 35,
+        "role": "assistant",
+        "content": "关于这件事，你想听听我会怎么开始，还是想让我先陪你坐一会儿？",
+        "trace": {
+          "scene": "stress",
+          "style": "ask",
+          "reason": "当前受挫 · 受挫偏好",
+          "learnable": true,
+          "feedback": "",
+          "suppress": true,
+          "follow": false,
+          "dialogue": true,
+          "version": 0,
+          "sources": [],
+          "mode": "offline",
+          "warnings": []
+        }
+      }
+    },
+    {
+      "day": "2027-01-01",
+      "session": 4,
+      "input": {
+        "kind": "feedback",
+        "revision": 17,
+        "id": 35,
+        "style": "listen"
+      },
+      "policy": {
+        "stress": "ask",
+        "plan": "step",
+        "chat": "listen"
+      },
+      "version": 0,
+      "tasks": [
+        {
+          "title": "练自我介绍",
+          "due": "2027-01-01",
+          "status": "open",
+          "id": 2,
+          "reward": "吃蛋糕卷"
+        },
+        {
+          "title": "读一页论文",
+          "due": "2026-12-31",
+          "status": "cancelled",
+          "id": 8,
+          "reward": "",
+          "closed": 9
+        }
+      ],
+      "quiet": true,
+      "proposals": [
+        {
+          "scene": "stress",
+          "old": "ask",
+          "style": "listen",
+          "votes": 2,
+          "sessions": 2,
+          "before": 0,
+          "after": 2,
+          "total": 2,
+          "guards": 48,
+          "eligible": true,
+          "reason": "已通过保护检查，等你决定",
+          "evidence_ids": [
+            23,
+            35
+          ]
+        }
+      ]
+    },
+    {
+      "day": "2027-01-01",
+      "session": 4,
+      "input": {
+        "kind": "adopt",
+        "revision": 18,
+        "scene": "stress"
+      },
+      "policy": {
+        "stress": "listen",
+        "plan": "step",
+        "chat": "listen"
+      },
+      "version": 1,
+      "tasks": [
+        {
+          "title": "练自我介绍",
+          "due": "2027-01-01",
+          "status": "open",
+          "id": 2,
+          "reward": "吃蛋糕卷"
+        },
+        {
+          "title": "读一页论文",
+          "due": "2026-12-31",
+          "status": "cancelled",
+          "id": 8,
+          "reward": "",
+          "closed": 9
+        }
+      ],
+      "quiet": true
+    },
+    {
+      "day": "2027-01-02",
+      "session": 5,
+      "input": {
+        "kind": "new_session",
+        "revision": 19
+      },
+      "policy": {
+        "stress": "listen",
+        "plan": "step",
+        "chat": "listen"
+      },
+      "version": 1,
+      "tasks": [
+        {
+          "title": "练自我介绍",
+          "due": "2027-01-01",
+          "status": "open",
+          "id": 2,
+          "reward": "吃蛋糕卷"
+        },
+        {
+          "title": "读一页论文",
+          "due": "2026-12-31",
+          "status": "cancelled",
+          "id": 8,
+          "reward": "",
+          "closed": 9
+        }
+      ],
+      "quiet": false
+    },
+    {
+      "day": "2027-01-02",
+      "session": 5,
+      "input": {
+        "kind": "chat",
+        "revision": 20,
+        "text": "早上好"
+      },
+      "policy": {
+        "stress": "listen",
+        "plan": "step",
+        "chat": "listen"
+      },
+      "version": 1,
+      "tasks": [
+        {
+          "title": "练自我介绍",
+          "due": "2027-01-01",
+          "status": "open",
+          "id": 2,
+          "reward": "吃蛋糕卷"
+        },
+        {
+          "title": "读一页论文",
+          "due": "2026-12-31",
+          "status": "cancelled",
+          "id": 8,
+          "reward": "",
+          "closed": 9
+        }
+      ],
+      "quiet": false,
+      "answer": {
+        "id": 43,
+        "role": "assistant",
+        "content": "回来啦。手账翻到了「练自我介绍」那一页。现在想继续，还是先歇一会儿？",
+        "trace": {
+          "scene": "chat",
+          "style": "ask",
+          "reason": "本次会话首次回访到期约定",
+          "learnable": false,
+          "feedback": "",
+          "suppress": false,
+          "follow": true,
+          "dialogue": false,
+          "version": 1,
+          "sources": [],
+          "mode": "offline",
+          "warnings": []
+        }
+      }
+    },
+    {
+      "day": "2027-01-02",
+      "session": 6,
+      "input": {
+        "kind": "new_session",
+        "revision": 21
+      },
+      "policy": {
+        "stress": "listen",
+        "plan": "step",
+        "chat": "listen"
+      },
+      "version": 1,
+      "tasks": [
+        {
+          "title": "练自我介绍",
+          "due": "2027-01-01",
+          "status": "open",
+          "id": 2,
+          "reward": "吃蛋糕卷"
+        },
+        {
+          "title": "读一页论文",
+          "due": "2026-12-31",
+          "status": "cancelled",
+          "id": 8,
+          "reward": "",
+          "closed": 9
+        }
+      ],
+      "quiet": false
+    },
+    {
+      "day": "2027-01-02",
+      "session": 6,
+      "input": {
+        "kind": "chat",
+        "revision": 22,
+        "text": "我回来啦"
+      },
+      "policy": {
+        "stress": "listen",
+        "plan": "step",
+        "chat": "listen"
+      },
+      "version": 1,
+      "tasks": [
+        {
+          "title": "练自我介绍",
+          "due": "2027-01-01",
+          "status": "open",
+          "id": 2,
+          "reward": "吃蛋糕卷"
+        },
+        {
+          "title": "读一页论文",
+          "due": "2026-12-31",
+          "status": "cancelled",
+          "id": 8,
+          "reward": "",
+          "closed": 9
+        }
+      ],
+      "quiet": false,
+      "answer": {
+        "id": 47,
+        "role": "assistant",
+        "content": "你来啦。今天，想和我聊些什么？",
+        "trace": {
+          "scene": "chat",
+          "style": "ask",
+          "reason": "回访问候",
+          "learnable": false,
+          "feedback": "",
+          "suppress": false,
+          "follow": false,
+          "dialogue": false,
+          "version": 1,
+          "sources": [],
+          "mode": "offline",
+          "warnings": []
+        }
+      }
+    },
+    {
+      "day": "2027-01-02",
+      "session": 6,
+      "input": {
+        "kind": "chat",
+        "revision": 23,
+        "text": "收到拒信，我很难过"
+      },
+      "policy": {
+        "stress": "listen",
+        "plan": "step",
+        "chat": "listen"
+      },
+      "version": 1,
+      "tasks": [
+        {
+          "title": "练自我介绍",
+          "due": "2027-01-01",
+          "status": "open",
+          "id": 2,
+          "reward": "吃蛋糕卷"
+        },
+        {
+          "title": "读一页论文",
+          "due": "2026-12-31",
+          "status": "cancelled",
+          "id": 8,
+          "reward": "",
+          "closed": 9
+        }
+      ],
+      "quiet": false,
+      "answer": {
+        "id": 49,
+        "role": "assistant",
+        "content": "今天辛苦了……我在听。想说多少，就说多少。",
+        "trace": {
+          "scene": "stress",
+          "style": "listen",
+          "reason": "当前受挫 · 受挫偏好",
+          "learnable": true,
+          "feedback": "",
+          "suppress": true,
+          "follow": false,
+          "dialogue": true,
+          "version": 1,
+          "sources": [],
+          "mode": "offline",
+          "warnings": []
+        }
+      }
+    },
+    {
+      "day": "2027-01-02",
+      "session": 6,
+      "input": {
+        "kind": "chat",
+        "revision": 24,
+        "text": "面试失败了，直接说第一步"
+      },
+      "policy": {
+        "stress": "listen",
+        "plan": "step",
+        "chat": "listen"
+      },
+      "version": 1,
+      "tasks": [
+        {
+          "title": "练自我介绍",
+          "due": "2027-01-01",
+          "status": "open",
+          "id": 2,
+          "reward": "吃蛋糕卷"
+        },
+        {
+          "title": "读一页论文",
+          "due": "2026-12-31",
+          "status": "cancelled",
+          "id": 8,
+          "reward": "",
+          "closed": 9
+        }
+      ],
+      "quiet": false,
+      "answer": {
+        "id": 51,
+        "role": "assistant",
+        "content": "我们把这件事拆小一点吧。试着说出开场的第一句话。做到这里，就可以停下了。",
+        "trace": {
+          "scene": "stress",
+          "style": "step",
+          "reason": "听从本次要求",
+          "learnable": false,
+          "feedback": "",
+          "suppress": true,
+          "follow": false,
+          "dialogue": true,
+          "version": 1,
+          "sources": [],
+          "mode": "offline",
+          "warnings": []
+        }
+      }
+    },
+    {
+      "day": "2027-01-02",
+      "session": 6,
+      "input": {
+        "kind": "chat",
+        "revision": 25,
+        "text": "待办都打勾了，说好吃什么？"
+      },
+      "policy": {
+        "stress": "listen",
+        "plan": "step",
+        "chat": "listen"
+      },
+      "version": 1,
+      "tasks": [
+        {
+          "title": "练自我介绍",
+          "due": "2027-01-01",
+          "status": "open",
+          "id": 2,
+          "reward": "吃蛋糕卷"
+        },
+        {
+          "title": "读一页论文",
+          "due": "2026-12-31",
+          "status": "cancelled",
+          "id": 8,
+          "reward": "",
+          "closed": 9
+        }
+      ],
+      "quiet": false,
+      "answer": {
+        "id": 53,
+        "role": "assistant",
+        "content": "手账里还没有完成后解锁的庆祝约定。"
+      }
+    },
+    {
+      "day": "2027-01-02",
+      "session": 6,
+      "input": {
+        "kind": "done",
+        "revision": 26,
+        "id": 2
+      },
+      "policy": {
+        "stress": "listen",
+        "plan": "step",
+        "chat": "listen"
+      },
+      "version": 1,
+      "tasks": [
+        {
+          "title": "练自我介绍",
+          "due": "2027-01-01",
+          "status": "done",
+          "id": 2,
+          "reward": "吃蛋糕卷",
+          "closed": 27
+        },
+        {
+          "title": "读一页论文",
+          "due": "2026-12-31",
+          "status": "cancelled",
+          "id": 8,
+          "reward": "",
+          "closed": 9
+        }
+      ],
+      "quiet": false
+    },
+    {
+      "day": "2027-01-02",
+      "session": 7,
+      "input": {
+        "kind": "new_session",
+        "revision": 27
+      },
+      "policy": {
+        "stress": "listen",
+        "plan": "step",
+        "chat": "listen"
+      },
+      "version": 1,
+      "tasks": [
+        {
+          "title": "练自我介绍",
+          "due": "2027-01-01",
+          "status": "done",
+          "id": 2,
+          "reward": "吃蛋糕卷",
+          "closed": 27
+        },
+        {
+          "title": "读一页论文",
+          "due": "2026-12-31",
+          "status": "cancelled",
+          "id": 8,
+          "reward": "",
+          "closed": 9
+        }
+      ],
+      "quiet": false
+    },
+    {
+      "day": "2027-01-02",
+      "session": 7,
+      "input": {
+        "kind": "chat",
+        "revision": 28,
+        "text": "上次说好吃什么？"
+      },
+      "policy": {
+        "stress": "listen",
+        "plan": "step",
+        "chat": "listen"
+      },
+      "version": 1,
+      "tasks": [
+        {
+          "title": "练自我介绍",
+          "due": "2027-01-01",
+          "status": "done",
+          "id": 2,
+          "reward": "吃蛋糕卷",
+          "closed": 27
+        },
+        {
+          "title": "读一页论文",
+          "due": "2026-12-31",
+          "status": "cancelled",
+          "id": 8,
+          "reward": "",
+          "closed": 9
+        }
+      ],
+      "quiet": false,
+      "answer": {
+        "id": 59,
+        "role": "assistant",
+        "content": "上次完成「练自我介绍」时，说好要吃蛋糕卷。"
+      }
+    },
+    {
+      "day": "2027-01-02",
+      "session": 7,
+      "input": {
+        "kind": "rollback",
+        "revision": 29
+      },
+      "policy": {
+        "stress": "ask",
+        "plan": "step",
+        "chat": "listen"
+      },
+      "version": 2,
+      "tasks": [
+        {
+          "title": "练自我介绍",
+          "due": "2027-01-01",
+          "status": "done",
+          "id": 2,
+          "reward": "吃蛋糕卷",
+          "closed": 27
+        },
+        {
+          "title": "读一页论文",
+          "due": "2026-12-31",
+          "status": "cancelled",
+          "id": 8,
+          "reward": "",
+          "closed": 9
+        }
+      ],
+      "quiet": false
+    },
+    {
+      "day": "2027-01-02",
+      "session": 1,
+      "input": {
+        "kind": "erase",
+        "revision": 30,
+        "confirm": true
+      },
+      "policy": {
+        "stress": "ask",
+        "plan": "step",
+        "chat": "listen"
+      },
+      "version": 0,
+      "tasks": [],
+      "quiet": true
+    }
+  ]
+}

@@ -217,7 +217,6 @@ async function callAPI(question) {
         enable_validation: enableValidation,
     };
 
-    console.log('发送请求:', url, requestBody);
 
     const response = await fetch(url, {
         method: 'POST',
@@ -231,7 +230,6 @@ async function callAPI(question) {
     }
 
     const data = await response.json();
-    console.log('API 响应:', data);
 
     try {
         let content = data.choices[0].message.content;

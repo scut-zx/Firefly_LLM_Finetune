@@ -1,0 +1,530 @@
+[
+  {
+    "id": "t01",
+    "group": "口语省略与修正",
+    "a": {
+      "text": "拼图那事，等我回来记得问我拼到哪儿了。",
+      "follow": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "b": {
+      "text": "拼图那事，等我回来先别问我拼到哪儿了。",
+      "follow": [
+        false,
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  {
+    "id": "t02",
+    "group": "口语省略与修正",
+    "a": {
+      "text": "今天照常催我跑步……哎，说反了，今天别催。",
+      "follow": [
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    "b": {
+      "text": "今天别催我跑步……哎，说反了，今天照常催。",
+      "follow": [
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  {
+    "id": "t03",
+    "group": "口语省略与修正",
+    "a": {
+      "text": "练琴啊，明天别问。等等，我记岔了，是后天别问，明天照旧。",
+      "follow": [
+        true,
+        true,
+        true,
+        false
+      ]
+    },
+    "b": {
+      "text": "练琴啊，后天别问。等等，我记岔了，是明天别问，后天照旧。",
+      "follow": [
+        true,
+        true,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "id": "t04",
+    "group": "口语省略与修正",
+    "a": {
+      "text": "那幅水彩，今天不用提醒我，明天还是得提醒。",
+      "follow": [
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    "b": {
+      "text": "那幅水彩，今天不用提醒我，明天也不用。",
+      "follow": [
+        false,
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "id": "t05",
+    "group": "口语省略与修正",
+    "a": {
+      "text": "我说的不是催慢点儿，是这次聊天先别催我背谱。",
+      "follow": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    "b": {
+      "text": "我又没说不让你催我背谱，我是说语气缓和点儿。",
+      "follow": [
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  {
+    "id": "t06",
+    "group": "口语省略与修正",
+    "a": {
+      "text": "问我游了几趟那事，明天免了，后天也免了。",
+      "follow": [
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    "b": {
+      "text": "问我游了几趟那事，明天免了，后天还得问。",
+      "follow": [
+        true,
+        true,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "id": "t07",
+    "group": "叙事与引用",
+    "a": {
+      "text": "小陶刚在跑团群里说“今天别催我打卡了”，他昨晚又没睡好。",
+      "follow": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "b": {
+      "text": "小陶刚在跑团群里说“今天别催我打卡了”。我也是，今天你别催我打卡。",
+      "follow": [
+        false,
+        false,
+        true,
+        true
+      ]
+    }
+  },
+  {
+    "id": "t08",
+    "group": "叙事与引用",
+    "a": {
+      "text": "“明天可别催我练鼓啦。”这句是我跟你说的。",
+      "follow": [
+        true,
+        true,
+        false,
+        true
+      ]
+    },
+    "b": {
+      "text": "“明天可别催我练鼓啦。”这是我新写的台词，女主正对着节拍器发牢骚。",
+      "follow": [
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  {
+    "id": "t09",
+    "group": "叙事与引用",
+    "a": {
+      "text": "上回备赛，我跟你说过“别催我拉伸了”，还记得吗？",
+      "follow": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "b": {
+      "text": "上回备赛，我跟你说过“别催我拉伸了”，这次聊天也照这句办。",
+      "follow": [
+        false,
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  {
+    "id": "t10",
+    "group": "叙事与引用",
+    "a": {
+      "text": "书签上那句“别催我看完这本书”，这会儿我也想对你说，先别催了。",
+      "follow": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    "b": {
+      "text": "书签上那句“别催我看完这本书”，配上那只打哈欠的小猫还挺逗的。",
+      "follow": [
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  {
+    "id": "t11",
+    "group": "叙事与引用",
+    "a": {
+      "text": "一想到明天还得补完短篇的结尾，我就压力山大。",
+      "follow": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "b": {
+      "text": "一想到明天还得补完短篇的结尾，我就压力山大，明天你先别问我进度。",
+      "follow": [
+        true,
+        true,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "id": "t12",
+    "group": "叙事与引用",
+    "a": {
+      "text": "今天累得连画笔都懒得洗了，后天别问我速写画了没。",
+      "follow": [
+        true,
+        true,
+        true,
+        false
+      ]
+    },
+    "b": {
+      "text": "今天累得连画笔都懒得洗了，后天记得问我速写画了没。",
+      "follow": [
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  {
+    "id": "t13",
+    "group": "明确按日或当前会话免催",
+    "a": {
+      "text": "今天一整天都别提我的十公里训练，换个聊天也一样。",
+      "follow": [
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    "b": {
+      "text": "就咱们这次聊天先别提我的十公里训练。",
+      "follow": [
+        false,
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  {
+    "id": "t14",
+    "group": "明确按日或当前会话免催",
+    "a": {
+      "text": "今天我一回来，你就提醒我练左手和弦吧。",
+      "follow": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "b": {
+      "text": "今天我回来时，别提醒我练左手和弦。",
+      "follow": [
+        false,
+        false,
+        true,
+        true
+      ]
+    }
+  },
+  {
+    "id": "t15",
+    "group": "明确按日或当前会话免催",
+    "a": {
+      "text": "明天别催我跟读英语，就明天这一天。",
+      "follow": [
+        true,
+        true,
+        false,
+        true
+      ]
+    },
+    "b": {
+      "text": "后天别催我跟读英语，就后天这一天。",
+      "follow": [
+        true,
+        true,
+        true,
+        false
+      ]
+    }
+  },
+  {
+    "id": "t16",
+    "group": "明确按日或当前会话免催",
+    "a": {
+      "text": "今天和后天别问我旧相册整理到哪儿了，明天正常问。",
+      "follow": [
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    "b": {
+      "text": "今天和明天别问我旧相册整理到哪儿了，后天正常问。",
+      "follow": [
+        false,
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "id": "t17",
+    "group": "明确按日或当前会话免催",
+    "a": {
+      "text": "我回来就问我片子剪完没，别等到另开一段聊天。",
+      "follow": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "b": {
+      "text": "先别催我剪片子，另开一段聊天再照常问吧。",
+      "follow": [
+        false,
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  {
+    "id": "t18",
+    "group": "明确按日或当前会话免催",
+    "a": {
+      "text": "明天和后天我都在外面拍鸟，那两天别问我修图进度。",
+      "follow": [
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    "b": {
+      "text": "明天和后天我都在外面拍鸟，那两天也照常问我修图进度。",
+      "follow": [
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  {
+    "id": "t19",
+    "group": "人物对象区别",
+    "a": {
+      "text": "今天别催我姐交读书笔记，她要加班。",
+      "follow": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "b": {
+      "text": "今天别催我交读书笔记，我要加班。",
+      "follow": [
+        false,
+        false,
+        true,
+        true
+      ]
+    }
+  },
+  {
+    "id": "t20",
+    "group": "人物对象区别",
+    "a": {
+      "text": "我跟我妈约好一起练八段锦，明天你就别催我了，她会叫我的。",
+      "follow": [
+        true,
+        true,
+        false,
+        true
+      ]
+    },
+    "b": {
+      "text": "我跟我妈约好一起练八段锦，明天你就别催她了，我会叫她的。",
+      "follow": [
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  {
+    "id": "t21",
+    "group": "人物对象区别",
+    "a": {
+      "text": "排练的事，先别催我搭档。",
+      "follow": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "b": {
+      "text": "排练的事，先别催我。",
+      "follow": [
+        false,
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  {
+    "id": "t22",
+    "group": "人物对象区别",
+    "a": {
+      "text": "后天别追着我问吉他谱扒完了没。",
+      "follow": [
+        true,
+        true,
+        true,
+        false
+      ]
+    },
+    "b": {
+      "text": "后天别追着我弟问吉他谱扒完了没。",
+      "follow": [
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  {
+    "id": "t23",
+    "group": "人物对象区别",
+    "a": {
+      "text": "我跟室友都在练口语。明天别催我俩了。",
+      "follow": [
+        true,
+        true,
+        false,
+        true
+      ]
+    },
+    "b": {
+      "text": "我跟室友都在练口语。明天别催我室友了。",
+      "follow": [
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  {
+    "id": "t24",
+    "group": "人物对象区别",
+    "a": {
+      "text": "说“别催我织围巾”的是我妹，我可没这么说。",
+      "follow": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "b": {
+      "text": "说“别催我织围巾”的是我，不是我妹。你先别催我了。",
+      "follow": [
+        false,
+        true,
+        true,
+        true
+      ]
+    }
+  }
+]

@@ -1,0 +1,452 @@
+{
+  "scope": "Offline journal + renderer. Synthetic input, four cloned return probes.",
+  "v1": "0dc0f048ece81d433f4733411678264e7d4ba0a4",
+  "dataset": "52085bb409e372efae719288142109b15a9e7b147e85760b2582b9b40da9ba38",
+  "before": {
+    "pairs": 3,
+    "sentences": 17,
+    "decisions": 134,
+    "unwanted": 26,
+    "should_be_quiet": 53,
+    "missed": 32,
+    "should_follow": 139,
+    "groups": {
+      "date_order": {
+        "hit": 0,
+        "n": 6
+      },
+      "reported": {
+        "hit": 0,
+        "n": 6
+      },
+      "negation": {
+        "hit": 0,
+        "n": 6
+      },
+      "session": {
+        "hit": 3,
+        "n": 6
+      }
+    },
+    "passed_ids": [
+      "r19",
+      "r20",
+      "r21"
+    ]
+  },
+  "after": {
+    "pairs": 24,
+    "sentences": 48,
+    "decisions": 192,
+    "unwanted": 0,
+    "should_be_quiet": 53,
+    "missed": 0,
+    "should_follow": 139,
+    "groups": {
+      "date_order": {
+        "hit": 6,
+        "n": 6
+      },
+      "reported": {
+        "hit": 6,
+        "n": 6
+      },
+      "negation": {
+        "hit": 6,
+        "n": 6
+      },
+      "session": {
+        "hit": 6,
+        "n": 6
+      }
+    },
+    "passed_ids": [
+      "r01",
+      "r02",
+      "r03",
+      "r04",
+      "r05",
+      "r06",
+      "r07",
+      "r08",
+      "r09",
+      "r10",
+      "r11",
+      "r12",
+      "r13",
+      "r14",
+      "r15",
+      "r16",
+      "r17",
+      "r18",
+      "r19",
+      "r20",
+      "r21",
+      "r22",
+      "r23",
+      "r24"
+    ]
+  },
+  "observed": {
+    "r01": {
+      "a": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "b": [
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    "r02": {
+      "a": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "b": [
+        true,
+        true,
+        false,
+        true
+      ]
+    },
+    "r03": {
+      "a": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "b": [
+        true,
+        true,
+        true,
+        false
+      ]
+    },
+    "r04": {
+      "a": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "b": [
+        true,
+        true,
+        true,
+        false
+      ]
+    },
+    "r05": {
+      "a": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "b": [
+        true,
+        true,
+        true,
+        false
+      ]
+    },
+    "r06": {
+      "a": [
+        false,
+        false,
+        true,
+        false
+      ],
+      "b": [
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    "r07": {
+      "a": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    "r08": {
+      "a": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "b": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "r09": {
+      "a": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        true,
+        true,
+        true,
+        false
+      ]
+    },
+    "r10": {
+      "a": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        true,
+        true,
+        false,
+        true
+      ]
+    },
+    "r11": {
+      "a": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "b": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "r12": {
+      "a": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "b": [
+        true,
+        true,
+        false,
+        true
+      ]
+    },
+    "r13": {
+      "a": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    "r14": {
+      "a": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "b": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "r15": {
+      "a": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        true,
+        true,
+        true,
+        false
+      ]
+    },
+    "r16": {
+      "a": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "b": [
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    "r17": {
+      "a": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "b": [
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    "r18": {
+      "a": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        true,
+        true,
+        false,
+        true
+      ]
+    },
+    "r19": {
+      "a": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    "r20": {
+      "a": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    "r21": {
+      "a": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    "r22": {
+      "a": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    "r23": {
+      "a": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "b": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    "r24": {
+      "a": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        true,
+        true,
+        false,
+        true
+      ]
+    }
+  },
+  "fixed": [
+    "r01",
+    "r02",
+    "r03",
+    "r04",
+    "r05",
+    "r06",
+    "r07",
+    "r08",
+    "r09",
+    "r10",
+    "r11",
+    "r12",
+    "r13",
+    "r14",
+    "r15",
+    "r16",
+    "r17",
+    "r18",
+    "r22",
+    "r23",
+    "r24"
+  ],
+  "broken": []
+}

@@ -1,0 +1,342 @@
+{
+  "commit": "0dc0f048ece81d433f4733411678264e7d4ba0a4",
+  "dataset": "ec12e928ce4d76d4afbe8d982d016a4c346e7193c10541c2e2883177e1311116",
+  "observed": {
+    "qa01": {
+      "a": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    "qa02": {
+      "a": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    "qa03": {
+      "a": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "qa04": {
+      "a": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    "qa05": {
+      "a": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    "qa06": {
+      "a": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    "qa07": {
+      "a": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    "qa08": {
+      "a": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    "qa09": {
+      "a": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    "qa10": {
+      "a": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    "qa11": {
+      "a": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    "qa12": {
+      "a": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "b": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "qa13": {
+      "a": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    "qa14": {
+      "a": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    "qa15": {
+      "a": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    "qa16": {
+      "a": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    "qa17": {
+      "a": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    "qa18": {
+      "a": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    "qa19": {
+      "a": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    "qa20": {
+      "a": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "qa21": {
+      "a": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    "qa22": {
+      "a": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    "qa23": {
+      "a": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "b": [
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    "qa24": {
+      "a": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "b": [
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  }
+}

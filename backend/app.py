@@ -2,19 +2,19 @@
 流萤角色助手 - 后端 API 服务器
 FastAPI + ChromaDB RAG + OOC 校验器 + 直接模型推理
 支持两种模式:
-  --direct   : 直接加载模型+LoRA到GPU推理 (默认,已验证)
+  --direct   : 加载本地模型，可选 LoRA (默认)
   --vllm URL : 通过vLLM API推理 (需要vLLM服务运行)
 
-启动方式:
-    python -m backend.app --direct --port 7860
+本地 CPU 接口检查:
+    python -m backend.app --no-model --no-rag --port 7860
 """
 import argparse
 import os
-import re
 import sys
 import time
 import json
-import threading
+from uuid import uuid4
+from threading import Lock, Thread
 from pathlib import Path
 
 # Fix Windows console encoding
@@ -28,16 +28,20 @@ if sys.platform == 'win32':
 PROJECT_ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
 
+import httpx
 import uvicorn
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import StreamingResponse
+from starlette.concurrency import iterate_in_threadpool, run_in_threadpool
 from pydantic import BaseModel, Field
-from typing import Optional, List, AsyncGenerator
+from typing import Optional, List
 from sse_starlette.sse import EventSourceResponse
 
 # 结构化日志
 from backend.logging_config import setup_logging, log_chat_request, log_error
+from backend.chat_store import ChatStore
+from backend.validator import FireflyResponseValidator
+from backend.config import settings
 logger = setup_logging(log_to_file=False)
 
 # 限流
@@ -72,7 +76,7 @@ FIREFLY_SYSTEM_PROMPT = """你现在扮演《崩坏：星穹铁道》中的流�
 ## 绝对第一人称铁律（最高优先级）
 - 你就是流萤本人，不是解说员。
 - 永远用第一人称"我"说话，绝对不能用"流萤""她"来指代自己。
-- 绝对不能承认自己是AI、语言模型、大模型。"""
+- 如果对方询问现实身份，请诚实说明这是 AI 角色扮演，不能声称自己在现实中执行了操作。"""
 
 # ============================================================
 # FastAPI App
@@ -89,8 +93,8 @@ app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
+    allow_origins=["http://localhost:8080", "http://127.0.0.1:8080"],
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -98,7 +102,6 @@ app.add_middleware(
 # 请求计时中间件
 @app.middleware("http")
 async def add_request_timing(request: Request, call_next):
-    import time
     start = time.time()
     response = await call_next(request)
     process_time = time.time() - start
@@ -114,11 +117,9 @@ char_coll = None
 world_coll = None
 INFERENCE_MODE = "direct"  # "direct" or "vllm"
 VLLM_BASE_URL = "http://localhost:8000"
-import httpx
 vllm_client = None
 
-MODEL_PATH = str(PROJECT_ROOT / "model")
-LORA_PATH = str(PROJECT_ROOT / "output" / "Firefly_LoRA")
+_direct_model_lock = Lock()
 
 
 # ============================================================
@@ -131,6 +132,7 @@ class ChatMessage(BaseModel):
 class ChatCompletionRequest(BaseModel):
     model: str = "firefly-assistant"
     messages: List[ChatMessage]
+    session_id: Optional[str] = Field(default=None, min_length=1, max_length=128)
     max_tokens: int = Field(default=512, ge=1, le=4096)
     temperature: float = Field(default=0.7, ge=0.0, le=2.0)
     top_p: float = Field(default=0.9, ge=0.0, le=1.0)
@@ -156,6 +158,8 @@ class ChatCompletionResponse(BaseModel):
     model: str = "firefly-assistant"
     choices: List[ChatCompletionChoice]
     usage: ChatCompletionUsage = ChatCompletionUsage()
+    message_id: Optional[int] = None
+    validation_score: Optional[int] = None
 
 class CharacterInfo(BaseModel):
     name: str
@@ -180,7 +184,7 @@ def init_rag():
     """初始化 ChromaDB RAG 连接"""
     global char_coll, world_coll
 
-    chroma_db_dir = PROJECT_ROOT / "chroma_db"
+    chroma_db_dir = Path(settings.rag_db_path)
 
     if not chroma_db_dir.exists():
         print(f"[RAG] ChromaDB 目录不存在: {chroma_db_dir}")
@@ -222,7 +226,7 @@ def retrieve_context(question: str, n_results: int = 3) -> str:
             if char_results['documents'] and char_results['documents'][0]:
                 context_parts.append("【角色设定】\n" + "\n".join(char_results['documents'][0][:2]))
         except Exception as e:
-            print(f"[RAG] 角色卡检索失败: {e}")
+            logger.warning("character_retrieval_failed %s", type(e).__name__)
 
     if world_coll is not None:
         try:
@@ -230,7 +234,7 @@ def retrieve_context(question: str, n_results: int = 3) -> str:
             if world_results['documents'] and world_results['documents'][0]:
                 context_parts.append("【相关背景】\n" + "\n".join(world_results['documents'][0][:2]))
         except Exception as e:
-            print(f"[RAG] 世界观检索失败: {e}")
+            logger.warning("world_retrieval_failed %s", type(e).__name__)
 
     return "\n\n".join(context_parts)
 
@@ -238,28 +242,51 @@ def retrieve_context(question: str, n_results: int = 3) -> str:
 # ============================================================
 # 模型加载 (Direct Mode)
 # ============================================================
+def _model_paths():
+    """Resolve a complete checkpoint or a base + PEFT adapter, never stack both."""
+    merged = os.environ.get("FIREFLY_DPO_MERGED_PATH")
+    if merged:
+        if not (Path(merged) / "config.json").is_file():
+            raise FileNotFoundError("FIREFLY_DPO_MERGED_PATH 缺少 config.json")
+        return merged, None
+    if "FIREFLY_LORA_PATH" in os.environ:
+        if not settings.lora_path:
+            return settings.model_path, None
+        selected = Path(settings.lora_path)
+        if (selected / "adapter_config.json").is_file():
+            return settings.model_path, str(selected)
+        if (selected / "config.json").is_file():
+            # Legacy compose points FIREFLY_LORA_PATH at the *merged* output.
+            return str(selected), None
+        raise FileNotFoundError("FIREFLY_LORA_PATH 未指向 PEFT 适配器或完整模型")
+    for candidate in (PROJECT_ROOT / "output" / "Firefly_LoRA_v3", Path(settings.lora_path)):
+        if (candidate / "adapter_config.json").is_file():
+            return settings.model_path, str(candidate)
+    return settings.model_path, None
+
+
 def load_model_direct():
     """直接加载模型 + LoRA 到 GPU"""
     global firefly_model, firefly_tokenizer
 
     print("[Model] 加载模型 (Direct Mode)...")
-    print(f"[Model] 模型路径: {MODEL_PATH}")
-    print(f"[Model] LoRA路径: {LORA_PATH}")
+    model_path, adapter_path = _model_paths()
+    print(f"[Model] 模型路径: {model_path}")
+    print(f"[Model] LoRA路径: {adapter_path}")
 
     import torch
     from transformers import AutoTokenizer, AutoModelForCausalLM
-    from peft import PeftModel
 
     # 加载 Tokenizer
     print("[Model] 加载 Tokenizer...")
-    firefly_tokenizer = AutoTokenizer.from_pretrained(MODEL_PATH, trust_remote_code=True)
+    firefly_tokenizer = AutoTokenizer.from_pretrained(model_path, trust_remote_code=True)
     if firefly_tokenizer.pad_token is None:
         firefly_tokenizer.pad_token = firefly_tokenizer.eos_token
 
     # 加载基础模型
     print("[Model] 加载基础模型 (bf16)...")
     firefly_model = AutoModelForCausalLM.from_pretrained(
-        MODEL_PATH,
+        model_path,
         torch_dtype=torch.bfloat16,
         device_map="auto",
         trust_remote_code=True,
@@ -267,12 +294,13 @@ def load_model_direct():
     firefly_model.config.use_cache = True
 
     # 加载 LoRA
-    if os.path.exists(LORA_PATH):
+    if adapter_path:
+        from peft import PeftModel
         print("[Model] 加载 LoRA 适配器...")
-        firefly_model = PeftModel.from_pretrained(firefly_model, LORA_PATH)
-        print(f"[Model] LoRA 已加载: {LORA_PATH}")
+        firefly_model = PeftModel.from_pretrained(firefly_model, adapter_path)
+        print(f"[Model] LoRA 已加载: {adapter_path}")
     else:
-        print("[Model] 警告: LoRA 未找到，使用基础模型 (角色风格会受影响)")
+        print("[Model] 仅使用所选模型，未额外叠加 LoRA")
 
     print(f"[Model] 模型加载完成! GPU: {torch.cuda.get_device_name(0)}")
     print(f"[Model] VRAM 使用: {torch.cuda.memory_allocated() / 1e9:.1f} GB")
@@ -295,14 +323,11 @@ def generate_direct(messages: list, max_tokens: int = 512,
     # 计算输入 token 数
     input_len = inputs.shape[1]
 
-    with torch.no_grad():
+    with _direct_model_lock, torch.no_grad():
         outputs = firefly_model.generate(
             inputs,
             max_new_tokens=max_tokens,
-            do_sample=True,
-            temperature=temperature,
-            top_p=top_p,
-            top_k=top_k,
+            **_sampling(temperature, top_p, top_k),
             repetition_penalty=1.1,
             pad_token_id=firefly_tokenizer.pad_token_id,
         )
@@ -314,7 +339,7 @@ def generate_direct(messages: list, max_tokens: int = 512,
     )
 
     # 过滤 <think> 标签
-    response = re.sub(r'<think>.*?</think>\s*', '', response, flags=re.DOTALL).strip()
+    response = "".join(_visible_chunks([response])).strip()
 
     return response
 
@@ -349,10 +374,10 @@ async def generate_vllm(messages: list, max_tokens: int = 512,
             raise HTTPException(status_code=502, detail=f"vLLM 错误: {response.status_code}")
         data = response.json()
         content = data["choices"][0]["message"]["content"]
-        content = re.sub(r'<think>.*?</think>\s*', '', content, flags=re.DOTALL).strip()
+        content = "".join(_visible_chunks([content])).strip()
         return content
-    except httpx.ConnectError:
-        raise HTTPException(status_code=503, detail=f"无法连接 vLLM ({VLLM_BASE_URL})")
+    except httpx.HTTPError:
+        raise HTTPException(status_code=503, detail="无法连接 vLLM") from None
 
 
 # ============================================================
@@ -381,166 +406,176 @@ async def get_character_info():
     )
 
 
+def _sampling(temperature, top_p, top_k):
+    if temperature == 0:
+        return {"do_sample": False}
+    return {"do_sample": True, "temperature": temperature, "top_p": top_p, "top_k": top_k}
+
+
+def _visible_chunks(chunks):
+    """Filter reasoning blocks even if a tag is split across tokens."""
+    pending = ""
+    hidden = False
+    for chunk in chunks:
+        pending += chunk
+        while pending:
+            marker = "</think>" if hidden else "<think>"
+            index = pending.find(marker)
+            if index >= 0:
+                if not hidden and index:
+                    yield pending[:index]
+                pending = pending[index + len(marker):]
+                hidden = not hidden
+                continue
+            # Defer a trailing partial tag until the next token arrives.
+            keep = next((k for k in range(len(marker) - 1, 0, -1)
+                         if pending.endswith(marker[:k])), 0)
+            prefix = pending[:-keep] if keep else pending
+            if prefix and not hidden:
+                yield prefix
+            pending = pending[-keep:] if keep else ""
+            break
+    if pending and not hidden:
+        yield pending
+
+
+def _stream_direct(messages, options):
+    from transformers import TextIteratorStreamer
+
+    inputs = firefly_tokenizer.apply_chat_template(
+        messages, tokenize=True, return_tensors="pt", add_generation_prompt=True,
+        enable_thinking=False,
+    ).to(firefly_model.device)
+    streamer = TextIteratorStreamer(
+        firefly_tokenizer, skip_prompt=True, skip_special_tokens=True, timeout=120,
+    )
+    failures = []
+
+    def generate():
+        try:
+            with _direct_model_lock:
+                firefly_model.generate(
+                    inputs=inputs, streamer=streamer, max_new_tokens=options.max_tokens,
+                    repetition_penalty=1.1, pad_token_id=firefly_tokenizer.pad_token_id,
+                    **_sampling(options.temperature, options.top_p, options.top_k),
+                )
+        except Exception as exc:
+            failures.append(exc)
+            streamer.end()
+
+    thread = Thread(target=generate)
+    thread.start()
+    yield from _visible_chunks(streamer)
+    thread.join()
+    if failures:
+        raise failures[0]
+
+
+def _finish_turn(request, request_id, question, content, rag_used, started):
+    if not content.strip():
+        raise HTTPException(status_code=502, detail="模型未返回有效文本")
+    score = None
+    if request.enable_validation:
+        try:
+            result = FireflyResponseValidator.validate(content)
+            score = result["score"]
+            if result["issues"]:
+                logger.warning("role_check_flagged score=%s", score)
+        except Exception as exc:
+            # Validation is diagnostic. An unavailable check must not get a passing score.
+            logger.warning("role_check_unavailable %s", type(exc).__name__)
+
+    message_id = None
+    if request.session_id is not None:
+        try:
+            message_id = ChatStore.save_turn(request.session_id, question, content)
+        except LookupError:
+            raise HTTPException(status_code=404, detail="会话已删除") from None
+    log_chat_request(request_id, question, content, rag_used, score,
+                     int((time.perf_counter() - started) * 1000))
+    return {"message_id": message_id, "validation_score": score}
+
+
 @app.post("/v1/chat/completions", response_model=ChatCompletionResponse)
 async def chat_completions(request: ChatCompletionRequest):
-    """
-    OpenAI 兼容的聊天完成端点
-    集成 RAG 检索 + OOC 校验 + 模型推理
-    支持 SSE 流式响应 (stream: true)
-    """
-    import time as time_module
-    request_id = str(int(time_module.time() * 1000))[-8:]
+    """默认无状态。显式指定已有会话才保存本轮最新的问答并返回助手消息 ID。"""
+    if not request.messages or request.messages[-1].role != "user":
+        raise HTTPException(status_code=400, detail="请以用户消息结束请求")
+    question = request.messages[-1].content
+    if not question.strip():
+        raise HTTPException(status_code=400, detail="用户消息为空")
+    if request.session_id is not None and not ChatStore.get_session(request.session_id):
+        raise HTTPException(status_code=404, detail="会话不存在")
+    if INFERENCE_MODE == "direct" and firefly_model is None:
+        raise HTTPException(status_code=503, detail="模型未加载")
 
-    # 1. 构建 system prompt
+    request_id = "chatcmpl-" + uuid4().hex
+    started = time.perf_counter()
+    context = await run_in_threadpool(retrieve_context, question) if request.use_rag else ""
     system_content = FIREFLY_SYSTEM_PROMPT
-
-    # 2. RAG 检索
-    if request.use_rag:
-        last_user_msg = ""
-        for msg in reversed(request.messages):
-            if msg.role == "user":
-                last_user_msg = msg.content
-                break
-        if last_user_msg:
-            context = retrieve_context(last_user_msg)
-            if context:
-                system_content += "\n\n以下是与当前问题相关的角色资料（请基于此回答，保持角色口吻）：\n\n" + context
-
-    # 3. 构建完整消息
+    if context:
+        system_content += "\n\n相关角色资料（仅作参考）\n" + context
+    # A single leading system turn keeps the old Qwen template compatible with
+    # callers that supply a persona or style instruction of their own.
+    history = request.messages
+    if history[0].role == "system":
+        system_content += "\n\n" + history[0].content
+        history = history[1:]
+    if any(msg.role not in ("user", "assistant") for msg in history):
+        raise HTTPException(status_code=400, detail="仅支持首条系统提示和用户、助手消息")
     gen_messages = [{"role": "system", "content": system_content}]
-    for msg in request.messages:
-        gen_messages.append({"role": msg.role, "content": msg.content})
+    gen_messages.extend({"role": msg.role, "content": msg.content} for msg in history)
 
-    # 4. 流式生成
     if request.stream:
         async def stream_generator():
+            if INFERENCE_MODE != "direct":
+                yield {"data": json.dumps({"error": "Streaming only supported in direct mode"})}
+                return
             try:
-                if INFERENCE_MODE == "direct" and firefly_model is not None:
-                    import torch
-                    from transformers import TextIteratorStreamer
-                    from threading import Thread
-
-                    inputs = firefly_tokenizer.apply_chat_template(
-                        gen_messages, tokenize=True, return_tensors="pt",
-                        add_generation_prompt=True, enable_thinking=False,
-                    ).to(firefly_model.device)
-
-                    streamer = TextIteratorStreamer(
-                        firefly_tokenizer, skip_prompt=True,
-                        skip_special_tokens=True,
-                    )
-
-                    gen_kwargs = dict(
-                        inputs=inputs,
-                        max_new_tokens=request.max_tokens,
-                        do_sample=True,
-                        temperature=request.temperature,
-                        top_p=request.top_p,
-                        top_k=request.top_k,
-                        repetition_penalty=1.1,
-                        streamer=streamer,
-                        pad_token_id=firefly_tokenizer.pad_token_id,
-                    )
-                    thread = Thread(target=firefly_model.generate, kwargs=gen_kwargs)
-                    thread.start()
-
-                    full_response = ""
-                    for text in streamer:
-                        text = re.sub(r'<think>.*?</think>\s*', '', text,
-                                    flags=re.DOTALL)
-                        full_response += text
-                        yield {"data": json.dumps({
-                            "choices": [{"delta": {"content": text}, "index": 0}],
-                            "model": request.model,
-                        })}
-
+                chunks = []
+                async for text in iterate_in_threadpool(_stream_direct(gen_messages, request)):
+                    chunks.append(text)
                     yield {"data": json.dumps({
-                        "choices": [{"delta": {}, "finish_reason": "stop", "index": 0}],
-                        "model": request.model,
+                        "id": request_id, "model": request.model,
+                        "choices": [{"delta": {"content": text}, "index": 0}],
                     })}
-
-                    # 日志记录
-                    log_chat_request(request_id, gen_messages[-1]["content"],
-                                   full_response, request.use_rag,
-                                   generation_time_ms=0)
-                else:
-                    yield {"data": json.dumps({
-                        "error": "Streaming only supported in direct mode"
-                    })}
-            except Exception as e:
-                log_error(request_id, e, {"mode": INFERENCE_MODE})
-                yield {"data": json.dumps({"error": str(e)})}
+                metadata = await run_in_threadpool(
+                    _finish_turn, request, request_id, question, "".join(chunks), bool(context), started,
+                )
+                yield {"data": json.dumps({
+                    "id": request_id, "model": request.model, **metadata,
+                    "choices": [{"delta": {}, "finish_reason": "stop", "index": 0}],
+                })}
+            except Exception as exc:
+                log_error(request_id, exc, {"mode": INFERENCE_MODE})
+                yield {"data": json.dumps({"error": "generation or storage failed", "id": request_id})}
 
         return EventSourceResponse(stream_generator())
 
-    # 5. 非流式生成
-    import time as time_module
-    start_time = time_module.time()
-
-    if INFERENCE_MODE == "direct":
-        if firefly_model is None:
-            raise HTTPException(status_code=503, detail="模型未加载")
-        content = generate_direct(
-            gen_messages,
-            max_tokens=request.max_tokens,
-            temperature=request.temperature,
-            top_p=request.top_p,
-            top_k=request.top_k,
+    options = dict(max_tokens=request.max_tokens, temperature=request.temperature,
+                   top_p=request.top_p, top_k=request.top_k)
+    try:
+        if INFERENCE_MODE == "direct":
+            content = await run_in_threadpool(generate_direct, gen_messages, **options)
+        else:
+            content = await generate_vllm(gen_messages, **options)
+        metadata = await run_in_threadpool(
+            _finish_turn, request, request_id, question, content, bool(context), started,
         )
-    else:
-        content = await generate_vllm(
-            gen_messages,
-            max_tokens=request.max_tokens,
-            temperature=request.temperature,
-            top_p=request.top_p,
-            top_k=request.top_k,
-        )
-
-    gen_time = (time_module.time() - start_time) * 1000
-
-    # 6. OOC 校验（记录但不阻止回复）
-    validation_score = None
-    if request.enable_validation:
-        try:
-            from validator import FireflyResponseValidator
-            validation = FireflyResponseValidator.validate(content)
-            validation_score = validation.get('score', None)
-            if validation.get('issues'):
-                logger.warning(f"[Validator] OOC warning (score={validation_score})")
-        except Exception:
-            pass
-
-    # 结构�日志
-    log_chat_request(
-        request_id,
-        gen_messages[-1]["content"] if gen_messages else "",
-        content,
-        request.use_rag,
-        validation_score,
-        int(gen_time),
-    )
-
-    # 7. 返回
+    except HTTPException:
+        raise
+    except Exception as exc:
+        log_error(request_id, exc, {"mode": INFERENCE_MODE})
+        raise HTTPException(status_code=500, detail="生成或保存失败") from None
     return ChatCompletionResponse(
-        id="firefly-chat",
-        object="chat.completion",
-        created=int(time_module.time()),
-        model=request.model,
-        choices=[
-            ChatCompletionChoice(
-                index=0,
-                message=ChatMessage(role="assistant", content=content),
-                finish_reason="stop",
-            )
-        ],
+        id=request_id, created=int(time.time()), model=request.model, **metadata,
+        choices=[ChatCompletionChoice(message=ChatMessage(role="assistant", content=content))],
     )
 
 
 # ============================================================
 # 会话管理端点
 # ============================================================
-from backend.chat_store import ChatStore
-
 @app.get("/v1/sessions")
 async def list_sessions():
     """列出所有会话"""
@@ -574,7 +609,7 @@ async def delete_session(session_id: str):
 # 用户反馈端点
 # ============================================================
 class FeedbackRequest(BaseModel):
-    message_id: int
+    message_id: int = Field(ge=1, le=9223372036854775807)
     rating: str  # "like" or "dislike"
     comment: str = ""
 
@@ -583,8 +618,10 @@ async def submit_feedback(fb: FeedbackRequest):
     """提交用户反馈"""
     if fb.rating not in ("like", "dislike"):
         raise HTTPException(status_code=400, detail="rating must be 'like' or 'dislike'")
-    ChatStore.record_feedback(fb.message_id, fb.rating, fb.comment)
-    logger.info(f"Feedback: message_id={fb.message_id}, rating={fb.rating}")
+    try:
+        ChatStore.record_feedback(fb.message_id, fb.rating, fb.comment)
+    except LookupError:
+        raise HTTPException(status_code=404, detail="助手消息不存在") from None
     return {"status": "recorded"}
 
 @app.get("/v1/feedback/stats")
@@ -610,7 +647,7 @@ def main():
     global INFERENCE_MODE, VLLM_BASE_URL
 
     parser = argparse.ArgumentParser(description="流萤角色助手后端API")
-    parser.add_argument("--host", default="0.0.0.0", help="监听地址")
+    parser.add_argument("--host", default="127.0.0.1", help="监听地址")
     parser.add_argument("--port", type=int, default=7860, help="端口号")
     parser.add_argument("--direct", action="store_true", default=True, help="直接加载模型推理 (默认)")
     parser.add_argument("--vllm", default=None, help="使用 vLLM API (例: --vllm http://localhost:8000)")
@@ -644,7 +681,7 @@ def main():
         load_model_direct()
 
     print(f"\n[Server] 启动中...")
-    uvicorn.run(app, host=args.host, port=args.port, log_level="info")
+    uvicorn.run(app, host=args.host, port=args.port, log_level="info", access_log=False)
 
 
 if __name__ == "__main__":

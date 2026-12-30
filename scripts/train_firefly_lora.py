@@ -3,30 +3,20 @@
 使用 trl.SFTTrainer (与参考项目Yixuan一致的方案)
 兼容 Python 3.9 + RTX 4060 Ti 16GB
 
-用法:
-    python scripts/train_firefly_lora.py
-    python scripts/train_firefly_lora.py --epochs 8 --lora_r 32 --lora_alpha 64
-    python scripts/train_firefly_lora.py --train_data data/firefly_train.json --eval_data data/firefly_val.json
+仅检查本地输入（不启动 GPU），详见 docs/sft-input.md:
+    python scripts/train_firefly_lora.py --dry_run --data tmp/splits-42/v2/firefly_train.json --eval_data tmp/splits-42/v2/firefly_val.json
 """
 import os
 import sys
 import json
-import torch
 import argparse
 from pathlib import Path
 
 # 项目根目录
-PROJECT_ROOT = Path(__file__).parent.parent
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
 
-from transformers import (
-    AutoTokenizer,
-    AutoModelForCausalLM,
-    BitsAndBytesConfig,
-)
-from peft import LoraConfig, get_peft_model, TaskType, PeftModel
-from trl import SFTTrainer, SFTConfig
-from datasets import Dataset
+from scripts.audit_splits import digest, norm, read_rows
 
 # ============================================================
 # 配置
@@ -83,44 +73,75 @@ SYSTEM_PROMPT = """你现在扮演《崩坏：星穹铁道》中的流萤。
 - 不能承认自己是AI、语言模型、大模型。"""
 
 
+def _text(value, field):
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(f"{field} must be a nonempty string")
+    return value
+
+
+def _messages(row):
+    system = _text(row.get("system", SYSTEM_PROMPT), "system")
+    result = [{"role": "system", "content": system}]
+    if "conversations" in row:
+        turns = row["conversations"]
+        if not isinstance(turns, list) or not turns or len(turns) % 2:
+            raise ValueError("expected complete human/gpt pairs")
+        if row.get("input") or row.get("instruction") or row.get("output"):
+            raise ValueError("ambiguous single-turn and multi-turn fields")
+        for i, turn in enumerate(turns):
+            expected, role = ("human", "user") if i % 2 == 0 else ("gpt", "assistant")
+            if not isinstance(turn, dict) or turn.get("from") != expected:
+                raise ValueError(f"turn {i + 1}: expected {expected}")
+            content = _text(turn.get("value"), f"turn {i + 1}")
+            result.append({"role": role, "content": content})
+    else:
+        if row.get("history"):
+            raise ValueError("expand history to conversations before training")
+        prompt = _text(row.get("instruction"), "instruction")
+        extra = row.get("input", "")
+        if not isinstance(extra, str):
+            raise ValueError("input must be a string")
+        if extra.strip():
+            prompt += "\n" + extra
+        result.append({"role": "user", "content": prompt})
+        result.append({"role": "assistant", "content": _text(row.get("output"), "output")})
+    return result
+
+
 def load_training_data(data_path, tokenizer=None):
-    """加载训练数据并转换为 messages 格式。
-    自动检测单轮和多轮格式：
-    - 单轮: {"instruction": "...", "output": "...", ...}
-    - 多轮: {"conversations": [{"from": "human", "value": "..."}, ...]}
-    """
-    with open(data_path, 'r', encoding='utf-8') as f:
-        pairs = json.load(f)
+    """Validate and materialize exactly the messages used by the trainer."""
+    try:
+        rows = read_rows(Path(data_path))
+    except ValueError as exc:
+        if "Git LFS pointer" in str(exc):
+            raise ValueError(f"{data_path} is a Git LFS pointer. Run scripts/audit_splits.py "
+                             "--version v3 --fetch-v3 --output tmp/new-splits and use the exported paths.") from exc
+        raise
+    result = []
+    for index, row in enumerate(rows, 1):
+        try:
+            result.append({"messages": _messages(row)})
+        except ValueError as exc:
+            raise ValueError(f"{data_path} row {index}: {exc}") from exc
+    return result
 
-    messages_list = []
-    multi_turn_count = 0
-    single_turn_count = 0
 
-    for pair in pairs:
-        system = pair.get("system", SYSTEM_PROMPT)
+def preflight(data_path, eval_data_path=None):
+    for name, path in (("--data", data_path), ("--eval_data", eval_data_path)):
+        if path is not None and not Path(path).is_file():
+            raise ValueError(f"{name} file missing: {path}")
+    train = load_training_data(data_path)
+    validation = load_training_data(eval_data_path) if eval_data_path is not None else None
 
-        # 检测多轮格式 (ShareGPT conversations)
-        if "conversations" in pair:
-            messages = [{"role": "system", "content": system}]
-            for turn in pair["conversations"]:
-                role = "user" if turn.get("from") == "human" else "assistant"
-                messages.append({"role": role, "content": turn.get("value", "")})
-            messages_list.append({"messages": messages})
-            multi_turn_count += 1
-        # 单轮格式 (Alpaca-style)
-        elif "instruction" in pair and "output" in pair:
-            messages = [
-                {"role": "system", "content": system},
-                {"role": "user", "content": pair["instruction"]},
-                {"role": "assistant", "content": pair["output"]},
-            ]
-            messages_list.append({"messages": messages})
-            single_turn_count += 1
-        else:
-            print(f"  [警告] 跳过无法识别的数据格式: {list(pair.keys())[:3]}")
+    def questions(rows):
+        return {norm(msg["content"]) for row in rows for msg in row["messages"] if msg["role"] == "user"}
 
-    print(f"  训练数据: {len(messages_list)} 条对话 (单轮: {single_turn_count}, 多轮: {multi_turn_count})")
-    return messages_list
+    if validation:
+        common = questions(train) & questions(validation)
+        if common:
+            raise ValueError(f"train/eval overlap: {len(common)} normalized user questions. "
+                             "Rebuild splits with scripts/audit_splits.py.")
+    return train, validation
 
 
 def format_chatml(example):
@@ -145,7 +166,7 @@ def main():
     # 解析 CLI 参数
     parser = argparse.ArgumentParser(description="流萤 LoRA 微调训练")
     parser.add_argument("--model", default=MODEL_PATH, help="基础模型路径")
-    parser.add_argument("--data", default=DATA_PATH, help="训练数据路径")
+    parser.add_argument("--data", "--train_data", default=DATA_PATH, help="训练数据路径")
     parser.add_argument("--eval_data", default=None, help="验证数据路径（用于 val loss 监控）")
     parser.add_argument("--output", default=OUTPUT_DIR, help="输出目录")
     parser.add_argument("--lora_r", type=int, default=LORA_R, help="LoRA rank")
@@ -164,7 +185,7 @@ def main():
     parser.add_argument("--neftune_noise_alpha", type=float, default=0.0,
                        help="NEFTune 嵌入噪声强度 (0=禁用, 建议5-15)")
     parser.add_argument("--no_bf16", action="store_true", help="禁用 bf16")
-    parser.add_argument("--dry_run", action="store_true", help="仅验证配置，不训练")
+    parser.add_argument("--dry_run", action="store_true", help="仅验证本地数据，不加载训练依赖或模型")
     parser.add_argument("--resume", action="store_true",
                        help="从output目录中的最新checkpoint恢复训练")
     args = parser.parse_args()
@@ -190,17 +211,31 @@ def main():
     print(f"数据: {data_path}")
     print(f"验证: {eval_data_path or '无'}")
     print(f"输出: {output_dir}")
-    print(f"GPU: {torch.cuda.get_device_name(0)}")
-    print(f"VRAM: {torch.cuda.get_device_properties(0).total_memory / 1e9:.1f} GB")
     print(f"LoRA: r={lora_r}, alpha={lora_alpha}")
     print(f"训练: {num_epochs} epochs, batch={batch_size}x{grad_accum}, lr={lr}")
     print(f"LoRA+: {'启用 (ratio=' + str(args.lora_plus_ratio) + ')' if args.lora_plus else '禁用'}")
     print(f"NEFTune: {'alpha=' + str(args.neftune_noise_alpha) if args.neftune_noise_alpha > 0 else '禁用'}")
     print()
 
+    try:
+        raw_data, eval_raw = preflight(data_path, eval_data_path)
+    except (OSError, ValueError) as exc:
+        parser.error(str(exc))
+    fingerprints = {"train": digest(raw_data), "eval": digest(eval_raw) if eval_raw else None}
+    print(f"train={len(raw_data)} eval={len(eval_raw or [])}")
+    print("messages_sha256:", json.dumps(fingerprints))
     if args.dry_run:
-        print("[Dry Run] 配置验证通过，跳过训练。")
+        print("[Dry Run] 本地数据检查通过，未加载模型。")
         return
+
+    import torch
+    from transformers import AutoTokenizer, AutoModelForCausalLM
+    from peft import LoraConfig, get_peft_model, TaskType
+    from trl import SFTTrainer, SFTConfig
+    from datasets import Dataset
+
+    print(f"GPU: {torch.cuda.get_device_name(0)}")
+    print(f"VRAM: {torch.cuda.get_device_properties(0).total_memory / 1e9:.1f} GB")
 
     # ============================================================
     # 1. 加载 Tokenizer
@@ -253,7 +288,6 @@ def main():
     # 4. 加载并预Tokenize数据
     # ============================================================
     print("[4/5] 加载并预处理训练数据...")
-    raw_data = load_training_data(data_path, tokenizer)
     dataset = Dataset.from_list(raw_data)
 
     # 先格式化为文本
@@ -275,9 +309,8 @@ def main():
 
     # 加载验证集（如果提供）
     eval_dataset = None
-    if eval_data_path and os.path.exists(eval_data_path):
+    if eval_raw is not None:
         print(f"  加载验证数据: {eval_data_path}")
-        eval_raw = load_training_data(eval_data_path, tokenizer)
         eval_ds = Dataset.from_list(eval_raw)
         eval_ds = eval_ds.map(format_chatml, remove_columns=eval_ds.column_names)
         eval_dataset = eval_ds.map(tokenize_fn, remove_columns=["text"])
@@ -387,6 +420,7 @@ def main():
         "grad_accum": grad_accum,
         "max_seq_length": max_seq_len,
         "training_samples": len(dataset),
+        "messages_sha256": fingerprints,
         "eval_samples": len(eval_dataset) if eval_dataset else 0,
         "gpu": torch.cuda.get_device_name(0),
         "has_eval": eval_dataset is not None,

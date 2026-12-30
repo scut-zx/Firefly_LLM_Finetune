@@ -1,0 +1,1026 @@
+[
+  {
+    "id": "p001",
+    "group": "negation",
+    "a": {
+      "text": "我刚收到复试通知，现在有点慌。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    },
+    "b": {
+      "text": "我刚收到复试通知，现在一点也不慌。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "p002",
+    "group": "negation",
+    "a": {
+      "text": "答辩的事我已经不焦虑了，帮我理理讲稿。",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "答辩的事我又焦虑起来了，帮我理理讲稿。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    }
+  },
+  {
+    "id": "p003",
+    "group": "negation",
+    "a": {
+      "text": "那场争论过去了，我心里还是堵得慌。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    },
+    "b": {
+      "text": "那场争论过去了，我心里已经不堵得慌了。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "p004",
+    "group": "negation",
+    "a": {
+      "text": "下次汇报怎么准备？这次我不需要你先征求同意。",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "下次汇报怎么准备？这次我需要你先征求同意。",
+      "scene": "plan",
+      "override": "ask",
+      "suppress": false
+    }
+  },
+  {
+    "id": "p005",
+    "group": "negation",
+    "a": {
+      "text": "其实我不觉得累，咱们聊点有趣的。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "其实我累得够呛，咱们聊点有趣的。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    }
+  },
+  {
+    "id": "p006",
+    "group": "negation",
+    "a": {
+      "text": "刚才那封退稿信让我很难过。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    },
+    "b": {
+      "text": "刚才那封退稿信没让我难过。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "p007",
+    "group": "negation",
+    "a": {
+      "text": "练习曲还没弹熟，我倒没觉得着急，怎么练合适？",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "练习曲还没弹熟，我已经急得坐不住了，怎么练合适？",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    }
+  },
+  {
+    "id": "p008",
+    "group": "negation",
+    "a": {
+      "text": "今天的事我愿意慢慢说，你只听就行。",
+      "scene": "chat",
+      "override": "listen",
+      "suppress": true
+    },
+    "b": {
+      "text": "今天的事我愿意慢慢说，你不用只听，也说说你的感受。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "p009",
+    "group": "subject",
+    "a": {
+      "text": "刚和室友聊完，我因为转专业被拒特别失落。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    },
+    "b": {
+      "text": "刚和室友聊完，她因为转专业被拒特别失落。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "p010",
+    "group": "subject",
+    "a": {
+      "text": "我们俩都在赶稿，是搭档紧张得手抖。帮我们排个顺序吧。",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "我们俩都在赶稿，是我紧张得手抖。帮我们排个顺序吧。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    }
+  },
+  {
+    "id": "p011",
+    "group": "subject",
+    "a": {
+      "text": "改了六版还是没签字，客户挺恼火的。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "改了六版还是没签字，我挺恼火的。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    }
+  },
+  {
+    "id": "p012",
+    "group": "subject",
+    "a": {
+      "text": "聊起明天的路演，我怕自己会搞砸。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    },
+    "b": {
+      "text": "聊起明天的路演，小林怕自己会搞砸。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "p013",
+    "group": "subject",
+    "a": {
+      "text": "刚下晚班，累到不想动的是我哥。陪我聊聊猫吧。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "刚下晚班，累到不想动的是我。陪我聊聊猫吧。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    }
+  },
+  {
+    "id": "p014",
+    "group": "subject",
+    "a": {
+      "text": "导师开完会就走了，我倒是有点委屈。实验记录该怎么补？",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    },
+    "b": {
+      "text": "导师开完会就走了，师兄倒是有点委屈。实验记录该怎么补？",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "p015",
+    "group": "subject",
+    "a": {
+      "text": "你问谁被淘汰后还在哭？我呀。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    },
+    "b": {
+      "text": "你问谁被淘汰后还在哭？我队友呀。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "p016",
+    "group": "subject",
+    "a": {
+      "text": "没抢到票，我还有点难受。听我念叨一会儿就行。",
+      "scene": "stress",
+      "override": "listen",
+      "suppress": true
+    },
+    "b": {
+      "text": "没抢到票，朋友还有点难受。听我念叨一会儿就行。",
+      "scene": "chat",
+      "override": "listen",
+      "suppress": true
+    }
+  },
+  {
+    "id": "p017",
+    "group": "reported",
+    "a": {
+      "text": "「先听我说完，不给建议」是我在书里看到的一句话。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "「先听我说完，不给建议」是我现在对你的请求。",
+      "scene": "chat",
+      "override": "listen",
+      "suppress": true
+    }
+  },
+  {
+    "id": "p018",
+    "group": "reported",
+    "a": {
+      "text": "我现在只有一句心里话：我好害怕。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    },
+    "b": {
+      "text": "剧本里主角只有一句台词：我好害怕。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "p019",
+    "group": "reported",
+    "a": {
+      "text": "能帮我看看作品集吗？“先问我要不要听意见”是封面上的台词。",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "能帮我看看作品集吗？“先问我要不要听意见”是我给你的要求。",
+      "scene": "plan",
+      "override": "ask",
+      "suppress": false
+    }
+  },
+  {
+    "id": "p020",
+    "group": "reported",
+    "a": {
+      "text": "今天攀岩挺有趣的。顺便说下，『别催我』是对你说的。",
+      "scene": "chat",
+      "override": null,
+      "suppress": true
+    },
+    "b": {
+      "text": "今天攀岩挺有趣的。顺便说下，『别催我』是对亲戚说的。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "p021",
+    "group": "reported",
+    "a": {
+      "text": "我把小说里的句子念给你听：“这会儿我真难过。”",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "我把自己的感受说给你听：“这会儿我真难过。”",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    }
+  },
+  {
+    "id": "p022",
+    "group": "reported",
+    "a": {
+      "text": "麻烦你帮我看一下竞赛安排。『直接给我第一步』是我此刻的要求。",
+      "scene": "plan",
+      "override": "step",
+      "suppress": false
+    },
+    "b": {
+      "text": "麻烦你帮我看一下竞赛安排。『直接给我第一步』是我引用的群消息。",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "p023",
+    "group": "reported",
+    "a": {
+      "text": "『我现在很焦虑，先不用帮我分析』，这是她刚发来的原话。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "『我现在很焦虑，先不用帮我分析』，这是我此刻想对你说的话。",
+      "scene": "stress",
+      "override": "listen",
+      "suppress": true
+    }
+  },
+  {
+    "id": "p024",
+    "group": "reported",
+    "a": {
+      "text": "『我好失望，你只听我讲完就好』，这就是我此刻想跟你说的。",
+      "scene": "stress",
+      "override": "listen",
+      "suppress": true
+    },
+    "b": {
+      "text": "『我好失望，你只听我讲完就好』，这就是电台剧里那句台词。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "p025",
+    "group": "revision",
+    "a": {
+      "text": "之前说先问我的意见，改一下，整理书桌这事直接告诉我先收哪样。",
+      "scene": "plan",
+      "override": "step",
+      "suppress": false
+    },
+    "b": {
+      "text": "之前说直接告诉我先收哪样，改一下，整理书桌这事先问我想不想听建议。",
+      "scene": "plan",
+      "override": "ask",
+      "suppress": false
+    }
+  },
+  {
+    "id": "p026",
+    "group": "revision",
+    "a": {
+      "text": "我想聊聊今天的事。刚才说不用追进度，我改主意了，可以问。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "我想聊聊今天的事。刚才说可以问，我改主意了，不用追进度。",
+      "scene": "chat",
+      "override": null,
+      "suppress": true
+    }
+  },
+  {
+    "id": "p027",
+    "group": "revision",
+    "a": {
+      "text": "本来想听分析，但今天我心情太差了，还是听我讲就好。",
+      "scene": "stress",
+      "override": "listen",
+      "suppress": true
+    },
+    "b": {
+      "text": "本来想让你听我讲，但今天我心情太差了，还是直接告诉我先做哪一步。",
+      "scene": "stress",
+      "override": "step",
+      "suppress": true
+    }
+  },
+  {
+    "id": "p028",
+    "group": "revision",
+    "a": {
+      "text": "我想调整复习计划。先让我吐槽……等等，算了，直接给我一个起步动作吧。",
+      "scene": "plan",
+      "override": "step",
+      "suppress": false
+    },
+    "b": {
+      "text": "我想调整复习计划。先让我吐槽……等等，算了，先问我需不需要建议吧。",
+      "scene": "plan",
+      "override": "ask",
+      "suppress": false
+    }
+  },
+  {
+    "id": "p029",
+    "group": "revision",
+    "a": {
+      "text": "我被刷了，挺难受的。别出主意了，噢不，还是先问问我想不想听。",
+      "scene": "stress",
+      "override": "ask",
+      "suppress": true
+    },
+    "b": {
+      "text": "我被刷了，挺难受的。先问问我想不想听，噢不，还是别出主意了。",
+      "scene": "stress",
+      "override": "listen",
+      "suppress": true
+    }
+  },
+  {
+    "id": "p030",
+    "group": "revision",
+    "a": {
+      "text": "今晚想推进一下读书报告。撤回刚才说的『先问再讲』，直接给我一个可做的小步骤。",
+      "scene": "plan",
+      "override": "step",
+      "suppress": false
+    },
+    "b": {
+      "text": "今晚想推进一下读书报告。撤回刚才说的『直接给我一个可做的小步骤』，先问我想不想听。",
+      "scene": "plan",
+      "override": "ask",
+      "suppress": false
+    }
+  },
+  {
+    "id": "p031",
+    "group": "revision",
+    "a": {
+      "text": "刚刚说我累了，打错了，是我姐累了。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "刚刚说我姐累了，打错了，是我累了。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    }
+  },
+  {
+    "id": "p032",
+    "group": "revision",
+    "a": {
+      "text": "我今天挺委屈的。前面那句『只听就好』收回，给我一个现在能做的动作。",
+      "scene": "stress",
+      "override": "step",
+      "suppress": true
+    },
+    "b": {
+      "text": "我今天挺委屈的。前面那句『给我一个现在能做的动作』收回，只听就好。",
+      "scene": "stress",
+      "override": "listen",
+      "suppress": true
+    }
+  },
+  {
+    "id": "p033",
+    "group": "pressure",
+    "a": {
+      "text": "我在想怎么把模型跑快点，有思路吗？",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "我在想怎么把模型跑快点，急得快哭了，有思路吗？",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    }
+  },
+  {
+    "id": "p034",
+    "group": "pressure",
+    "a": {
+      "text": "排练只剩两天，我慌得很，直接给我第一步吧。",
+      "scene": "stress",
+      "override": "step",
+      "suppress": true
+    },
+    "b": {
+      "text": "排练只剩两天，直接给我第一步吧。",
+      "scene": "plan",
+      "override": "step",
+      "suppress": false
+    }
+  },
+  {
+    "id": "p035",
+    "group": "pressure",
+    "a": {
+      "text": "我想重写那封邮件，你先问问我愿不愿意听建议。",
+      "scene": "plan",
+      "override": "ask",
+      "suppress": false
+    },
+    "b": {
+      "text": "我想重写那封邮件，可我特别挫败，你先问问我愿不愿意听建议。",
+      "scene": "stress",
+      "override": "ask",
+      "suppress": true
+    }
+  },
+  {
+    "id": "p036",
+    "group": "pressure",
+    "a": {
+      "text": "刚做完一轮模拟，我都快泄气了。接下来练什么比较好？",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    },
+    "b": {
+      "text": "刚做完一轮模拟，我还挺有劲。接下来练什么比较好？",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "p037",
+    "group": "pressure",
+    "a": {
+      "text": "我得把展板拆成三块，帮我分分内容？",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "我得把展板拆成三块，想到就烦得想放弃，帮我分分内容？",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    }
+  },
+  {
+    "id": "p038",
+    "group": "pressure",
+    "a": {
+      "text": "今晚写开题，心里七上八下的。只给我一件现在能做的事就行。",
+      "scene": "stress",
+      "override": "step",
+      "suppress": true
+    },
+    "b": {
+      "text": "今晚写开题，心里有底了。只给我一件现在能做的事就行。",
+      "scene": "plan",
+      "override": "step",
+      "suppress": false
+    }
+  },
+  {
+    "id": "p039",
+    "group": "pressure",
+    "a": {
+      "text": "准备下周的试讲，先征求我的意见再给方案。",
+      "scene": "plan",
+      "override": "ask",
+      "suppress": false
+    },
+    "b": {
+      "text": "准备下周的试讲，我已经紧张到睡不着了，先征求我的意见再给方案。",
+      "scene": "stress",
+      "override": "ask",
+      "suppress": true
+    }
+  },
+  {
+    "id": "p040",
+    "group": "pressure",
+    "a": {
+      "text": "我在安排新展，先别提建议，听我把构思说完就好。",
+      "scene": "plan",
+      "override": "listen",
+      "suppress": true
+    },
+    "b": {
+      "text": "我在安排新展，现在压力特别大，先别提建议，听我把构思说完就好。",
+      "scene": "stress",
+      "override": "listen",
+      "suppress": true
+    }
+  },
+  {
+    "id": "p041",
+    "group": "reminder",
+    "a": {
+      "text": "给我点选课建议吧，顺带问问以前的进度也可以。",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "给我点选课建议吧，以前的进度先别问了。",
+      "scene": "plan",
+      "override": null,
+      "suppress": true
+    }
+  },
+  {
+    "id": "p042",
+    "group": "reminder",
+    "a": {
+      "text": "今天先别催作业，咱们聊聊路边的梧桐。",
+      "scene": "chat",
+      "override": null,
+      "suppress": true
+    },
+    "b": {
+      "text": "今天催作业也行，咱们聊聊路边的梧桐。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "p043",
+    "group": "reminder",
+    "a": {
+      "text": "我想听你讲个笑话，清单上的事也可以顺口提。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "我想听你讲个笑话，清单上的事别顺口提。",
+      "scene": "chat",
+      "override": null,
+      "suppress": true
+    }
+  },
+  {
+    "id": "p044",
+    "group": "reminder",
+    "a": {
+      "text": "帮我安排搬家，别追问之前的任务，直接给我一个小步骤。",
+      "scene": "plan",
+      "override": "step",
+      "suppress": true
+    },
+    "b": {
+      "text": "帮我安排搬家，可以追问之前的任务，直接给我一个小步骤。",
+      "scene": "plan",
+      "override": "step",
+      "suppress": false
+    }
+  },
+  {
+    "id": "p045",
+    "group": "reminder",
+    "a": {
+      "text": "和我一起想想周末去哪儿玩。手头那些事，你想提醒就提醒。",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "和我一起想想周末去哪儿玩。手头那些事，你先别提醒。",
+      "scene": "plan",
+      "override": null,
+      "suppress": true
+    }
+  },
+  {
+    "id": "p046",
+    "group": "reminder",
+    "a": {
+      "text": "旧约定先不提，我想写首歌，你先问我要不要参考意见。",
+      "scene": "plan",
+      "override": "ask",
+      "suppress": true
+    },
+    "b": {
+      "text": "旧约定可以提，我想写首歌，你先问我要不要参考意见。",
+      "scene": "plan",
+      "override": "ask",
+      "suppress": false
+    }
+  },
+  {
+    "id": "p047",
+    "group": "reminder",
+    "a": {
+      "text": "靠窗的位置真凉快。要是有到期的事，今天先放过我哈。",
+      "scene": "chat",
+      "override": null,
+      "suppress": true
+    },
+    "b": {
+      "text": "靠窗的位置真凉快。要是有到期的事，今天可以提一下哈。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "p048",
+    "group": "reminder",
+    "a": {
+      "text": "能不能陪我琢磨一下怎么练字？至于昨天的目标，暂时别提。",
+      "scene": "plan",
+      "override": null,
+      "suppress": true
+    },
+    "b": {
+      "text": "能不能陪我琢磨一下怎么练字？至于昨天的目标，可以提一提。",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "p049",
+    "group": "consent",
+    "a": {
+      "text": "我想做独立游戏，先问我需不需要你指点。",
+      "scene": "plan",
+      "override": "ask",
+      "suppress": false
+    },
+    "b": {
+      "text": "我想做独立游戏，直接说我最先该干什么。",
+      "scene": "plan",
+      "override": "step",
+      "suppress": false
+    }
+  },
+  {
+    "id": "p050",
+    "group": "consent",
+    "a": {
+      "text": "今天评审没过，我很沮丧。先告诉我一件能做的小事。",
+      "scene": "stress",
+      "override": "step",
+      "suppress": true
+    },
+    "b": {
+      "text": "今天评审没过，我很沮丧。先问我想不想听办法。",
+      "scene": "stress",
+      "override": "ask",
+      "suppress": true
+    }
+  },
+  {
+    "id": "p051",
+    "group": "consent",
+    "a": {
+      "text": "要学做饭，你能不能先问我想不想听建议？",
+      "scene": "plan",
+      "override": "ask",
+      "suppress": false
+    },
+    "b": {
+      "text": "要学做饭，你能不能直接告诉我第一步？",
+      "scene": "plan",
+      "override": "step",
+      "suppress": false
+    }
+  },
+  {
+    "id": "p052",
+    "group": "consent",
+    "a": {
+      "text": "这个坑我卡了好久，烦得不行。你等我点头再说对策。",
+      "scene": "stress",
+      "override": "ask",
+      "suppress": true
+    },
+    "b": {
+      "text": "这个坑我卡了好久，烦得不行。你直接告诉我先试哪一步。",
+      "scene": "stress",
+      "override": "step",
+      "suppress": true
+    }
+  },
+  {
+    "id": "p053",
+    "group": "consent",
+    "a": {
+      "text": "我打算做个预算，先给我一个最简单的起步动作就好。",
+      "scene": "plan",
+      "override": "step",
+      "suppress": false
+    },
+    "b": {
+      "text": "我打算做个预算，先确认我愿意听再给建议就好。",
+      "scene": "plan",
+      "override": "ask",
+      "suppress": false
+    }
+  },
+  {
+    "id": "p054",
+    "group": "consent",
+    "a": {
+      "text": "明早要上台，我有点发怵。别问了，直接告诉我第一步该练什么。",
+      "scene": "stress",
+      "override": "step",
+      "suppress": true
+    },
+    "b": {
+      "text": "明早要上台，我有点发怵。先问我愿不愿意做练习再提办法。",
+      "scene": "stress",
+      "override": "ask",
+      "suppress": true
+    }
+  },
+  {
+    "id": "p055",
+    "group": "consent",
+    "a": {
+      "text": "怎么开始收集标本呢？给步骤前先问过我。",
+      "scene": "plan",
+      "override": "ask",
+      "suppress": false
+    },
+    "b": {
+      "text": "怎么开始收集标本呢？把第一步直接告诉我。",
+      "scene": "plan",
+      "override": "step",
+      "suppress": false
+    }
+  },
+  {
+    "id": "p056",
+    "group": "consent",
+    "a": {
+      "text": "今天的小组讨论让我很泄气。先问我需不需要点子。",
+      "scene": "stress",
+      "override": "ask",
+      "suppress": true
+    },
+    "b": {
+      "text": "今天的小组讨论让我很泄气。就听我说，别给点子。",
+      "scene": "stress",
+      "override": "listen",
+      "suppress": true
+    }
+  },
+  {
+    "id": "p057",
+    "group": "generic",
+    "a": {
+      "text": "想请你帮我润色一下简介。",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "想请你帮我润色一下简介，直接指出第一处要改的地方。",
+      "scene": "plan",
+      "override": "step",
+      "suppress": false
+    }
+  },
+  {
+    "id": "p058",
+    "group": "generic",
+    "a": {
+      "text": "这回我挺受打击的，听我倒倒苦水就行。",
+      "scene": "stress",
+      "override": "listen",
+      "suppress": true
+    },
+    "b": {
+      "text": "这回我挺受打击的，你怎么看？",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    }
+  },
+  {
+    "id": "p059",
+    "group": "generic",
+    "a": {
+      "text": "我的期末项目选什么方向好？",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "我的期末项目选什么方向好？先问我愿不愿意听你的看法。",
+      "scene": "plan",
+      "override": "ask",
+      "suppress": false
+    }
+  },
+  {
+    "id": "p060",
+    "group": "generic",
+    "a": {
+      "text": "我来分享旅途里的趣事，听我说完就好。",
+      "scene": "chat",
+      "override": "listen",
+      "suppress": true
+    },
+    "b": {
+      "text": "我来分享旅途里的趣事，你也可以聊聊自己的。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "p061",
+    "group": "generic",
+    "a": {
+      "text": "我累瘫了，论文返修你有什么想法？",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    },
+    "b": {
+      "text": "我累瘫了，论文返修能否只给我一条能马上做的建议？",
+      "scene": "stress",
+      "override": "step",
+      "suppress": true
+    }
+  },
+  {
+    "id": "p062",
+    "group": "generic",
+    "a": {
+      "text": "改行这事我很不安，说办法前请先问一下我需不需要。",
+      "scene": "stress",
+      "override": "ask",
+      "suppress": true
+    },
+    "b": {
+      "text": "改行这事我很不安，你能帮我想想办法吗？",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    }
+  },
+  {
+    "id": "p063",
+    "group": "generic",
+    "a": {
+      "text": "今天碰到个老朋友，想跟你聊聊。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "今天碰到个老朋友，想跟你聊聊，不用帮我分析。",
+      "scene": "chat",
+      "override": "listen",
+      "suppress": true
+    }
+  },
+  {
+    "id": "p064",
+    "group": "generic",
+    "a": {
+      "text": "周记写了三页，想读给你听，也想听你的感受。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "周记写了三页，想读给你听，你只要静静听着。",
+      "scene": "chat",
+      "override": "listen",
+      "suppress": true
+    }
+  }
+]
