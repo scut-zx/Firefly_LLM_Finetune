@@ -1,5 +1,13 @@
 # Firefly · 约定手账
 
+[Research review](docs/research.md) · [评测研究台](reports/research.html) · [长程目标与规划复核](docs/mission.md) · [公开基准选型](docs/benchmark-atlas.md)
+
+This follow-up to [PR #1](https://github.com/scut-zx/Firefly_LLM_Finetune/pull/1) separates a working product from experimental changes. The default router remains unchanged. A challenger improved strict pair accuracy on new Chinese examples but introduced five unwanted follow-ups and failed the predeclared promotion check. A passing CI check here verifies reproducibility and enforcement of that rejection.
+
+Start the app below. Open [the research lab](http://localhost:8765/research) to inspect the 192 observations, 13 release checks, public memory retrieval, six generations of bounded self-improvement, and planner/reviewer fault injection. [Resumable plans](http://localhost:8765/plans) retain evidence across sessions and revisions. Model use is optional and requires configuration.
+
+Research-only model artifacts include [eight learned weights](reports/reranker_weights.json) trained on a filtered [PrefEval](https://github.com/amazon-science/PrefEval) split under [CC BY-NC 4.0](https://github.com/amazon-science/PrefEval/blob/50795054b5ff5f418d2b768a331d71e480f93331/LICENSE). The code license does not extend to this parameter bundle. Raw benchmark data and encoder weights are not included. See [training and evaluation details](docs/reranker.md).
+
 [中文使用指南](README_zh.md) · [Harness 评测与失败分析](docs/harness-results.md) · [离线实验台](reports/explorer.html) · [历史数据复核](docs/data-audit.md)
 
 **When someone changes their mind, what should a character assistant remember?** Firefly keeps commitments separate from role knowledge. A correction can change one kind of conversation after review. The user can change that preference directly or reverse a release, without rewriting the history of completed tasks.
@@ -12,7 +20,7 @@
 | All eight return probes correct on 24 separate [calendar pairs](reports/acceptance.json) | 6 | 17 | 19 of 59 expected quiet probes still showed the task. Follow-ups default to off. |
 | Render calls for 12 eight-client [retry bursts](docs/transport.md) | 96 | 12 | Two paths of the same server, fixed 40 ms stub. Concurrent independent journals pay extra write costs. |
 
-The [feedback study](docs/drift.md) compares latest vote, three votes, eight votes and change-point detection. The detector did not beat the short window in any of eight simulated conditions. Both alternatives are opt-in.
+The table above describes [the previous comparison](docs/harness-results.md). The [feedback study](docs/drift.md) compares latest vote, three votes, eight votes and change-point detection. The detector did not beat the short window in any of eight simulated conditions. Both alternatives are opt-in.
 
 ## Try the local demo
 
@@ -39,6 +47,7 @@ python -m evaluation.pairs
 python -m evaluation.return_replay --output tmp/acceptance.json
 node --test tests/transport.test.cjs
 python scripts/build_explorer.py
+python scripts/build_research.py
 ```
 
 Add `--verify-baseline` to the return replay to re-run the old journal from the full Git history. The 31-event [acceptance trace](reports/journal_replay.json) is scripted. The [84 original utterances](docs/routing-results.md) are now development data. These checks do not measure actual user satisfaction or LLM quality. Open [the lab](http://localhost:8765/lab) or the generated HTML locally to inspect individual successes and failures.

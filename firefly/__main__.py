@@ -14,6 +14,8 @@ from .store import Store, Conflict
 
 UI = Path(__file__).with_name("ui")
 ASSETS = {"/": ("index.html", "text/html"), "/style.css": ("style.css", "text/css"),
+          "/plans": ("plans.html", "text/html"), "/plans.js": ("plans.js", "application/javascript"),
+          "/plans.css": ("plans.css", "text/css"),
           "/transport.js": ("transport.js", "application/javascript"),
           "/app.js": ("app.js", "application/javascript")}
 
@@ -84,9 +86,9 @@ class Handler(BaseHTTPRequestHandler):
         if path in ASSETS:
             name, mime = ASSETS[path]
             return self.reply(200, (UI / name).read_bytes(), mime)
-        if path == "/lab":
+        if path in ("/lab", "/research"):
             # This self-contained report has no access to the journal or its origin.
-            report = UI.parents[1] / "reports" / "explorer.html"
+            report = UI.parents[1] / "reports" / ("explorer.html" if path == "/lab" else "research.html")
             if report.is_file():
                 return self.reply(200, report.read_bytes(), "text/html", lab=True)
             return self.reply(404, {"error": "请先运行 python scripts/build_explorer.py"})

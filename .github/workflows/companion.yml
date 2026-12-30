@@ -28,11 +28,19 @@ jobs:
       - name: Test browser request retries
         run: |
           node --check firefly/ui/app.js
+          node --check firefly/ui/plans.js
           node --test tests/transport.test.cjs
       - name: Check report inputs and generated lab
         run: |
           python -S scripts/build_explorer.py
-          git diff --exit-code -- reports/explorer.html
+          python -S scripts/build_research.py
+          git diff --exit-code -- reports/explorer.html reports/research.html
+      - name: Verify the research candidate is rejected (no promotion)
+        run: |
+          rc=0
+          python -S -m evaluation.release --enforce --output tmp/check-release.json || rc=$?
+          test "$rc" -eq 2
+          python -S -c "import json,pathlib; r=json.loads(pathlib.Path('tmp/check-release.json').read_text(encoding='utf8')); assert r['status']=='blocked' and 'no_new_intrusion' in r['decision']['blocked']"
       - name: Check SFT inputs without loading a model
         run: |
           python -S scripts/audit_splits.py --output tmp/ci --report tmp/ci-summary.json

@@ -2,4 +2,6 @@
 # scripts/ and evaluation/. Collapse only generated artifacts in GitHub diffs.
 reports/*.json linguist-generated=true
 reports/explorer.html linguist-generated=true
+reports/research.html linguist-generated=true
+reports/reranker_weights.json linguist-generated=false
 *.cmd text eol=crlf

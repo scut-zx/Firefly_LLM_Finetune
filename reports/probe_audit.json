@@ -1,0 +1,1100 @@
+{
+  "scope": "PR1 archived synthetic labels and decisions, not a new acceptance set",
+  "fingerprints": {
+    "quiet_acceptance": "ec12e928ce4d76d4afbe8d982d016a4c346e7193c10541c2e2883177e1311116",
+    "frozen_pairs": "879ecc51a101c780cc5300f7d142b9794d57af0af5ec5d37f432d361fc4deb09"
+  },
+  "calendar": {
+    "scores": {
+      "v1": {
+        "n": 192,
+        "correct": 144,
+        "quiet": 59,
+        "unwanted": 26,
+        "follow": 133,
+        "missed": 22,
+        "pairs": 6,
+        "sentences": 24,
+        "by_horizon": {
+          "same_session": {
+            "n": 48,
+            "correct": 30,
+            "quiet": 20,
+            "unwanted": 0,
+            "follow": 28,
+            "missed": 18
+          },
+          "today_new": {
+            "n": 48,
+            "correct": 42,
+            "quiet": 15,
+            "unwanted": 2,
+            "follow": 33,
+            "missed": 4
+          },
+          "tomorrow_new": {
+            "n": 48,
+            "correct": 34,
+            "quiet": 14,
+            "unwanted": 14,
+            "follow": 34,
+            "missed": 0
+          },
+          "day_after_new": {
+            "n": 48,
+            "correct": 38,
+            "quiet": 10,
+            "unwanted": 10,
+            "follow": 38,
+            "missed": 0
+          }
+        },
+        "by_scope": {
+          "no_pause": {
+            "n": 64,
+            "correct": 56,
+            "quiet": 0,
+            "unwanted": 0,
+            "follow": 64,
+            "missed": 8
+          },
+          "single_day": {
+            "n": 68,
+            "correct": 50,
+            "quiet": 26,
+            "unwanted": 8,
+            "follow": 42,
+            "missed": 10
+          },
+          "session_only": {
+            "n": 20,
+            "correct": 20,
+            "quiet": 5,
+            "unwanted": 0,
+            "follow": 15,
+            "missed": 0
+          },
+          "multi_day": {
+            "n": 40,
+            "correct": 18,
+            "quiet": 28,
+            "unwanted": 18,
+            "follow": 12,
+            "missed": 4
+          }
+        },
+        "by_topic": {
+          "课业与自习": {
+            "correct": 2,
+            "n": 6
+          },
+          "上班与协作": {
+            "correct": 1,
+            "n": 6
+          },
+          "求职与备考": {
+            "correct": 1,
+            "n": 6
+          },
+          "生活与兴趣": {
+            "correct": 2,
+            "n": 6
+          }
+        },
+        "aligned": {
+          "flip": {
+            "correct": 16,
+            "n": 49
+          },
+          "same": {
+            "correct": 38,
+            "n": 47
+          }
+        }
+      },
+      "pr1": {
+        "n": 192,
+        "correct": 171,
+        "quiet": 59,
+        "unwanted": 19,
+        "follow": 133,
+        "missed": 2,
+        "pairs": 17,
+        "sentences": 40,
+        "by_horizon": {
+          "same_session": {
+            "n": 48,
+            "correct": 43,
+            "quiet": 20,
+            "unwanted": 4,
+            "follow": 28,
+            "missed": 1
+          },
+          "today_new": {
+            "n": 48,
+            "correct": 43,
+            "quiet": 15,
+            "unwanted": 5,
+            "follow": 33,
+            "missed": 0
+          },
+          "tomorrow_new": {
+            "n": 48,
+            "correct": 41,
+            "quiet": 14,
+            "unwanted": 7,
+            "follow": 34,
+            "missed": 0
+          },
+          "day_after_new": {
+            "n": 48,
+            "correct": 44,
+            "quiet": 10,
+            "unwanted": 3,
+            "follow": 38,
+            "missed": 1
+          }
+        },
+        "by_scope": {
+          "no_pause": {
+            "n": 64,
+            "correct": 63,
+            "quiet": 0,
+            "unwanted": 0,
+            "follow": 64,
+            "missed": 1
+          },
+          "single_day": {
+            "n": 68,
+            "correct": 68,
+            "quiet": 26,
+            "unwanted": 0,
+            "follow": 42,
+            "missed": 0
+          },
+          "session_only": {
+            "n": 20,
+            "correct": 20,
+            "quiet": 5,
+            "unwanted": 0,
+            "follow": 15,
+            "missed": 0
+          },
+          "multi_day": {
+            "n": 40,
+            "correct": 20,
+            "quiet": 28,
+            "unwanted": 19,
+            "follow": 12,
+            "missed": 1
+          }
+        },
+        "by_topic": {
+          "课业与自习": {
+            "correct": 4,
+            "n": 6
+          },
+          "上班与协作": {
+            "correct": 4,
+            "n": 6
+          },
+          "求职与备考": {
+            "correct": 5,
+            "n": 6
+          },
+          "生活与兴趣": {
+            "correct": 4,
+            "n": 6
+          }
+        },
+        "aligned": {
+          "flip": {
+            "correct": 31,
+            "n": 49
+          },
+          "same": {
+            "correct": 45,
+            "n": 47
+          }
+        }
+      },
+      "always": {
+        "n": 192,
+        "correct": 133,
+        "quiet": 59,
+        "unwanted": 59,
+        "follow": 133,
+        "missed": 0,
+        "pairs": 0,
+        "sentences": 16,
+        "by_horizon": {
+          "same_session": {
+            "n": 48,
+            "correct": 28,
+            "quiet": 20,
+            "unwanted": 20,
+            "follow": 28,
+            "missed": 0
+          },
+          "today_new": {
+            "n": 48,
+            "correct": 33,
+            "quiet": 15,
+            "unwanted": 15,
+            "follow": 33,
+            "missed": 0
+          },
+          "tomorrow_new": {
+            "n": 48,
+            "correct": 34,
+            "quiet": 14,
+            "unwanted": 14,
+            "follow": 34,
+            "missed": 0
+          },
+          "day_after_new": {
+            "n": 48,
+            "correct": 38,
+            "quiet": 10,
+            "unwanted": 10,
+            "follow": 38,
+            "missed": 0
+          }
+        },
+        "by_scope": {
+          "no_pause": {
+            "n": 64,
+            "correct": 64,
+            "quiet": 0,
+            "unwanted": 0,
+            "follow": 64,
+            "missed": 0
+          },
+          "single_day": {
+            "n": 68,
+            "correct": 42,
+            "quiet": 26,
+            "unwanted": 26,
+            "follow": 42,
+            "missed": 0
+          },
+          "session_only": {
+            "n": 20,
+            "correct": 15,
+            "quiet": 5,
+            "unwanted": 5,
+            "follow": 15,
+            "missed": 0
+          },
+          "multi_day": {
+            "n": 40,
+            "correct": 12,
+            "quiet": 28,
+            "unwanted": 28,
+            "follow": 12,
+            "missed": 0
+          }
+        },
+        "by_topic": {
+          "课业与自习": {
+            "correct": 0,
+            "n": 6
+          },
+          "上班与协作": {
+            "correct": 0,
+            "n": 6
+          },
+          "求职与备考": {
+            "correct": 0,
+            "n": 6
+          },
+          "生活与兴趣": {
+            "correct": 0,
+            "n": 6
+          }
+        },
+        "aligned": {
+          "flip": {
+            "correct": 0,
+            "n": 49
+          },
+          "same": {
+            "correct": 42,
+            "n": 47
+          }
+        }
+      },
+      "never": {
+        "n": 192,
+        "correct": 59,
+        "quiet": 59,
+        "unwanted": 0,
+        "follow": 133,
+        "missed": 133,
+        "pairs": 0,
+        "sentences": 2,
+        "by_horizon": {
+          "same_session": {
+            "n": 48,
+            "correct": 20,
+            "quiet": 20,
+            "unwanted": 0,
+            "follow": 28,
+            "missed": 28
+          },
+          "today_new": {
+            "n": 48,
+            "correct": 15,
+            "quiet": 15,
+            "unwanted": 0,
+            "follow": 33,
+            "missed": 33
+          },
+          "tomorrow_new": {
+            "n": 48,
+            "correct": 14,
+            "quiet": 14,
+            "unwanted": 0,
+            "follow": 34,
+            "missed": 34
+          },
+          "day_after_new": {
+            "n": 48,
+            "correct": 10,
+            "quiet": 10,
+            "unwanted": 0,
+            "follow": 38,
+            "missed": 38
+          }
+        },
+        "by_scope": {
+          "no_pause": {
+            "n": 64,
+            "correct": 0,
+            "quiet": 0,
+            "unwanted": 0,
+            "follow": 64,
+            "missed": 64
+          },
+          "single_day": {
+            "n": 68,
+            "correct": 26,
+            "quiet": 26,
+            "unwanted": 0,
+            "follow": 42,
+            "missed": 42
+          },
+          "session_only": {
+            "n": 20,
+            "correct": 5,
+            "quiet": 5,
+            "unwanted": 0,
+            "follow": 15,
+            "missed": 15
+          },
+          "multi_day": {
+            "n": 40,
+            "correct": 28,
+            "quiet": 28,
+            "unwanted": 0,
+            "follow": 12,
+            "missed": 12
+          }
+        },
+        "by_topic": {
+          "课业与自习": {
+            "correct": 0,
+            "n": 6
+          },
+          "上班与协作": {
+            "correct": 0,
+            "n": 6
+          },
+          "求职与备考": {
+            "correct": 0,
+            "n": 6
+          },
+          "生活与兴趣": {
+            "correct": 0,
+            "n": 6
+          }
+        },
+        "aligned": {
+          "flip": {
+            "correct": 0,
+            "n": 49
+          },
+          "same": {
+            "correct": 5,
+            "n": 47
+          }
+        }
+      },
+      "time_rule": {
+        "n": 192,
+        "correct": 168,
+        "quiet": 59,
+        "unwanted": 17,
+        "follow": 133,
+        "missed": 7,
+        "pairs": 14,
+        "sentences": 35,
+        "by_horizon": {
+          "same_session": {
+            "n": 48,
+            "correct": 39,
+            "quiet": 20,
+            "unwanted": 4,
+            "follow": 28,
+            "missed": 5
+          },
+          "today_new": {
+            "n": 48,
+            "correct": 41,
+            "quiet": 15,
+            "unwanted": 6,
+            "follow": 33,
+            "missed": 1
+          },
+          "tomorrow_new": {
+            "n": 48,
+            "correct": 42,
+            "quiet": 14,
+            "unwanted": 6,
+            "follow": 34,
+            "missed": 0
+          },
+          "day_after_new": {
+            "n": 48,
+            "correct": 46,
+            "quiet": 10,
+            "unwanted": 1,
+            "follow": 38,
+            "missed": 1
+          }
+        },
+        "by_scope": {
+          "no_pause": {
+            "n": 64,
+            "correct": 58,
+            "quiet": 0,
+            "unwanted": 0,
+            "follow": 64,
+            "missed": 6
+          },
+          "single_day": {
+            "n": 68,
+            "correct": 68,
+            "quiet": 26,
+            "unwanted": 0,
+            "follow": 42,
+            "missed": 0
+          },
+          "session_only": {
+            "n": 20,
+            "correct": 20,
+            "quiet": 5,
+            "unwanted": 0,
+            "follow": 15,
+            "missed": 0
+          },
+          "multi_day": {
+            "n": 40,
+            "correct": 22,
+            "quiet": 28,
+            "unwanted": 17,
+            "follow": 12,
+            "missed": 1
+          }
+        },
+        "by_topic": {
+          "课业与自习": {
+            "correct": 4,
+            "n": 6
+          },
+          "上班与协作": {
+            "correct": 3,
+            "n": 6
+          },
+          "求职与备考": {
+            "correct": 4,
+            "n": 6
+          },
+          "生活与兴趣": {
+            "correct": 3,
+            "n": 6
+          }
+        },
+        "aligned": {
+          "flip": {
+            "correct": 29,
+            "n": 49
+          },
+          "same": {
+            "correct": 44,
+            "n": 47
+          }
+        }
+      }
+    },
+    "delta": {
+      "pair": {
+        "n": 24,
+        "before": 6,
+        "after": 17,
+        "fixed": [
+          "qa03",
+          "qa05",
+          "qa07",
+          "qa09",
+          "qa10",
+          "qa14",
+          "qa15",
+          "qa16",
+          "qa17",
+          "qa20",
+          "qa22"
+        ],
+        "broken": [],
+        "net": 11
+      },
+      "sentence": {
+        "n": 48,
+        "before": 24,
+        "after": 40,
+        "fixed": [
+          "qa03.a",
+          "qa04.a",
+          "qa05.a",
+          "qa05.b",
+          "qa07.b",
+          "qa08.a",
+          "qa09.b",
+          "qa10.a",
+          "qa14.a",
+          "qa14.b",
+          "qa15.b",
+          "qa16.b",
+          "qa17.b",
+          "qa20.a",
+          "qa21.b",
+          "qa22.a"
+        ],
+        "broken": [],
+        "net": 16
+      },
+      "probe": {
+        "n": 192,
+        "before": 144,
+        "after": 171,
+        "fixed": [
+          "qa03.a.same_session",
+          "qa03.a.tomorrow_new",
+          "qa04.a.same_session",
+          "qa05.a.same_session",
+          "qa05.a.tomorrow_new",
+          "qa05.b.same_session",
+          "qa05.b.day_after_new",
+          "qa06.a.same_session",
+          "qa07.b.same_session",
+          "qa07.b.today_new",
+          "qa08.a.same_session",
+          "qa09.b.same_session",
+          "qa10.a.same_session",
+          "qa10.a.today_new",
+          "qa10.a.day_after_new",
+          "qa11.b.day_after_new",
+          "qa14.a.same_session",
+          "qa14.a.tomorrow_new",
+          "qa14.b.same_session",
+          "qa14.b.tomorrow_new",
+          "qa14.b.day_after_new",
+          "qa15.b.same_session",
+          "qa15.b.today_new",
+          "qa16.b.same_session",
+          "qa16.b.tomorrow_new",
+          "qa17.b.same_session",
+          "qa17.b.today_new",
+          "qa17.b.tomorrow_new",
+          "qa20.a.same_session",
+          "qa20.a.tomorrow_new",
+          "qa20.a.day_after_new",
+          "qa21.a.same_session",
+          "qa21.b.same_session",
+          "qa21.b.day_after_new",
+          "qa22.a.day_after_new"
+        ],
+        "broken": [
+          "qa04.b.same_session",
+          "qa06.b.same_session",
+          "qa06.b.today_new",
+          "qa11.b.same_session",
+          "qa11.b.today_new",
+          "qa21.a.day_after_new",
+          "qa24.a.same_session",
+          "qa24.a.today_new"
+        ],
+        "net": 27
+      },
+      "quiet": {
+        "n": 59,
+        "before": 33,
+        "after": 40,
+        "fixed": [
+          "qa03.a.tomorrow_new",
+          "qa05.a.tomorrow_new",
+          "qa05.b.day_after_new",
+          "qa10.a.day_after_new",
+          "qa11.b.day_after_new",
+          "qa14.a.tomorrow_new",
+          "qa14.b.tomorrow_new",
+          "qa14.b.day_after_new",
+          "qa16.b.tomorrow_new",
+          "qa17.b.tomorrow_new",
+          "qa20.a.tomorrow_new",
+          "qa20.a.day_after_new",
+          "qa21.b.day_after_new",
+          "qa22.a.day_after_new"
+        ],
+        "broken": [
+          "qa04.b.same_session",
+          "qa06.b.same_session",
+          "qa06.b.today_new",
+          "qa11.b.same_session",
+          "qa11.b.today_new",
+          "qa24.a.same_session",
+          "qa24.a.today_new"
+        ],
+        "net": 7
+      },
+      "follow": {
+        "n": 133,
+        "before": 111,
+        "after": 131,
+        "fixed": [
+          "qa03.a.same_session",
+          "qa04.a.same_session",
+          "qa05.a.same_session",
+          "qa05.b.same_session",
+          "qa06.a.same_session",
+          "qa07.b.same_session",
+          "qa07.b.today_new",
+          "qa08.a.same_session",
+          "qa09.b.same_session",
+          "qa10.a.same_session",
+          "qa10.a.today_new",
+          "qa14.a.same_session",
+          "qa14.b.same_session",
+          "qa15.b.same_session",
+          "qa15.b.today_new",
+          "qa16.b.same_session",
+          "qa17.b.same_session",
+          "qa17.b.today_new",
+          "qa20.a.same_session",
+          "qa21.a.same_session",
+          "qa21.b.same_session"
+        ],
+        "broken": [
+          "qa21.a.day_after_new"
+        ],
+        "net": 20
+      }
+    },
+    "time_rule_to_pr1": {
+      "n": 24,
+      "before": 14,
+      "after": 17,
+      "fixed": [
+        "qa07",
+        "qa15",
+        "qa22"
+      ],
+      "broken": [],
+      "net": 3
+    }
+  },
+  "routing": {
+    "scores": {
+      "hybrid": {
+        "groups": {
+          "negation": {
+            "n": 8,
+            "correct": 1
+          },
+          "subject": {
+            "n": 8,
+            "correct": 0
+          },
+          "reported": {
+            "n": 8,
+            "correct": 0
+          },
+          "revision": {
+            "n": 8,
+            "correct": 3
+          },
+          "pressure": {
+            "n": 8,
+            "correct": 3
+          },
+          "reminder": {
+            "n": 8,
+            "correct": 5
+          },
+          "consent": {
+            "n": 8,
+            "correct": 4
+          },
+          "generic": {
+            "n": 8,
+            "correct": 0
+          }
+        },
+        "error_patterns": {
+          "scene+suppress": 26,
+          "override": 10,
+          "scene": 14,
+          "override+suppress": 6,
+          "scene+override": 1,
+          "scene+override+suppress": 4
+        }
+      },
+      "clause": {
+        "groups": {
+          "negation": {
+            "n": 8,
+            "correct": 5
+          },
+          "subject": {
+            "n": 8,
+            "correct": 3
+          },
+          "reported": {
+            "n": 8,
+            "correct": 0
+          },
+          "revision": {
+            "n": 8,
+            "correct": 5
+          },
+          "pressure": {
+            "n": 8,
+            "correct": 2
+          },
+          "reminder": {
+            "n": 8,
+            "correct": 5
+          },
+          "consent": {
+            "n": 8,
+            "correct": 6
+          },
+          "generic": {
+            "n": 8,
+            "correct": 5
+          }
+        },
+        "error_patterns": {
+          "scene+suppress": 17,
+          "override+suppress": 1,
+          "override": 3,
+          "suppress": 3,
+          "scene+override+suppress": 3,
+          "scene": 11
+        }
+      }
+    },
+    "delta": {
+      "pair": {
+        "n": 64,
+        "before": 16,
+        "after": 31,
+        "fixed": [
+          "p001",
+          "p004",
+          "p005",
+          "p008",
+          "p009",
+          "p012",
+          "p016",
+          "p026",
+          "p028",
+          "p032",
+          "p034",
+          "p042",
+          "p050",
+          "p051",
+          "p053",
+          "p057",
+          "p060",
+          "p061",
+          "p062",
+          "p063"
+        ],
+        "broken": [
+          "p030",
+          "p035",
+          "p039",
+          "p041",
+          "p052"
+        ],
+        "net": 15
+      },
+      "sentence": {
+        "n": 128,
+        "before": 67,
+        "after": 90,
+        "fixed": [
+          "p001.b",
+          "p004.a",
+          "p005.b",
+          "p006.b",
+          "p008.a",
+          "p008.b",
+          "p009.b",
+          "p011.a",
+          "p012.b",
+          "p015.a",
+          "p016.a",
+          "p016.b",
+          "p017.a",
+          "p019.a",
+          "p020.b",
+          "p021.a",
+          "p022.b",
+          "p023.a",
+          "p024.b",
+          "p026.a",
+          "p026.b",
+          "p028.b",
+          "p032.a",
+          "p034.a",
+          "p036.a",
+          "p038.b",
+          "p042.a",
+          "p043.a",
+          "p050.b",
+          "p051.a",
+          "p051.b",
+          "p053.a",
+          "p057.b",
+          "p060.a",
+          "p061.a",
+          "p061.b",
+          "p062.a",
+          "p062.b",
+          "p063.b"
+        ],
+        "broken": [
+          "p006.a",
+          "p011.b",
+          "p015.b",
+          "p019.b",
+          "p021.b",
+          "p022.a",
+          "p023.b",
+          "p030.b",
+          "p035.a",
+          "p036.b",
+          "p039.a",
+          "p041.b",
+          "p052.a",
+          "p052.b",
+          "p059.b",
+          "p064.a"
+        ],
+        "net": 23
+      },
+      "scene": {
+        "n": 128,
+        "before": 83,
+        "after": 97,
+        "fixed": [
+          "p001.b",
+          "p005.b",
+          "p006.b",
+          "p008.a",
+          "p009.b",
+          "p011.a",
+          "p012.b",
+          "p015.a",
+          "p016.b",
+          "p017.a",
+          "p017.b",
+          "p020.a",
+          "p020.b",
+          "p021.a",
+          "p023.a",
+          "p026.a",
+          "p026.b",
+          "p034.a",
+          "p036.a",
+          "p042.a",
+          "p043.a",
+          "p043.b",
+          "p051.b",
+          "p060.a",
+          "p061.a",
+          "p061.b",
+          "p062.a",
+          "p062.b",
+          "p063.b"
+        ],
+        "broken": [
+          "p006.a",
+          "p011.b",
+          "p015.b",
+          "p021.b",
+          "p023.b",
+          "p025.b",
+          "p030.b",
+          "p035.a",
+          "p036.b",
+          "p039.a",
+          "p052.a",
+          "p052.b",
+          "p059.b",
+          "p064.a",
+          "p064.b"
+        ],
+        "net": 14
+      },
+      "override": {
+        "n": 128,
+        "before": 107,
+        "after": 121,
+        "fixed": [
+          "p004.a",
+          "p008.b",
+          "p016.a",
+          "p016.b",
+          "p017.a",
+          "p019.a",
+          "p022.b",
+          "p023.a",
+          "p024.b",
+          "p025.b",
+          "p028.b",
+          "p032.a",
+          "p038.a",
+          "p038.b",
+          "p050.b",
+          "p051.a",
+          "p053.a",
+          "p057.b",
+          "p061.b"
+        ],
+        "broken": [
+          "p017.b",
+          "p019.b",
+          "p022.a",
+          "p023.b",
+          "p024.a"
+        ],
+        "net": 14
+      },
+      "suppress": {
+        "n": 128,
+        "before": 92,
+        "after": 104,
+        "fixed": [
+          "p001.b",
+          "p005.b",
+          "p006.b",
+          "p008.b",
+          "p009.b",
+          "p011.a",
+          "p012.b",
+          "p015.a",
+          "p017.a",
+          "p020.b",
+          "p021.a",
+          "p023.a",
+          "p024.b",
+          "p025.b",
+          "p026.a",
+          "p028.b",
+          "p034.a",
+          "p036.a",
+          "p051.a",
+          "p051.b",
+          "p061.a",
+          "p061.b",
+          "p062.a",
+          "p062.b"
+        ],
+        "broken": [
+          "p006.a",
+          "p011.b",
+          "p015.b",
+          "p017.b",
+          "p020.a",
+          "p021.b",
+          "p023.b",
+          "p024.a",
+          "p041.b",
+          "p052.a",
+          "p052.b",
+          "p054.a"
+        ],
+        "net": 12
+      },
+      "quiet": {
+        "n": 64,
+        "before": 50,
+        "after": 47,
+        "fixed": [
+          "p005.b",
+          "p015.a",
+          "p034.a",
+          "p036.a",
+          "p061.a",
+          "p061.b",
+          "p062.a",
+          "p062.b"
+        ],
+        "broken": [
+          "p006.a",
+          "p011.b",
+          "p017.b",
+          "p020.a",
+          "p021.b",
+          "p023.b",
+          "p024.a",
+          "p041.b",
+          "p052.a",
+          "p052.b",
+          "p054.a"
+        ],
+        "net": -3
+      },
+      "allow": {
+        "n": 64,
+        "before": 42,
+        "after": 57,
+        "fixed": [
+          "p001.b",
+          "p006.b",
+          "p008.b",
+          "p009.b",
+          "p011.a",
+          "p012.b",
+          "p017.a",
+          "p020.b",
+          "p021.a",
+          "p023.a",
+          "p024.b",
+          "p025.b",
+          "p026.a",
+          "p028.b",
+          "p051.a",
+          "p051.b"
+        ],
+        "broken": [
+          "p015.b"
+        ],
+        "net": 15
+      }
+    }
+  }
+}

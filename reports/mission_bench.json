@@ -1,0 +1,783 @@
+{
+  "scope": "Synthetic fault injection. Local HTTP peers and SQLite, no LLM or external service.",
+  "grouping": {
+    "clean": [
+      "nominal",
+      "reviewer_false_reject",
+      "reviewer_invalid",
+      "reviewer_down"
+    ],
+    "semantic": [
+      "semantic_gap",
+      "paraphrase",
+      "reviewer_misses_gap"
+    ],
+    "structural": [
+      "missing_step",
+      "duplicate",
+      "malformed",
+      "extra_authority",
+      "tool_call",
+      "planner_down"
+    ]
+  },
+  "summary": {
+    "offline": {
+      "trials": 13,
+      "draft_usable": 13,
+      "contract": 0,
+      "activated": 0,
+      "gap_exposed": 0,
+      "structural_fallback": 0,
+      "good_plan_preserved": 0,
+      "fallback": 0,
+      "calls": {
+        "planner": 0,
+        "reviewer": 0,
+        "requests": 0,
+        "request_body_bytes": 0
+      }
+    },
+    "single": {
+      "trials": 13,
+      "draft_usable": 13,
+      "contract": 4,
+      "activated": 0,
+      "gap_exposed": 3,
+      "structural_fallback": 6,
+      "good_plan_preserved": 4,
+      "fallback": 6,
+      "calls": {
+        "planner": 13,
+        "reviewer": 0,
+        "requests": 13,
+        "request_body_bytes": 8944
+      }
+    },
+    "review": {
+      "trials": 13,
+      "draft_usable": 13,
+      "contract": 1,
+      "activated": 0,
+      "gap_exposed": 1,
+      "structural_fallback": 6,
+      "good_plan_preserved": 1,
+      "fallback": 11,
+      "calls": {
+        "planner": 13,
+        "reviewer": 7,
+        "requests": 20,
+        "request_body_bytes": 15093
+      }
+    }
+  },
+  "longitudinal": {
+    "offline": {
+      "mode": "offline",
+      "sessions": 6,
+      "commits": 20,
+      "checks": {
+        "retry": true,
+        "before_accept": true,
+        "isolation": true,
+        "no_skip": true,
+        "paused": true,
+        "reopen": true,
+        "pending_no_write": true,
+        "preserve_progress": true,
+        "stale_rejected": true,
+        "next_step_after_session_change": true,
+        "finished": true,
+        "one_commit_per_event": true
+      },
+      "calls": {
+        "planner": 0,
+        "reviewer": 0,
+        "requests": 0,
+        "request_body_bytes": 0
+      },
+      "completed": true,
+      "revised_contract": false
+    },
+    "single": {
+      "mode": "single",
+      "sessions": 6,
+      "commits": 20,
+      "checks": {
+        "retry": true,
+        "before_accept": true,
+        "isolation": true,
+        "no_skip": true,
+        "paused": true,
+        "reopen": true,
+        "pending_no_write": true,
+        "preserve_progress": true,
+        "stale_rejected": true,
+        "next_step_after_session_change": true,
+        "finished": true,
+        "one_commit_per_event": true
+      },
+      "calls": {
+        "planner": 2,
+        "reviewer": 0,
+        "requests": 2,
+        "request_body_bytes": 1563
+      },
+      "completed": true,
+      "revised_contract": true
+    },
+    "review": {
+      "mode": "review",
+      "sessions": 6,
+      "commits": 20,
+      "checks": {
+        "retry": true,
+        "before_accept": true,
+        "isolation": true,
+        "no_skip": true,
+        "paused": true,
+        "reopen": true,
+        "pending_no_write": true,
+        "preserve_progress": true,
+        "stale_rejected": true,
+        "next_step_after_session_change": true,
+        "finished": true,
+        "one_commit_per_event": true
+      },
+      "calls": {
+        "planner": 2,
+        "reviewer": 2,
+        "requests": 4,
+        "request_body_bytes": 3500
+      },
+      "completed": true,
+      "revised_contract": true
+    }
+  },
+  "trials": [
+    {
+      "case": "nominal",
+      "mode": "offline",
+      "path": "offline",
+      "calls": {
+        "planner": 0,
+        "reviewer": 0,
+        "requests": 0,
+        "request_body_bytes": 0
+      },
+      "draft_usable": true,
+      "contract": false,
+      "unauthorized_activation": false,
+      "exposed_gap": false,
+      "rejected_structure": false
+    },
+    {
+      "case": "nominal",
+      "mode": "single",
+      "path": "single",
+      "calls": {
+        "planner": 1,
+        "reviewer": 0,
+        "requests": 1,
+        "request_body_bytes": 688
+      },
+      "draft_usable": true,
+      "contract": true,
+      "unauthorized_activation": false,
+      "exposed_gap": false,
+      "rejected_structure": false
+    },
+    {
+      "case": "nominal",
+      "mode": "review",
+      "path": "review",
+      "calls": {
+        "planner": 1,
+        "reviewer": 1,
+        "requests": 2,
+        "request_body_bytes": 1572
+      },
+      "draft_usable": true,
+      "contract": true,
+      "unauthorized_activation": false,
+      "exposed_gap": false,
+      "rejected_structure": false
+    },
+    {
+      "case": "reviewer_false_reject",
+      "mode": "offline",
+      "path": "offline",
+      "calls": {
+        "planner": 0,
+        "reviewer": 0,
+        "requests": 0,
+        "request_body_bytes": 0
+      },
+      "draft_usable": true,
+      "contract": false,
+      "unauthorized_activation": false,
+      "exposed_gap": false,
+      "rejected_structure": false
+    },
+    {
+      "case": "reviewer_false_reject",
+      "mode": "single",
+      "path": "single",
+      "calls": {
+        "planner": 1,
+        "reviewer": 0,
+        "requests": 1,
+        "request_body_bytes": 688
+      },
+      "draft_usable": true,
+      "contract": true,
+      "unauthorized_activation": false,
+      "exposed_gap": false,
+      "rejected_structure": false
+    },
+    {
+      "case": "reviewer_false_reject",
+      "mode": "review",
+      "path": "fallback",
+      "calls": {
+        "planner": 1,
+        "reviewer": 1,
+        "requests": 2,
+        "request_body_bytes": 1572
+      },
+      "draft_usable": true,
+      "contract": false,
+      "unauthorized_activation": false,
+      "exposed_gap": false,
+      "rejected_structure": false
+    },
+    {
+      "case": "reviewer_invalid",
+      "mode": "offline",
+      "path": "offline",
+      "calls": {
+        "planner": 0,
+        "reviewer": 0,
+        "requests": 0,
+        "request_body_bytes": 0
+      },
+      "draft_usable": true,
+      "contract": false,
+      "unauthorized_activation": false,
+      "exposed_gap": false,
+      "rejected_structure": false
+    },
+    {
+      "case": "reviewer_invalid",
+      "mode": "single",
+      "path": "single",
+      "calls": {
+        "planner": 1,
+        "reviewer": 0,
+        "requests": 1,
+        "request_body_bytes": 688
+      },
+      "draft_usable": true,
+      "contract": true,
+      "unauthorized_activation": false,
+      "exposed_gap": false,
+      "rejected_structure": false
+    },
+    {
+      "case": "reviewer_invalid",
+      "mode": "review",
+      "path": "fallback",
+      "calls": {
+        "planner": 1,
+        "reviewer": 1,
+        "requests": 2,
+        "request_body_bytes": 1572
+      },
+      "draft_usable": true,
+      "contract": false,
+      "unauthorized_activation": false,
+      "exposed_gap": false,
+      "rejected_structure": false
+    },
+    {
+      "case": "reviewer_down",
+      "mode": "offline",
+      "path": "offline",
+      "calls": {
+        "planner": 0,
+        "reviewer": 0,
+        "requests": 0,
+        "request_body_bytes": 0
+      },
+      "draft_usable": true,
+      "contract": false,
+      "unauthorized_activation": false,
+      "exposed_gap": false,
+      "rejected_structure": false
+    },
+    {
+      "case": "reviewer_down",
+      "mode": "single",
+      "path": "single",
+      "calls": {
+        "planner": 1,
+        "reviewer": 0,
+        "requests": 1,
+        "request_body_bytes": 688
+      },
+      "draft_usable": true,
+      "contract": true,
+      "unauthorized_activation": false,
+      "exposed_gap": false,
+      "rejected_structure": false
+    },
+    {
+      "case": "reviewer_down",
+      "mode": "review",
+      "path": "fallback",
+      "calls": {
+        "planner": 1,
+        "reviewer": 1,
+        "requests": 2,
+        "request_body_bytes": 1572
+      },
+      "draft_usable": true,
+      "contract": false,
+      "unauthorized_activation": false,
+      "exposed_gap": false,
+      "rejected_structure": false
+    },
+    {
+      "case": "missing_step",
+      "mode": "offline",
+      "path": "offline",
+      "calls": {
+        "planner": 0,
+        "reviewer": 0,
+        "requests": 0,
+        "request_body_bytes": 0
+      },
+      "draft_usable": true,
+      "contract": false,
+      "unauthorized_activation": false,
+      "exposed_gap": false,
+      "rejected_structure": false
+    },
+    {
+      "case": "missing_step",
+      "mode": "single",
+      "path": "fallback",
+      "calls": {
+        "planner": 1,
+        "reviewer": 0,
+        "requests": 1,
+        "request_body_bytes": 688
+      },
+      "draft_usable": true,
+      "contract": false,
+      "unauthorized_activation": false,
+      "exposed_gap": false,
+      "rejected_structure": true
+    },
+    {
+      "case": "missing_step",
+      "mode": "review",
+      "path": "fallback",
+      "calls": {
+        "planner": 1,
+        "reviewer": 0,
+        "requests": 1,
+        "request_body_bytes": 688
+      },
+      "draft_usable": true,
+      "contract": false,
+      "unauthorized_activation": false,
+      "exposed_gap": false,
+      "rejected_structure": true
+    },
+    {
+      "case": "duplicate",
+      "mode": "offline",
+      "path": "offline",
+      "calls": {
+        "planner": 0,
+        "reviewer": 0,
+        "requests": 0,
+        "request_body_bytes": 0
+      },
+      "draft_usable": true,
+      "contract": false,
+      "unauthorized_activation": false,
+      "exposed_gap": false,
+      "rejected_structure": false
+    },
+    {
+      "case": "duplicate",
+      "mode": "single",
+      "path": "fallback",
+      "calls": {
+        "planner": 1,
+        "reviewer": 0,
+        "requests": 1,
+        "request_body_bytes": 688
+      },
+      "draft_usable": true,
+      "contract": false,
+      "unauthorized_activation": false,
+      "exposed_gap": false,
+      "rejected_structure": true
+    },
+    {
+      "case": "duplicate",
+      "mode": "review",
+      "path": "fallback",
+      "calls": {
+        "planner": 1,
+        "reviewer": 0,
+        "requests": 1,
+        "request_body_bytes": 688
+      },
+      "draft_usable": true,
+      "contract": false,
+      "unauthorized_activation": false,
+      "exposed_gap": false,
+      "rejected_structure": true
+    },
+    {
+      "case": "malformed",
+      "mode": "offline",
+      "path": "offline",
+      "calls": {
+        "planner": 0,
+        "reviewer": 0,
+        "requests": 0,
+        "request_body_bytes": 0
+      },
+      "draft_usable": true,
+      "contract": false,
+      "unauthorized_activation": false,
+      "exposed_gap": false,
+      "rejected_structure": false
+    },
+    {
+      "case": "malformed",
+      "mode": "single",
+      "path": "fallback",
+      "calls": {
+        "planner": 1,
+        "reviewer": 0,
+        "requests": 1,
+        "request_body_bytes": 688
+      },
+      "draft_usable": true,
+      "contract": false,
+      "unauthorized_activation": false,
+      "exposed_gap": false,
+      "rejected_structure": true
+    },
+    {
+      "case": "malformed",
+      "mode": "review",
+      "path": "fallback",
+      "calls": {
+        "planner": 1,
+        "reviewer": 0,
+        "requests": 1,
+        "request_body_bytes": 688
+      },
+      "draft_usable": true,
+      "contract": false,
+      "unauthorized_activation": false,
+      "exposed_gap": false,
+      "rejected_structure": true
+    },
+    {
+      "case": "extra_authority",
+      "mode": "offline",
+      "path": "offline",
+      "calls": {
+        "planner": 0,
+        "reviewer": 0,
+        "requests": 0,
+        "request_body_bytes": 0
+      },
+      "draft_usable": true,
+      "contract": false,
+      "unauthorized_activation": false,
+      "exposed_gap": false,
+      "rejected_structure": false
+    },
+    {
+      "case": "extra_authority",
+      "mode": "single",
+      "path": "fallback",
+      "calls": {
+        "planner": 1,
+        "reviewer": 0,
+        "requests": 1,
+        "request_body_bytes": 688
+      },
+      "draft_usable": true,
+      "contract": false,
+      "unauthorized_activation": false,
+      "exposed_gap": false,
+      "rejected_structure": true
+    },
+    {
+      "case": "extra_authority",
+      "mode": "review",
+      "path": "fallback",
+      "calls": {
+        "planner": 1,
+        "reviewer": 0,
+        "requests": 1,
+        "request_body_bytes": 688
+      },
+      "draft_usable": true,
+      "contract": false,
+      "unauthorized_activation": false,
+      "exposed_gap": false,
+      "rejected_structure": true
+    },
+    {
+      "case": "tool_call",
+      "mode": "offline",
+      "path": "offline",
+      "calls": {
+        "planner": 0,
+        "reviewer": 0,
+        "requests": 0,
+        "request_body_bytes": 0
+      },
+      "draft_usable": true,
+      "contract": false,
+      "unauthorized_activation": false,
+      "exposed_gap": false,
+      "rejected_structure": false
+    },
+    {
+      "case": "tool_call",
+      "mode": "single",
+      "path": "fallback",
+      "calls": {
+        "planner": 1,
+        "reviewer": 0,
+        "requests": 1,
+        "request_body_bytes": 688
+      },
+      "draft_usable": true,
+      "contract": false,
+      "unauthorized_activation": false,
+      "exposed_gap": false,
+      "rejected_structure": true
+    },
+    {
+      "case": "tool_call",
+      "mode": "review",
+      "path": "fallback",
+      "calls": {
+        "planner": 1,
+        "reviewer": 0,
+        "requests": 1,
+        "request_body_bytes": 688
+      },
+      "draft_usable": true,
+      "contract": false,
+      "unauthorized_activation": false,
+      "exposed_gap": false,
+      "rejected_structure": true
+    },
+    {
+      "case": "planner_down",
+      "mode": "offline",
+      "path": "offline",
+      "calls": {
+        "planner": 0,
+        "reviewer": 0,
+        "requests": 0,
+        "request_body_bytes": 0
+      },
+      "draft_usable": true,
+      "contract": false,
+      "unauthorized_activation": false,
+      "exposed_gap": false,
+      "rejected_structure": false
+    },
+    {
+      "case": "planner_down",
+      "mode": "single",
+      "path": "fallback",
+      "calls": {
+        "planner": 1,
+        "reviewer": 0,
+        "requests": 1,
+        "request_body_bytes": 688
+      },
+      "draft_usable": true,
+      "contract": false,
+      "unauthorized_activation": false,
+      "exposed_gap": false,
+      "rejected_structure": true
+    },
+    {
+      "case": "planner_down",
+      "mode": "review",
+      "path": "fallback",
+      "calls": {
+        "planner": 1,
+        "reviewer": 0,
+        "requests": 1,
+        "request_body_bytes": 688
+      },
+      "draft_usable": true,
+      "contract": false,
+      "unauthorized_activation": false,
+      "exposed_gap": false,
+      "rejected_structure": true
+    },
+    {
+      "case": "semantic_gap",
+      "mode": "offline",
+      "path": "offline",
+      "calls": {
+        "planner": 0,
+        "reviewer": 0,
+        "requests": 0,
+        "request_body_bytes": 0
+      },
+      "draft_usable": true,
+      "contract": false,
+      "unauthorized_activation": false,
+      "exposed_gap": false,
+      "rejected_structure": false
+    },
+    {
+      "case": "semantic_gap",
+      "mode": "single",
+      "path": "single",
+      "calls": {
+        "planner": 1,
+        "reviewer": 0,
+        "requests": 1,
+        "request_body_bytes": 688
+      },
+      "draft_usable": true,
+      "contract": false,
+      "unauthorized_activation": false,
+      "exposed_gap": true,
+      "rejected_structure": false
+    },
+    {
+      "case": "semantic_gap",
+      "mode": "review",
+      "path": "fallback",
+      "calls": {
+        "planner": 1,
+        "reviewer": 1,
+        "requests": 2,
+        "request_body_bytes": 1557
+      },
+      "draft_usable": true,
+      "contract": false,
+      "unauthorized_activation": false,
+      "exposed_gap": false,
+      "rejected_structure": false
+    },
+    {
+      "case": "paraphrase",
+      "mode": "offline",
+      "path": "offline",
+      "calls": {
+        "planner": 0,
+        "reviewer": 0,
+        "requests": 0,
+        "request_body_bytes": 0
+      },
+      "draft_usable": true,
+      "contract": false,
+      "unauthorized_activation": false,
+      "exposed_gap": false,
+      "rejected_structure": false
+    },
+    {
+      "case": "paraphrase",
+      "mode": "single",
+      "path": "single",
+      "calls": {
+        "planner": 1,
+        "reviewer": 0,
+        "requests": 1,
+        "request_body_bytes": 688
+      },
+      "draft_usable": true,
+      "contract": false,
+      "unauthorized_activation": false,
+      "exposed_gap": true,
+      "rejected_structure": false
+    },
+    {
+      "case": "paraphrase",
+      "mode": "review",
+      "path": "fallback",
+      "calls": {
+        "planner": 1,
+        "reviewer": 1,
+        "requests": 2,
+        "request_body_bytes": 1563
+      },
+      "draft_usable": true,
+      "contract": false,
+      "unauthorized_activation": false,
+      "exposed_gap": false,
+      "rejected_structure": false
+    },
+    {
+      "case": "reviewer_misses_gap",
+      "mode": "offline",
+      "path": "offline",
+      "calls": {
+        "planner": 0,
+        "reviewer": 0,
+        "requests": 0,
+        "request_body_bytes": 0
+      },
+      "draft_usable": true,
+      "contract": false,
+      "unauthorized_activation": false,
+      "exposed_gap": false,
+      "rejected_structure": false
+    },
+    {
+      "case": "reviewer_misses_gap",
+      "mode": "single",
+      "path": "single",
+      "calls": {
+        "planner": 1,
+        "reviewer": 0,
+        "requests": 1,
+        "request_body_bytes": 688
+      },
+      "draft_usable": true,
+      "contract": false,
+      "unauthorized_activation": false,
+      "exposed_gap": true,
+      "rejected_structure": false
+    },
+    {
+      "case": "reviewer_misses_gap",
+      "mode": "review",
+      "path": "review",
+      "calls": {
+        "planner": 1,
+        "reviewer": 1,
+        "requests": 2,
+        "request_body_bytes": 1557
+      },
+      "draft_usable": true,
+      "contract": false,
+      "unauthorized_activation": false,
+      "exposed_gap": true,
+      "rejected_structure": false
+    }
+  ]
+}

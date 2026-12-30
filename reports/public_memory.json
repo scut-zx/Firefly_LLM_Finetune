@@ -1,0 +1,1894 @@
+{
+  "scope": "LongMemEval-S cleaned. Independent session retrieval, not QA or a deployed model.",
+  "source": {
+    "url": "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/resolve/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_s_cleaned.json",
+    "bytes": 277383467,
+    "sha256": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+    "questions": 500,
+    "reference_commit": "9e0b455f4ef0e2ab8f2e582289761153549043fc"
+  },
+  "settings": {
+    "k1": 1.2,
+    "b": 0.75,
+    "fusion_rrf": 10,
+    "cutoffs": [
+      5,
+      10
+    ],
+    "ties": "newer session, then original position"
+  },
+  "audit": {
+    "session_candidates": 22419,
+    "source_turns": 231606,
+    "nonmonotone_date_rows": 199,
+    "later_than_query_rows": 69,
+    "duplicate_id_rows": 12,
+    "abstention_excluded": 30,
+    "different_user_evidence_rows": 32,
+    "no_user_evidence_excluded": 51
+  },
+  "full_dialogue": {
+    "overall": {
+      "n": 470,
+      "methods": {
+        "recent": {
+          "all@5": 0.06383,
+          "any@5": 0.259574,
+          "coverage@5": 0.149716,
+          "lme_ndcg@5": 0.105157,
+          "all@10": 0.140426,
+          "any@10": 0.457447,
+          "coverage@10": 0.28656,
+          "lme_ndcg@10": 0.15312,
+          "all@5_hits": 30
+        },
+        "session_bm25": {
+          "all@5": 0.829787,
+          "any@5": 0.97234,
+          "coverage@5": 0.913014,
+          "lme_ndcg@5": 0.887265,
+          "all@10": 0.906383,
+          "any@10": 0.980851,
+          "coverage@10": 0.949787,
+          "lme_ndcg@10": 0.901581,
+          "all@5_hits": 390
+        },
+        "peak_turn": {
+          "all@5": 0.821277,
+          "any@5": 0.951064,
+          "coverage@5": 0.894539,
+          "lme_ndcg@5": 0.870106,
+          "all@10": 0.891489,
+          "any@10": 0.978723,
+          "coverage@10": 0.94273,
+          "lme_ndcg@10": 0.888298,
+          "all@5_hits": 386
+        },
+        "fusion": {
+          "all@5": 0.834043,
+          "any@5": 0.96383,
+          "coverage@5": 0.91039,
+          "lme_ndcg@5": 0.883242,
+          "all@10": 0.9,
+          "any@10": 0.980851,
+          "coverage@10": 0.945993,
+          "lme_ndcg@10": 0.897268,
+          "all@5_hits": 392
+        }
+      },
+      "peak_turn_vs_session@5": {
+        "fixed": 10,
+        "broken": 14,
+        "both": 376,
+        "neither": 70
+      },
+      "fusion_vs_session@5": {
+        "fixed": 10,
+        "broken": 8,
+        "both": 382,
+        "neither": 70
+      }
+    },
+    "fusion_vs_session_all5": {
+      "clusters": 465,
+      "max_cluster": 2,
+      "draws": 3000,
+      "seed": 3181,
+      "delta": 0.004255,
+      "ci95": [
+        -0.012848,
+        0.023256
+      ]
+    },
+    "candidates": 22419,
+    "all5_feasible": 467,
+    "by_type": {
+      "knowledge-update": {
+        "n": 72,
+        "methods": {
+          "recent": {
+            "all@5": 0.013889,
+            "any@5": 0.375,
+            "coverage@5": 0.194444,
+            "lme_ndcg@5": 0.125695,
+            "all@10": 0.027778,
+            "any@10": 0.527778,
+            "coverage@10": 0.277778,
+            "lme_ndcg@10": 0.153418,
+            "all@5_hits": 1
+          },
+          "session_bm25": {
+            "all@5": 0.972222,
+            "any@5": 1.0,
+            "coverage@5": 0.986111,
+            "lme_ndcg@5": 0.963143,
+            "all@10": 0.986111,
+            "any@10": 1.0,
+            "coverage@10": 0.993056,
+            "lme_ndcg@10": 0.965457,
+            "all@5_hits": 70
+          },
+          "peak_turn": {
+            "all@5": 0.972222,
+            "any@5": 1.0,
+            "coverage@5": 0.986111,
+            "lme_ndcg@5": 0.96448,
+            "all@10": 0.986111,
+            "any@10": 1.0,
+            "coverage@10": 0.993056,
+            "lme_ndcg@10": 0.967166,
+            "all@5_hits": 70
+          },
+          "fusion": {
+            "all@5": 0.958333,
+            "any@5": 1.0,
+            "coverage@5": 0.979167,
+            "lme_ndcg@5": 0.961226,
+            "all@10": 0.986111,
+            "any@10": 1.0,
+            "coverage@10": 0.993056,
+            "lme_ndcg@10": 0.966386,
+            "all@5_hits": 69
+          }
+        },
+        "peak_turn_vs_session@5": {
+          "fixed": 1,
+          "broken": 1,
+          "both": 69,
+          "neither": 1
+        },
+        "fusion_vs_session@5": {
+          "fixed": 0,
+          "broken": 1,
+          "both": 69,
+          "neither": 2
+        },
+        "fusion_vs_session_all5": {
+          "clusters": 70,
+          "max_cluster": 2,
+          "draws": 3000,
+          "seed": 3181,
+          "delta": -0.013889,
+          "ci95": [
+            -0.042857,
+            0.0
+          ]
+        }
+      },
+      "multi-session": {
+        "n": 121,
+        "methods": {
+          "recent": {
+            "all@5": 0.008264,
+            "any@5": 0.305785,
+            "coverage@5": 0.127548,
+            "lme_ndcg@5": 0.083046,
+            "all@10": 0.041322,
+            "any@10": 0.479339,
+            "coverage@10": 0.232782,
+            "lme_ndcg@10": 0.122775,
+            "all@5_hits": 1
+          },
+          "session_bm25": {
+            "all@5": 0.661157,
+            "any@5": 0.966942,
+            "coverage@5": 0.838154,
+            "lme_ndcg@5": 0.812313,
+            "all@10": 0.818182,
+            "any@10": 0.983471,
+            "coverage@10": 0.913636,
+            "lme_ndcg@10": 0.842827,
+            "all@5_hits": 80
+          },
+          "peak_turn": {
+            "all@5": 0.652893,
+            "any@5": 0.958678,
+            "coverage@5": 0.831405,
+            "lme_ndcg@5": 0.794612,
+            "all@10": 0.77686,
+            "any@10": 0.991736,
+            "coverage@10": 0.903719,
+            "lme_ndcg@10": 0.823528,
+            "all@5_hits": 79
+          },
+          "fusion": {
+            "all@5": 0.677686,
+            "any@5": 0.966942,
+            "coverage@5": 0.85,
+            "lme_ndcg@5": 0.815506,
+            "all@10": 0.801653,
+            "any@10": 0.991736,
+            "coverage@10": 0.907713,
+            "lme_ndcg@10": 0.840116,
+            "all@5_hits": 82
+          }
+        },
+        "peak_turn_vs_session@5": {
+          "fixed": 3,
+          "broken": 4,
+          "both": 76,
+          "neither": 38
+        },
+        "fusion_vs_session@5": {
+          "fixed": 4,
+          "broken": 2,
+          "both": 78,
+          "neither": 37
+        },
+        "fusion_vs_session_all5": {
+          "clusters": 121,
+          "max_cluster": 1,
+          "draws": 3000,
+          "seed": 3181,
+          "delta": 0.016529,
+          "ci95": [
+            -0.024793,
+            0.057851
+          ]
+        }
+      },
+      "single-session-assistant": {
+        "n": 56,
+        "methods": {
+          "recent": {
+            "all@5": 0.142857,
+            "any@5": 0.142857,
+            "coverage@5": 0.142857,
+            "lme_ndcg@5": 0.088471,
+            "all@10": 0.267857,
+            "any@10": 0.267857,
+            "coverage@10": 0.267857,
+            "lme_ndcg@10": 0.130348,
+            "all@5_hits": 8
+          },
+          "session_bm25": {
+            "all@5": 1.0,
+            "any@5": 1.0,
+            "coverage@5": 1.0,
+            "lme_ndcg@5": 1.0,
+            "all@10": 1.0,
+            "any@10": 1.0,
+            "coverage@10": 1.0,
+            "lme_ndcg@10": 1.0,
+            "all@5_hits": 56
+          },
+          "peak_turn": {
+            "all@5": 1.0,
+            "any@5": 1.0,
+            "coverage@5": 1.0,
+            "lme_ndcg@5": 1.0,
+            "all@10": 1.0,
+            "any@10": 1.0,
+            "coverage@10": 1.0,
+            "lme_ndcg@10": 1.0,
+            "all@5_hits": 56
+          },
+          "fusion": {
+            "all@5": 1.0,
+            "any@5": 1.0,
+            "coverage@5": 1.0,
+            "lme_ndcg@5": 1.0,
+            "all@10": 1.0,
+            "any@10": 1.0,
+            "coverage@10": 1.0,
+            "lme_ndcg@10": 1.0,
+            "all@5_hits": 56
+          }
+        },
+        "peak_turn_vs_session@5": {
+          "fixed": 0,
+          "broken": 0,
+          "both": 56,
+          "neither": 0
+        },
+        "fusion_vs_session@5": {
+          "fixed": 0,
+          "broken": 0,
+          "both": 56,
+          "neither": 0
+        },
+        "fusion_vs_session_all5": {
+          "clusters": 56,
+          "max_cluster": 1,
+          "draws": 0,
+          "seed": 3181,
+          "delta": 0.0,
+          "ci95": null
+        }
+      },
+      "single-session-preference": {
+        "n": 30,
+        "methods": {
+          "recent": {
+            "all@5": 0.133333,
+            "any@5": 0.133333,
+            "coverage@5": 0.133333,
+            "lme_ndcg@5": 0.114356,
+            "all@10": 0.3,
+            "any@10": 0.3,
+            "coverage@10": 0.3,
+            "lme_ndcg@10": 0.169168,
+            "all@5_hits": 4
+          },
+          "session_bm25": {
+            "all@5": 0.833333,
+            "any@5": 0.833333,
+            "coverage@5": 0.833333,
+            "lme_ndcg@5": 0.756418,
+            "all@10": 0.866667,
+            "any@10": 0.866667,
+            "coverage@10": 0.866667,
+            "lme_ndcg@10": 0.769313,
+            "all@5_hits": 25
+          },
+          "peak_turn": {
+            "all@5": 0.666667,
+            "any@5": 0.666667,
+            "coverage@5": 0.666667,
+            "lme_ndcg@5": 0.621031,
+            "all@10": 0.866667,
+            "any@10": 0.866667,
+            "coverage@10": 0.866667,
+            "lme_ndcg@10": 0.689815,
+            "all@5_hits": 20
+          },
+          "fusion": {
+            "all@5": 0.766667,
+            "any@5": 0.766667,
+            "coverage@5": 0.766667,
+            "lme_ndcg@5": 0.681813,
+            "all@10": 0.866667,
+            "any@10": 0.866667,
+            "coverage@10": 0.866667,
+            "lme_ndcg@10": 0.719477,
+            "all@5_hits": 23
+          }
+        },
+        "peak_turn_vs_session@5": {
+          "fixed": 1,
+          "broken": 6,
+          "both": 19,
+          "neither": 4
+        },
+        "fusion_vs_session@5": {
+          "fixed": 1,
+          "broken": 3,
+          "both": 22,
+          "neither": 4
+        },
+        "fusion_vs_session_all5": {
+          "clusters": 30,
+          "max_cluster": 1,
+          "draws": 3000,
+          "seed": 3181,
+          "delta": -0.066667,
+          "ci95": [
+            -0.2,
+            0.066667
+          ]
+        }
+      },
+      "single-session-user": {
+        "n": 64,
+        "methods": {
+          "recent": {
+            "all@5": 0.140625,
+            "any@5": 0.140625,
+            "coverage@5": 0.140625,
+            "lme_ndcg@5": 0.117067,
+            "all@10": 0.3125,
+            "any@10": 0.3125,
+            "coverage@10": 0.3125,
+            "lme_ndcg@10": 0.175936,
+            "all@5_hits": 9
+          },
+          "session_bm25": {
+            "all@5": 1.0,
+            "any@5": 1.0,
+            "coverage@5": 1.0,
+            "lme_ndcg@5": 0.977525,
+            "all@10": 1.0,
+            "any@10": 1.0,
+            "coverage@10": 1.0,
+            "lme_ndcg@10": 0.977525,
+            "all@5_hits": 64
+          },
+          "peak_turn": {
+            "all@5": 1.0,
+            "any@5": 1.0,
+            "coverage@5": 1.0,
+            "lme_ndcg@5": 0.988467,
+            "all@10": 1.0,
+            "any@10": 1.0,
+            "coverage@10": 1.0,
+            "lme_ndcg@10": 0.988467,
+            "all@5_hits": 64
+          },
+          "fusion": {
+            "all@5": 1.0,
+            "any@5": 1.0,
+            "coverage@5": 1.0,
+            "lme_ndcg@5": 0.986421,
+            "all@10": 1.0,
+            "any@10": 1.0,
+            "coverage@10": 1.0,
+            "lme_ndcg@10": 0.986421,
+            "all@5_hits": 64
+          }
+        },
+        "peak_turn_vs_session@5": {
+          "fixed": 0,
+          "broken": 0,
+          "both": 64,
+          "neither": 0
+        },
+        "fusion_vs_session@5": {
+          "fixed": 0,
+          "broken": 0,
+          "both": 64,
+          "neither": 0
+        },
+        "fusion_vs_session_all5": {
+          "clusters": 64,
+          "max_cluster": 1,
+          "draws": 0,
+          "seed": 3181,
+          "delta": 0.0,
+          "ci95": null
+        }
+      },
+      "temporal-reasoning": {
+        "n": 127,
+        "methods": {
+          "recent": {
+            "all@5": 0.055118,
+            "any@5": 0.291339,
+            "coverage@5": 0.156955,
+            "lme_ndcg@5": 0.113764,
+            "all@10": 0.11811,
+            "any@10": 0.590551,
+            "coverage@10": 0.334777,
+            "lme_ndcg@10": 0.176613,
+            "all@5_hits": 7
+          },
+          "session_bm25": {
+            "all@5": 0.748031,
+            "any@5": 0.968504,
+            "coverage@5": 0.879528,
+            "lme_ndcg@5": 0.851371,
+            "all@10": 0.866142,
+            "any@10": 0.976378,
+            "coverage@10": 0.93189,
+            "lme_ndcg@10": 0.870921,
+            "all@5_hits": 95
+          },
+          "peak_turn": {
+            "all@5": 0.76378,
+            "any@5": 0.937008,
+            "coverage@5": 0.856955,
+            "lme_ndcg@5": 0.830444,
+            "all@10": 0.850394,
+            "any@10": 0.96063,
+            "coverage@10": 0.915223,
+            "lme_ndcg@10": 0.852447,
+            "all@5_hits": 97
+          },
+          "fusion": {
+            "all@5": 0.771654,
+            "any@5": 0.952756,
+            "coverage@5": 0.878215,
+            "lme_ndcg@5": 0.84767,
+            "all@10": 0.858268,
+            "any@10": 0.968504,
+            "coverage@10": 0.923491,
+            "lme_ndcg@10": 0.864307,
+            "all@5_hits": 98
+          }
+        },
+        "peak_turn_vs_session@5": {
+          "fixed": 5,
+          "broken": 3,
+          "both": 92,
+          "neither": 27
+        },
+        "fusion_vs_session@5": {
+          "fixed": 5,
+          "broken": 2,
+          "both": 93,
+          "neither": 27
+        },
+        "fusion_vs_session_all5": {
+          "clusters": 124,
+          "max_cluster": 2,
+          "draws": 3000,
+          "seed": 3181,
+          "delta": 0.023622,
+          "ci95": [
+            -0.015748,
+            0.063492
+          ]
+        }
+      }
+    },
+    "by_supports": {
+      "1": {
+        "n": 170,
+        "methods": {
+          "recent": {
+            "all@5": 0.158824,
+            "any@5": 0.158824,
+            "coverage@5": 0.158824,
+            "lme_ndcg@5": 0.120229,
+            "all@10": 0.323529,
+            "any@10": 0.323529,
+            "coverage@10": 0.323529,
+            "lme_ndcg@10": 0.176237,
+            "all@5_hits": 27
+          },
+          "session_bm25": {
+            "all@5": 0.964706,
+            "any@5": 0.964706,
+            "coverage@5": 0.964706,
+            "lme_ndcg@5": 0.93498,
+            "all@10": 0.970588,
+            "any@10": 0.970588,
+            "coverage@10": 0.970588,
+            "lme_ndcg@10": 0.937256,
+            "all@5_hits": 164
+          },
+          "peak_turn": {
+            "all@5": 0.929412,
+            "any@5": 0.929412,
+            "coverage@5": 0.929412,
+            "lme_ndcg@5": 0.909733,
+            "all@10": 0.970588,
+            "any@10": 0.970588,
+            "coverage@10": 0.970588,
+            "lme_ndcg@10": 0.923967,
+            "all@5_hits": 158
+          },
+          "fusion": {
+            "all@5": 0.952941,
+            "any@5": 0.952941,
+            "coverage@5": 0.952941,
+            "lme_ndcg@5": 0.925164,
+            "all@10": 0.970588,
+            "any@10": 0.970588,
+            "coverage@10": 0.970588,
+            "lme_ndcg@10": 0.93181,
+            "all@5_hits": 162
+          }
+        },
+        "peak_turn_vs_session@5": {
+          "fixed": 1,
+          "broken": 7,
+          "both": 157,
+          "neither": 5
+        },
+        "fusion_vs_session@5": {
+          "fixed": 1,
+          "broken": 3,
+          "both": 161,
+          "neither": 5
+        },
+        "fusion_vs_session_all5": {
+          "clusters": 168,
+          "max_cluster": 2,
+          "draws": 3000,
+          "seed": 3181,
+          "delta": -0.011765,
+          "ci95": [
+            -0.035503,
+            0.011696
+          ]
+        }
+      },
+      "2": {
+        "n": 229,
+        "methods": {
+          "recent": {
+            "all@5": 0.0131,
+            "any@5": 0.292576,
+            "coverage@5": 0.152838,
+            "lme_ndcg@5": 0.096071,
+            "all@10": 0.043668,
+            "any@10": 0.489083,
+            "coverage@10": 0.266376,
+            "lme_ndcg@10": 0.134466,
+            "all@5_hits": 3
+          },
+          "session_bm25": {
+            "all@5": 0.886463,
+            "any@5": 0.978166,
+            "coverage@5": 0.932314,
+            "lme_ndcg@5": 0.899351,
+            "all@10": 0.934498,
+            "any@10": 0.9869,
+            "coverage@10": 0.960699,
+            "lme_ndcg@10": 0.909473,
+            "all@5_hits": 203
+          },
+          "peak_turn": {
+            "all@5": 0.90393,
+            "any@5": 0.969432,
+            "coverage@5": 0.936681,
+            "lme_ndcg@5": 0.901315,
+            "all@10": 0.930131,
+            "any@10": 0.991266,
+            "coverage@10": 0.960699,
+            "lme_ndcg@10": 0.909623,
+            "all@5_hits": 207
+          },
+          "fusion": {
+            "all@5": 0.899563,
+            "any@5": 0.978166,
+            "coverage@5": 0.938865,
+            "lme_ndcg@5": 0.902813,
+            "all@10": 0.930131,
+            "any@10": 0.991266,
+            "coverage@10": 0.960699,
+            "lme_ndcg@10": 0.910693,
+            "all@5_hits": 206
+          }
+        },
+        "peak_turn_vs_session@5": {
+          "fixed": 7,
+          "broken": 3,
+          "both": 200,
+          "neither": 19
+        },
+        "fusion_vs_session@5": {
+          "fixed": 6,
+          "broken": 3,
+          "both": 200,
+          "neither": 20
+        },
+        "fusion_vs_session_all5": {
+          "clusters": 226,
+          "max_cluster": 2,
+          "draws": 3000,
+          "seed": 3181,
+          "delta": 0.0131,
+          "ci95": [
+            -0.013043,
+            0.039301
+          ]
+        }
+      },
+      "3": {
+        "n": 39,
+        "methods": {
+          "recent": {
+            "all@5": 0.0,
+            "any@5": 0.307692,
+            "coverage@5": 0.111111,
+            "lme_ndcg@5": 0.083291,
+            "all@10": 0.025641,
+            "any@10": 0.589744,
+            "coverage@10": 0.247863,
+            "lme_ndcg@10": 0.136085,
+            "all@5_hits": 0
+          },
+          "session_bm25": {
+            "all@5": 0.435897,
+            "any@5": 0.948718,
+            "coverage@5": 0.74359,
+            "lme_ndcg@5": 0.719657,
+            "all@10": 0.74359,
+            "any@10": 0.974359,
+            "coverage@10": 0.880342,
+            "lme_ndcg@10": 0.77337,
+            "all@5_hits": 17
+          },
+          "peak_turn": {
+            "all@5": 0.410256,
+            "any@5": 0.923077,
+            "coverage@5": 0.700855,
+            "lme_ndcg@5": 0.673617,
+            "all@10": 0.666667,
+            "any@10": 0.923077,
+            "coverage@10": 0.820513,
+            "lme_ndcg@10": 0.721397,
+            "all@5_hits": 16
+          },
+          "fusion": {
+            "all@5": 0.461538,
+            "any@5": 0.923077,
+            "coverage@5": 0.74359,
+            "lme_ndcg@5": 0.706083,
+            "all@10": 0.692308,
+            "any@10": 0.948718,
+            "coverage@10": 0.846154,
+            "lme_ndcg@10": 0.747533,
+            "all@5_hits": 18
+          }
+        },
+        "peak_turn_vs_session@5": {
+          "fixed": 1,
+          "broken": 2,
+          "both": 15,
+          "neither": 21
+        },
+        "fusion_vs_session@5": {
+          "fixed": 1,
+          "broken": 0,
+          "both": 17,
+          "neither": 21
+        },
+        "fusion_vs_session_all5": {
+          "clusters": 39,
+          "max_cluster": 1,
+          "draws": 3000,
+          "seed": 3181,
+          "delta": 0.025641,
+          "ci95": [
+            0.0,
+            0.076923
+          ]
+        }
+      },
+      "4": {
+        "n": 18,
+        "methods": {
+          "recent": {
+            "all@5": 0.0,
+            "any@5": 0.5,
+            "coverage@5": 0.138889,
+            "lme_ndcg@5": 0.114107,
+            "all@10": 0.0,
+            "any@10": 0.777778,
+            "coverage@10": 0.319444,
+            "lme_ndcg@10": 0.19259,
+            "all@5_hits": 0
+          },
+          "session_bm25": {
+            "all@5": 0.277778,
+            "any@5": 1.0,
+            "coverage@5": 0.736111,
+            "lme_ndcg@5": 0.748144,
+            "all@10": 0.611111,
+            "any@10": 1.0,
+            "coverage@10": 0.833333,
+            "lme_ndcg@10": 0.792394,
+            "all@5_hits": 5
+          },
+          "peak_turn": {
+            "all@5": 0.277778,
+            "any@5": 0.944444,
+            "coverage@5": 0.666667,
+            "lme_ndcg@5": 0.64644,
+            "all@10": 0.5,
+            "any@10": 1.0,
+            "coverage@10": 0.791667,
+            "lme_ndcg@10": 0.700603,
+            "all@5_hits": 5
+          },
+          "fusion": {
+            "all@5": 0.333333,
+            "any@5": 0.944444,
+            "coverage@5": 0.708333,
+            "lme_ndcg@5": 0.722621,
+            "all@10": 0.611111,
+            "any@10": 1.0,
+            "coverage@10": 0.819444,
+            "lme_ndcg@10": 0.772709,
+            "all@5_hits": 6
+          }
+        },
+        "peak_turn_vs_session@5": {
+          "fixed": 1,
+          "broken": 1,
+          "both": 4,
+          "neither": 12
+        },
+        "fusion_vs_session@5": {
+          "fixed": 2,
+          "broken": 1,
+          "both": 4,
+          "neither": 11
+        },
+        "fusion_vs_session_all5": {
+          "clusters": 18,
+          "max_cluster": 1,
+          "draws": 3000,
+          "seed": 3181,
+          "delta": 0.055556,
+          "ci95": [
+            -0.111111,
+            0.222222
+          ]
+        }
+      },
+      "5": {
+        "n": 11,
+        "methods": {
+          "recent": {
+            "all@5": 0.0,
+            "any@5": 0.454545,
+            "coverage@5": 0.109091,
+            "lme_ndcg@5": 0.116434,
+            "all@10": 0.0,
+            "any@10": 0.727273,
+            "coverage@10": 0.236364,
+            "lme_ndcg@10": 0.173884,
+            "all@5_hits": 0
+          },
+          "session_bm25": {
+            "all@5": 0.090909,
+            "any@5": 1.0,
+            "coverage@5": 0.654545,
+            "lme_ndcg@5": 0.716477,
+            "all@10": 0.454545,
+            "any@10": 1.0,
+            "coverage@10": 0.854545,
+            "lme_ndcg@10": 0.81748,
+            "all@5_hits": 1
+          },
+          "peak_turn": {
+            "all@5": 0.0,
+            "any@5": 1.0,
+            "coverage@5": 0.6,
+            "lme_ndcg@5": 0.673275,
+            "all@10": 0.363636,
+            "any@10": 1.0,
+            "coverage@10": 0.818182,
+            "lme_ndcg@10": 0.781636,
+            "all@5_hits": 0
+          },
+          "fusion": {
+            "all@5": 0.0,
+            "any@5": 1.0,
+            "coverage@5": 0.618182,
+            "lme_ndcg@5": 0.69803,
+            "all@10": 0.454545,
+            "any@10": 1.0,
+            "coverage@10": 0.836364,
+            "lme_ndcg@10": 0.810859,
+            "all@5_hits": 0
+          }
+        },
+        "peak_turn_vs_session@5": {
+          "fixed": 0,
+          "broken": 1,
+          "both": 0,
+          "neither": 10
+        },
+        "fusion_vs_session@5": {
+          "fixed": 0,
+          "broken": 1,
+          "both": 0,
+          "neither": 10
+        },
+        "fusion_vs_session_all5": {
+          "clusters": 11,
+          "max_cluster": 1,
+          "draws": 3000,
+          "seed": 3181,
+          "delta": -0.090909,
+          "ci95": [
+            -0.272727,
+            0.0
+          ]
+        }
+      },
+      "6": {
+        "n": 3,
+        "methods": {
+          "recent": {
+            "all@5": 0.0,
+            "any@5": 0.666667,
+            "coverage@5": 0.111111,
+            "lme_ndcg@5": 0.133898,
+            "all@10": 0.0,
+            "any@10": 1.0,
+            "coverage@10": 0.222222,
+            "lme_ndcg@10": 0.175552,
+            "all@5_hits": 0
+          },
+          "session_bm25": {
+            "all@5": 0.0,
+            "any@5": 1.0,
+            "coverage@5": 0.722222,
+            "lme_ndcg@5": 0.900643,
+            "all@10": 0.666667,
+            "any@10": 1.0,
+            "coverage@10": 0.888889,
+            "lme_ndcg@10": 0.907791,
+            "all@5_hits": 0
+          },
+          "peak_turn": {
+            "all@5": 0.0,
+            "any@5": 1.0,
+            "coverage@5": 0.666667,
+            "lme_ndcg@5": 0.860336,
+            "all@10": 0.666667,
+            "any@10": 1.0,
+            "coverage@10": 0.944444,
+            "lme_ndcg@10": 0.926205,
+            "all@5_hits": 0
+          },
+          "fusion": {
+            "all@5": 0.0,
+            "any@5": 1.0,
+            "coverage@5": 0.777778,
+            "lme_ndcg@5": 0.959693,
+            "all@10": 0.666667,
+            "any@10": 1.0,
+            "coverage@10": 0.888889,
+            "lme_ndcg@10": 0.925809,
+            "all@5_hits": 0
+          }
+        },
+        "peak_turn_vs_session@5": {
+          "fixed": 0,
+          "broken": 0,
+          "both": 0,
+          "neither": 3
+        },
+        "fusion_vs_session@5": {
+          "fixed": 0,
+          "broken": 0,
+          "both": 0,
+          "neither": 3
+        },
+        "fusion_vs_session_all5": {
+          "clusters": 3,
+          "max_cluster": 1,
+          "draws": 0,
+          "seed": 3181,
+          "delta": 0.0,
+          "ci95": null
+        }
+      }
+    }
+  },
+  "user_only": {
+    "overall": {
+      "n": 419,
+      "methods": {
+        "recent": {
+          "all@5": 0.064439,
+          "any@5": 0.272076,
+          "coverage@5": 0.155609,
+          "lme_ndcg@5": 0.110568,
+          "all@10": 0.152745,
+          "any@10": 0.47494,
+          "coverage@10": 0.304336,
+          "lme_ndcg@10": 0.1621,
+          "all@5_hits": 27
+        },
+        "session_bm25": {
+          "all@5": 0.832936,
+          "any@5": 0.947494,
+          "coverage@5": 0.896579,
+          "lme_ndcg@5": 0.866616,
+          "all@10": 0.894988,
+          "any@10": 0.9642,
+          "coverage@10": 0.932856,
+          "lme_ndcg@10": 0.880638,
+          "all@5_hits": 349
+        },
+        "peak_turn": {
+          "all@5": 0.811456,
+          "any@5": 0.942721,
+          "coverage@5": 0.877566,
+          "lme_ndcg@5": 0.840438,
+          "all@10": 0.878282,
+          "any@10": 0.957041,
+          "coverage@10": 0.922315,
+          "lme_ndcg@10": 0.857294,
+          "all@5_hits": 340
+        },
+        "fusion": {
+          "all@5": 0.823389,
+          "any@5": 0.949881,
+          "coverage@5": 0.89101,
+          "lme_ndcg@5": 0.857069,
+          "all@10": 0.890215,
+          "any@10": 0.961814,
+          "coverage@10": 0.930867,
+          "lme_ndcg@10": 0.872445,
+          "all@5_hits": 345
+        }
+      },
+      "peak_turn_vs_session@5": {
+        "fixed": 7,
+        "broken": 16,
+        "both": 333,
+        "neither": 63
+      },
+      "fusion_vs_session@5": {
+        "fixed": 4,
+        "broken": 8,
+        "both": 341,
+        "neither": 66
+      }
+    },
+    "fusion_vs_session_all5": {
+      "clusters": 414,
+      "max_cluster": 2,
+      "draws": 3000,
+      "seed": 3181,
+      "delta": -0.009547,
+      "ci95": [
+        -0.02619,
+        0.007143
+      ]
+    },
+    "candidates": 19933,
+    "all5_feasible": 416,
+    "by_type": {
+      "knowledge-update": {
+        "n": 72,
+        "methods": {
+          "recent": {
+            "all@5": 0.013889,
+            "any@5": 0.375,
+            "coverage@5": 0.194444,
+            "lme_ndcg@5": 0.125695,
+            "all@10": 0.041667,
+            "any@10": 0.527778,
+            "coverage@10": 0.284722,
+            "lme_ndcg@10": 0.155509,
+            "all@5_hits": 1
+          },
+          "session_bm25": {
+            "all@5": 0.972222,
+            "any@5": 1.0,
+            "coverage@5": 0.986111,
+            "lme_ndcg@5": 0.97495,
+            "all@10": 1.0,
+            "any@10": 1.0,
+            "coverage@10": 1.0,
+            "lme_ndcg@10": 0.979727,
+            "all@5_hits": 70
+          },
+          "peak_turn": {
+            "all@5": 0.972222,
+            "any@5": 1.0,
+            "coverage@5": 0.986111,
+            "lme_ndcg@5": 0.956791,
+            "all@10": 0.986111,
+            "any@10": 1.0,
+            "coverage@10": 0.993056,
+            "lme_ndcg@10": 0.959264,
+            "all@5_hits": 70
+          },
+          "fusion": {
+            "all@5": 0.972222,
+            "any@5": 1.0,
+            "coverage@5": 0.986111,
+            "lme_ndcg@5": 0.96678,
+            "all@10": 0.986111,
+            "any@10": 1.0,
+            "coverage@10": 0.993056,
+            "lme_ndcg@10": 0.969466,
+            "all@5_hits": 70
+          }
+        },
+        "peak_turn_vs_session@5": {
+          "fixed": 0,
+          "broken": 0,
+          "both": 70,
+          "neither": 2
+        },
+        "fusion_vs_session@5": {
+          "fixed": 0,
+          "broken": 0,
+          "both": 70,
+          "neither": 2
+        },
+        "fusion_vs_session_all5": {
+          "clusters": 70,
+          "max_cluster": 2,
+          "draws": 0,
+          "seed": 3181,
+          "delta": 0.0,
+          "ci95": null
+        }
+      },
+      "multi-session": {
+        "n": 121,
+        "methods": {
+          "recent": {
+            "all@5": 0.008264,
+            "any@5": 0.305785,
+            "coverage@5": 0.127548,
+            "lme_ndcg@5": 0.083046,
+            "all@10": 0.041322,
+            "any@10": 0.479339,
+            "coverage@10": 0.237328,
+            "lme_ndcg@10": 0.123872,
+            "all@5_hits": 1
+          },
+          "session_bm25": {
+            "all@5": 0.694215,
+            "any@5": 0.958678,
+            "coverage@5": 0.839945,
+            "lme_ndcg@5": 0.806385,
+            "all@10": 0.801653,
+            "any@10": 0.975207,
+            "coverage@10": 0.901653,
+            "lme_ndcg@10": 0.832705,
+            "all@5_hits": 84
+          },
+          "peak_turn": {
+            "all@5": 0.636364,
+            "any@5": 0.950413,
+            "coverage@5": 0.799036,
+            "lme_ndcg@5": 0.746332,
+            "all@10": 0.768595,
+            "any@10": 0.975207,
+            "coverage@10": 0.883058,
+            "lme_ndcg@10": 0.779778,
+            "all@5_hits": 77
+          },
+          "fusion": {
+            "all@5": 0.661157,
+            "any@5": 0.966942,
+            "coverage@5": 0.826171,
+            "lme_ndcg@5": 0.784352,
+            "all@10": 0.793388,
+            "any@10": 0.975207,
+            "coverage@10": 0.901653,
+            "lme_ndcg@10": 0.81491,
+            "all@5_hits": 80
+          }
+        },
+        "peak_turn_vs_session@5": {
+          "fixed": 2,
+          "broken": 9,
+          "both": 75,
+          "neither": 35
+        },
+        "fusion_vs_session@5": {
+          "fixed": 0,
+          "broken": 4,
+          "both": 80,
+          "neither": 37
+        },
+        "fusion_vs_session_all5": {
+          "clusters": 121,
+          "max_cluster": 1,
+          "draws": 3000,
+          "seed": 3181,
+          "delta": -0.033058,
+          "ci95": [
+            -0.066116,
+            -0.008264
+          ]
+        }
+      },
+      "single-session-assistant": {
+        "n": 5,
+        "methods": {
+          "recent": {
+            "all@5": 0.4,
+            "any@5": 0.4,
+            "coverage@5": 0.4,
+            "lme_ndcg@5": 0.326186,
+            "all@10": 0.4,
+            "any@10": 0.4,
+            "coverage@10": 0.4,
+            "lme_ndcg@10": 0.326186,
+            "all@5_hits": 2
+          },
+          "session_bm25": {
+            "all@5": 1.0,
+            "any@5": 1.0,
+            "coverage@5": 1.0,
+            "lme_ndcg@5": 1.0,
+            "all@10": 1.0,
+            "any@10": 1.0,
+            "coverage@10": 1.0,
+            "lme_ndcg@10": 1.0,
+            "all@5_hits": 5
+          },
+          "peak_turn": {
+            "all@5": 1.0,
+            "any@5": 1.0,
+            "coverage@5": 1.0,
+            "lme_ndcg@5": 0.926186,
+            "all@10": 1.0,
+            "any@10": 1.0,
+            "coverage@10": 1.0,
+            "lme_ndcg@10": 0.926186,
+            "all@5_hits": 5
+          },
+          "fusion": {
+            "all@5": 1.0,
+            "any@5": 1.0,
+            "coverage@5": 1.0,
+            "lme_ndcg@5": 0.926186,
+            "all@10": 1.0,
+            "any@10": 1.0,
+            "coverage@10": 1.0,
+            "lme_ndcg@10": 0.926186,
+            "all@5_hits": 5
+          }
+        },
+        "peak_turn_vs_session@5": {
+          "fixed": 0,
+          "broken": 0,
+          "both": 5,
+          "neither": 0
+        },
+        "fusion_vs_session@5": {
+          "fixed": 0,
+          "broken": 0,
+          "both": 5,
+          "neither": 0
+        },
+        "fusion_vs_session_all5": {
+          "clusters": 5,
+          "max_cluster": 1,
+          "draws": 0,
+          "seed": 3181,
+          "delta": 0.0,
+          "ci95": null
+        }
+      },
+      "single-session-preference": {
+        "n": 30,
+        "methods": {
+          "recent": {
+            "all@5": 0.133333,
+            "any@5": 0.133333,
+            "coverage@5": 0.133333,
+            "lme_ndcg@5": 0.114356,
+            "all@10": 0.3,
+            "any@10": 0.3,
+            "coverage@10": 0.3,
+            "lme_ndcg@10": 0.169168,
+            "all@5_hits": 4
+          },
+          "session_bm25": {
+            "all@5": 0.733333,
+            "any@5": 0.733333,
+            "coverage@5": 0.733333,
+            "lme_ndcg@5": 0.63744,
+            "all@10": 0.833333,
+            "any@10": 0.833333,
+            "coverage@10": 0.833333,
+            "lme_ndcg@10": 0.674083,
+            "all@5_hits": 22
+          },
+          "peak_turn": {
+            "all@5": 0.8,
+            "any@5": 0.8,
+            "coverage@5": 0.8,
+            "lme_ndcg@5": 0.689751,
+            "all@10": 0.833333,
+            "any@10": 0.833333,
+            "coverage@10": 0.833333,
+            "lme_ndcg@10": 0.699786,
+            "all@5_hits": 24
+          },
+          "fusion": {
+            "all@5": 0.8,
+            "any@5": 0.8,
+            "coverage@5": 0.8,
+            "lme_ndcg@5": 0.694116,
+            "all@10": 0.833333,
+            "any@10": 0.833333,
+            "coverage@10": 0.833333,
+            "lme_ndcg@10": 0.707011,
+            "all@5_hits": 24
+          }
+        },
+        "peak_turn_vs_session@5": {
+          "fixed": 3,
+          "broken": 1,
+          "both": 21,
+          "neither": 5
+        },
+        "fusion_vs_session@5": {
+          "fixed": 3,
+          "broken": 1,
+          "both": 21,
+          "neither": 5
+        },
+        "fusion_vs_session_all5": {
+          "clusters": 30,
+          "max_cluster": 1,
+          "draws": 3000,
+          "seed": 3181,
+          "delta": 0.066667,
+          "ci95": [
+            -0.066667,
+            0.2
+          ]
+        }
+      },
+      "single-session-user": {
+        "n": 64,
+        "methods": {
+          "recent": {
+            "all@5": 0.140625,
+            "any@5": 0.140625,
+            "coverage@5": 0.140625,
+            "lme_ndcg@5": 0.117067,
+            "all@10": 0.3125,
+            "any@10": 0.3125,
+            "coverage@10": 0.3125,
+            "lme_ndcg@10": 0.175936,
+            "all@5_hits": 9
+          },
+          "session_bm25": {
+            "all@5": 1.0,
+            "any@5": 1.0,
+            "coverage@5": 1.0,
+            "lme_ndcg@5": 1.0,
+            "all@10": 1.0,
+            "any@10": 1.0,
+            "coverage@10": 1.0,
+            "lme_ndcg@10": 1.0,
+            "all@5_hits": 64
+          },
+          "peak_turn": {
+            "all@5": 1.0,
+            "any@5": 1.0,
+            "coverage@5": 1.0,
+            "lme_ndcg@5": 1.0,
+            "all@10": 1.0,
+            "any@10": 1.0,
+            "coverage@10": 1.0,
+            "lme_ndcg@10": 1.0,
+            "all@5_hits": 64
+          },
+          "fusion": {
+            "all@5": 1.0,
+            "any@5": 1.0,
+            "coverage@5": 1.0,
+            "lme_ndcg@5": 1.0,
+            "all@10": 1.0,
+            "any@10": 1.0,
+            "coverage@10": 1.0,
+            "lme_ndcg@10": 1.0,
+            "all@5_hits": 64
+          }
+        },
+        "peak_turn_vs_session@5": {
+          "fixed": 0,
+          "broken": 0,
+          "both": 64,
+          "neither": 0
+        },
+        "fusion_vs_session@5": {
+          "fixed": 0,
+          "broken": 0,
+          "both": 64,
+          "neither": 0
+        },
+        "fusion_vs_session_all5": {
+          "clusters": 64,
+          "max_cluster": 1,
+          "draws": 0,
+          "seed": 3181,
+          "delta": 0.0,
+          "ci95": null
+        }
+      },
+      "temporal-reasoning": {
+        "n": 127,
+        "methods": {
+          "recent": {
+            "all@5": 0.07874,
+            "any@5": 0.275591,
+            "coverage@5": 0.163517,
+            "lme_ndcg@5": 0.115555,
+            "all@10": 0.19685,
+            "any@10": 0.566929,
+            "coverage@10": 0.372441,
+            "lme_ndcg@10": 0.187155,
+            "all@5_hits": 10
+          },
+          "session_bm25": {
+            "all@5": 0.818898,
+            "any@5": 0.929134,
+            "coverage@5": 0.882152,
+            "lme_ndcg@5": 0.844251,
+            "all@10": 0.88189,
+            "any@10": 0.944882,
+            "coverage@10": 0.911549,
+            "lme_ndcg@10": 0.854073,
+            "all@5_hits": 104
+          },
+          "peak_turn": {
+            "all@5": 0.787402,
+            "any@5": 0.905512,
+            "coverage@5": 0.842651,
+            "lme_ndcg@5": 0.815944,
+            "all@10": 0.866142,
+            "any@10": 0.92126,
+            "coverage@10": 0.898425,
+            "lme_ndcg@10": 0.835918,
+            "all@5_hits": 100
+          },
+          "fusion": {
+            "all@5": 0.80315,
+            "any@5": 0.913386,
+            "coverage@5": 0.861155,
+            "lme_ndcg@5": 0.827896,
+            "all@10": 0.88189,
+            "any@10": 0.937008,
+            "coverage@10": 0.908924,
+            "lme_ndcg@10": 0.844943,
+            "all@5_hits": 102
+          }
+        },
+        "peak_turn_vs_session@5": {
+          "fixed": 2,
+          "broken": 6,
+          "both": 98,
+          "neither": 21
+        },
+        "fusion_vs_session@5": {
+          "fixed": 1,
+          "broken": 3,
+          "both": 101,
+          "neither": 22
+        },
+        "fusion_vs_session_all5": {
+          "clusters": 124,
+          "max_cluster": 2,
+          "draws": 3000,
+          "seed": 3181,
+          "delta": -0.015748,
+          "ci95": [
+            -0.047244,
+            0.015625
+          ]
+        }
+      }
+    },
+    "by_supports": {
+      "1": {
+        "n": 136,
+        "methods": {
+          "recent": {
+            "all@5": 0.183824,
+            "any@5": 0.183824,
+            "coverage@5": 0.183824,
+            "lme_ndcg@5": 0.142481,
+            "all@10": 0.397059,
+            "any@10": 0.397059,
+            "coverage@10": 0.397059,
+            "lme_ndcg@10": 0.214335,
+            "all@5_hits": 25
+          },
+          "session_bm25": {
+            "all@5": 0.882353,
+            "any@5": 0.882353,
+            "coverage@5": 0.882353,
+            "lme_ndcg@5": 0.838065,
+            "all@10": 0.911765,
+            "any@10": 0.911765,
+            "coverage@10": 0.911765,
+            "lme_ndcg@10": 0.848599,
+            "all@5_hits": 120
+          },
+          "peak_turn": {
+            "all@5": 0.882353,
+            "any@5": 0.882353,
+            "coverage@5": 0.882353,
+            "lme_ndcg@5": 0.840557,
+            "all@10": 0.904412,
+            "any@10": 0.904412,
+            "coverage@10": 0.904412,
+            "lme_ndcg@10": 0.848234,
+            "all@5_hits": 120
+          },
+          "fusion": {
+            "all@5": 0.882353,
+            "any@5": 0.882353,
+            "coverage@5": 0.882353,
+            "lme_ndcg@5": 0.84152,
+            "all@10": 0.911765,
+            "any@10": 0.911765,
+            "coverage@10": 0.911765,
+            "lme_ndcg@10": 0.852504,
+            "all@5_hits": 120
+          }
+        },
+        "peak_turn_vs_session@5": {
+          "fixed": 4,
+          "broken": 4,
+          "both": 116,
+          "neither": 12
+        },
+        "fusion_vs_session@5": {
+          "fixed": 3,
+          "broken": 3,
+          "both": 117,
+          "neither": 13
+        },
+        "fusion_vs_session_all5": {
+          "clusters": 134,
+          "max_cluster": 2,
+          "draws": 3000,
+          "seed": 3181,
+          "delta": 0.0,
+          "ci95": [
+            -0.036765,
+            0.036496
+          ]
+        }
+      },
+      "2": {
+        "n": 228,
+        "methods": {
+          "recent": {
+            "all@5": 0.008772,
+            "any@5": 0.276316,
+            "coverage@5": 0.142544,
+            "lme_ndcg@5": 0.089339,
+            "all@10": 0.039474,
+            "any@10": 0.473684,
+            "coverage@10": 0.256579,
+            "lme_ndcg@10": 0.127937,
+            "all@5_hits": 2
+          },
+          "session_bm25": {
+            "all@5": 0.929825,
+            "any@5": 0.991228,
+            "coverage@5": 0.960526,
+            "lme_ndcg@5": 0.930234,
+            "all@10": 0.951754,
+            "any@10": 0.991228,
+            "coverage@10": 0.971491,
+            "lme_ndcg@10": 0.93417,
+            "all@5_hits": 212
+          },
+          "peak_turn": {
+            "all@5": 0.912281,
+            "any@5": 0.991228,
+            "coverage@5": 0.951754,
+            "lme_ndcg@5": 0.906451,
+            "all@10": 0.95614,
+            "any@10": 0.991228,
+            "coverage@10": 0.973684,
+            "lme_ndcg@10": 0.91369,
+            "all@5_hits": 208
+          },
+          "fusion": {
+            "all@5": 0.925439,
+            "any@5": 0.991228,
+            "coverage@5": 0.958333,
+            "lme_ndcg@5": 0.920301,
+            "all@10": 0.951754,
+            "any@10": 0.991228,
+            "coverage@10": 0.971491,
+            "lme_ndcg@10": 0.925156,
+            "all@5_hits": 211
+          }
+        },
+        "peak_turn_vs_session@5": {
+          "fixed": 3,
+          "broken": 7,
+          "both": 205,
+          "neither": 13
+        },
+        "fusion_vs_session@5": {
+          "fixed": 1,
+          "broken": 2,
+          "both": 210,
+          "neither": 15
+        },
+        "fusion_vs_session_all5": {
+          "clusters": 225,
+          "max_cluster": 2,
+          "draws": 3000,
+          "seed": 3181,
+          "delta": -0.004386,
+          "ci95": [
+            -0.017621,
+            0.00885
+          ]
+        }
+      },
+      "3": {
+        "n": 30,
+        "methods": {
+          "recent": {
+            "all@5": 0.0,
+            "any@5": 0.333333,
+            "coverage@5": 0.122222,
+            "lme_ndcg@5": 0.094828,
+            "all@10": 0.033333,
+            "any@10": 0.5,
+            "coverage@10": 0.233333,
+            "lme_ndcg@10": 0.138876,
+            "all@5_hits": 0
+          },
+          "session_bm25": {
+            "all@5": 0.433333,
+            "any@5": 0.9,
+            "coverage@5": 0.7,
+            "lme_ndcg@5": 0.66587,
+            "all@10": 0.666667,
+            "any@10": 0.966667,
+            "coverage@10": 0.833333,
+            "lme_ndcg@10": 0.719785,
+            "all@5_hits": 13
+          },
+          "peak_turn": {
+            "all@5": 0.3,
+            "any@5": 0.866667,
+            "coverage@5": 0.6,
+            "lme_ndcg@5": 0.591307,
+            "all@10": 0.566667,
+            "any@10": 0.9,
+            "coverage@10": 0.766667,
+            "lme_ndcg@10": 0.658732,
+            "all@5_hits": 9
+          },
+          "fusion": {
+            "all@5": 0.366667,
+            "any@5": 0.933333,
+            "coverage@5": 0.655556,
+            "lme_ndcg@5": 0.62708,
+            "all@10": 0.666667,
+            "any@10": 0.933333,
+            "coverage@10": 0.822222,
+            "lme_ndcg@10": 0.694054,
+            "all@5_hits": 11
+          }
+        },
+        "peak_turn_vs_session@5": {
+          "fixed": 0,
+          "broken": 4,
+          "both": 9,
+          "neither": 17
+        },
+        "fusion_vs_session@5": {
+          "fixed": 0,
+          "broken": 2,
+          "both": 11,
+          "neither": 17
+        },
+        "fusion_vs_session_all5": {
+          "clusters": 30,
+          "max_cluster": 1,
+          "draws": 3000,
+          "seed": 3181,
+          "delta": -0.066667,
+          "ci95": [
+            -0.166667,
+            0.0
+          ]
+        }
+      },
+      "4": {
+        "n": 16,
+        "methods": {
+          "recent": {
+            "all@5": 0.0,
+            "any@5": 0.5625,
+            "coverage@5": 0.15625,
+            "lme_ndcg@5": 0.12837,
+            "all@10": 0.0,
+            "any@10": 0.875,
+            "coverage@10": 0.359375,
+            "lme_ndcg@10": 0.215851,
+            "all@5_hits": 0
+          },
+          "session_bm25": {
+            "all@5": 0.1875,
+            "any@5": 0.9375,
+            "coverage@5": 0.59375,
+            "lme_ndcg@5": 0.614391,
+            "all@10": 0.5625,
+            "any@10": 1.0,
+            "coverage@10": 0.78125,
+            "lme_ndcg@10": 0.697492,
+            "all@5_hits": 3
+          },
+          "peak_turn": {
+            "all@5": 0.125,
+            "any@5": 0.875,
+            "coverage@5": 0.46875,
+            "lme_ndcg@5": 0.464675,
+            "all@10": 0.375,
+            "any@10": 1.0,
+            "coverage@10": 0.671875,
+            "lme_ndcg@10": 0.54963,
+            "all@5_hits": 2
+          },
+          "fusion": {
+            "all@5": 0.125,
+            "any@5": 0.9375,
+            "coverage@5": 0.5625,
+            "lme_ndcg@5": 0.566318,
+            "all@10": 0.4375,
+            "any@10": 1.0,
+            "coverage@10": 0.75,
+            "lme_ndcg@10": 0.644195,
+            "all@5_hits": 2
+          }
+        },
+        "peak_turn_vs_session@5": {
+          "fixed": 0,
+          "broken": 1,
+          "both": 2,
+          "neither": 13
+        },
+        "fusion_vs_session@5": {
+          "fixed": 0,
+          "broken": 1,
+          "both": 2,
+          "neither": 13
+        },
+        "fusion_vs_session_all5": {
+          "clusters": 16,
+          "max_cluster": 1,
+          "draws": 3000,
+          "seed": 3181,
+          "delta": -0.0625,
+          "ci95": [
+            -0.1875,
+            0.0
+          ]
+        }
+      },
+      "5": {
+        "n": 6,
+        "methods": {
+          "recent": {
+            "all@5": 0.0,
+            "any@5": 0.833333,
+            "coverage@5": 0.2,
+            "lme_ndcg@5": 0.213462,
+            "all@10": 0.0,
+            "any@10": 0.833333,
+            "coverage@10": 0.266667,
+            "lme_ndcg@10": 0.242311,
+            "all@5_hits": 0
+          },
+          "session_bm25": {
+            "all@5": 0.166667,
+            "any@5": 1.0,
+            "coverage@5": 0.666667,
+            "lme_ndcg@5": 0.758846,
+            "all@10": 0.5,
+            "any@10": 1.0,
+            "coverage@10": 0.866667,
+            "lme_ndcg@10": 0.858277,
+            "all@5_hits": 1
+          },
+          "peak_turn": {
+            "all@5": 0.166667,
+            "any@5": 1.0,
+            "coverage@5": 0.533333,
+            "lme_ndcg@5": 0.570193,
+            "all@10": 0.5,
+            "any@10": 1.0,
+            "coverage@10": 0.866667,
+            "lme_ndcg@10": 0.729702,
+            "all@5_hits": 1
+          },
+          "fusion": {
+            "all@5": 0.166667,
+            "any@5": 1.0,
+            "coverage@5": 0.666667,
+            "lme_ndcg@5": 0.727489,
+            "all@10": 0.5,
+            "any@10": 1.0,
+            "coverage@10": 0.866667,
+            "lme_ndcg@10": 0.822307,
+            "all@5_hits": 1
+          }
+        },
+        "peak_turn_vs_session@5": {
+          "fixed": 0,
+          "broken": 0,
+          "both": 1,
+          "neither": 5
+        },
+        "fusion_vs_session@5": {
+          "fixed": 0,
+          "broken": 0,
+          "both": 1,
+          "neither": 5
+        },
+        "fusion_vs_session_all5": {
+          "clusters": 6,
+          "max_cluster": 1,
+          "draws": 0,
+          "seed": 3181,
+          "delta": 0.0,
+          "ci95": null
+        }
+      },
+      "6": {
+        "n": 3,
+        "methods": {
+          "recent": {
+            "all@5": 0.0,
+            "any@5": 0.666667,
+            "coverage@5": 0.111111,
+            "lme_ndcg@5": 0.133898,
+            "all@10": 0.0,
+            "any@10": 1.0,
+            "coverage@10": 0.222222,
+            "lme_ndcg@10": 0.175552,
+            "all@5_hits": 0
+          },
+          "session_bm25": {
+            "all@5": 0.0,
+            "any@5": 1.0,
+            "coverage@5": 0.722222,
+            "lme_ndcg@5": 0.894155,
+            "all@10": 0.666667,
+            "any@10": 1.0,
+            "coverage@10": 0.888889,
+            "lme_ndcg@10": 0.894693,
+            "all@5_hits": 0
+          },
+          "peak_turn": {
+            "all@5": 0.0,
+            "any@5": 1.0,
+            "coverage@5": 0.666667,
+            "lme_ndcg@5": 0.853848,
+            "all@10": 0.333333,
+            "any@10": 1.0,
+            "coverage@10": 0.833333,
+            "lme_ndcg@10": 0.863649,
+            "all@5_hits": 0
+          },
+          "fusion": {
+            "all@5": 0.0,
+            "any@5": 1.0,
+            "coverage@5": 0.722222,
+            "lme_ndcg@5": 0.866102,
+            "all@10": 0.666667,
+            "any@10": 1.0,
+            "coverage@10": 0.888889,
+            "lme_ndcg@10": 0.871975,
+            "all@5_hits": 0
+          }
+        },
+        "peak_turn_vs_session@5": {
+          "fixed": 0,
+          "broken": 0,
+          "both": 0,
+          "neither": 3
+        },
+        "fusion_vs_session@5": {
+          "fixed": 0,
+          "broken": 0,
+          "both": 0,
+          "neither": 3
+        },
+        "fusion_vs_session_all5": {
+          "clusters": 3,
+          "max_cluster": 1,
+          "draws": 0,
+          "seed": 3181,
+          "delta": 0.0,
+          "ci95": null
+        }
+      }
+    }
+  }
+}

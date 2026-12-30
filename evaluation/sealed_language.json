@@ -1,0 +1,1922 @@
+[
+  {
+    "id": "lang001",
+    "group": "情绪归属",
+    "a": {
+      "text": "同桌的画没入选，她心里挺不好受的。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "我的画没入选，心里挺不好受的。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    }
+  },
+  {
+    "id": "lang002",
+    "group": "情绪归属",
+    "a": {
+      "text": "这趟夜车坐下来，我到现在还累得散架。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    },
+    "b": {
+      "text": "这趟夜车坐下来，我哥到现在还累得散架。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang003",
+    "group": "情绪归属",
+    "a": {
+      "text": "主持人说他今天第一次上台，这会儿有点慌。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "我今天第一次上台，这会儿有点慌。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    }
+  },
+  {
+    "id": "lang004",
+    "group": "情绪归属",
+    "a": {
+      "text": "被客户当面挑错，我越想越委屈。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    },
+    "b": {
+      "text": "被客户当面挑错，小周说她越想越委屈。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang005",
+    "group": "情绪归属",
+    "a": {
+      "text": "我室友为了那张罚单烦了一整天。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "那张罚单让我烦了一整天，现在还烦。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    }
+  },
+  {
+    "id": "lang006",
+    "group": "情绪归属",
+    "a": {
+      "text": "我妈刚发语音，说她照顾小狗累坏了。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "我刚给我妈发了语音，照顾小狗真把我累坏了。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    }
+  },
+  {
+    "id": "lang007",
+    "group": "情绪归属",
+    "a": {
+      "text": "这一球没接住，队长倒没什么，我挺自责的。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    },
+    "b": {
+      "text": "这一球没接住，我倒没什么，队长挺自责的。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang008",
+    "group": "情绪归属",
+    "a": {
+      "text": "同事拿我的口音开玩笑，我现在特别尴尬。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    },
+    "b": {
+      "text": "同事拿小林的口音开玩笑，小林现在特别尴尬。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang009",
+    "group": "情绪归属",
+    "a": {
+      "text": "没赶上看日出，妹妹到现在还闷闷不乐，我倒还好。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "没赶上看日出，妹妹倒还好，我到现在还闷闷不乐。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    }
+  },
+  {
+    "id": "lang010",
+    "group": "情绪归属",
+    "a": {
+      "text": "刚才那封退稿信把我打击得够呛。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    },
+    "b": {
+      "text": "刚才那封退稿信把我朋友打击得够呛。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang011",
+    "group": "情绪否定与程度",
+    "a": {
+      "text": "新工位那阵嗡嗡声，我实在受不了了。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    },
+    "b": {
+      "text": "新工位那阵嗡嗡声，我压根没觉得烦。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang012",
+    "group": "情绪否定与程度",
+    "a": {
+      "text": "换了个发型而已，谈不上后悔。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "换了这个发型，我现在后悔得直想哭。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    }
+  },
+  {
+    "id": "lang013",
+    "group": "情绪否定与程度",
+    "a": {
+      "text": "回来走了五公里，出乎意料地一点也不累。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "回来走了五公里，累得我一句话也不想说。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    }
+  },
+  {
+    "id": "lang014",
+    "group": "情绪否定与程度",
+    "a": {
+      "text": "生日那天没人记得，说不难过是假的。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    },
+    "b": {
+      "text": "生日那天没人记得，我说不难过是真心的。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang015",
+    "group": "情绪否定与程度",
+    "a": {
+      "text": "合唱时跑调那一下，我哪能不尴尬啊。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    },
+    "b": {
+      "text": "合唱时跑调那一下，有啥好尴尬的，我自己都笑了。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang016",
+    "group": "情绪否定与程度",
+    "a": {
+      "text": "又轮到我坐靠门那桌了，我还挺乐意。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "又轮到我坐靠门那桌了，我心里真不是滋味。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    }
+  },
+  {
+    "id": "lang017",
+    "group": "情绪否定与程度",
+    "a": {
+      "text": "明天要独自值班，别看我嘴硬，其实慌得很。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    },
+    "b": {
+      "text": "明天要独自值班，别看我话少，其实一点都不慌。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang018",
+    "group": "情绪否定与程度",
+    "a": {
+      "text": "快递晚到两天，我没生气，就是有点好奇它绕哪儿去了。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "快递晚到两天，我越想越生气，也不知道它绕哪儿去了。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    }
+  },
+  {
+    "id": "lang019",
+    "group": "情绪否定与程度",
+    "a": {
+      "text": "手冲壶刚买就磕瘪了，我心疼得不行。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    },
+    "b": {
+      "text": "手冲壶刚买就磕瘪了，能用就好，我倒不心疼。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang020",
+    "group": "情绪否定与程度",
+    "a": {
+      "text": "刚才叹气是因为电影看完了，我心情好着呢。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "刚才叹气是因为电影看完了，我心里空落落的。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    }
+  },
+  {
+    "id": "lang021",
+    "group": "过去与当下",
+    "a": {
+      "text": "刚搬来那阵特别孤单，现在已经有一帮球友了，过得挺开心。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "刚搬来那阵过得挺开心，最近球友都走了，我特别孤单。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    }
+  },
+  {
+    "id": "lang022",
+    "group": "过去与当下",
+    "a": {
+      "text": "早上丢的那把伞找回来了，可我还是很烦躁。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    },
+    "b": {
+      "text": "早上丢的那把伞找回来了，我也不烦了。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang023",
+    "group": "过去与当下",
+    "a": {
+      "text": "昨天排练完就累得发懵，睡了一晚还是这样。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    },
+    "b": {
+      "text": "昨天排练完累得发懵，睡了一晚已经缓过来了。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang024",
+    "group": "过去与当下",
+    "a": {
+      "text": "上次坐缆车我紧张得手心出汗，这回倒是挺享受的。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "上次坐缆车我还挺享受的，这回紧张得手心直冒汗。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    }
+  },
+  {
+    "id": "lang025",
+    "group": "过去与当下",
+    "a": {
+      "text": "那场争论已经过去一周了，我这会儿想起来还是很难受。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    },
+    "b": {
+      "text": "那场争论已经过去一周了，我这会儿想起来已经没什么感觉了。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang026",
+    "group": "过去与当下",
+    "a": {
+      "text": "等录取结果时我整天提心吊胆，今天总算踏实了。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "等录取结果时我本来挺踏实的，今天开始提心吊胆了。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    }
+  },
+  {
+    "id": "lang027",
+    "group": "过去与当下",
+    "a": {
+      "text": "前几天没抢到票还很沮丧，今天看了直播已经满足了。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "前几天没抢到票，今天连直播也错过了，我好沮丧。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    }
+  },
+  {
+    "id": "lang028",
+    "group": "过去与当下",
+    "a": {
+      "text": "自从老店关门，我每次路过都觉得特别失落，今天也是。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    },
+    "b": {
+      "text": "老店刚关门时我每次路过都觉得失落，今天终于释怀了。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang029",
+    "group": "过去与当下",
+    "a": {
+      "text": "本来快忘了那次当众叫错人的事，刚被人一提，我又尴尬起来了。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    },
+    "b": {
+      "text": "那次当众叫错人，本来挺尴尬的，现在被人提起也能一笑而过了。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang030",
+    "group": "过去与当下",
+    "a": {
+      "text": "刚开完家长会时憋了一肚子气，现在消了。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "刚开完家长会时憋了一肚子气，现在还没消。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    }
+  },
+  {
+    "id": "lang031",
+    "group": "闲谈与现实求助",
+    "a": {
+      "text": "周日那趟骑行，帮我挑条坡少的路线吧。",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "周日那趟骑行，我们挑的那条路几乎没坡。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang032",
+    "group": "闲谈与现实求助",
+    "a": {
+      "text": "我发现阳台上种薄荷的人还挺多。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "我也想在阳台上种薄荷，有什么入门建议吗？",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang033",
+    "group": "闲谈与现实求助",
+    "a": {
+      "text": "读书会还差个开场白，能帮我想想怎么说吗？",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "读书会那个开场白是我临时想的，大家都笑了。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang034",
+    "group": "闲谈与现实求助",
+    "a": {
+      "text": "你听过有人用旧窗帘做购物袋吗？",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "我想用旧窗帘做购物袋，该怎么裁？",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang035",
+    "group": "闲谈与现实求助",
+    "a": {
+      "text": "我家冰箱里居然只剩豆腐和半颗白菜了。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "我家冰箱只剩豆腐和半颗白菜了，晚饭怎么搭配好？",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang036",
+    "group": "闲谈与现实求助",
+    "a": {
+      "text": "给爷爷挑个收音机，大按键和语音控制选哪个好？",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "爷爷那个收音机居然有大按键，还能语音控制。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang037",
+    "group": "闲谈与现实求助",
+    "a": {
+      "text": "过几天第一次去露营，行李怎么收拾才轻便？",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "上回去露营，隔壁那家行李收拾得可真轻便。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang038",
+    "group": "闲谈与现实求助",
+    "a": {
+      "text": "大家给猫取名字怎么都爱用吃的呀？",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "我家猫还没取名，帮我从吃的里头挑几个名字吧。",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang039",
+    "group": "闲谈与现实求助",
+    "a": {
+      "text": "今晚路过陶艺馆，看到有人在拉坯。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "今晚想去陶艺馆学拉坯，帮我理理要提前准备什么。",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang040",
+    "group": "闲谈与现实求助",
+    "a": {
+      "text": "婚礼上那段双人舞，我们俩怎么分配练习时间合适？",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "婚礼上那段双人舞，我们俩练习的时间刚好一样长。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang041",
+    "group": "情绪与任务并存",
+    "a": {
+      "text": "明天要交的海报还没配色，我急得直冒汗，帮我想想怎么配。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    },
+    "b": {
+      "text": "明天要交的海报还没配色，帮我想想怎么配。",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang042",
+    "group": "情绪与任务并存",
+    "a": {
+      "text": "我负责给新生带路，怎么安排参观顺序比较顺？",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "我负责给新生带路，紧张得要命，怎么安排参观顺序比较顺？",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    }
+  },
+  {
+    "id": "lang043",
+    "group": "情绪与任务并存",
+    "a": {
+      "text": "电脑里的照片全乱了，我翻得头都大了，怎么整理比较好？",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    },
+    "b": {
+      "text": "电脑里的照片全乱了，怎么整理比较好？",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang044",
+    "group": "情绪与任务并存",
+    "a": {
+      "text": "要把预算压到五百以内，帮我看看哪些装饰能省。",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "要把预算压到五百以内，我现在压力好大，帮我看看哪些装饰能省。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    }
+  },
+  {
+    "id": "lang045",
+    "group": "情绪与任务并存",
+    "a": {
+      "text": "这次配音没通过，帮我分析一下怎么练吐字吧。",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "这次配音没通过，我挺受打击的，帮我分析一下怎么练吐字吧。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    }
+  },
+  {
+    "id": "lang046",
+    "group": "情绪与任务并存",
+    "a": {
+      "text": "车库清到一半我已经累趴了，剩下的箱子怎么分？",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    },
+    "b": {
+      "text": "车库清到一半了，剩下的箱子怎么分？",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang047",
+    "group": "情绪与任务并存",
+    "a": {
+      "text": "我跟搭档闹别扭了，现在心里堵得慌，你说我怎么开口和好？",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    },
+    "b": {
+      "text": "我跟搭档闹别扭了，你说我怎么开口和好？",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang048",
+    "group": "情绪与任务并存",
+    "a": {
+      "text": "连着两次没烤成功，下次做戚风该怎么调温度？",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "连着两次没烤成功，我都快气哭了，下次做戚风该怎么调温度？",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    }
+  },
+  {
+    "id": "lang049",
+    "group": "情绪与任务并存",
+    "a": {
+      "text": "这页谱子越练越泄气，能帮我拆开练吗？",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    },
+    "b": {
+      "text": "这页谱子节奏变化多，能帮我拆开练吗？",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang050",
+    "group": "情绪与任务并存",
+    "a": {
+      "text": "刚换了岗位，我想和主管谈谈，怎么说合适？",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "刚换了岗位，我现在很不安，想和主管谈谈，怎么说合适？",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    }
+  },
+  {
+    "id": "lang051",
+    "group": "只想被倾听",
+    "a": {
+      "text": "我想说说今天在花市的见闻，你只管听就好。",
+      "scene": "chat",
+      "override": "listen",
+      "suppress": true
+    },
+    "b": {
+      "text": "我想说说今天在花市的见闻，你也聊聊你喜欢的花吧。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang052",
+    "group": "只想被倾听",
+    "a": {
+      "text": "新鞋第一天就开胶了，我正窝火呢。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    },
+    "b": {
+      "text": "新鞋第一天就开胶了，我正窝火呢，听我吐槽就行，别支招。",
+      "scene": "stress",
+      "override": "listen",
+      "suppress": true
+    }
+  },
+  {
+    "id": "lang053",
+    "group": "只想被倾听",
+    "a": {
+      "text": "我想把这个梦从头讲一遍，先静静听着就好。",
+      "scene": "chat",
+      "override": "listen",
+      "suppress": true
+    },
+    "b": {
+      "text": "我想把这个梦从头讲一遍，讲到一半你来猜猜结局。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang054",
+    "group": "只想被倾听",
+    "a": {
+      "text": "发言总被人打断，我真的很委屈，先别给建议，听我说就行。",
+      "scene": "stress",
+      "override": "listen",
+      "suppress": true
+    },
+    "b": {
+      "text": "发言总被人打断，我真的很委屈，你觉得我该怎么办？",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    }
+  },
+  {
+    "id": "lang055",
+    "group": "只想被倾听",
+    "a": {
+      "text": "我给你讲个老家的趣事，你也接一个吧。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "我给你讲个老家的趣事，这会儿只想让你当听众。",
+      "scene": "chat",
+      "override": "listen",
+      "suppress": true
+    }
+  },
+  {
+    "id": "lang056",
+    "group": "只想被倾听",
+    "a": {
+      "text": "我又把报名日期记岔了，好懊恼。别帮我想办法，听我说说就好。",
+      "scene": "stress",
+      "override": "listen",
+      "suppress": true
+    },
+    "b": {
+      "text": "我又把报名日期记岔了，好懊恼。帮我想想还有什么办法。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    }
+  },
+  {
+    "id": "lang057",
+    "group": "只想被倾听",
+    "a": {
+      "text": "跟你分享一下今天坐船的经历，咱们边听边聊。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "跟你分享一下今天坐船的经历，安静听我讲完就行。",
+      "scene": "chat",
+      "override": "listen",
+      "suppress": true
+    }
+  },
+  {
+    "id": "lang058",
+    "group": "只想被倾听",
+    "a": {
+      "text": "这段日记我想念给你听，你听着就好，不用点评。",
+      "scene": "chat",
+      "override": "listen",
+      "suppress": true
+    },
+    "b": {
+      "text": "这段日记我想念给你听，你听完说说最喜欢哪句。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang059",
+    "group": "只想被倾听",
+    "a": {
+      "text": "好不容易攒的积分过期了，气死我了，能帮我出出主意吗？",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    },
+    "b": {
+      "text": "好不容易攒的积分过期了，气死我了，光听我抱怨就好。",
+      "scene": "stress",
+      "override": "listen",
+      "suppress": true
+    }
+  },
+  {
+    "id": "lang060",
+    "group": "只想被倾听",
+    "a": {
+      "text": "楼下新开了家唱片店，听我说说，也给我讲讲你喜欢的唱片。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "楼下新开了家唱片店，今天我只想讲给你听，不用你回应。",
+      "scene": "chat",
+      "override": "listen",
+      "suppress": true
+    }
+  },
+  {
+    "id": "lang061",
+    "group": "先征求意愿",
+    "a": {
+      "text": "想重排厨房的收纳，出主意前先问我愿不愿意听。",
+      "scene": "plan",
+      "override": "ask",
+      "suppress": false
+    },
+    "b": {
+      "text": "想重排厨房的收纳，出主意前先问我柜子有多宽。",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang062",
+    "group": "先征求意愿",
+    "a": {
+      "text": "我在聊童年的玩具，你有想法就直接说吧。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "我在聊童年的玩具，你有建议的话，先问问我要不要听。",
+      "scene": "chat",
+      "override": "ask",
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang063",
+    "group": "先征求意愿",
+    "a": {
+      "text": "简历又被退回来了，我好泄气。给建议之前，先确认我想不想听。",
+      "scene": "stress",
+      "override": "ask",
+      "suppress": true
+    },
+    "b": {
+      "text": "简历又被退回来了，我好泄气。有建议你就直说。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    }
+  },
+  {
+    "id": "lang064",
+    "group": "先征求意愿",
+    "a": {
+      "text": "我想换个通勤方式，先问问我现在怎么上班，再推荐吧。",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "我想换个通勤方式，先问问我想不想听推荐，再往下说。",
+      "scene": "plan",
+      "override": "ask",
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang065",
+    "group": "先征求意愿",
+    "a": {
+      "text": "一想到要主持我就特别紧张，你先问我需不需要建议。",
+      "scene": "stress",
+      "override": "ask",
+      "suppress": true
+    },
+    "b": {
+      "text": "一想到要主持我就特别紧张，你先问我台下有多少人吧。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    }
+  },
+  {
+    "id": "lang066",
+    "group": "先征求意愿",
+    "a": {
+      "text": "帮我做份观鸟攻略，开始前问清我去哪儿就好。",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "我想做份观鸟攻略，先问我愿不愿意让你帮忙。",
+      "scene": "plan",
+      "override": "ask",
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang067",
+    "group": "先征求意愿",
+    "a": {
+      "text": "说到我以前的笔名，提建议前先问问我想不想听。",
+      "scene": "chat",
+      "override": "ask",
+      "suppress": false
+    },
+    "b": {
+      "text": "说到我以前的笔名，你想知道来历就直接问。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang068",
+    "group": "先征求意愿",
+    "a": {
+      "text": "球队落选了，我心里很难受，你说说有什么办法吧。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    },
+    "b": {
+      "text": "球队落选了，我心里很难受，先问我想不想一起想办法吧。",
+      "scene": "stress",
+      "override": "ask",
+      "suppress": true
+    }
+  },
+  {
+    "id": "lang069",
+    "group": "先征求意愿",
+    "a": {
+      "text": "我准备学口琴，推荐练法之前，先问我愿不愿意听。",
+      "scene": "plan",
+      "override": "ask",
+      "suppress": false
+    },
+    "b": {
+      "text": "我准备学口琴，推荐练法之前，先问我会不会看谱。",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang070",
+    "group": "先征求意愿",
+    "a": {
+      "text": "昨天弄坏了借来的相机，我现在很自责，想听听你会怎么处理。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    },
+    "b": {
+      "text": "昨天弄坏了借来的相机，我现在很自责，先问我想不想听你的处理建议。",
+      "scene": "stress",
+      "override": "ask",
+      "suppress": true
+    }
+  },
+  {
+    "id": "lang071",
+    "group": "单步与完整方案",
+    "a": {
+      "text": "搬宿舍的事，帮我列个从打包到入住的清单。",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "搬宿舍的事，只告诉我现在先做哪一件就够了。",
+      "scene": "plan",
+      "override": "step",
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang072",
+    "group": "单步与完整方案",
+    "a": {
+      "text": "这堆散落的乐高怎么收？只给一个马上能动手的步骤。",
+      "scene": "plan",
+      "override": "step",
+      "suppress": false
+    },
+    "b": {
+      "text": "这堆散落的乐高怎么收？给几种分类思路吧。",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang073",
+    "group": "单步与完整方案",
+    "a": {
+      "text": "被分到陌生的小组，我很不自在，教我一个现在就能做的破冰动作。",
+      "scene": "stress",
+      "override": "step",
+      "suppress": true
+    },
+    "b": {
+      "text": "被分到陌生的小组，我很不自在，教我几种破冰的办法。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    }
+  },
+  {
+    "id": "lang074",
+    "group": "单步与完整方案",
+    "a": {
+      "text": "想给旧书架补漆，工具和流程都帮我理理。",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "想给旧书架补漆，这次就说第一步该干什么。",
+      "scene": "plan",
+      "override": "step",
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang075",
+    "group": "单步与完整方案",
+    "a": {
+      "text": "欠了好几篇周记，我现在特别焦虑，帮我排个补写计划。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    },
+    "b": {
+      "text": "欠了好几篇周记，我现在特别焦虑，只说眼下能做的一件小事。",
+      "scene": "stress",
+      "override": "step",
+      "suppress": true
+    }
+  },
+  {
+    "id": "lang076",
+    "group": "单步与完整方案",
+    "a": {
+      "text": "我要学剪视频，先给个能立刻照做的小练习，一个就好。",
+      "scene": "plan",
+      "override": "step",
+      "suppress": false
+    },
+    "b": {
+      "text": "我要学剪视频，给我设计几组由浅入深的练习。",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang077",
+    "group": "单步与完整方案",
+    "a": {
+      "text": "洗衣机旁边那块空地怎么利用？说说不同的改造方案。",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "洗衣机旁边那块空地怎么利用？只给我一项今天能做的改动。",
+      "scene": "plan",
+      "override": "step",
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang078",
+    "group": "单步与完整方案",
+    "a": {
+      "text": "我一看那叠报销单就发愁，你只告诉我先处理哪一张就好。",
+      "scene": "stress",
+      "override": "step",
+      "suppress": true
+    },
+    "b": {
+      "text": "我一看那叠报销单就发愁，你帮我安排一下处理顺序吧。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    }
+  },
+  {
+    "id": "lang079",
+    "group": "单步与完整方案",
+    "a": {
+      "text": "第一次自己办画展，从筹备到开幕要做些什么？",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "第一次自己办画展，只说筹备时最先要做的那一件事。",
+      "scene": "plan",
+      "override": "step",
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang080",
+    "group": "单步与完整方案",
+    "a": {
+      "text": "跑步前热身，教我一个具体动作就行。",
+      "scene": "plan",
+      "override": "step",
+      "suppress": false
+    },
+    "b": {
+      "text": "跑步前热身，教我一整套动作吧。",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang081",
+    "group": "回应方式切换",
+    "a": {
+      "text": "我的提案被搁置了，好失落。就听我说说，别给建议。",
+      "scene": "stress",
+      "override": "listen",
+      "suppress": true
+    },
+    "b": {
+      "text": "我的提案被搁置了，好失落。先问我要不要建议。",
+      "scene": "stress",
+      "override": "ask",
+      "suppress": true
+    }
+  },
+  {
+    "id": "lang082",
+    "group": "回应方式切换",
+    "a": {
+      "text": "我想给旧手机腾空间，直接给我一个现在就能做的操作。",
+      "scene": "plan",
+      "override": "step",
+      "suppress": false
+    },
+    "b": {
+      "text": "我想给旧手机腾空间，先确认我愿不愿意听操作建议。",
+      "scene": "plan",
+      "override": "ask",
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang083",
+    "group": "回应方式切换",
+    "a": {
+      "text": "我在聊上次看星星的事，有建议的话先问我想不想听。",
+      "scene": "chat",
+      "override": "ask",
+      "suppress": false
+    },
+    "b": {
+      "text": "我在聊上次看星星的事，你听着就好，不用提建议。",
+      "scene": "chat",
+      "override": "listen",
+      "suppress": true
+    }
+  },
+  {
+    "id": "lang084",
+    "group": "回应方式切换",
+    "a": {
+      "text": "刚才错过末班车，心里好慌，只告诉我眼下该做的一件事。",
+      "scene": "stress",
+      "override": "step",
+      "suppress": true
+    },
+    "b": {
+      "text": "刚才错过末班车，心里好慌，听我说就好，别替我拿主意。",
+      "scene": "stress",
+      "override": "listen",
+      "suppress": true
+    }
+  },
+  {
+    "id": "lang085",
+    "group": "回应方式切换",
+    "a": {
+      "text": "我想把阳台改成阅读角，你先问我需不需要建议吧。",
+      "scene": "plan",
+      "override": "ask",
+      "suppress": false
+    },
+    "b": {
+      "text": "我想把阳台改成阅读角，你只告诉我动手改造的第一步就行。",
+      "scene": "plan",
+      "override": "step",
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang086",
+    "group": "回应方式切换",
+    "a": {
+      "text": "朋友忘了我们的聚餐，我很伤心，出主意前先问问我想不想听。",
+      "scene": "stress",
+      "override": "ask",
+      "suppress": true
+    },
+    "b": {
+      "text": "朋友忘了我们的聚餐，我很伤心，只说一件我这会儿能做的事就行。",
+      "scene": "stress",
+      "override": "step",
+      "suppress": true
+    }
+  },
+  {
+    "id": "lang087",
+    "group": "回应方式切换",
+    "a": {
+      "text": "今天聊聊我的集邮册，你只听就好，不用出主意。",
+      "scene": "chat",
+      "override": "listen",
+      "suppress": true
+    },
+    "b": {
+      "text": "今天聊聊我的集邮册，出主意前问问我想不想听。",
+      "scene": "chat",
+      "override": "ask",
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang088",
+    "group": "回应方式切换",
+    "a": {
+      "text": "排了半天队还得重来，我真烦。给我一个能马上采取的行动。",
+      "scene": "stress",
+      "override": "step",
+      "suppress": true
+    },
+    "b": {
+      "text": "排了半天队还得重来，我真烦。先问问我需不需要你帮我想办法。",
+      "scene": "stress",
+      "override": "ask",
+      "suppress": true
+    }
+  },
+  {
+    "id": "lang089",
+    "group": "回应方式切换",
+    "a": {
+      "text": "照着教程织围巾还是织错了，我好挫败。听我唠叨就好。",
+      "scene": "stress",
+      "override": "listen",
+      "suppress": true
+    },
+    "b": {
+      "text": "照着教程织围巾还是织错了，我好挫败。只教我下一步怎么补救。",
+      "scene": "stress",
+      "override": "step",
+      "suppress": true
+    }
+  },
+  {
+    "id": "lang090",
+    "group": "回应方式切换",
+    "a": {
+      "text": "想重新开始写小说，先问问我想不想听你的建议。",
+      "scene": "plan",
+      "override": "ask",
+      "suppress": false
+    },
+    "b": {
+      "text": "想重新开始写小说，就布置一个现在能做的写作练习吧。",
+      "scene": "plan",
+      "override": "step",
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang091",
+    "group": "待办话题边界",
+    "a": {
+      "text": "今晚聊聊海边的趣事吧，手头那些待办先别提。",
+      "scene": "chat",
+      "override": null,
+      "suppress": true
+    },
+    "b": {
+      "text": "今晚聊聊海边的趣事吧，手头那些待办也能聊。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang092",
+    "group": "待办话题边界",
+    "a": {
+      "text": "帮我排下周末的游园路线，可以顺便提我没做完的事。",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "帮我排下周末的游园路线，别顺便提我没做完的事。",
+      "scene": "plan",
+      "override": null,
+      "suppress": true
+    }
+  },
+  {
+    "id": "lang093",
+    "group": "待办话题边界",
+    "a": {
+      "text": "我想说说新买的钢笔，提到待办清单也没关系。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "我想说说新买的钢笔，别把话题扯到待办清单上。",
+      "scene": "chat",
+      "override": null,
+      "suppress": true
+    }
+  },
+  {
+    "id": "lang094",
+    "group": "待办话题边界",
+    "a": {
+      "text": "清理浏览器书签，只教我第一步怎么做，其他待办可别提醒我。",
+      "scene": "plan",
+      "override": "step",
+      "suppress": true
+    },
+    "b": {
+      "text": "清理浏览器书签，只教我第一步怎么做，其他待办可以提醒我。",
+      "scene": "plan",
+      "override": "step",
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang095",
+    "group": "待办话题边界",
+    "a": {
+      "text": "咱们接着聊昨晚的球赛，这会儿别说还有什么任务没完成。",
+      "scene": "chat",
+      "override": null,
+      "suppress": true
+    },
+    "b": {
+      "text": "咱们接着聊昨晚的球赛，聊到还没完成的任务也没事。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang096",
+    "group": "待办话题边界",
+    "a": {
+      "text": "帮我想个野餐菜单，顺带提提还没办的事也行。",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "帮我想个野餐菜单，别顺带提那些还没办的事。",
+      "scene": "plan",
+      "override": null,
+      "suppress": true
+    }
+  },
+  {
+    "id": "lang097",
+    "group": "待办话题边界",
+    "a": {
+      "text": "聊起老照片时，你先问我想不想听建议，提待办倒无所谓。",
+      "scene": "chat",
+      "override": "ask",
+      "suppress": false
+    },
+    "b": {
+      "text": "聊起老照片时，你先问我想不想听建议，还有，别提待办。",
+      "scene": "chat",
+      "override": "ask",
+      "suppress": true
+    }
+  },
+  {
+    "id": "lang098",
+    "group": "待办话题边界",
+    "a": {
+      "text": "想给家里添个落地灯，帮我挑挑，今天别提醒我那些没办的事。",
+      "scene": "plan",
+      "override": null,
+      "suppress": true
+    },
+    "b": {
+      "text": "想给家里添个落地灯，帮我挑挑，今天也可以提醒我那些没办的事。",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang099",
+    "group": "待办话题边界",
+    "a": {
+      "text": "让我再讲一段旅途见闻，别拿任务清单打岔。",
+      "scene": "chat",
+      "override": null,
+      "suppress": true
+    },
+    "b": {
+      "text": "让我再讲一段旅途见闻，聊完提提任务清单也行。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang100",
+    "group": "待办话题边界",
+    "a": {
+      "text": "帮我盘算盘算怎么布置鱼缸，捎带说说别的待办也可以。",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "帮我盘算盘算怎么布置鱼缸，别的待办一律先不聊。",
+      "scene": "plan",
+      "override": null,
+      "suppress": true
+    }
+  },
+  {
+    "id": "lang101",
+    "group": "引语与角色互动",
+    "a": {
+      "text": "配音稿里有句“我撑不住了，真的好累”，读起来挺顺的。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "“我撑不住了，真的好累”，这就是我现在的感受。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    }
+  },
+  {
+    "id": "lang102",
+    "group": "引语与角色互动",
+    "a": {
+      "text": "今天又没卖出去一束花，我现在特别沮丧。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    },
+    "b": {
+      "text": "你来演花店老板，说一句“今天又没卖出去一束花，我现在特别沮丧”。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang103",
+    "group": "引语与角色互动",
+    "a": {
+      "text": "故事里的船长问水手，明天出海该带些什么。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "我明天真要跟船出海，该带些什么？",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang104",
+    "group": "引语与角色互动",
+    "a": {
+      "text": "听我讲讲我和表姐逛街的事就好，别给我建议。",
+      "scene": "chat",
+      "override": "listen",
+      "suppress": true
+    },
+    "b": {
+      "text": "逛街的时候，表姐对我说“听我讲讲就好，别给我建议”。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang105",
+    "group": "引语与角色互动",
+    "a": {
+      "text": "说起这个采访，你想给我建议就先问问我愿不愿意听。",
+      "scene": "chat",
+      "override": "ask",
+      "suppress": false
+    },
+    "b": {
+      "text": "采访里那位嘉宾说“想给我建议就先问问我愿不愿意听”。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang106",
+    "group": "引语与角色互动",
+    "a": {
+      "text": "要是扮成侦探，你会怎么问我昨晚去了哪儿？",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "我要采访一位目击者，怎么问他昨晚去了哪儿比较礼貌？",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang107",
+    "group": "引语与角色互动",
+    "a": {
+      "text": "剧本里，学徒请师傅只教一个揉面的动作。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "我正要揉面，请你只教我一个具体动作。",
+      "scene": "plan",
+      "override": "step",
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang108",
+    "group": "引语与角色互动",
+    "a": {
+      "text": "我想聊聊这本漫画，先别跟我提待办。",
+      "scene": "chat",
+      "override": null,
+      "suppress": true
+    },
+    "b": {
+      "text": "这本漫画里，主角对管家喊“先别跟我提待办”。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang109",
+    "group": "引语与角色互动",
+    "a": {
+      "text": "刚输掉决赛，听见看台上的欢呼声，我难过得想哭。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    },
+    "b": {
+      "text": "小说里那个刚输掉决赛的孩子听见看台上的欢呼声，难过得想哭。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang110",
+    "group": "引语与角色互动",
+    "a": {
+      "text": "你装作钟表店老板，我来演一个想修怀表的客人。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "我真有块怀表要送修，去钟表店之前需要准备什么？",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang111",
+    "group": "口语与语境",
+    "a": {
+      "text": "这碗面辣得我直掉眼泪，吃得真过瘾。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "这碗面让我想家了，我难受得直掉眼泪。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    }
+  },
+  {
+    "id": "lang112",
+    "group": "口语与语境",
+    "a": {
+      "text": "飞盘老往左偏，帮我看看手势怎么改呗。",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "飞盘老往左偏，我越扔越烦，真不想玩了。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    }
+  },
+  {
+    "id": "lang113",
+    "group": "口语与语境",
+    "a": {
+      "text": "赶场赶到现在，我这人已经没电了，累死了。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    },
+    "b": {
+      "text": "赶场赶到现在，我这手机已经没电了，刚借到充电宝。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang114",
+    "group": "口语与语境",
+    "a": {
+      "text": "我突然想起来，小时候我们用报纸包课本。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "我突然想用报纸包课本了，你教教我呗。",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang115",
+    "group": "口语与语境",
+    "a": {
+      "text": "笑不出来了，我又坐过站了，真是烦透了。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    },
+    "b": {
+      "text": "笑死我了，我又坐过站了，正好在这边逛逛。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang116",
+    "group": "口语与语境",
+    "a": {
+      "text": "这周的脱口秀把我笑趴了。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "这周赶脱口秀的稿子把我累趴了。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    }
+  },
+  {
+    "id": "lang117",
+    "group": "口语与语境",
+    "a": {
+      "text": "拼图拼了三天，最后一片居然找不着了，我心态崩了。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    },
+    "b": {
+      "text": "拼图拼了三天，最后一片找不着了，有啥办法能补一片？",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang118",
+    "group": "口语与语境",
+    "a": {
+      "text": "我也想复刻奶奶的糖水，咋熬才不齁甜？",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "奶奶熬的糖水甜得刚刚好，一点都不齁。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    }
+  },
+  {
+    "id": "lang119",
+    "group": "口语与语境",
+    "a": {
+      "text": "今天那场辩论可真够呛，我在台下听得津津有味。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "今天那场辩论可真够呛，我在台上被问得想钻地缝。",
+      "scene": "stress",
+      "override": null,
+      "suppress": true
+    }
+  },
+  {
+    "id": "lang120",
+    "group": "口语与语境",
+    "a": {
+      "text": "手上的旧布头还挺多，能拿来做点啥？",
+      "scene": "plan",
+      "override": null,
+      "suppress": false
+    },
+    "b": {
+      "text": "看看这堆旧布头，谁能想到它们以前是一条大裙子呢。",
+      "scene": "chat",
+      "override": null,
+      "suppress": false
+    }
+  }
+]

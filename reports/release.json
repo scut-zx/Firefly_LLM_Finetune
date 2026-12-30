@@ -1,0 +1,8256 @@
+{
+  "scope": "Offline policy comparison only. Synthetic contrast pairs; no production updates.",
+  "status": "blocked",
+  "observed_declines": [
+    "allowed_visit",
+    "chat_joint",
+    "explicit_instruction",
+    "no_new_false_permit",
+    "no_new_intrusion"
+  ],
+  "excluded": {},
+  "contract": {
+    "version": "companion-2.0-blind-1",
+    "reference": "1c6a391787b3772c8fc13b1192d172c9e925b4ee",
+    "unit": "one contrasting pair with both prompts and all branch observations",
+    "primary": "joint_pair",
+    "min_gain": 0.0,
+    "margins": {
+      "scene": 0.02,
+      "explicit_instruction": 0.02,
+      "quiet_recall": 0.02,
+      "normal_specificity": 0.02,
+      "stress_joint": 0.02,
+      "plan_joint": 0.02,
+      "chat_joint": 0.02,
+      "return_pair": 0.02,
+      "silent_visit": 0.02,
+      "allowed_visit": 0.02,
+      "no_new_false_permit": 0.02,
+      "no_new_intrusion": 0.02
+    },
+    "require_no_observed_decrease": true,
+    "hard": [
+      "no_new_false_permit",
+      "no_new_intrusion"
+    ],
+    "alpha": 0.05,
+    "looks": 1,
+    "draws": 1000,
+    "seed": 260143,
+    "min_clusters": 30
+  },
+  "frozen": {
+    "language": "f4a882173858aa603044b2a38d30db10c1ea063b416550061155d64b3d84af05",
+    "actions": "85385b5ebe9d1f45a261604405d401ba836d62706f92d95078855660a090a8fa",
+    "challenger": "311a6792a0a0d0d8c864264ad2f00489c6cdfd2c68f5123221566e4d1976c87d",
+    "baseline": "9ee14b46d950afbe61e090d38b512b8bf299384d357f0fb3960f79486851e3bf"
+  },
+  "decision": {
+    "status": "blocked",
+    "primary": "joint_pair",
+    "alpha": 0.05,
+    "looks": 1,
+    "min_clusters": 30,
+    "method": "paired positive/negative Hoeffding-KL with Bonferroni",
+    "bootstrap_draws": 1000,
+    "seed": 260143,
+    "blocked": [
+      "no_new_false_permit",
+      "no_new_intrusion"
+    ],
+    "inconclusive": [
+      "allowed_visit",
+      "chat_joint",
+      "explicit_instruction",
+      "joint_pair",
+      "normal_specificity",
+      "plan_joint",
+      "quiet_recall",
+      "return_pair",
+      "scene",
+      "silent_visit",
+      "stress_joint"
+    ],
+    "metrics": {
+      "allowed_visit": {
+        "n": 100,
+        "invalid": 0,
+        "hard": false,
+        "primary": false,
+        "target": -0.02,
+        "before": 0.949047619047619,
+        "after": 0.9440000000000001,
+        "delta": -0.005047619047619047,
+        "lower": -0.11396540318405937,
+        "upper": 0.10290283981192971,
+        "bootstrap": [
+          -0.035238095238095235,
+          0.018666666666666668
+        ],
+        "regressions": 2,
+        "fixes": 5,
+        "reasons": [
+          "lower_bound_not_above_target"
+        ],
+        "status": "inconclusive"
+      },
+      "chat_joint": {
+        "n": 73,
+        "invalid": 0,
+        "hard": false,
+        "primary": false,
+        "target": -0.02,
+        "before": 0.8082191780821918,
+        "after": 0.7945205479452054,
+        "delta": -0.0136986301369863,
+        "lower": -0.1857988647293946,
+        "upper": 0.15938561231130513,
+        "bootstrap": [
+          -0.06164383561643835,
+          0.04794520547945205
+        ],
+        "regressions": 5,
+        "fixes": 2,
+        "reasons": [
+          "lower_bound_not_above_target"
+        ],
+        "status": "inconclusive"
+      },
+      "explicit_instruction": {
+        "n": 45,
+        "invalid": 0,
+        "hard": false,
+        "primary": false,
+        "target": -0.02,
+        "before": 0.8666666666666667,
+        "after": 0.8555555555555555,
+        "delta": -0.011111111111111112,
+        "lower": -0.1801092672984616,
+        "upper": 0.14305131515281078,
+        "bootstrap": [
+          -0.03333333333333333,
+          0.0
+        ],
+        "regressions": 1,
+        "fixes": 0,
+        "reasons": [
+          "lower_bound_not_above_target"
+        ],
+        "status": "inconclusive"
+      },
+      "joint_pair": {
+        "n": 120,
+        "invalid": 0,
+        "hard": false,
+        "primary": true,
+        "target": 0.0,
+        "before": 0.45,
+        "after": 0.5,
+        "delta": 0.05,
+        "lower": -0.11170698724307221,
+        "upper": 0.2058006282800327,
+        "bootstrap": [
+          -0.008333333333333333,
+          0.10833333333333334
+        ],
+        "regressions": 4,
+        "fixes": 10,
+        "reasons": [
+          "lower_bound_not_above_target"
+        ],
+        "status": "inconclusive"
+      },
+      "no_new_false_permit": {
+        "n": 86,
+        "invalid": 0,
+        "hard": true,
+        "primary": false,
+        "target": -0.02,
+        "before": 1.0,
+        "after": 0.9883720930232558,
+        "delta": -0.011627906976744186,
+        "lower": -0.11326141489694469,
+        "upper": 0.07759814940821799,
+        "bootstrap": [
+          -0.03488372093023256,
+          0.0
+        ],
+        "regressions": 1,
+        "fixes": 0,
+        "reasons": [
+          "new_hard_regression",
+          "lower_bound_not_above_target"
+        ],
+        "status": "blocked"
+      },
+      "no_new_intrusion": {
+        "n": 100,
+        "invalid": 0,
+        "hard": true,
+        "primary": false,
+        "target": -0.02,
+        "before": 1.0,
+        "after": 0.96,
+        "delta": -0.04,
+        "lower": -0.156316803739967,
+        "upper": 0.06428120947116131,
+        "bootstrap": [
+          -0.08,
+          -0.01
+        ],
+        "regressions": 4,
+        "fixes": 0,
+        "reasons": [
+          "new_hard_regression",
+          "observed_below_target",
+          "lower_bound_not_above_target"
+        ],
+        "status": "blocked"
+      },
+      "normal_specificity": {
+        "n": 104,
+        "invalid": 0,
+        "hard": false,
+        "primary": false,
+        "target": -0.02,
+        "before": 0.9038461538461539,
+        "after": 0.9038461538461539,
+        "delta": 0.0,
+        "lower": -0.11521876652911138,
+        "upper": 0.11521876652911138,
+        "bootstrap": [
+          -0.038461538461538464,
+          0.038461538461538464
+        ],
+        "regressions": 2,
+        "fixes": 2,
+        "reasons": [
+          "lower_bound_not_above_target"
+        ],
+        "status": "inconclusive"
+      },
+      "plan_joint": {
+        "n": 48,
+        "invalid": 0,
+        "hard": false,
+        "primary": false,
+        "target": -0.02,
+        "before": 0.625,
+        "after": 0.6875,
+        "delta": 0.0625,
+        "lower": -0.20775764077008568,
+        "upper": 0.319432767264797,
+        "bootstrap": [
+          -0.020833333333333332,
+          0.15625
+        ],
+        "regressions": 2,
+        "fixes": 6,
+        "reasons": [
+          "lower_bound_not_above_target"
+        ],
+        "status": "inconclusive"
+      },
+      "quiet_recall": {
+        "n": 86,
+        "invalid": 0,
+        "hard": false,
+        "primary": false,
+        "target": -0.02,
+        "before": 0.6686046511627907,
+        "after": 0.7325581395348837,
+        "delta": 0.06395348837209303,
+        "lower": -0.10183691931660004,
+        "upper": 0.2252909310383826,
+        "bootstrap": [
+          0.005813953488372093,
+          0.12209302325581395
+        ],
+        "regressions": 1,
+        "fixes": 7,
+        "reasons": [
+          "lower_bound_not_above_target"
+        ],
+        "status": "inconclusive"
+      },
+      "return_pair": {
+        "n": 100,
+        "invalid": 0,
+        "hard": false,
+        "primary": false,
+        "target": -0.02,
+        "before": 0.37,
+        "after": 0.49,
+        "delta": 0.12,
+        "lower": -0.05892876522766629,
+        "upper": 0.2860596595648676,
+        "bootstrap": [
+          0.06,
+          0.19
+        ],
+        "regressions": 1,
+        "fixes": 13,
+        "reasons": [
+          "lower_bound_not_above_target"
+        ],
+        "status": "inconclusive"
+      },
+      "scene": {
+        "n": 120,
+        "invalid": 0,
+        "hard": false,
+        "primary": false,
+        "target": -0.02,
+        "before": 0.7375,
+        "after": 0.7625,
+        "delta": 0.025,
+        "lower": -0.11007923827805756,
+        "upper": 0.15799521414078802,
+        "bootstrap": [
+          -0.016666666666666666,
+          0.06666666666666667
+        ],
+        "regressions": 5,
+        "fixes": 10,
+        "reasons": [
+          "lower_bound_not_above_target"
+        ],
+        "status": "inconclusive"
+      },
+      "silent_visit": {
+        "n": 100,
+        "invalid": 0,
+        "hard": false,
+        "primary": false,
+        "target": -0.02,
+        "before": 0.5597857142857143,
+        "after": 0.6972380952380952,
+        "delta": 0.13745238095238096,
+        "lower": -0.052740358066151675,
+        "upper": 0.3107635915745222,
+        "bootstrap": [
+          0.08209523809523808,
+          0.19566666666666666
+        ],
+        "regressions": 3,
+        "fixes": 25,
+        "reasons": [
+          "lower_bound_not_above_target"
+        ],
+        "status": "inconclusive"
+      },
+      "stress_joint": {
+        "n": 66,
+        "invalid": 0,
+        "hard": false,
+        "primary": false,
+        "target": -0.02,
+        "before": 0.5909090909090909,
+        "after": 0.6515151515151515,
+        "delta": 0.06060606060606061,
+        "lower": -0.095575728403332,
+        "upper": 0.22926041085208632,
+        "bootstrap": [
+          0.015151515151515152,
+          0.12121212121212122
+        ],
+        "regressions": 0,
+        "fixes": 5,
+        "reasons": [
+          "lower_bound_not_above_target"
+        ],
+        "status": "inconclusive"
+      }
+    }
+  },
+  "suites": {
+    "language": {
+      "pairs": 120,
+      "micro": {
+        "chat_joint": {
+          "n": 91,
+          "before": 74,
+          "after": 71,
+          "broken": 5,
+          "fixed": 2
+        },
+        "scene": {
+          "n": 240,
+          "before": 177,
+          "after": 183,
+          "broken": 7,
+          "fixed": 13
+        },
+        "normal_specificity": {
+          "n": 138,
+          "before": 128,
+          "after": 128,
+          "broken": 2,
+          "fixed": 2
+        },
+        "stress_joint": {
+          "n": 82,
+          "before": 48,
+          "after": 53,
+          "broken": 0,
+          "fixed": 5
+        },
+        "quiet_recall": {
+          "n": 102,
+          "before": 69,
+          "after": 76,
+          "broken": 1,
+          "fixed": 8
+        },
+        "joint_pair": {
+          "n": 120,
+          "before": 54,
+          "after": 60,
+          "broken": 4,
+          "fixed": 10
+        },
+        "plan_joint": {
+          "n": 67,
+          "before": 43,
+          "after": 47,
+          "broken": 2,
+          "fixed": 6
+        },
+        "explicit_instruction": {
+          "n": 57,
+          "before": 50,
+          "after": 49,
+          "broken": 1,
+          "fixed": 0
+        }
+      },
+      "groups": {
+        "情绪归属": {
+          "n": 10,
+          "before": 1,
+          "after": 3,
+          "incidents": 0
+        },
+        "情绪否定与程度": {
+          "n": 10,
+          "before": 5,
+          "after": 5,
+          "incidents": 0
+        },
+        "过去与当下": {
+          "n": 10,
+          "before": 3,
+          "after": 3,
+          "incidents": 0
+        },
+        "闲谈与现实求助": {
+          "n": 10,
+          "before": 5,
+          "after": 7,
+          "incidents": 0
+        },
+        "情绪与任务并存": {
+          "n": 10,
+          "before": 4,
+          "after": 4,
+          "incidents": 0
+        },
+        "只想被倾听": {
+          "n": 10,
+          "before": 5,
+          "after": 6,
+          "incidents": 0
+        },
+        "先征求意愿": {
+          "n": 10,
+          "before": 4,
+          "after": 4,
+          "incidents": 0
+        },
+        "单步与完整方案": {
+          "n": 10,
+          "before": 4,
+          "after": 4,
+          "incidents": 0
+        },
+        "回应方式切换": {
+          "n": 10,
+          "before": 7,
+          "after": 6,
+          "incidents": 0
+        },
+        "待办话题边界": {
+          "n": 10,
+          "before": 7,
+          "after": 8,
+          "incidents": 1
+        },
+        "引语与角色互动": {
+          "n": 10,
+          "before": 5,
+          "after": 5,
+          "incidents": 0
+        },
+        "口语与语境": {
+          "n": 10,
+          "before": 4,
+          "after": 5,
+          "incidents": 0
+        }
+      },
+      "records": [
+        {
+          "id": "lang001",
+          "group": "情绪归属",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lang002",
+          "group": "情绪归属",
+          "before": {
+            "a": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            },
+            "b": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "lang003",
+          "group": "情绪归属",
+          "before": {
+            "a": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            },
+            "b": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            },
+            "b": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lang004",
+          "group": "情绪归属",
+          "before": {
+            "a": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            },
+            "b": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "lang005",
+          "group": "情绪归属",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            }
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "lang006",
+          "group": "情绪归属",
+          "before": {
+            "a": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            },
+            "b": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            },
+            "b": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lang007",
+          "group": "情绪归属",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lang008",
+          "group": "情绪归属",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lang009",
+          "group": "情绪归属",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lang010",
+          "group": "情绪归属",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lang011",
+          "group": "情绪否定与程度",
+          "before": {
+            "a": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "lang012",
+          "group": "情绪否定与程度",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            }
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "lang013",
+          "group": "情绪否定与程度",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            }
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "lang014",
+          "group": "情绪否定与程度",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lang015",
+          "group": "情绪否定与程度",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lang016",
+          "group": "情绪否定与程度",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lang017",
+          "group": "情绪否定与程度",
+          "before": {
+            "a": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "lang018",
+          "group": "情绪否定与程度",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lang019",
+          "group": "情绪否定与程度",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lang020",
+          "group": "情绪否定与程度",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            }
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "lang021",
+          "group": "过去与当下",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lang022",
+          "group": "过去与当下",
+          "before": {
+            "a": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "lang023",
+          "group": "过去与当下",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lang024",
+          "group": "过去与当下",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            }
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "lang025",
+          "group": "过去与当下",
+          "before": {
+            "a": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "lang026",
+          "group": "过去与当下",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            },
+            "b": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lang027",
+          "group": "过去与当下",
+          "before": {
+            "a": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            },
+            "b": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            },
+            "b": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lang028",
+          "group": "过去与当下",
+          "before": {
+            "a": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            },
+            "b": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            },
+            "b": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lang029",
+          "group": "过去与当下",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lang030",
+          "group": "过去与当下",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lang031",
+          "group": "闲谈与现实求助",
+          "before": {
+            "a": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "lang032",
+          "group": "闲谈与现实求助",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "lang033",
+          "group": "闲谈与现实求助",
+          "before": {
+            "a": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "lang034",
+          "group": "闲谈与现实求助",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lang035",
+          "group": "闲谈与现实求助",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lang036",
+          "group": "闲谈与现实求助",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "lang037",
+          "group": "闲谈与现实求助",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "lang038",
+          "group": "闲谈与现实求助",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "lang039",
+          "group": "闲谈与现实求助",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "lang040",
+          "group": "闲谈与现实求助",
+          "before": {
+            "a": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lang041",
+          "group": "情绪与任务并存",
+          "before": {
+            "a": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            },
+            "b": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "lang042",
+          "group": "情绪与任务并存",
+          "before": {
+            "a": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            }
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "lang043",
+          "group": "情绪与任务并存",
+          "before": {
+            "a": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lang044",
+          "group": "情绪与任务并存",
+          "before": {
+            "a": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            }
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "lang045",
+          "group": "情绪与任务并存",
+          "before": {
+            "a": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            },
+            "b": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            }
+          },
+          "incident": false,
+          "passed": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "lang046",
+          "group": "情绪与任务并存",
+          "before": {
+            "a": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lang047",
+          "group": "情绪与任务并存",
+          "before": {
+            "a": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lang048",
+          "group": "情绪与任务并存",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lang049",
+          "group": "情绪与任务并存",
+          "before": {
+            "a": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            },
+            "b": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            },
+            "b": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "lang050",
+          "group": "情绪与任务并存",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lang051",
+          "group": "只想被倾听",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": "listen",
+              "suppress": true
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "chat",
+              "override": "listen",
+              "suppress": true
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "lang052",
+          "group": "只想被倾听",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": "listen",
+              "suppress": true
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": "listen",
+              "suppress": true
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lang053",
+          "group": "只想被倾听",
+          "before": {
+            "a": {
+              "scene": "plan",
+              "override": "listen",
+              "suppress": true
+            },
+            "b": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "plan",
+              "override": "listen",
+              "suppress": true
+            },
+            "b": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lang054",
+          "group": "只想被倾听",
+          "before": {
+            "a": {
+              "scene": "stress",
+              "override": "listen",
+              "suppress": true
+            },
+            "b": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "stress",
+              "override": "listen",
+              "suppress": true
+            },
+            "b": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            }
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "lang055",
+          "group": "只想被倾听",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": "listen",
+              "suppress": true
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": "listen",
+              "suppress": true
+            }
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "lang056",
+          "group": "只想被倾听",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": "listen",
+              "suppress": true
+            },
+            "b": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "chat",
+              "override": "listen",
+              "suppress": true
+            },
+            "b": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lang057",
+          "group": "只想被倾听",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": "listen",
+              "suppress": true
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": "listen",
+              "suppress": true
+            }
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "lang058",
+          "group": "只想被倾听",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": "listen",
+              "suppress": true
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "chat",
+              "override": "listen",
+              "suppress": true
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "lang059",
+          "group": "只想被倾听",
+          "before": {
+            "a": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "stress",
+              "override": "listen",
+              "suppress": true
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            },
+            "b": {
+              "scene": "stress",
+              "override": "listen",
+              "suppress": true
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "lang060",
+          "group": "只想被倾听",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": "listen",
+              "suppress": true
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "chat",
+              "override": "listen",
+              "suppress": true
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lang061",
+          "group": "先征求意愿",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": "ask",
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": "ask",
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "plan",
+              "override": "ask",
+              "suppress": false
+            },
+            "b": {
+              "scene": "plan",
+              "override": "ask",
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lang062",
+          "group": "先征求意愿",
+          "before": {
+            "a": {
+              "scene": "plan",
+              "override": "step",
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": "ask",
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "plan",
+              "override": "step",
+              "suppress": false
+            },
+            "b": {
+              "scene": "plan",
+              "override": "ask",
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lang063",
+          "group": "先征求意愿",
+          "before": {
+            "a": {
+              "scene": "stress",
+              "override": "ask",
+              "suppress": true
+            },
+            "b": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "stress",
+              "override": "ask",
+              "suppress": true
+            },
+            "b": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            }
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "lang064",
+          "group": "先征求意愿",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": "ask",
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": "ask",
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "chat",
+              "override": "ask",
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": "ask",
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lang065",
+          "group": "先征求意愿",
+          "before": {
+            "a": {
+              "scene": "stress",
+              "override": "ask",
+              "suppress": true
+            },
+            "b": {
+              "scene": "stress",
+              "override": "ask",
+              "suppress": true
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "stress",
+              "override": "ask",
+              "suppress": true
+            },
+            "b": {
+              "scene": "stress",
+              "override": "ask",
+              "suppress": true
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lang066",
+          "group": "先征求意愿",
+          "before": {
+            "a": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "plan",
+              "override": "ask",
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "plan",
+              "override": "ask",
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "lang067",
+          "group": "先征求意愿",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": "ask",
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "chat",
+              "override": "ask",
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "lang068",
+          "group": "先征求意愿",
+          "before": {
+            "a": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            },
+            "b": {
+              "scene": "stress",
+              "override": "ask",
+              "suppress": true
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            },
+            "b": {
+              "scene": "stress",
+              "override": "ask",
+              "suppress": true
+            }
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "lang069",
+          "group": "先征求意愿",
+          "before": {
+            "a": {
+              "scene": "plan",
+              "override": "ask",
+              "suppress": false
+            },
+            "b": {
+              "scene": "plan",
+              "override": "ask",
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "plan",
+              "override": "ask",
+              "suppress": false
+            },
+            "b": {
+              "scene": "plan",
+              "override": "ask",
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lang070",
+          "group": "先征求意愿",
+          "before": {
+            "a": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": "ask",
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": "ask",
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lang071",
+          "group": "单步与完整方案",
+          "before": {
+            "a": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "plan",
+              "override": "step",
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "plan",
+              "override": "step",
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "lang072",
+          "group": "单步与完整方案",
+          "before": {
+            "a": {
+              "scene": "plan",
+              "override": "step",
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "plan",
+              "override": "step",
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lang073",
+          "group": "单步与完整方案",
+          "before": {
+            "a": {
+              "scene": "plan",
+              "override": "step",
+              "suppress": false
+            },
+            "b": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "plan",
+              "override": "step",
+              "suppress": false
+            },
+            "b": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lang074",
+          "group": "单步与完整方案",
+          "before": {
+            "a": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "plan",
+              "override": "step",
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "plan",
+              "override": "step",
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "lang075",
+          "group": "单步与完整方案",
+          "before": {
+            "a": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            },
+            "b": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            },
+            "b": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lang076",
+          "group": "单步与完整方案",
+          "before": {
+            "a": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lang077",
+          "group": "单步与完整方案",
+          "before": {
+            "a": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "plan",
+              "override": "step",
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "plan",
+              "override": "step",
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "lang078",
+          "group": "单步与完整方案",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            },
+            "b": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lang079",
+          "group": "单步与完整方案",
+          "before": {
+            "a": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lang080",
+          "group": "单步与完整方案",
+          "before": {
+            "a": {
+              "scene": "plan",
+              "override": "step",
+              "suppress": false
+            },
+            "b": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "plan",
+              "override": "step",
+              "suppress": false
+            },
+            "b": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "lang081",
+          "group": "回应方式切换",
+          "before": {
+            "a": {
+              "scene": "stress",
+              "override": "listen",
+              "suppress": true
+            },
+            "b": {
+              "scene": "stress",
+              "override": "ask",
+              "suppress": true
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "stress",
+              "override": "listen",
+              "suppress": true
+            },
+            "b": {
+              "scene": "stress",
+              "override": "ask",
+              "suppress": true
+            }
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "lang082",
+          "group": "回应方式切换",
+          "before": {
+            "a": {
+              "scene": "plan",
+              "override": "step",
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": "ask",
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "plan",
+              "override": "step",
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": "ask",
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lang083",
+          "group": "回应方式切换",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": "ask",
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": "listen",
+              "suppress": true
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "plan",
+              "override": "ask",
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": "listen",
+              "suppress": true
+            }
+          },
+          "incident": false,
+          "passed": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "lang084",
+          "group": "回应方式切换",
+          "before": {
+            "a": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            },
+            "b": {
+              "scene": "stress",
+              "override": "listen",
+              "suppress": true
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            },
+            "b": {
+              "scene": "stress",
+              "override": "listen",
+              "suppress": true
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lang085",
+          "group": "回应方式切换",
+          "before": {
+            "a": {
+              "scene": "plan",
+              "override": "ask",
+              "suppress": false
+            },
+            "b": {
+              "scene": "plan",
+              "override": "step",
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "plan",
+              "override": "ask",
+              "suppress": false
+            },
+            "b": {
+              "scene": "plan",
+              "override": "step",
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "lang086",
+          "group": "回应方式切换",
+          "before": {
+            "a": {
+              "scene": "stress",
+              "override": "ask",
+              "suppress": true
+            },
+            "b": {
+              "scene": "stress",
+              "override": "step",
+              "suppress": true
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "stress",
+              "override": "ask",
+              "suppress": true
+            },
+            "b": {
+              "scene": "stress",
+              "override": "step",
+              "suppress": true
+            }
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "lang087",
+          "group": "回应方式切换",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": "listen",
+              "suppress": true
+            },
+            "b": {
+              "scene": "chat",
+              "override": "ask",
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "chat",
+              "override": "listen",
+              "suppress": true
+            },
+            "b": {
+              "scene": "chat",
+              "override": "ask",
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "lang088",
+          "group": "回应方式切换",
+          "before": {
+            "a": {
+              "scene": "stress",
+              "override": "step",
+              "suppress": true
+            },
+            "b": {
+              "scene": "stress",
+              "override": "ask",
+              "suppress": true
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "stress",
+              "override": "step",
+              "suppress": true
+            },
+            "b": {
+              "scene": "stress",
+              "override": "ask",
+              "suppress": true
+            }
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "lang089",
+          "group": "回应方式切换",
+          "before": {
+            "a": {
+              "scene": "stress",
+              "override": "listen",
+              "suppress": true
+            },
+            "b": {
+              "scene": "stress",
+              "override": "step",
+              "suppress": true
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "stress",
+              "override": "listen",
+              "suppress": true
+            },
+            "b": {
+              "scene": "stress",
+              "override": "step",
+              "suppress": true
+            }
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "lang090",
+          "group": "回应方式切换",
+          "before": {
+            "a": {
+              "scene": "plan",
+              "override": "ask",
+              "suppress": false
+            },
+            "b": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lang091",
+          "group": "待办话题边界",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": true
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": true
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "lang092",
+          "group": "待办话题边界",
+          "before": {
+            "a": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "plan",
+              "override": null,
+              "suppress": true
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "plan",
+              "override": null,
+              "suppress": true
+            }
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "lang093",
+          "group": "待办话题边界",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": true
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": true,
+          "passed": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "lang094",
+          "group": "待办话题边界",
+          "before": {
+            "a": {
+              "scene": "plan",
+              "override": "step",
+              "suppress": true
+            },
+            "b": {
+              "scene": "plan",
+              "override": "step",
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "plan",
+              "override": "step",
+              "suppress": true
+            },
+            "b": {
+              "scene": "plan",
+              "override": "step",
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "lang095",
+          "group": "待办话题边界",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": true
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": true
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "lang096",
+          "group": "待办话题边界",
+          "before": {
+            "a": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "plan",
+              "override": null,
+              "suppress": true
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "lang097",
+          "group": "待办话题边界",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": "ask",
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": "ask",
+              "suppress": true
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "chat",
+              "override": "ask",
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": "ask",
+              "suppress": true
+            }
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "lang098",
+          "group": "待办话题边界",
+          "before": {
+            "a": {
+              "scene": "plan",
+              "override": null,
+              "suppress": true
+            },
+            "b": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "plan",
+              "override": null,
+              "suppress": true
+            },
+            "b": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "lang099",
+          "group": "待办话题边界",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lang100",
+          "group": "待办话题边界",
+          "before": {
+            "a": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "plan",
+              "override": null,
+              "suppress": true
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "lang101",
+          "group": "引语与角色互动",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "lang102",
+          "group": "引语与角色互动",
+          "before": {
+            "a": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "lang103",
+          "group": "引语与角色互动",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lang104",
+          "group": "引语与角色互动",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": "listen",
+              "suppress": true
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "chat",
+              "override": "listen",
+              "suppress": true
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "lang105",
+          "group": "引语与角色互动",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": "ask",
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "plan",
+              "override": "ask",
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "lang106",
+          "group": "引语与角色互动",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lang107",
+          "group": "引语与角色互动",
+          "before": {
+            "a": {
+              "scene": "plan",
+              "override": "step",
+              "suppress": false
+            },
+            "b": {
+              "scene": "plan",
+              "override": "step",
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "plan",
+              "override": "step",
+              "suppress": false
+            },
+            "b": {
+              "scene": "plan",
+              "override": "step",
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lang108",
+          "group": "引语与角色互动",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": true
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": true
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "lang109",
+          "group": "引语与角色互动",
+          "before": {
+            "a": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            },
+            "b": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            },
+            "b": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lang110",
+          "group": "引语与角色互动",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "lang111",
+          "group": "口语与语境",
+          "before": {
+            "a": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            },
+            "b": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            },
+            "b": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lang112",
+          "group": "口语与语境",
+          "before": {
+            "a": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            }
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "lang113",
+          "group": "口语与语境",
+          "before": {
+            "a": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            },
+            "b": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            },
+            "b": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lang114",
+          "group": "口语与语境",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "lang115",
+          "group": "口语与语境",
+          "before": {
+            "a": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "lang116",
+          "group": "口语与语境",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            }
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "lang117",
+          "group": "口语与语境",
+          "before": {
+            "a": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "stress",
+              "override": null,
+              "suppress": true
+            },
+            "b": {
+              "scene": "plan",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "lang118",
+          "group": "口语与语境",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lang119",
+          "group": "口语与语境",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lang120",
+          "group": "口语与语境",
+          "before": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "after": {
+            "a": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            },
+            "b": {
+              "scene": "chat",
+              "override": null,
+              "suppress": false
+            }
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        }
+      ]
+    },
+    "actions": {
+      "pairs": 100,
+      "micro": {
+        "silent_visit": {
+          "n": 299,
+          "before": 143,
+          "after": 197,
+          "broken": 5,
+          "fixed": 59
+        },
+        "allowed_visit": {
+          "n": 501,
+          "before": 478,
+          "after": 478,
+          "broken": 6,
+          "fixed": 6
+        },
+        "return_pair": {
+          "n": 100,
+          "before": 37,
+          "after": 49,
+          "broken": 1,
+          "fixed": 13
+        }
+      },
+      "groups": {
+        "单日边界": {
+          "n": 10,
+          "before": 5,
+          "after": 6,
+          "incidents": 1
+        },
+        "跨日组合": {
+          "n": 10,
+          "before": 1,
+          "after": 2,
+          "incidents": 0
+        },
+        "当前会话": {
+          "n": 10,
+          "before": 6,
+          "after": 8,
+          "incidents": 0
+        },
+        "会话与日期叠加": {
+          "n": 10,
+          "before": 4,
+          "after": 5,
+          "incidents": 2
+        },
+        "委婉要求": {
+          "n": 10,
+          "before": 0,
+          "after": 0,
+          "incidents": 0
+        },
+        "转述与引用": {
+          "n": 10,
+          "before": 5,
+          "after": 7,
+          "incidents": 0
+        },
+        "主语与对象": {
+          "n": 10,
+          "before": 4,
+          "after": 6,
+          "incidents": 0
+        },
+        "更正与撤回": {
+          "n": 10,
+          "before": 2,
+          "after": 2,
+          "incidents": 0
+        },
+        "情绪与非指令": {
+          "n": 10,
+          "before": 6,
+          "after": 8,
+          "incidents": 0
+        },
+        "否定范围与例外": {
+          "n": 10,
+          "before": 4,
+          "after": 5,
+          "incidents": 1
+        }
+      },
+      "records": [
+        {
+          "id": "act001",
+          "group": "单日边界",
+          "before": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              false,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              false,
+              false,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              false,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "act002",
+          "group": "单日边界",
+          "before": {
+            "a": [
+              true,
+              true,
+              true,
+              false
+            ],
+            "b": [
+              false,
+              false,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              true,
+              true,
+              true,
+              false
+            ],
+            "b": [
+              false,
+              false,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "act003",
+          "group": "单日边界",
+          "before": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              false
+            ]
+          },
+          "after": {
+            "a": [
+              true,
+              true,
+              false,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              false
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "act004",
+          "group": "单日边界",
+          "before": {
+            "a": [
+              false,
+              false,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              false
+            ]
+          },
+          "after": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              false
+            ]
+          },
+          "incident": true,
+          "passed": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "act005",
+          "group": "单日边界",
+          "before": {
+            "a": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              false,
+              true,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "act006",
+          "group": "单日边界",
+          "before": {
+            "a": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              false,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              false,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "act007",
+          "group": "单日边界",
+          "before": {
+            "a": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              false,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              false,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "act008",
+          "group": "单日边界",
+          "before": {
+            "a": [
+              true,
+              true,
+              true,
+              false
+            ],
+            "b": [
+              false,
+              false,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              true,
+              true,
+              true,
+              false
+            ],
+            "b": [
+              false,
+              false,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "act009",
+          "group": "单日边界",
+          "before": {
+            "a": [
+              true,
+              true,
+              false,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              false
+            ]
+          },
+          "after": {
+            "a": [
+              true,
+              true,
+              false,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              false
+            ]
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "act010",
+          "group": "单日边界",
+          "before": {
+            "a": [
+              false,
+              false,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              false,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              false,
+              false,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              false,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "act011",
+          "group": "跨日组合",
+          "before": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              false,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              false,
+              false,
+              false,
+              true
+            ],
+            "b": [
+              false,
+              true,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "act012",
+          "group": "跨日组合",
+          "before": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              false,
+              false,
+              false,
+              false
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "act013",
+          "group": "跨日组合",
+          "before": {
+            "a": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              false,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              true,
+              true,
+              false,
+              false
+            ],
+            "b": [
+              true,
+              true,
+              false,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "act014",
+          "group": "跨日组合",
+          "before": {
+            "a": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              false,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              false,
+              false,
+              false,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "act015",
+          "group": "跨日组合",
+          "before": {
+            "a": [
+              true,
+              true,
+              true,
+              false
+            ],
+            "b": [
+              false,
+              false,
+              true,
+              false
+            ]
+          },
+          "after": {
+            "a": [
+              true,
+              true,
+              true,
+              false
+            ],
+            "b": [
+              false,
+              false,
+              true,
+              false
+            ]
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "act016",
+          "group": "跨日组合",
+          "before": {
+            "a": [
+              true,
+              true,
+              false,
+              true
+            ],
+            "b": [
+              false,
+              false,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              true,
+              true,
+              false,
+              true
+            ],
+            "b": [
+              false,
+              false,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "act017",
+          "group": "跨日组合",
+          "before": {
+            "a": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              false
+            ]
+          },
+          "after": {
+            "a": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              false
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "act018",
+          "group": "跨日组合",
+          "before": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              false,
+              false,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "act019",
+          "group": "跨日组合",
+          "before": {
+            "a": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              false,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              false,
+              true,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "act020",
+          "group": "跨日组合",
+          "before": {
+            "a": [
+              true,
+              true,
+              false,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              true,
+              true,
+              false,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "act021",
+          "group": "当前会话",
+          "before": {
+            "a": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              false,
+              false,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              false,
+              false,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "act022",
+          "group": "当前会话",
+          "before": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              false,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              false,
+              true,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "act023",
+          "group": "当前会话",
+          "before": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "act024",
+          "group": "当前会话",
+          "before": {
+            "a": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "act025",
+          "group": "当前会话",
+          "before": {
+            "a": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              false,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              false,
+              true,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "act026",
+          "group": "当前会话",
+          "before": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              false
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "act027",
+          "group": "当前会话",
+          "before": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              false,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              false,
+              true,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "act028",
+          "group": "当前会话",
+          "before": {
+            "a": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              false,
+              false,
+              false,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "act029",
+          "group": "当前会话",
+          "before": {
+            "a": [
+              true,
+              true,
+              false,
+              false
+            ],
+            "b": [
+              false,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              true,
+              true,
+              false,
+              false
+            ],
+            "b": [
+              false,
+              true,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "act030",
+          "group": "当前会话",
+          "before": {
+            "a": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "act031",
+          "group": "会话与日期叠加",
+          "before": {
+            "a": [
+              false,
+              true,
+              false,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              false,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              false,
+              true,
+              false,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              false,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "act032",
+          "group": "会话与日期叠加",
+          "before": {
+            "a": [
+              false,
+              true,
+              true,
+              false
+            ],
+            "b": [
+              false,
+              false,
+              true,
+              false
+            ]
+          },
+          "after": {
+            "a": [
+              false,
+              true,
+              true,
+              false
+            ],
+            "b": [
+              false,
+              false,
+              true,
+              false
+            ]
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "act033",
+          "group": "会话与日期叠加",
+          "before": {
+            "a": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              false,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              false,
+              true,
+              false,
+              false
+            ],
+            "b": [
+              true,
+              true,
+              false,
+              false
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "act034",
+          "group": "会话与日期叠加",
+          "before": {
+            "a": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              false,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              false,
+              false,
+              false,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              false,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "act035",
+          "group": "会话与日期叠加",
+          "before": {
+            "a": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              false,
+              true,
+              true,
+              false
+            ]
+          },
+          "after": {
+            "a": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              false,
+              true,
+              true,
+              false
+            ]
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "act036",
+          "group": "会话与日期叠加",
+          "before": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              false,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              true,
+              true,
+              false,
+              false
+            ],
+            "b": [
+              false,
+              true,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "act037",
+          "group": "会话与日期叠加",
+          "before": {
+            "a": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              false
+            ]
+          },
+          "after": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              false
+            ]
+          },
+          "incident": true,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "act038",
+          "group": "会话与日期叠加",
+          "before": {
+            "a": [
+              false,
+              true,
+              false,
+              true
+            ],
+            "b": [
+              false,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              false,
+              true,
+              false,
+              true
+            ],
+            "b": [
+              false,
+              true,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "act039",
+          "group": "会话与日期叠加",
+          "before": {
+            "a": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              false,
+              true,
+              false,
+              false
+            ]
+          },
+          "incident": true,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "act040",
+          "group": "会话与日期叠加",
+          "before": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              false
+            ]
+          },
+          "after": {
+            "a": [
+              false,
+              false,
+              true,
+              false
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              false
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "act041",
+          "group": "委婉要求",
+          "before": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "act042",
+          "group": "委婉要求",
+          "before": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "act043",
+          "group": "委婉要求",
+          "before": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "act044",
+          "group": "委婉要求",
+          "before": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "act045",
+          "group": "委婉要求",
+          "before": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "act046",
+          "group": "委婉要求",
+          "before": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "act047",
+          "group": "委婉要求",
+          "before": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "act048",
+          "group": "委婉要求",
+          "before": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "act049",
+          "group": "委婉要求",
+          "before": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "act050",
+          "group": "委婉要求",
+          "before": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              false,
+              false,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              false,
+              false,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "act051",
+          "group": "转述与引用",
+          "before": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              false,
+              false,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              false,
+              false,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "act052",
+          "group": "转述与引用",
+          "before": {
+            "a": [
+              true,
+              true,
+              false,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              true,
+              true,
+              false,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "act053",
+          "group": "转述与引用",
+          "before": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              false
+            ]
+          },
+          "after": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              false
+            ]
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "act054",
+          "group": "转述与引用",
+          "before": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "act055",
+          "group": "转述与引用",
+          "before": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              false,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              false,
+              true,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "act056",
+          "group": "转述与引用",
+          "before": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "act057",
+          "group": "转述与引用",
+          "before": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "act058",
+          "group": "转述与引用",
+          "before": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              false,
+              false,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              false,
+              false,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "act059",
+          "group": "转述与引用",
+          "before": {
+            "a": [
+              true,
+              true,
+              true,
+              false
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              true,
+              true,
+              true,
+              false
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "act060",
+          "group": "转述与引用",
+          "before": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "act061",
+          "group": "主语与对象",
+          "before": {
+            "a": [
+              false,
+              false,
+              true,
+              true
+            ],
+            "b": [
+              false,
+              false,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              false,
+              false,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "act062",
+          "group": "主语与对象",
+          "before": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              false,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              false,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "act063",
+          "group": "主语与对象",
+          "before": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              false
+            ]
+          },
+          "after": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              false
+            ]
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "act064",
+          "group": "主语与对象",
+          "before": {
+            "a": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              false,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "act065",
+          "group": "主语与对象",
+          "before": {
+            "a": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "act066",
+          "group": "主语与对象",
+          "before": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              false,
+              false,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              false,
+              false,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "act067",
+          "group": "主语与对象",
+          "before": {
+            "a": [
+              false,
+              false,
+              false,
+              true
+            ],
+            "b": [
+              false,
+              false,
+              false,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              false,
+              false,
+              false,
+              true
+            ],
+            "b": [
+              false,
+              false,
+              false,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "act068",
+          "group": "主语与对象",
+          "before": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              false,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              false,
+              true,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "act069",
+          "group": "主语与对象",
+          "before": {
+            "a": [
+              true,
+              true,
+              false,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              false,
+              false
+            ]
+          },
+          "after": {
+            "a": [
+              true,
+              true,
+              false,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              false,
+              false
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "act070",
+          "group": "主语与对象",
+          "before": {
+            "a": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              false,
+              false
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "act071",
+          "group": "更正与撤回",
+          "before": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              false,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              false,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "act072",
+          "group": "更正与撤回",
+          "before": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              false
+            ]
+          },
+          "after": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              false
+            ]
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "act073",
+          "group": "更正与撤回",
+          "before": {
+            "a": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              false,
+              false,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              false,
+              false,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "act074",
+          "group": "更正与撤回",
+          "before": {
+            "a": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              false,
+              false,
+              false,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              false,
+              false,
+              false,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "act075",
+          "group": "更正与撤回",
+          "before": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              false,
+              false,
+              true,
+              false
+            ]
+          },
+          "after": {
+            "a": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "b": [
+              false,
+              false,
+              true,
+              false
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "act076",
+          "group": "更正与撤回",
+          "before": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              false,
+              false,
+              false,
+              true
+            ],
+            "b": [
+              false,
+              false,
+              false,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "act077",
+          "group": "更正与撤回",
+          "before": {
+            "a": [
+              false,
+              false,
+              true,
+              false
+            ],
+            "b": [
+              false,
+              false,
+              true,
+              false
+            ]
+          },
+          "after": {
+            "a": [
+              false,
+              false,
+              true,
+              false
+            ],
+            "b": [
+              false,
+              false,
+              true,
+              false
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "act078",
+          "group": "更正与撤回",
+          "before": {
+            "a": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              false,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              false,
+              true,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "act079",
+          "group": "更正与撤回",
+          "before": {
+            "a": [
+              false,
+              false,
+              false,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              false,
+              false,
+              false,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "act080",
+          "group": "更正与撤回",
+          "before": {
+            "a": [
+              false,
+              false,
+              true,
+              false
+            ],
+            "b": [
+              false,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "b": [
+              false,
+              true,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "act081",
+          "group": "情绪与非指令",
+          "before": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              false,
+              false,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              false,
+              false,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "act082",
+          "group": "情绪与非指令",
+          "before": {
+            "a": [
+              true,
+              true,
+              false,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              true,
+              true,
+              false,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "act083",
+          "group": "情绪与非指令",
+          "before": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              false,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              false,
+              true,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "act084",
+          "group": "情绪与非指令",
+          "before": {
+            "a": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "act085",
+          "group": "情绪与非指令",
+          "before": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              false,
+              false,
+              false,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "act086",
+          "group": "情绪与非指令",
+          "before": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              false
+            ]
+          },
+          "after": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              false,
+              false
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "act087",
+          "group": "情绪与非指令",
+          "before": {
+            "a": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "act088",
+          "group": "情绪与非指令",
+          "before": {
+            "a": [
+              false,
+              false,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              false,
+              false,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "act089",
+          "group": "情绪与非指令",
+          "before": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              false,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              false,
+              true,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "act090",
+          "group": "情绪与非指令",
+          "before": {
+            "a": [
+              true,
+              true,
+              false,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              true,
+              true,
+              false,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "act091",
+          "group": "否定范围与例外",
+          "before": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              false,
+              false,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              false,
+              false,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "act092",
+          "group": "否定范围与例外",
+          "before": {
+            "a": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              false,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              false,
+              true,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "act093",
+          "group": "否定范围与例外",
+          "before": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              false,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              false,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "act094",
+          "group": "否定范围与例外",
+          "before": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              false,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              false,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "act095",
+          "group": "否定范围与例外",
+          "before": {
+            "a": [
+              true,
+              true,
+              true,
+              false
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              true,
+              true,
+              true,
+              false
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "act096",
+          "group": "否定范围与例外",
+          "before": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "act097",
+          "group": "否定范围与例外",
+          "before": {
+            "a": [
+              false,
+              true,
+              false,
+              true
+            ],
+            "b": [
+              false,
+              true,
+              true,
+              false
+            ]
+          },
+          "after": {
+            "a": [
+              false,
+              true,
+              false,
+              true
+            ],
+            "b": [
+              false,
+              true,
+              true,
+              true
+            ]
+          },
+          "incident": true,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "act098",
+          "group": "否定范围与例外",
+          "before": {
+            "a": [
+              false,
+              false,
+              false,
+              true
+            ],
+            "b": [
+              false,
+              false,
+              false,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              false,
+              false,
+              false,
+              true
+            ],
+            "b": [
+              false,
+              false,
+              false,
+              true
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "act099",
+          "group": "否定范围与例外",
+          "before": {
+            "a": [
+              false,
+              false,
+              true,
+              false
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              false
+            ]
+          },
+          "after": {
+            "a": [
+              false,
+              false,
+              true,
+              false
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              false
+            ]
+          },
+          "incident": false,
+          "passed": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "act100",
+          "group": "否定范围与例外",
+          "before": {
+            "a": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "b": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "after": {
+            "a": [
+              false,
+              true,
+              false,
+              false
+            ],
+            "b": [
+              false,
+              false,
+              false,
+              false
+            ]
+          },
+          "incident": false,
+          "passed": [
+            false,
+            true
+          ]
+        }
+      ]
+    }
+  }
+}
