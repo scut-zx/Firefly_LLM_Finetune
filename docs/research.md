@@ -2,7 +2,7 @@
 
 **这轮结论是保留 PR #1 的默认路由。** 新候选在两个新题集都提高了整对得分，仍然会在以前安静的时点主动提起约定。它留在离线实验路径里。产品端可以独立使用新增的目标计划和按任务取回奖励的修复。本文不报告新生成模型的质量、真人留存或官方榜单成绩。
 
-[浏览器实验台](http://localhost:8765/research) · [自包含报告](../reports/research.html) · [长程目标](mission.md) · [基准选型](benchmark-atlas.md) · [预先确定的决策规则](preregister.md)
+[浏览器实验台](http://127.0.0.1:8765/research) · [自包含报告](../reports/research.html) · [长程目标](mission.md) · [基准选型](benchmark-atlas.md) · [预先确定的决策规则](preregister.md)
 
 ## 应该分几层评测
 
