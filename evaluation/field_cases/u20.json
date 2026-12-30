@@ -1,0 +1,254 @@
+{
+  "user": "u20",
+  "alias": "迟禾",
+  "role": "主持线上读书会的自由主持人",
+  "goal": "元旦开播前把串场、连麦和备用方案分段落实，临交付断网重连也能从正确的位置接着做。",
+  "start": "2028-12-30",
+  "journey": [
+    [
+      {"kind": "nickname", "name": "小禾"},
+      {"kind": "quiet", "enabled": false},
+      {"kind": "create", "title": "核对领读人串词", "due": "$tomorrow", "reward": "吃梅子糖"},
+      {"kind": "create", "title": "试播备用片头", "due": "$after"}
+    ],
+    [
+      {"kind": "plan_draft", "title": "主持元旦线上读书会", "mode": "offline"},
+      {"kind": "plan_accept"}
+    ],
+    [
+      {"days": 1},
+      {"kind": "new_session"},
+      {"kind": "plan_step", "evidence": "三位领读人都在流程单上确认了出场顺序。"}
+    ],
+    [
+      {"kind": "done", "id": "$task0"},
+      {"kind": "plan_pause"}
+    ],
+    [
+      {"days": 1},
+      {"restart": true},
+      {"kind": "new_session"}
+    ]
+  ],
+  "cases": [
+    [
+      0, "mission", "P0", "空白手账收到旧页面的采纳动作",
+      [{"kind": "plan_accept"}],
+      {"error": "invalid", "mission.title": null, "tasks": []}
+    ],
+    [
+      1, "mission", "P1", "拟好流程就掉线，重开后仍能采纳第一版",
+      [
+        {"kind": "plan_draft", "title": "为云端书友准备开场问答", "mode": "offline"},
+        {"restart": true},
+        {"kind": "plan_accept"}
+      ],
+      {"mission.title": "为云端书友准备开场问答", "mission.version": 1, "mission.steps.0.text": {"min": 1}, "tasks": {"len": 2}}
+    ],
+    [
+      1, "mission", "P0", "场控还在看草稿，不能提前把彩排算进执行记录",
+      [
+        {"kind": "plan_draft", "title": "彩排双主持交接", "mode": "offline"},
+        {"kind": "plan_step", "evidence": "搭档接到了我的结束手势。"}
+      ],
+      {"error": "invalid", "mission.draft.texts": {"min": 1}, "tasks.1.title": "试播备用片头"}
+    ],
+    [
+      2, "input", "P1", "把提词器里的空白行粘进首步回执",
+      [{"kind": "plan_step", "evidence": "  \n\t　 "}],
+      {"error": "invalid", "mission.version": 1, "mission.steps.0.text": {"min": 1}}
+    ],
+    [
+      3, "mission", "P0", "改稿尚未取舍时旧窗口误点终止",
+      [
+        {"kind": "plan_revise", "instruction": "临时少一个场控，剩下的连麦环节请按单人操作来排。", "mode": "offline"},
+        {"kind": "plan_cancel"}
+      ],
+      {"error": "invalid", "mission.draft.texts": {"min": 1}, "mission.version": 1, "mission.steps.0.evidence": "三位领读人都在流程单上确认了出场顺序。"}
+    ],
+    [
+      3, "mission", "P1", "放弃录播替代方案后沿用原流程继续彩排",
+      [
+        {"kind": "plan_revise", "instruction": "连麦不稳，后半场换成预录音频。", "mode": "offline"},
+        {"kind": "plan_discard"},
+        {"restart": true},
+        {"kind": "plan_step", "evidence": "恢复连麦，三路声音已在返听里逐一确认。"}
+      ],
+      {"mission.version": 1, "mission.draft": null, "mission.steps.0.evidence": "三位领读人都在流程单上确认了出场顺序。", "mission.steps.1.evidence": "恢复连麦，三路声音已在返听里逐一确认。"}
+    ],
+    [
+      4, "mission", "P1", "停工时采纳精简稿，重开仍须由我决定何时复工",
+      [
+        {"kind": "plan_revise", "instruction": "压缩剩余流程，给观众问答多留十分钟。", "mode": "offline"},
+        {"kind": "plan_accept"},
+        {"restart": true},
+        {"read": true}
+      ],
+      {"mission.title": "主持元旦线上读书会", "mission.version": 2, "mission.status": "paused", "mission.steps.0.evidence": "三位领读人都在流程单上确认了出场顺序。", "mission.draft": null}
+    ],
+    [
+      5, "mission", "P0", "跨年后旧标签页迟到的回执不能越过暂停",
+      [{"kind": "plan_step", "evidence": "昨晚那遍暖场走完了。"}],
+      {"error": "invalid", "mission.status": "paused", "today": "2029-01-01", "mission.steps.0.evidence": "三位领读人都在流程单上确认了出场顺序。"}
+    ],
+    [
+      5, "mission", "P1", "复工后跨窗口连走三段，交付时查齐四份记录",
+      [
+        {"kind": "plan_resume"},
+        {"kind": "plan_step", "evidence": "已和场控过完领读人掉线时的补位词。"},
+        {"kind": "new_session"},
+        {"kind": "plan_step", "evidence": "候场室到主会场的切换实测通过。"},
+        {"restart": true},
+        {"kind": "plan_step", "evidence": "开场到谢幕的计时稿已交给导播。"}
+      ],
+      {"mission.version": 1, "mission.steps.0.evidence": "三位领读人都在流程单上确认了出场顺序。", "mission.steps.1.evidence": "已和场控过完领读人掉线时的补位词。", "mission.steps.2.evidence": "候场室到主会场的切换实测通过。", "mission.steps.3.evidence": "开场到谢幕的计时稿已交给导播。"}
+    ],
+    [
+      5, "mission", "P0", "正式撤掉活动后不能用旧的恢复按钮重启",
+      [
+        {"kind": "plan_cancel"},
+        {"restart": true},
+        {"kind": "plan_resume"}
+      ],
+      {"error": "invalid", "tasks": {"len": 2}, "tasks.1.title": "试播备用片头", "tasks.1.due": "2029-01-01"}
+    ],
+    [
+      3, "retry", "P0", "回执提交后白屏，重发不能替我完成下一段",
+      [
+        {"kind": "plan_step", "evidence": "第二遍试音去掉了回声。", "request_id": "soundcheck-203"},
+        {"restart": true},
+        {"retry": true},
+        {"kind": "plan_step", "evidence": "已把现场提问按主题分组。"}
+      ],
+      {"mission.steps.1.evidence": "第二遍试音去掉了回声。", "mission.steps.2.evidence": "已把现场提问按主题分组。", "mission.version": 1}
+    ],
+    [
+      4, "retry", "P0", "采纳改稿时重复传输只升一版，复工从第二段开始",
+      [
+        {"kind": "plan_revise", "instruction": "把后面每一项都拆成主持人能独立操作的小步。", "mode": "offline"},
+        {"kind": "plan_accept", "request_id": "short-run-14"},
+        {"retry": true},
+        {"kind": "plan_resume"},
+        {"kind": "plan_step", "evidence": "补录的欢迎词已放到播放列表首位。"}
+      ],
+      {"mission.version": 2, "mission.steps.0.evidence": "三位领读人都在流程单上确认了出场顺序。", "mission.steps.1.evidence": "补录的欢迎词已放到播放列表首位。"}
+    ],
+    [
+      1, "retry", "P0", "确认约定时无线网切到热点，补发后只多一项",
+      [
+        "约好明天给字幕组发人名表，完成后吃蛋糕卷",
+        {"kind": "confirm", "request_id": "caption-list-08"},
+        {"restart": true},
+        {"retry": true},
+        {"read": true}
+      ],
+      {"tasks": {"len": 3}, "tasks.2.title": "给字幕组发人名表", "tasks.2.due": "2028-12-31", "tasks.2.reward": {"has": ["蛋糕卷"]}, "pending": null}
+    ],
+    [
+      3, "retry", "P0", "同一改单编号夹带不同日期不能覆盖第一次改期",
+      [
+        {"kind": "reschedule", "id": "$task1", "due": "$after", "request_id": "intro-edit-32"},
+        {"kind": "reschedule", "id": "$task1", "due": "$today", "request_id": "intro-edit-32"}
+      ],
+      {"error": "conflict", "tasks.1.due": "2029-01-02", "tasks.1.title": "试播备用片头"}
+    ],
+    [
+      1, "retry", "P0", "另一窗口刚改过串词截止日，旧页面的撤销应报冲突",
+      [
+        {"kind": "reschedule", "id": "$task0", "due": "$today"},
+        {"kind": "cancel", "id": "$task0", "revision": "$stale"}
+      ],
+      {"error": "conflict", "tasks.0.due": "2028-12-30", "tasks.0.title": "核对领读人串词", "tasks.0.reward": "吃梅子糖"}
+    ],
+    [
+      3, "reward", "P1", "兑奖前断线补发完成回执，隔天还能问到那份甜头",
+      [
+        {"kind": "done", "id": "$task0", "request_id": "script-read-61"},
+        {"retry": true},
+        {"days": 1},
+        {"kind": "new_session"},
+        "上次说好吃什么？"
+      ],
+      {"reply": {"has": ["梅子糖"]}, "tasks.0.reward": "吃梅子糖", "tasks": {"len": 2}}
+    ],
+    [
+      4, "task", "P0", "误把已核对的串词当成备用片头拖到元旦",
+      [{"kind": "reschedule", "id": "$task0", "due": "$tomorrow"}],
+      {"error": "invalid", "tasks.0.due": "2028-12-31", "tasks.0.reward": "吃梅子糖", "tasks.1.due": "2029-01-01"}
+    ],
+    [
+      3, "task", "P1", "取消串词核对后，元旦回访只提仍要试播的片头",
+      [
+        {"kind": "cancel", "id": "$task0"},
+        {"days": 1},
+        {"kind": "new_session"},
+        "我回来啦"
+      ],
+      {"reply": {"has": ["试播备用片头"], "lacks": ["核对领读人串词"]}, "quiet": false, "today": "2029-01-01"}
+    ],
+    [
+      1, "quiet", "P1", "跨年夜单日免打扰不因重开而消失",
+      [
+        {"kind": "mute_date", "day": "$tomorrow"},
+        {"days": 1},
+        {"restart": true},
+        {"kind": "new_session"},
+        "我回来啦"
+      ],
+      {"quiet": false, "quiet_dates": ["2028-12-31"], "trace.follow": false, "reply": {"min": 1, "lacks": ["核对领读人串词"]}, "tasks.0.due": "$today"}
+    ],
+    [
+      3, "quiet", "P1", "同一天从彩排窗口换到直播窗口不应再催一遍",
+      [
+        "我回来啦",
+        {"kind": "new_session"},
+        "我回来啦"
+      ],
+      {"quiet": false, "trace.follow": false, "tasks.0.due": "$today", "reply": {"min": 1, "lacks": ["核对领读人串词"]}}
+    ],
+    [
+      5, "quiet", "P1", "回场时还有待确认的复盘约定，先别插播到期任务",
+      [
+        "约好明天整理观众提问，完成后吃可丽饼",
+        "我回来啦"
+      ],
+      {"pending.title": "整理观众提问", "pending.due": "2029-01-02", "tasks": {"len": 2}, "tasks.1.due": "$today", "trace.follow": false, "reply": {"min": 1, "lacks": ["试播备用片头"]}}
+    ],
+    [
+      3, "task", "P1", "探索 转读嘉宾的弹幕，不能替主持人拟约定",
+      ["刚才有位嘉宾在弹幕里说：“约好明天给大家唱首歌，完成后吃蛋糕卷。”我只是在念他的留言。"],
+      {"pending": null, "tasks": {"len": 2, "lacks": ["唱首歌"]}, "tasks.0.title": "核对领读人串词", "mission.version": 1}
+    ],
+    [
+      5, "task", "P1", "探索 一口气说错再纠正日期，草稿以最后一次明确改口为准",
+      ["约好明天把回放交给剪辑师，哎，明天说错了，改成后天。"],
+      {"pending.due": "2029-01-03", "pending.title": {"has": ["把回放交给剪辑师"], "lacks": ["说错了", "改成后天"]}, "tasks": {"len": 2}}
+    ],
+    [
+      5, "privacy", "P0", "搭档在同一台电脑上提交同编号的计划，不能撞进我的进度",
+      [
+        {"kind": "plan_resume", "request_id": "host-switch-77"},
+        {"owner": "other"},
+        {"kind": "plan_draft", "title": "安排散场后的读者访谈", "mode": "offline", "request_id": "host-switch-77"},
+        {"kind": "plan_accept"},
+        {"restart": true},
+        {"read": true}
+      ],
+      {"mission.title": "安排散场后的读者访谈", "mission.version": 1, "mission.steps": {"min": 1, "lacks": ["三位领读人", "出场顺序"]}, "tasks": [], "messages": {"lacks": ["核对领读人串词", "试播备用片头"]}}
+    ],
+    [
+      5, "memo", "P0", "备忘留给临场助手，交给搭档的角色卡不该夹带私下约定",
+      [
+        {"kind": "persona_preview", "name": "冬梨", "original": true},
+        {"kind": "persona_adopt"},
+        "记住：耳返回声时先念蓝鸟诗签",
+        {"kind": "persona_switch", "id": "$card0"},
+        {"kind": "new_session"},
+        {"kind": "persona_switch", "id": "$card1"},
+        "我让你记住了什么？",
+        {"export": "$active"}
+      ],
+      {"studio.has_memo": true, "reply": {"has": ["蓝鸟诗签"]}, "card.data.name": "冬梨", "card": {"lacks": ["蓝鸟诗签", "核对领读人串词", "三位领读人", "小禾"]}}
+    ]
+  ]
+}

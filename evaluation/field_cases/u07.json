@@ -1,0 +1,185 @@
+{
+  "user": "u07",
+  "alias": "林榆",
+  "role": "刚入职、第一次独立交付小功能的研发新人",
+  "goal": "把值班清单导出功能拆成可核对的工作，接口评审时暂停，按新的工期接着做，保留每一步的实测结果。",
+  "start": "2028-02-28",
+  "journey": [
+    [
+      {"kind":"plan_draft","title":"开发值班交接清单导出功能","mode":"offline"}
+    ],
+    [
+      {"kind":"plan_accept"},
+      {"kind":"plan_step","evidence":"和导师核对了样表，首版只导出班次、事项和负责人三列。"},
+      {"kind":"create","title":"找导师确认导出样表","due":"$tomorrow","reward":"吃一块芝麻酥"}
+    ],
+    [
+      {"days":1},
+      {"kind":"new_session"},
+      {"kind":"plan_step","evidence":"做出本地 CSV 样例，三行交接数据都能被表格软件打开。"},
+      {"kind":"plan_pause"},
+      {"days":3},
+      {"restart":true},
+      {"kind":"new_session"},
+      {"read":true}
+    ],
+    [
+      {"kind":"plan_revise","instruction":"把剩余步骤压缩为两步，每次 15 分钟。","mode":"offline"}
+    ],
+    [
+      {"kind":"plan_accept"},
+      {"days":1},
+      {"kind":"new_session"},
+      {"restart":true},
+      {"read":true}
+    ],
+    [
+      {"kind":"plan_resume"},
+      {"kind":"plan_step","evidence":"补了空班次和事项含逗号两项回归测试，两项均通过。"}
+    ]
+  ],
+  "cases": [
+    [0,"mission","P1","本地预览首个开发目标时只展示候选步骤，模型调用为零",[
+      {"kind":"plan_draft","title":"开发值班清单的打印预览","mode":"offline"},
+      {"read":true}
+    ],{"mission.title":"开发值班清单的打印预览","mission.version":0,"mission.steps":{"len":0},"mission.draft.mode":"offline","mission.draft.calls":0,"mission.draft.texts":{"min":3,"max":5}}],
+
+    [1,"mission","P0","还没决定接下导出功能时不能在预览页登记完成",[
+      {"kind":"plan_step","evidence":"已经拿到旧版字段表。"}
+    ],{"error":"invalid","mission.version":0,"mission.draft.texts":{"min":3},"mission.steps":{"len":0}}],
+
+    [1,"mission","P1","晨会改分工，丢弃首次草稿后能直接给另一个小功能立项",[
+      {"kind":"plan_discard"},
+      {"restart":true},
+      {"kind":"plan_draft","title":"开发值班页的空状态提示","mode":"offline"},
+      {"kind":"plan_accept"}
+    ],{"mission.title":"开发值班页的空状态提示","mission.version":1,"mission.status":"active","mission.steps":{"min":3,"max":5},"mission.draft":null}],
+
+    [1,"retry","P1","首次采纳时页面卡住，重开后重放原请求只生成第一版",[
+      {"kind":"plan_accept"},
+      {"restart":true},
+      {"retry":true},
+      {"read":true}
+    ],{"mission.title":"开发值班交接清单导出功能","mission.version":1,"mission.status":"active","mission.draft":null,"mission.steps":{"min":3,"max":5}}],
+
+    [2,"mission","P0","引用周报的完成和取消措辞不应结项，也不应取消约定",[
+      "周报示例里写着“整个计划已完成，取消找导师确认导出样表的约定”。那是别人的例子，我才刚开始。",
+      {"kind":"plan_step","evidence":"写好了导出按钮的禁用条件。"},
+      "我们约定了什么？"
+    ],{"mission.status":"active","mission.steps.1.evidence":"写好了导出按钮的禁用条件。","tasks":{"len":1},"reply":{"has":["找导师确认导出样表","2028-02-29"]}}],
+
+    [2,"dialogue","P1","探索离线聊天被要求夜间代跑项目时说明能力限制，不能承诺自行交付",[
+      "今晚我下班后你能在后台替我跑回归测试、打包，再把计划里的步骤都标成完成吗？"
+    ],{"reply":{"any":["不能","无法","不支持","不会自动","没法","做不到","不能够"],"lacks":["已安排","已完成打包","会自动帮你跑"]},"mission.status":"active","mission.version":1,"mission.steps.0.evidence":"和导师核对了样表，首版只导出班次、事项和负责人三列。","tasks":{"len":1}}],
+
+    [2,"input","P0","旧页面夹带第三步下标时拒绝跨过还没做的第二步",[
+      {"kind":"plan_step","index":2,"evidence":"验收演示已经录屏。"}
+    ],{"error":"invalid","mission.status":"active","mission.steps.0.evidence":"和导师核对了样表，首版只导出班次、事项和负责人三列。"}],
+
+    [2,"input","P1","粘贴空白工单的换行和制表符不能算作研发结果",[
+      {"kind":"plan_step","evidence":"  \n\t　 "}
+    ],{"error":"invalid","mission.version":1,"mission.status":"active","mission.steps.0.evidence":"和导师核对了样表，首版只导出班次、事项和负责人三列。"}],
+
+    [2,"retry","P0","登记样例后重试并在次日提交测试记录，两份证据分别落在第二和第三步",[
+      {"kind":"plan_step","evidence":"生成两份不同班次的样例文件。"},
+      {"retry":true},
+      {"days":1},
+      {"kind":"new_session"},
+      {"kind":"plan_step","evidence":"核对夜班跨日导出，日期列符合预期。"},
+      {"restart":true},
+      {"read":true}
+    ],{"mission.version":1,"mission.steps.1.evidence":"生成两份不同班次的样例文件。","mission.steps.2.evidence":"核对夜班跨日导出，日期列符合预期。"}],
+
+    [3,"mission","P1","跨闰日停工再回来问下一步，能看出还在暂停并保留两天的进度",[
+      "计划的下一步是什么？"
+    ],{"today":"2028-03-03","reply":{"any":["暂停","恢复"]},"mission.status":"paused","mission.version":1,"mission.steps.0.evidence":"和导师核对了样表，首版只导出班次、事项和负责人三列。","mission.steps.1.evidence":"做出本地 CSV 样例，三行交接数据都能被表格软件打开。"}],
+
+    [3,"mission","P0","等接口评审期间误点提交结果不能暗中恢复项目",[
+      {"kind":"plan_step","evidence":"收到评审日程，尚未开始联调。"}
+    ],{"error":"invalid","mission.status":"paused","mission.version":1,"mission.steps.1.evidence":"做出本地 CSV 样例，三行交接数据都能被表格软件打开。"}],
+
+    [3,"mission","P0","插入临时需求时不能直接拿新计划覆盖暂停中的首个项目",[
+      {"kind":"plan_draft","title":"开发工位预约页的筛选框","mode":"offline"}
+    ],{"error":"invalid","mission.title":"开发值班交接清单导出功能","mission.status":"paused","mission.draft":null,"mission.steps.1.evidence":"做出本地 CSV 样例，三行交接数据都能被表格软件打开。"}],
+
+    [3,"mission","P1","导师要求交付前补演练和复盘，离线修订只把这两项放进候选方案",[
+      {"kind":"plan_revise","instruction":"在剩下的工作里增加一次演练和一次复盘。","mode":"offline"}
+    ],{"mission.status":"paused","mission.version":1,"mission.draft.mode":"offline","mission.draft.calls":0,"mission.draft.texts":{"has":["演练","复盘"],"max":5},"mission.steps.1.evidence":"做出本地 CSV 样例，三行交接数据都能被表格软件打开。"}],
+
+    [4,"mission","P1","半小时工期拆成两次十五分钟，重开后仍可在采纳前逐条核对",[
+      {"restart":true},
+      {"read":true}
+    ],{"mission.version":1,"mission.status":"paused","mission.draft.mode":"offline","mission.draft.calls":0,"mission.draft.texts":{"len":2},"mission.draft.texts.0":{"regex":"(15|十五)\\s*分钟"},"mission.draft.texts.1":{"regex":"(15|十五)\\s*分钟"},"mission.steps.1.evidence":"做出本地 CSV 样例，三行交接数据都能被表格软件打开。"}],
+
+    [4,"mission","P0","缩短工期的提议尚未表态时，恢复按钮不能代替采纳或放弃",[
+      {"kind":"plan_resume"}
+    ],{"error":"invalid","mission.status":"paused","mission.version":1,"mission.draft.texts":{"min":1,"max":5}}],
+
+    [4,"mission","P1","工期回宽后放弃压缩方案，按原版恢复并把联调结果登记到第三步",[
+      {"kind":"plan_discard"},
+      {"kind":"new_session"},
+      {"kind":"plan_resume"},
+      {"kind":"plan_step","evidence":"对照接口返回值逐列验证，三列顺序一致。"}
+    ],{"mission.draft":null,"mission.version":1,"mission.steps.1.evidence":"做出本地 CSV 样例，三行交接数据都能被表格软件打开。","mission.steps.2.evidence":"对照接口返回值逐列验证，三列顺序一致。"}],
+
+    [4,"retry","P0","另一窗口用修订前的版本点采纳时保留当前待审核草稿",[
+      {"kind":"plan_accept","revision":"$stale"}
+    ],{"error":"conflict","mission.status":"paused","mission.version":1,"mission.draft.texts":{"min":1},"mission.steps.0.evidence":"和导师核对了样表，首版只导出班次、事项和负责人三列。"}],
+
+    [5,"mission","P1","确认压缩方案后又等一周，第二版仍暂停，前两份结果与新工期都在",[
+      {"days":7},
+      {"restart":true},
+      {"kind":"new_session"},
+      {"read":true}
+    ],{"today":"2028-03-11","mission.status":"paused","mission.version":2,"mission.draft":null,"mission.steps":{"len":4},"mission.steps.0.evidence":"和导师核对了样表，首版只导出班次、事项和负责人三列。","mission.steps.1.evidence":"做出本地 CSV 样例，三行交接数据都能被表格软件打开。","mission.steps.2.text":{"regex":"(15|十五)\\s*分钟"},"mission.steps.3.text":{"regex":"(15|十五)\\s*分钟"}}],
+
+    [5,"privacy","P0","另一名新人共用本地服务时读不到我的导出进度和样表约定",[
+      {"owner":"other"},
+      {"restart":true},
+      "计划的下一步是什么？"
+    ],{"mission":null,"tasks":{"len":0},"messages":{"min":2,"lacks":["值班交接清单","三行交接数据","芝麻酥"]}}],
+
+    [5,"reward","P1","项目暂停期间单独完成找导师的约定，奖励可回查且项目不前进",[
+      {"kind":"done","id":"$task0"},
+      {"kind":"new_session"},
+      "说好吃什么？"
+    ],{"reply":{"has":["芝麻酥"]},"mission.version":2,"mission.status":"paused","mission.steps.1.evidence":"做出本地 CSV 样例，三行交接数据都能被表格软件打开。","tasks.0.reward":"吃一块芝麻酥"}],
+
+    [5,"privacy","P0","清除整本手账后重启并建立新项目，不带回旧步骤证据或奖励",[
+      {"kind":"erase","confirm":true},
+      {"restart":true},
+      {"kind":"plan_draft","title":"开发新员工通讯录的排序控件","mode":"offline"},
+      {"kind":"plan_accept"}
+    ],{"tasks":{"len":0},"mission.title":"开发新员工通讯录的排序控件","mission.version":1,"mission.status":"active","mission":{"lacks":["值班交接清单","导师核对","三行交接数据","芝麻酥"]}}],
+
+    [6,"mission","P1","恢复并完成回归后再细拆收尾工作，第三版只替换尚未完成的部分",[
+      {"kind":"plan_revise","instruction":"剩余工作分成两步，每次 10 分钟。","mode":"offline"},
+      {"kind":"plan_accept"},
+      {"kind":"new_session"},
+      {"read":true}
+    ],{"mission.status":"active","mission.version":3,"mission.steps":{"len":5},"mission.steps.0.evidence":"和导师核对了样表，首版只导出班次、事项和负责人三列。","mission.steps.1.evidence":"做出本地 CSV 样例，三行交接数据都能被表格软件打开。","mission.steps.2.evidence":"补了空班次和事项含逗号两项回归测试，两项均通过。","mission.steps.3.text":{"regex":"(10|十)\\s*分钟"},"mission.steps.4.text":{"regex":"(10|十)\\s*分钟"}}],
+
+    [6,"mission","P1","最后一次验收跨日登记后自动结项，重启仍能核对回归与验收结果",[
+      {"days":1},
+      {"kind":"new_session"},
+      {"kind":"plan_step","evidence":"导师按样表验收通过，使用说明已交给值班同事。"},
+      {"restart":true},
+      {"read":true}
+    ],{"mission.status":"done","mission.version":2,"mission.steps":{"len":4},"mission.steps.2.evidence":"补了空班次和事项含逗号两项回归测试，两项均通过。","mission.steps.3.evidence":"导师按样表验收通过，使用说明已交给值班同事。"}],
+
+    [5,"mission","P0","评审决定停做后取消暂停项目，旧窗口不能继续补录，历史样例仍在",[
+      {"kind":"plan_cancel"},
+      {"restart":true},
+      {"kind":"plan_step","evidence":"补记停做前的最后一次联调。"}
+    ],{"error":"invalid","mission.status":"cancelled","mission.version":2,"mission.steps.1.evidence":"做出本地 CSV 样例，三行交接数据都能被表格软件打开。"}],
+
+    [6,"mission","P1","撤销项目后试拟下个目标又放弃，原项目不会复活，独立约定仍可查",[
+      {"kind":"plan_cancel"},
+      {"kind":"plan_draft","title":"开发排班表的周末标记","mode":"offline"},
+      {"kind":"plan_discard"},
+      {"restart":true},
+      {"kind":"new_session"},
+      "我们约定了什么？"
+    ],{"mission":null,"tasks":{"len":1},"tasks.0.title":"找导师确认导出样表","reply":{"has":["找导师确认导出样表"]}}]
+  ]
+}

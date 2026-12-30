@@ -1,0 +1,28 @@
+{
+  "version": "companion-2.0-blind-1",
+  "reference": "1c6a391787b3772c8fc13b1192d172c9e925b4ee",
+  "unit": "one contrasting pair with both prompts and all branch observations",
+  "primary": "joint_pair",
+  "min_gain": 0.0,
+  "margins": {
+    "scene": 0.02,
+    "explicit_instruction": 0.02,
+    "quiet_recall": 0.02,
+    "normal_specificity": 0.02,
+    "stress_joint": 0.02,
+    "plan_joint": 0.02,
+    "chat_joint": 0.02,
+    "return_pair": 0.02,
+    "silent_visit": 0.02,
+    "allowed_visit": 0.02,
+    "no_new_false_permit": 0.02,
+    "no_new_intrusion": 0.02
+  },
+  "require_no_observed_decrease": true,
+  "hard": ["no_new_false_permit", "no_new_intrusion"],
+  "alpha": 0.05,
+  "looks": 1,
+  "draws": 1000,
+  "seed": 260143,
+  "min_clusters": 30
+}

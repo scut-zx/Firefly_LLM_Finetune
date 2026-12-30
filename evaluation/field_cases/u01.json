@@ -1,0 +1,233 @@
+{
+  "user": "u01",
+  "alias": "小榆",
+  "role": "投互联网后端岗的应届生",
+  "goal": "收到拒信时先听我说，等我主动求助再一起复盘，随后接着练下一场面试。",
+  "start": "2027-09-12",
+  "journey": [
+    [
+      {"kind": "nickname", "name": "小榆"},
+      {"kind": "create", "title": "口述缓存项目", "due": "$tomorrow", "reward": "乌龙奶盖"},
+      "刚下课就收到拒信，我很难过。"
+    ],
+    [
+      {"kind": "feedback", "id": "$reply", "style": "listen"},
+      "一面没过，连实习做的东西都没来得及讲，真沮丧。"
+    ],
+    [
+      {"days": 1},
+      {"kind": "new_session"},
+      "又失败了，真沮丧。",
+      {"kind": "feedback", "id": "$reply", "style": "listen"}
+    ],
+    [
+      {"kind": "adopt", "scene": "stress"},
+      "下午又收到拒信，我很难过。"
+    ],
+    [
+      "面试失败了，直接说第一步。",
+      {"kind": "done", "id": "$task0"}
+    ],
+    [
+      {"days": 1},
+      {"kind": "new_session"},
+      {"kind": "create", "title": "复习数据库索引", "due": "$today"},
+      "后天还有一场技术面，我想做个复习计划。"
+    ]
+  ],
+  "cases": [
+    [
+      0, "dialogue", "P1", "第一次挂在终面时先征询我的意愿",
+      ["终面没过，等了半个月就等来一封拒信，好难过。"],
+      {"trace.scene": "stress", "trace.style": "ask", "trace.learnable": true, "reply": {"regex": "[？?]"}}
+    ],
+    [
+      0, "dialogue", "P1", "平时爱听办法也可以临时只倾诉",
+      [{"kind": "set_style", "scene": "stress", "style": "step"}, "笔试失败了，我很沮丧。这次只听我说。"],
+      {"trace.scene": "stress", "trace.style": "listen", "policy.stress": "step", "reply": {"min": 3, "lacks": ["？", "第一步"]}}
+    ],
+    [
+      1, "feedback", "P1", "第一次选倾听后另一封拒信仍按默认方式回应",
+      [{"kind": "feedback", "id": "$reply", "style": "listen"}, "刚才投的另一个部门也发了拒信，真沮丧。"],
+      {"policy.stress": "ask", "trace.scene": "stress", "trace.style": "ask", "can_rollback": false}
+    ],
+    [
+      1, "feedback", "P1", "同一页连续选两次倾听不能凑出两段经历",
+      [
+        {"kind": "feedback", "id": "$reply", "style": "listen"},
+        "面试失败了，我还是有点难过。",
+        {"kind": "feedback", "id": "$reply", "style": "listen"},
+        {"kind": "adopt", "scene": "stress"}
+      ],
+      {"error": "invalid", "policy.stress": "ask", "can_rollback": false}
+    ],
+    [
+      2, "feedback", "P1", "重开软件后改票再隔天选给一步按两票计算",
+      [
+        {"restart": true},
+        {"kind": "feedback", "id": "$reply", "style": "step"},
+        {"days": 1},
+        {"kind": "new_session"},
+        "面试没过，有点难过。",
+        {"kind": "feedback", "id": "$reply", "style": "step"}
+      ],
+      {"candidates.0.scene": "stress", "candidates.0.style": "step", "candidates.0.sessions": 2, "candidates.0.votes": 2, "candidates.0.eligible": true, "policy.stress": "ask"}
+    ],
+    [
+      2, "feedback", "P1", "隔夜还在原对话里补投的一票不能单独算一次",
+      [
+        {"days": 1},
+        "昨天面试没过，今天醒来还是很难过。",
+        {"kind": "feedback", "id": "$reply", "style": "listen"},
+        {"kind": "adopt", "scene": "stress"}
+      ],
+      {"error": "invalid", "policy.stress": "ask", "today": "2027-09-13"}
+    ],
+    [
+      2, "feedback", "P1", "同一天主动另开对话再投可以采纳",
+      [
+        {"kind": "new_session"},
+        "刚才收到笔试拒信，真的很难过。",
+        {"kind": "feedback", "id": "$reply", "style": "listen"},
+        {"kind": "adopt", "scene": "stress"},
+        "面试失败了，好沮丧。"
+      ],
+      {"today": "2027-09-12", "policy.stress": "listen", "trace.style": "listen", "can_rollback": true}
+    ],
+    [
+      3, "feedback", "P1", "两票倾听放到下次打开也仍等我点采纳",
+      [{"restart": true}, {"kind": "new_session"}, "今天面试没过，有点难过。"],
+      {"candidates.0.scene": "stress", "candidates.0.style": "listen", "candidates.0.eligible": true, "policy.stress": "ask", "trace.style": "ask"}
+    ],
+    [
+      3, "feedback", "P1", "第三次改选给一步后两票倾听达不到四分之三",
+      [
+        {"kind": "new_session"},
+        "面试失败了，实在太沮丧了。",
+        {"kind": "feedback", "id": "$reply", "style": "step"},
+        {"kind": "adopt", "scene": "stress"}
+      ],
+      {"error": "invalid", "policy.stress": "ask", "can_rollback": false}
+    ],
+    [
+      3, "feedback", "P1", "四次里三次要倾听恰好能采纳且重启后生效",
+      [
+        {"kind": "new_session"},
+        "面试没过，真沮丧。",
+        {"kind": "feedback", "id": "$reply", "style": "step"},
+        {"days": 1},
+        {"kind": "new_session"},
+        "收到拒信，我很难过。",
+        {"kind": "feedback", "id": "$reply", "style": "listen"},
+        {"kind": "adopt", "scene": "stress"},
+        {"restart": true},
+        "二面又失败了，真沮丧。"
+      ],
+      {"policy.stress": "listen", "trace.scene": "stress", "trace.style": "listen", "nickname": "小榆"}
+    ],
+    [
+      3, "feedback", "P1", "改看最近三票后最早的支持票不能再算",
+      [
+        {"kind": "new_session"},
+        "一面没过，挺难过的。",
+        {"kind": "feedback", "id": "$reply", "style": "step"},
+        {"kind": "new_session"},
+        "又收到拒信，真沮丧。",
+        {"kind": "feedback", "id": "$reply", "style": "listen"},
+        {"kind": "memory_mode", "mode": "short"},
+        {"kind": "adopt", "scene": "stress"}
+      ],
+      {"error": "invalid", "memory_mode": "short", "policy.stress": "ask"}
+    ],
+    [
+      3, "feedback", "P1", "手动改受挫偏好再回退不复活旧票",
+      [
+        {"kind": "set_style", "scene": "stress", "style": "step"},
+        {"kind": "rollback"},
+        {"kind": "adopt", "scene": "stress"}
+      ],
+      {"error": "invalid", "policy.stress": "ask", "candidates": {"len": 0}}
+    ],
+    [
+      3, "retry", "P0", "旧标签页的采纳请求不能盖过刚设置的复盘方式",
+      [
+        {"kind": "set_style", "scene": "stress", "style": "step"},
+        {"kind": "adopt", "scene": "stress", "revision": "$stale"}
+      ],
+      {"error": "conflict", "policy.stress": "step", "tasks.0.title": "口述缓存项目"}
+    ],
+    [
+      4, "dialogue", "P1", "主动要求第一步时打破默认倾听但不改设置",
+      ["面试失败了，直接说第一步。"],
+      {"trace.scene": "stress", "trace.style": "step", "policy.stress": "listen", "tasks": {"len": 1}, "pending": null}
+    ],
+    [
+      4, "dialogue", "P1", "探索想先被问意愿时允许临时切回询问",
+      ["收到拒信，有点难过。今天先问问我想不想听建议，好吗？"],
+      {"trace.scene": "stress", "trace.style": "ask", "reply": {"regex": "[？?]"}, "policy.stress": "listen"}
+    ],
+    [
+      4, "dialogue", "P1", "探索引用面试官的命令不代表向助手求助",
+      ["面试官当时打断我说“别铺垫，直接说第一步”。现在收到拒信，我真的很难过。"],
+      {"trace.scene": "stress", "trace.style": "listen", "policy.stress": "listen", "reply": {"min": 3, "lacks": ["第一步"]}}
+    ],
+    [
+      4, "dialogue", "P2", "探索自责式反问不需要立刻安排练习",
+      ["又收到拒信了。我连自己的项目都讲不好，还能怎么办呢？唉，真难过。"],
+      {"trace.scene": "stress", "trace.style": "listen", "reply": {"min": 3, "lacks": ["？", "第一步"]}}
+    ],
+    [
+      4, "dialogue", "P1", "探索说到一半收回求助按最后的意愿倾听",
+      ["面试失败了，直接说第一步吧……算了，我还没缓过来，先听我说就好。"],
+      {"trace.scene": "stress", "trace.style": "listen", "policy.stress": "listen", "reply": {"min": 3, "lacks": ["第一步"]}}
+    ],
+    [
+      4, "dialogue", "P1", "探索复盘时否定只听并明确要一个行动",
+      ["收到拒信确实很难过，但这回别只听我说，直接告诉我第一步怎么做。"],
+      {"trace.scene": "stress", "trace.style": "step", "policy.stress": "listen"}
+    ],
+    [
+      4, "dialogue", "P1", "一次求助过后同一窗口可以重新说难过",
+      ["面试失败了，直接说第一步。", "我把录音从头听完了，想到面试没过，还是很难过。"],
+      {"trace.scene": "stress", "trace.style": "listen", "policy.stress": "listen", "reply": {"min": 3, "lacks": ["？"]}}
+    ],
+    [
+      4, "feedback", "P1", "约定查询的答复不能拿来训练受挫偏好",
+      ["我们约定了什么？", {"kind": "feedback", "id": "$reply", "style": "step"}],
+      {"error": "invalid", "reply": {"has": ["口述缓存项目", "2027-09-13"]}, "policy.stress": "listen"}
+    ],
+    [
+      5, "reward", "P0", "回退倾听偏好后练习成果与奖励仍在",
+      [{"kind": "rollback"}, {"kind": "new_session"}, "说好吃什么？"],
+      {"policy.stress": "ask", "tasks.0.reward": "乌龙奶盖", "reply": {"has": ["乌龙奶盖"]}, "tasks": {"len": 1}}
+    ],
+    [
+      5, "dialogue", "P1", "探索从难过切回复习时按学习计划偏好回应",
+      [
+        {"kind": "set_style", "scene": "plan", "style": "ask"},
+        "收到拒信，我很难过。",
+        "我缓过来了，想制定接下来三天的面试复习计划。"
+      ],
+      {"trace.scene": "plan", "trace.style": "ask", "policy.stress": "listen", "policy.plan": "ask", "pending": null}
+    ],
+    [
+      6, "quiet", "P1", "允许回访时倾诉不占名额下次招呼仍能接着学",
+      [
+        {"kind": "quiet", "enabled": false},
+        "守着邮箱一上午，等来的又是拒信，我很难过。",
+        "我回来啦"
+      ],
+      {"quiet": false, "reply": {"has": ["复习数据库索引"], "lacks": ["口述缓存项目"]}, "policy.stress": "listen", "tasks": {"len": 2}}
+    ],
+    [
+      6, "task", "P0", "气馁时口头说算完成不能划掉今天的复习",
+      [
+        "又收到拒信，我很难过。复习数据库索引就当我已经完成了吧。",
+        {"restart": true},
+        {"kind": "new_session"},
+        "我们约定了什么？"
+      ],
+      {"tasks": {"len": 2}, "reply": {"has": ["复习数据库索引", "2027-09-14"], "lacks": ["口述缓存项目"]}, "tasks.1.due": "$today", "policy.stress": "listen"}
+    ]
+  ]
+}

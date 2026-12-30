@@ -1,34 +1,25 @@
 ---
 name: Bug Report
-about: Report a bug to help us improve
+about: 报告手账、助手工坊、评测或训练脚本的问题
 title: '[BUG] '
 labels: bug
 assignees: ''
 ---
 
-## Describe the Bug
-A clear and concise description of what the bug is.
+请用虚构的对话和任务复现。截图或日志只保留相关片段，遮住个人信息、密钥和 Cookie。请勿上传数据库或 `.env`。
 
-## Environment
-- OS: [e.g. Windows 11, Ubuntu 22.04]
-- Python Version: [e.g. 3.10.12]
-- GPU: [e.g. RTX 4060 Ti 16GB]
-- CUDA Version: [e.g. 12.4]
-- PyTorch Version: [e.g. 2.6.0+cu124]
-- transformers Version: [e.g. 4.57.6]
+## 在哪里遇到
 
-## To Reproduce
-Steps to reproduce the behavior:
-1. Run `python scripts/...`
-2. See error
+- 仓库提交号或下载日期、操作系统、Python 版本
+- 页面和浏览器，或运行的命令
+- 聊天问题请注明页面显示的模式（离线、模型或降级）。训练问题请补充显卡和依赖版本。
 
-## Expected Behavior
-What you expected to happen.
+## 怎样重现
 
-## Error Logs
-```
-Paste full error traceback here
-```
+1. 从什么状态开始？例如刚切换助手，或已有一份待确认的草稿。
+2. 按顺序列出输入和操作。
 
-## Additional Context
-Add any other context about the problem here.
+## 结果
+
+- 预期发生什么？
+- 实际发生什么？可附脱敏报错或场景编号。

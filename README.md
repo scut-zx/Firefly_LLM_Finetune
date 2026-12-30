@@ -1,48 +1,61 @@
-# Firefly · 约定手账
+# 流萤手账 · Firefly
 
-[中文使用指南](README_zh.md) · [Harness 评测与失败分析](docs/harness-results.md) · [离线实验台](reports/explorer.html) · [历史数据复核](docs/data-audit.md)
+流萤手账是一个能离线运行的中文角色助手。给它起个名字，在浏览器里约好一件事。下次打开新对话，你们还能接着上次的进度聊。
 
-**When someone changes their mind, what should a character assistant remember?** Firefly keeps commitments separate from role knowledge. A correction can change one kind of conversation after review. The user can change that preference directly or reverse a release, without rewriting the history of completed tasks.
+[English](README.en.md) · [使用指南](README_zh.md) · [接入模型](docs/voice.md) · [更新记录](CHANGELOG.md) · [反馈问题](https://github.com/scut-zx/Firefly_LLM_Finetune/issues/new/choose)
 
-“今天别催我，明天照常” and “明天别催我，今天照常” share almost every word. The assistant needs to change its behavior on opposite days. The local runtime resolves who is speaking and when a request applies, checks permission, records the change and exposes the evidence to the user.
+在「助手工坊」输入 **晚舟**，就有了这位在海图上画猫的潮汐向导。你可以换一版，或亲手改掉她的开场白。每位助手都有自己的手账。
 
-| Offline comparison | First journal | Current | Important limitation |
-|---|---:|---:|---|
-| Both sides correct on 64 synthetic [intent pairs](reports/pairs.json) | 16 | 31 | 20 repaired, 5 regressed. Missed suppression rose from 14 to 17 of 64. |
-| All eight return probes correct on 24 separate [calendar pairs](reports/acceptance.json) | 6 | 17 | 19 of 59 expected quiet probes still showed the task. Follow-ups default to off. |
-| Render calls for 12 eight-client [retry bursts](docs/transport.md) | 96 | 12 | Two paths of the same server, fixed 40 ms stub. Concurrent independent journals pay extra write costs. |
+![只输入晚舟，工坊就生成了一位潮汐向导的头像、开场白、说话方式和小习惯](docs/screenshots/studio.png)
 
-The [feedback study](docs/drift.md) compares latest vote, three votes, eight votes and change-point detection. The detector did not beat the short window in any of eight simulated conditions. Both alternatives are opt-in.
+## 后天练，蛋糕卷照旧
 
-## Try the local demo
+9 月 7 日，我跟晚舟说“约好明天练自我介绍，完成后吃蛋糕卷”。话一出口才想起来，明天没空。
 
-Python 3.9+ with SQLite. No package install, network, model weights or GPU required for the offline path.
+补一句“刚才日期说错了，是后天，其他不变。”晚舟把草稿改到了 9 月 9 日。点 **记下约定**，手账里只多了一条记录。
+
+![同一段对话里先约明天，再改成后天。按日期查待办时，8 日为空，9 日有练自我介绍，奖励仍是蛋糕卷](docs/screenshots/journal.png)
+
+两天后，练完点 **完成**，再开一段新对话。
+
+<img src="docs/screenshots/recall.png" width="620" alt="我问上次说好吃什么，晚舟从完成记录里找回了练自我介绍和蛋糕卷。">
+
+回答来自这份约定的完成记录。换到另一位助手的手账，它就查不到这条约定了。
+
+## 这次只想让你听我说
+
+“先听我说完”只管这一轮。我在两段对话里说起受挫的事，两次都点了 **只倾听**。手账就问我，以后遇到这种情况，要不要从“先问意愿”改成“只倾听”？点 **确认采用** 才生效，以后也能回退。
+
+<img src="docs/screenshots/preference.png" width="440" alt="确认页列出两段对话的反馈、调整前后命中次数和 48 项边界检查，等待用户决定。">
+
+## 答辩快到了，每次只能练十分钟
+
+在「目标计划」里，我已经选好了答辩案例。现在把剩下的练习改成两步，先演练，再复盘。第一步的完成记录还在，右边能看到改动的来龙去脉。
+
+![计划调整草稿保留已完成的选题和记录，接下来是两次各十分钟的练习，确认后才生效](docs/screenshots/plan.png)
+
+## 在本机试试
+
+上面的[五张截图](docs/screenshots.md)都来自离线版。只需带 SQLite 的 Python 3.9 或更高版本。离线回复使用规则、模板和本地角色资料，无需下载模型或安装训练依赖。
 
 ```sh
+git clone https://github.com/scut-zx/Firefly_LLM_Finetune.git
+cd Firefly_LLM_Finetune
 python -m firefly --offline
 ```
 
-Open [the journal](http://localhost:8765/). Use the same host and browser on the next visit. The offline answers are templates with retrieval from the project's original character card. To use an existing model endpoint, see [generation options](docs/voice.md) and [the original FastAPI bridge](docs/legacy-bridge.md). The journal is a local single-person application. It does not send notifications, execute shell commands or retrain weights.
+打开 [手账](http://127.0.0.1:8765/) 或 [助手工坊](http://127.0.0.1:8765/studio)。Windows 也可以双击「启动手账.cmd」。演示对话使用中文。
 
-- Send `约好明天练自我介绍，完成后吃蛋糕卷`. Inspect the draft and confirm it. Marking the commitment done unlocks the celebration.
-- Send `今天面试没过，有点难过`. Choose `只倾听` under the answer. Open a new conversation, send `又失败了，真沮丧` and select the same preference. Inspect the proposal, then accept or leave it pending.
-- Ask for a first step explicitly. That request takes priority for the current turn. Roll back the previous change and verify that the completed commitment remains.
+- **不想被催**　默认开启长期免打扰。即使你允许跟进，助手也只会在你回来打招呼时问起到期事项。没有后台推送。
+- **想找回手账**　用原浏览器打开同一地址。以前用 `localhost` 的，请继续用原地址。记录存放在本机 `local/journal.sqlite3`，浏览器 Cookie 用来找到它。数据库未加密，适合单人在本机使用。
+- **想接自己的模型**　默认流萤可以接[原项目的推理服务](docs/legacy-bridge.md)。晚舟等自建助手需要[通用模型端点和模型名](docs/studio.md)。配置好再去掉 `--offline` 重启，部分对话与角色资料会发往该服务。
 
-## Reproduce the evidence
+## 项目是怎么走到这里的
 
-```sh
-python -m unittest discover -s tests
-python -m evaluation.journal_replay
-python -m evaluation.run_companion
-python -m evaluation.policy_stream
-python -m evaluation.pairs
-python -m evaluation.return_replay --output tmp/acceptance.json
-node --test tests/transport.test.cjs
-python scripts/build_explorer.py
-```
+这个仓库最初做的是[流萤角色微调](https://github.com/scut-zx/Firefly_LLM_Finetune/tree/c4612578d220f165256de094626009a5dcbb0a5c)。后来开始琢磨，用户说“今天别催我”，明天再回来时，助手应该怎么做？
 
-Add `--verify-baseline` to the return replay to re-run the old journal from the full Git history. The 31-event [acceptance trace](reports/journal_replay.json) is scripted. The [84 original utterances](docs/routing-results.md) are now development data. These checks do not measure actual user satisfaction or LLM quality. Open [the lab](http://localhost:8765/lab) or the generated HTML locally to inspect individual successes and failures.
+现在，角色卡决定说话方式，手账保存约定和进度，用户决定哪些反馈值得长期保留。[实现与实验索引](docs/README.md)里可以查到这些决定对应的代码。
 
-The original Qwen3 character training stack remains available. [Split audit](docs/data-audit.md), [SFT checks](docs/sft-input.md), [preference audit](docs/preferences.md) and [model evaluation checks](docs/eval-integrity.md) describe the data and evidence requirements. The [previous README](https://github.com/scut-zx/Firefly_LLM_Finetune/blob/c4612578d220f165256de094626009a5dcbb0a5c/README.md) and original project notes are historical. The old simulated report cannot substantiate a gain from DPO.
+一个仍会出错的例子是同时改日期、标题和奖励。助手拿不准时会提示手动核对，也可能漏掉含蓄的改口。[20 位模拟用户的场景回放](docs/field-trials.md)保留了失败原例和修复前后的结果。遇到新的说法，欢迎[用虚构对话复现](CONTRIBUTING.md)。
 
-[MIT code license](LICENSE). This is an unofficial fan project. The code license does not grant rights to characters, third-party content, datasets or model weights.
+[代码采用 MIT 许可](LICENSE)。本项目为非官方同人研究，角色、语料和模型各自适用原授权。研究目录的 [PrefEval 重排参数](docs/reranker.md)单独适用 [CC BY-NC 4.0](https://github.com/amazon-science/PrefEval/blob/50795054b5ff5f418d2b768a331d71e480f93331/LICENSE)，日常手账不加载这些参数。

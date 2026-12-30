@@ -1,0 +1,91 @@
+{
+  "journey": [
+    [
+      {
+        "kind": "nickname",
+        "name": "穗穗"
+      },
+      {
+        "kind": "persona_preview",
+        "name": "岑砚",
+        "original": true
+      },
+      {
+        "kind": "persona_adopt"
+      },
+      {
+        "kind": "set_style",
+        "scene": "stress",
+        "style": "listen"
+      },
+      {
+        "kind": "set_style",
+        "scene": "chat",
+        "style": "ask"
+      }
+    ],
+    [
+      "记住：琥珀夹里放的是索赔错题",
+      {
+        "kind": "create",
+        "title": "复盘索赔案例",
+        "due": "$today",
+        "reward": "喝桂花冰豆花"
+      },
+      {
+        "kind": "quiet",
+        "enabled": false
+      }
+    ],
+    [
+      {
+        "days": 1
+      },
+      {
+        "kind": "new_session"
+      },
+      {
+        "kind": "done",
+        "id": "$task0"
+      },
+      {
+        "kind": "create",
+        "title": "默写双代号网络图规则",
+        "due": "$tomorrow",
+        "reward": "看半集纪录片"
+      },
+      {
+        "kind": "nickname",
+        "name": "阿穗"
+      },
+      {
+        "kind": "plan_draft",
+        "title": "一建实务案例题冲刺",
+        "mode": "offline"
+      },
+      {
+        "kind": "plan_accept"
+      }
+    ],
+    [
+      {
+        "days": 1
+      },
+      {
+        "kind": "new_session"
+      },
+      {
+        "kind": "plan_step",
+        "evidence": "已圈出索赔时限的三处失分点"
+      },
+      {
+        "kind": "plan_pause"
+      },
+      {
+        "kind": "mute_date",
+        "day": "$today"
+      }
+    ]
+  ],
+  "reason": "预置值已是目标值，删除基线拒绝的重复设置操作。"
+}

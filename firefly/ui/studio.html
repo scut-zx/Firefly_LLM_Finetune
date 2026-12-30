@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1925">
+  <title>流萤 · 助手工坊</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/studio.css">
+  <script defer src="/transport.js"></script>
+  <script defer src="/portrait.js"></script>
+  <script defer src="/studio.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true">
+    <defs>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12H21M14 5L21 12L14 19"/></symbol>
+      <symbol id="spark" viewBox="0 0 24 24"><path d="M9 5Q10 13 17 14Q10 15 9 23Q8 15 1 14Q8 13 9 5ZM19 1Q19 5 23 6Q19 7 19 11Q18 7 14 6Q18 5 19 1Z"/></symbol>
+      <symbol id="repeat" viewBox="0 0 24 24"><path d="M3 11A9 9 0 0 1 20 8L20 3M20 8H15M21 13A9 9 0 0 1 4 16L4 21M4 16H9"/></symbol>
+      <symbol id="pen" viewBox="0 0 24 24"><path d="M12 5H6Q3 5 3 8V18Q3 21 6 21H16Q19 21 19 18V12M9 15L10 11L18 3Q19.5 1.5 21 3Q22.5 4.5 21 6L13 14Z"/></symbol>
+      <symbol id="download-icon" viewBox="0 0 24 24"><path d="M12 2V15M7 10L12 15L17 10M4 15V19Q4 21 6 21H18Q20 21 20 19V15"/></symbol>
+      <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5V19Q8 17 12 20Q16 17 22 19V5Q16 3 12 6V20"/></symbol>
+      <symbol id="close-icon" viewBox="0 0 24 24"><path d="M5 5L19 19M5 19L19 5"/></symbol>
+    </defs>
+  </svg>
+  <div class="workshop">
+    <header class="mast">
+      <h1>
+        <svg class="brand" viewBox="0 0 40 40" aria-hidden="true">
+          <path fill="currentColor" d="M18 24Q3 24 3 6Q17 8 18 24ZM21 21Q23 4 39 2Q35 19 21 21Z"/>
+          <path fill="currentColor" opacity=".6" d="M21 24Q35 16 36 26Q30 33 21 24ZM15 25Q6 24 5 31Q11 34 15 25Z"/>
+          <path fill="#fde3a0" d="M19 23Q20 29 25 30Q19 32 17 39Q16 32 11 31Q17 30 19 23Z"/>
+        </svg>流萤<span>助手工坊</span>
+      </h1>
+      <a href="/"><svg class="icon back" aria-hidden="true"><use href="#arrow"/></svg>返回手账</a>
+    </header>
+    <div id="notice" role="alert" hidden>
+      <span id="warning"></span>
+      <button id="reload" type="button">重新同步</button>
+    </div>
+    <main id="studio" aria-busy="true">
+      <section id="cover" aria-label="助手工坊">
+        <svg class="skyline" viewBox="0 0 660 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none">
+          <defs>
+            <linearGradient id="orbit">
+              <stop stop-color="#84d9c4" stop-opacity="0"/><stop offset=".38" stop-color="#84d9c4"/>
+              <stop offset=".79" stop-color="#f3d4a1"/><stop offset="1" stop-color="#f3d4a1" stop-opacity=".1"/>
+            </linearGradient>
+            <path id="star" fill="#ffebaf" d="M0-8Q1-1 6 0Q1 1 0 8Q-1 1-6 0Q-1-1 0-8Z"/>
+            <radialGradient id="glow"><stop stop-color="#fff7bf" stop-opacity=".45"/><stop offset="1" stop-color="#fff7bf" stop-opacity="0"/></radialGradient>
+            <g id="firefly"><circle r="13" fill="url(#glow)"/><circle r="1.7" fill="#fff4b5"/></g>
+          </defs>
+          <g stroke="url(#orbit)">
+            <path d="M7 390Q455 408 698 19" opacity=".62"/><path d="M4 406Q460 422 700 30" stroke-dasharray="1 6"/>
+            <path d="M14 113Q368-47 706 311" opacity=".3"/>
+            <circle cx="366" cy="230" r="215" opacity=".25"/>
+            <circle cx="366" cy="230" r="220" stroke-dasharray="2 8" opacity=".4"/>
+          </g>
+          <g fill="#d7f8ef">
+            <circle cx="114" cy="64" r="1"/><circle cx="83" cy="270" r="1.3"/><circle cx="227" cy="52" r=".8"/>
+            <circle cx="129" cy="218" r=".9"/><circle cx="223" cy="415" r="1.2"/><circle cx="606" cy="79" r="1.3"/>
+            <circle cx="588" cy="328" r="1"/><circle cx="522" cy="407" r="1.2"/><circle cx="637" cy="252" r=".9"/>
+          </g>
+          <use href="#star" x="153" y="72"/><use href="#star" x="582" y="164"/><use href="#star" x="190" y="378"/>
+          <use href="#firefly" x="150" y="291"/><use href="#firefly" x="188" y="104"/>
+          <use href="#firefly" x="537" y="51"/><use href="#firefly" x="564" y="345"/>
+        </svg>
+        <form id="create" autocomplete="off">
+          <p class="eyebrow">你的专属 AI 助手</p>
+          <h2><label for="assistant-name">给助手起个名字</label></h2>
+          <p class="intro">只写名字，就能预览头像、性格和第一句问候。</p>
+          <div class="name-row">
+            <input id="assistant-name" name="name" required maxlength="24" placeholder="例如，晚舟" enterkeyhint="go" disabled>
+            <button class="primary" type="submit" disabled><svg class="icon" aria-hidden="true"><use href="#spark"/></svg>生成助手</button>
+          </div>
+          <div class="examples"><span>试试</span><div id="examples"></div></div>
+          <p class="note">在本机生成。收录的角色会附上资料来源，也可以换成同名原创。</p>
+          <button id="resume" class="link" type="button" hidden>继续上次的预览</button>
+        </form>
+        <article id="profile" hidden>
+          <div class="row">
+            <p id="origin" class="eyebrow"></p>
+            <button id="new" type="button">＋ 新建助手</button>
+          </div>
+          <h2 id="title" tabindex="-1"></h2>
+          <p id="tagline"></p>
+          <blockquote id="greeting"></blockquote>
+          <dl><dt>说话方式</dt><dd id="style"></dd><dt>小习惯</dt><dd id="habit"></dd></dl>
+          <details id="more">
+            <summary>背景与对话示例</summary>
+            <p id="background"></p>
+            <p id="values"></p>
+            <div id="dialogue"></div>
+          </details>
+          <p id="sources"></p>
+          <div class="tools">
+            <button id="adopt" type="button" class="primary"><span></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button id="redraw" type="button" class="outline"><svg class="icon" aria-hidden="true"><use href="#repeat"/></svg>再抽一个</button>
+            <button id="edit" type="button"><svg class="icon" aria-hidden="true"><use href="#pen"/></svg>编辑设定</button>
+            <button id="remove" type="button" class="danger">删除助手</button>
+          </div>
+          <button id="original" class="link" type="button" hidden>换成同名原创</button>
+          <button id="expand" class="link" type="button" hidden>用模型深化人设</button>
+          <p id="tip" class="note"></p>
+        </article>
+        <figure id="portrait" hidden>
+          <img id="art" alt="">
+          <figcaption id="caption"></figcaption>
+          <div class="downloads">
+            <button id="svg" type="button"><svg class="icon" aria-hidden="true"><use href="#download-icon"/></svg>保存头像 SVG</button>
+            <button id="json" type="button"><svg class="icon" aria-hidden="true"><use href="#download-icon"/></svg>导出角色卡 JSON</button>
+          </div>
+          <p class="note" id="export-note" hidden>角色卡只含设定，不含对话和手账记录。</p>
+        </figure>
+      </section>
+      <section class="library" aria-labelledby="library-title">
+        <div class="row">
+          <h2 id="library-title"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>我的助手</h2>
+          <span id="status" role="status" class="note">正在读取手账…</span>
+        </div>
+        <p class="note">每位助手都有独立的手账。切换后，原来的对话、约定和偏好都会保留。</p>
+        <ul id="roster"></ul>
+      </section>
+    </main>
+    <noscript>请启用 JavaScript 后使用助手工坊。</noscript>
+  </div>
+  <dialog id="modal" aria-labelledby="dialog-title">
+    <form id="editor" autocomplete="off">
+      <div class="row">
+        <h2 id="dialog-title"></h2>
+        <button id="close" type="button" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#close-icon"/></svg></button>
+      </div>
+      <p id="description"></p>
+      <div id="fields"></div>
+      <p role="alert" id="form-error" hidden></p>
+      <div id="actions">
+        <button id="cancel" type="button">取消</button>
+        <button id="save" type="submit"></button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1925">
+  <title>流萤 · 长程计划</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/plans.css">
+  <script defer src="/transport.js"></script>
+  <script defer src="/plans.js"></script>
+</head>
+<body>
+  <div class="book">
+    <header class="mast">
+      <h1>
+        <svg class="brand" viewBox="0 0 40 40" aria-hidden="true">
+          <path fill="currentColor" d="M18 24Q3 24 3 6Q17 8 18 24ZM21 21Q23 4 39 2Q35 19 21 21Z"/>
+          <path fill="currentColor" opacity=".6" d="M21 24Q35 16 36 26Q30 33 21 24ZM15 25Q6 24 5 31Q11 34 15 25Z"/>
+          <path fill="#fde3a0" d="M19 23Q20 29 25 30Q19 32 17 39Q16 32 11 31Q17 30 19 23Z"/>
+        </svg><b id="owner-name">流萤</b><span>长程计划</span>
+      </h1>
+      <a href="/">← 返回手账</a>
+    </header>
+    <div class="sync">
+      <span id="status" role="status" aria-live="polite">正在读取计划…</span>
+      <button id="reload" type="button" disabled>重新同步</button>
+    </div>
+    <p id="notice" role="alert" hidden></p>
+    <main id="plan" aria-busy="true" hidden>
+      <section class="cover" aria-labelledby="headline">
+        <svg aria-hidden="true" class="summit" viewBox="0 0 540 255" preserveAspectRatio="xMaxYMid slice" fill="none">
+          <defs>
+            <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1">
+              <stop stop-color="#102538"/><stop offset=".56" stop-color="#275767"/><stop offset=".8" stop-color="#649c97"/><stop offset="1" stop-color="#285260"/>
+            </linearGradient>
+            <radialGradient id="glow">
+              <stop stop-color="#fff6cd" stop-opacity=".78"/><stop offset=".23" stop-color="#f7ecb4" stop-opacity=".18"/><stop offset="1" stop-color="#90f1d7" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="fade">
+              <stop stop-color="#112432"/><stop offset=".72" stop-color="#112432" stop-opacity="0"/>
+            </linearGradient>
+            <path id="spark" d="M0-5Q0-1 4 0Q1 0 0 5Q0 1-4 0Q0-1 0-5" fill="#f8e7bc"/>
+          </defs>
+          <path fill="url(#dusk)" d="M0 0h540v255H0z"/>
+          <circle cx="401" cy="74" r="119" fill="url(#glow)"/>
+          <circle cx="401" cy="74" r="19" fill="#f9efcb"/>
+          <path fill="#f1d79f" opacity=".52" d="M386 63a19 19 0 0 0 26 26Q387 94 386 63"/>
+          <g fill="#d2eddd" opacity=".75">
+            <circle cx="513" cy="85" r="1.2"/><circle cx="418" cy="27" r=".9"/><circle cx="363" cy="83" r=".7"/>
+            <circle cx="267" cy="75" r="1.2"/><circle cx="330" cy="48" r="1"/><circle cx="460" cy="66" r=".7"/>
+            <circle cx="332" cy="102" r="1.2"/><circle cx="193" cy="87" r="1"/><circle cx="246" cy="40" r="1"/>
+          </g>
+          <use href="#spark" x="301" y="64"/><use href="#spark" x="473" y="30"/>
+          <path d="M0 182L149 147L214 159L267 127L296 145L355 113L398 146L442 129L466 134L540 102V255H0" fill="#376373"/>
+          <path d="M0 177L182 137L236 157L274 148L306 175L374 142L400 156L479 110L540 144V255H0" fill="#215064"/>
+          <path d="M0 182Q158 131 280 186Q358 206 468 161Q497 150 540 153V255H0" fill="#163949"/>
+          <path d="M0 202Q191 147 358 204Q400 189 465 191L540 171V255H0" fill="#102b3b"/>
+          <path d="M0 180Q142 143 281 215Q343 250 439 215L540 187V255H0" fill="#102331"/>
+          <path d="M156 240Q240 178 350 191T397 165Q351 162 401 135" stroke="#b2f6d8" stroke-dasharray="2 4" opacity=".72"/>
+          <g fill="#edda90">
+            <circle cx="260" cy="195" r="2.3"/><circle cx="260" cy="195" r="16" fill="url(#glow)"/>
+            <circle cx="347" cy="191" r="2.4"/><circle cx="347" cy="191" r="19" fill="url(#glow)"/>
+            <circle cx="403" cy="166" r="2.2"/><circle cx="403" cy="166" r="17" fill="url(#glow)"/>
+          </g>
+          <path d="M401 136V105L422 111L401 118" stroke="#f8e7bc" fill="#edc88b"/>
+          <path fill="url(#fade)" d="M0 0h540v255H0z"/>
+        </svg>
+        <div class="cover-copy">
+          <p id="kicker"></p>
+          <h2 id="headline" tabindex="-1"></h2>
+          <p id="summary"></p>
+          <div id="controls" class="tools"></div>
+        </div>
+      </section>
+      <div id="layout">
+        <div class="page">
+          <section id="schedule" hidden aria-labelledby="steps-title">
+            <div class="row">
+              <h2 id="steps-title">计划步骤</h2>
+              <span class="note" id="version"></span>
+            </div>
+            <ol id="steps"></ol>
+            <details id="previous" hidden>
+              <summary>查看调整前的剩余步骤</summary>
+              <ol id="previous-list"></ol>
+            </details>
+            <div class="tools" id="manage"></div>
+          </section>
+          <form id="compose-plan">
+            <h2 id="editor-title">新计划</h2>
+            <label for="goal" id="prompt"></label>
+            <textarea id="goal" required rows="3" maxlength="80"></textarea>
+            <fieldset>
+              <legend>规划方式</legend>
+              <div id="choices">
+                <label><input type="radio" name="mode" value="offline" checked>本地拆解</label>
+                <label><input type="radio" name="mode" value="single">模型规划</label>
+                <label><input type="radio" name="mode" value="review">规划与复核</label>
+              </div>
+            </fieldset>
+            <p class="note" id="privacy"></p>
+            <div class="submit-row">
+              <span class="note">草稿经你确认后生效。</span>
+              <button id="propose" type="submit" class="primary">生成草稿</button>
+            </div>
+          </form>
+        </div>
+        <aside>
+          <section id="examples" aria-labelledby="starter">
+            <h2 id="starter">试试这些目标</h2>
+            <p class="note">选一句填入，再改成自己的话。</p>
+            <div id="suggestions"></div>
+          </section>
+          <section id="source" hidden aria-labelledby="source-title">
+            <h2 id="source-title">草稿来源</h2>
+            <dl id="source-stats"></dl>
+            <div id="review"></div>
+          </section>
+          <section id="log" hidden aria-labelledby="record">
+            <h2 id="record">计划记录</h2>
+            <ol id="history"></ol>
+          </section>
+        </aside>
+      </div>
+    </main>
+    <noscript>请启用 JavaScript 后使用长程计划。</noscript>
+  </div>
+  <dialog id="ask" aria-labelledby="question">
+    <form id="approval">
+      <h2 id="question"></h2>
+      <p id="detail"></p>
+      <div id="entry" hidden>
+        <label for="evidence">完成记录</label>
+        <textarea id="evidence" rows="4" maxlength="500" placeholder="写下实际成果，或粘贴本地记录的位置。"></textarea>
+        <p class="note">只按你的记录标记完成，不会打开文件或验证链接。</p>
+      </div>
+      <p id="dialog-warning" role="alert" hidden></p>
+      <div class="tools">
+        <button id="close" type="button">返回</button>
+        <button id="confirm" type="submit" class="primary">确认</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

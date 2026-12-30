@@ -9,11 +9,16 @@ import sqlite3
 from http.cookies import CookieError, SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import parse_qs
 
 from .store import Store, Conflict
 
 UI = Path(__file__).with_name("ui")
 ASSETS = {"/": ("index.html", "text/html"), "/style.css": ("style.css", "text/css"),
+          "/studio": ("studio.html", "text/html"), "/studio.js": ("studio.js", "application/javascript"),
+          "/studio.css": ("studio.css", "text/css"), "/portrait.js": ("portrait.js", "application/javascript"),
+          "/plans": ("plans.html", "text/html"), "/plans.js": ("plans.js", "application/javascript"),
+          "/plans.css": ("plans.css", "text/css"),
           "/transport.js": ("transport.js", "application/javascript"),
           "/app.js": ("app.js", "application/javascript")}
 
@@ -84,16 +89,31 @@ class Handler(BaseHTTPRequestHandler):
         if path in ASSETS:
             name, mime = ASSETS[path]
             return self.reply(200, (UI / name).read_bytes(), mime)
-        if path == "/lab":
+        if path in ("/lab", "/research", "/field"):
             # This self-contained report has no access to the journal or its origin.
-            report = UI.parents[1] / "reports" / "explorer.html"
+            page = {"/lab": "explorer", "/research": "research", "/field": "field"}[path]
+            report = UI.parents[1] / "reports" / (page + ".html")
             if report.is_file():
                 return self.reply(200, report.read_bytes(), "text/html", lab=True)
-            return self.reply(404, {"error": "请先运行 python scripts/build_explorer.py"})
+            return self.reply(404, {"error": "请先按项目说明生成离线实验报告。"})
         if path == "/api/state":
             token = self.session_token() or secrets.token_hex(32)
             owner = hashlib.sha256(token.encode()).hexdigest()
             return self.reply(200, self.server.store.read(owner), token=token)
+        if path == "/api/card":
+            from . import studio
+            token = self.session_token()
+            if not token:
+                return self.reply(403, {"error": "请先打开自己的手账"})
+            owner = hashlib.sha256(token.encode()).hexdigest()
+            ids = parse_qs(self.path.partition("?")[2]).get("id", [])
+            if len(ids) != 1:
+                return self.reply(400, {"error": "请选择一张已保存的卡片"})
+            try:
+                card = studio.export(self.server.store.snapshot(owner), ids[0])
+            except ValueError:
+                return self.reply(404, {"error": "角色不存在"})
+            return self.reply(200, card)
         self.reply(404, {"error": "此路径不存在"})
 
     def do_POST(self):

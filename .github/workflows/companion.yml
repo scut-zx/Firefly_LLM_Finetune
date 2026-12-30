@@ -28,11 +28,29 @@ jobs:
       - name: Test browser request retries
         run: |
           node --check firefly/ui/app.js
-          node --test tests/transport.test.cjs
+          node --check firefly/ui/plans.js
+          node --check firefly/ui/studio.js
+          node --check firefly/ui/portrait.js
+          node --test tests/transport.test.cjs tests/portrait.test.cjs
+          node scripts/gallery.cjs
+          git diff --exit-code -- docs/portrait-gallery.svg
+      - name: Reproduce all 620 field outcomes including documented failures
+        run: |
+          python -S -m evaluation.field --http --workers 4 --verify reports/field_after.json --output tmp/field-http.json
+          python -S -m evaluation.field --http --workers 4 --transfer --verify reports/transfer_field_after.json --output tmp/field-probes.json
       - name: Check report inputs and generated lab
         run: |
           python -S scripts/build_explorer.py
-          git diff --exit-code -- reports/explorer.html
+          python -S scripts/build_research.py
+          python -S -m evaluation.field_summary
+          python -S scripts/build_field_lab.py
+          git diff --exit-code -- reports/explorer.html reports/research.html reports/field.html reports/field_summary.json
+      - name: Verify the research candidate is rejected (no promotion)
+        run: |
+          rc=0
+          python -S -m evaluation.release --enforce --output tmp/check-release.json || rc=$?
+          test "$rc" -eq 2
+          python -S -c "import json,pathlib; r=json.loads(pathlib.Path('tmp/check-release.json').read_text(encoding='utf8')); assert r['status']=='blocked' and 'no_new_intrusion' in r['decision']['blocked']"
       - name: Check SFT inputs without loading a model
         run: |
           python -S scripts/audit_splits.py --output tmp/ci --report tmp/ci-summary.json

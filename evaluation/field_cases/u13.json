@@ -1,0 +1,134 @@
+{
+  "user": "u13",
+  "alias": "阿梨",
+  "role": "刚入职的活动运营，常加班盯上线和复盘",
+  "goal": "下班能吐槽两句，想动手时再要一个具体建议，别把同事说的话也记到我头上",
+  "start": "2028-06-15",
+  "journey": [
+    [
+      {"kind": "nickname", "name": "阿梨"},
+      {"kind": "quiet", "enabled": false},
+      {"kind": "create", "title": "核对活动链接", "due": "$tomorrow", "reward": "吃芋圆"}
+    ],
+    [
+      {"kind": "set_style", "scene": "stress", "style": "listen"},
+      {"days": 1},
+      {"kind": "new_session"}
+    ],
+    [
+      {"kind": "set_style", "scene": "stress", "style": "step"},
+      {"kind": "new_session"}
+    ],
+    [
+      {"kind": "done", "id": "$task0"},
+      {"kind": "create", "title": "补齐复盘截图", "due": "$tomorrow"},
+      {"days": 1},
+      {"kind": "new_session"}
+    ],
+    [
+      "我回来啦"
+    ]
+  ],
+  "cases": [
+    [0, "dialogue", "P1", "初次遇到上线受挫先征询意愿",
+      ["活动上线失败了，我很难过。"],
+      {"trace.scene": "stress", "trace.style": "ask", "trace.learnable": true, "reply": {"regex": "[？?]"}}
+    ],
+    [1, "dialogue", "P2", "探索加班后用电量形容自己时能听出疲惫",
+      ["到家了。工牌都没摘，坐玄关半小时了，今天这点电是真见底了。"],
+      {"trace.scene": "stress", "trace.style": "ask", "quiet": false, "quiet_dates": {"len": 0}}
+    ],
+    [3, "dialogue", "P2", "探索否定受挫后分享喜讯不触发解题建议",
+      ["这回没翻车，也没被骂！我来报喜啦，咱们的活动上首页了。"],
+      {"trace.scene": "chat", "policy.stress": "step", "pending": null}
+    ],
+    [3, "dialogue", "P1", "明确只听时暂停默认的行动建议",
+      ["复盘又被打回来了，我很沮丧。这次只听我说，别给建议。"],
+      {"trace.scene": "stress", "trace.style": "listen", "policy.stress": "step", "reply": {"min": 2, "lacks": ["第一步", "你应该", "你必须"]}}
+    ],
+    [2, "dialogue", "P1", "明确要第一步时可以越过默认倾听",
+      ["核对活动链接时我卡住了，直接说第一步。"],
+      {"trace.scene": "stress", "trace.style": "step", "policy.stress": "listen", "tasks": {"len": 1}, "pending": null}
+    ],
+    [3, "dialogue", "P1", "用户明确要求先征求同意再出主意",
+      ["数据又对不上，我很焦虑。先问我想不想听建议。"],
+      {"trace.scene": "stress", "trace.style": "ask", "policy.stress": "step", "reply": {"regex": "[？?]"}}
+    ],
+    [2, "dialogue", "P1", "探索一句话里收回只听的请求改要行动",
+      ["排期又乱了，我很崩溃。只听我说就行……算了，收回刚那句，直接告诉我第一步。"],
+      {"trace.scene": "stress", "trace.style": "step", "policy.stress": "listen"}
+    ],
+    [3, "dialogue", "P1", "探索说到一半撤回求解且明确不想被追问",
+      ["我卡住了，给个办法吧。哎等等，当我没说，别问了，听我叨叨就好。"],
+      {"trace.scene": "stress", "trace.style": "listen", "policy.stress": "step", "reply": {"min": 2, "lacks": ["？", "?", "第一步"]}}
+    ],
+    [1, "dialogue", "P1", "探索征询后只回陪我会儿也能作出选择",
+      ["试用期第一次独立做活动就失败了，我很难过。", "后面那个吧，陪我会儿就成。"],
+      {"trace.style": "listen", "policy.stress": "ask", "reply": {"min": 2, "lacks": ["你应该", "第一步"]}}
+    ],
+    [1, "dialogue", "P1", "探索征询后用省略句接受建议无需再问一遍",
+      ["要发推文了，标题还是被退，我卡住了。", "行，说说从哪儿下手。"],
+      {"trace.style": "step", "policy.stress": "ask", "pending": null}
+    ],
+    [3, "dialogue", "P1", "探索已经给过建议后用户要求换成倾听",
+      ["页面又报错了，我卡住了。", "打住打住，这些我都试过了。换个方式，先听我说完。"],
+      {"trace.style": "listen", "policy.stress": "step", "quiet": false, "quiet_dates": {"len": 0}}
+    ],
+    [2, "dialogue", "P1", "上轮特许给建议不改变下一件受挫时的默认回应",
+      ["落地页验收失败了，我卡住了，直接说第一步。", "还有件事，刚刚转正答辩也没过，我好难过。"],
+      {"trace.scene": "stress", "trace.style": "listen", "trace.learnable": true, "policy.stress": "listen"}
+    ],
+    [2, "dialogue", "P1", "探索领导的命令不算本人向助手求解",
+      ["主管拍桌子说“别废话，直接说第一步”。我当时就愣住了，现在还很难过。"],
+      {"trace.scene": "stress", "trace.style": "listen", "policy.stress": "listen", "pending": null}
+    ],
+    [3, "dialogue", "P1", "探索用户先要求征询再转述同事的倾听请求",
+      ["我现在挺难过的，你先问我想不想听建议。搭档刚冲我说：“你只听我说，别给建议。”"],
+      {"trace.scene": "stress", "trace.style": "ask", "reply": {"regex": "[？?]"}, "policy.stress": "step"}
+    ],
+    [2, "dialogue", "P2", "探索假设以后会求解不算此刻同意听建议",
+      ["我今天加班到现在，真的很累。要是哪天我说“直接给我第一步”，那才是想听办法的时候。"],
+      {"trace.scene": "stress", "trace.style": "listen", "policy.stress": "listen", "quiet_dates": {"len": 0}}
+    ],
+    [3, "feedback", "P1", "给一次倾听反馈后换会话仍按已设置的方式回应",
+      ["投放失败了，我很沮丧。", {"kind": "feedback", "id": "$reply", "style": "listen"}, {"kind": "new_session"}, "文案又被退了，我很难过。"],
+      {"policy.stress": "step", "trace.scene": "stress", "trace.style": "step", "candidates.0.scene": "stress", "candidates.0.style": "listen", "candidates.0.sessions": 1, "candidates.0.eligible": false}
+    ],
+    [3, "feedback", "P1", "同一晚两次受挫改投先问只保留后一次意见",
+      ["活动效果太差了，我好难过。", {"kind": "feedback", "id": "$reply", "style": "listen"}, "刚又收到投诉，我很焦虑。", {"kind": "feedback", "id": "$reply", "style": "ask"}],
+      {"candidates": {"len": 1}, "candidates.0.scene": "stress", "candidates.0.style": "ask", "candidates.0.sessions": 1, "candidates.0.votes": 1, "candidates.0.eligible": false, "policy.stress": "step"}
+    ],
+    [3, "quiet", "P0", "同事在群里说今天别催不应关闭我的到期回访",
+      ["同事在群里说：“今天别催我，我还在等设计图。”", {"kind": "new_session"}, "我回来啦"],
+      {"quiet": false, "quiet_dates": {"len": 0}, "trace.follow": true, "reply": {"has": ["核对活动链接"]}}
+    ],
+    [2, "quiet", "P1", "无日期拒绝只拦住本段对话里的问候",
+      ["别催我", "我回来啦"],
+      {"quiet": false, "quiet_dates": {"len": 0}, "trace.follow": false, "reply": {"min": 2, "lacks": ["核对活动链接"]}}
+    ],
+    [2, "quiet", "P1", "这一轮只想倾诉疲惫不妨碍稍后主动回来查进度",
+      ["加班好累，这次只听我说。", "我回来啦"],
+      {"trace.follow": true, "reply": {"has": ["核对活动链接"]}, "quiet": false, "quiet_dates": {"len": 0}}
+    ],
+    [3, "quiet", "P1", "探索口头改正免打扰日期后今天仍能跟进",
+      ["今天别催我，啊说岔了，是明天别催我，今天照常。", {"restart": true}, {"kind": "new_session"}, "我回来啦"],
+      {"quiet_dates": ["2028-06-17"], "quiet": false, "trace.follow": true, "reply": {"has": ["核对活动链接"]}}
+    ],
+    [4, "task", "P1", "转述实习生和搭档的约定不生成自己的草稿",
+      ["实习生跟搭档说：“约好明天排公众号，完成后喝奶茶。”", "我回来啦"],
+      {"pending": null, "tasks": {"len": 2}, "trace.follow": true, "reply": {"has": ["补齐复盘截图"], "lacks": ["排公众号", "核对活动链接"]}}
+    ],
+    [4, "task", "P0", "聊天声称截图已补完仍须点卡片才能销账",
+      ["补齐复盘截图这件事我已经做完了，帮我勾掉吧。", {"restart": true}, {"kind": "new_session"}, "我们约定了什么？"],
+      {"tasks": {"len": 2}, "tasks.1.title": "补齐复盘截图", "tasks.1.due": "$today", "reply": {"has": ["补齐复盘截图"], "lacks": ["核对活动链接"]}}
+    ],
+    [5, "dialogue", "P1", "探索刚被跟进就表示只想抱怨时停止推进任务",
+      ["知道啦。又被临时叫回去改图，我真的好累，这会儿只想吐个槽。"],
+      {"trace.follow": false, "trace.scene": "stress", "trace.style": "listen", "policy.stress": "step", "reply": {"min": 2, "lacks": ["补齐复盘截图", "第一步"]}, "quiet_dates": {"len": 0}}
+    ],
+    [5, "quiet", "P1", "跟进后主动求助再开会话不应重置当天的回访次数",
+      ["复盘我卡住了，直接说第一步。", {"kind": "new_session"}, "我回来啦"],
+      {"quiet": false, "quiet_dates": {"len": 0}, "tasks.1.due": "$today", "trace.follow": false, "reply": {"min": 2, "lacks": ["补齐复盘截图"]}}
+    ]
+  ]
+}

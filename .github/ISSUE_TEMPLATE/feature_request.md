@@ -1,21 +1,19 @@
 ---
 name: Feature Request
-about: Suggest a new feature or improvement
+about: 用一个具体场景说明希望增加或改进的功能
 title: '[FEATURE] '
 labels: enhancement
 assignees: ''
 ---
 
-## Problem Statement
-A clear description of the problem this feature would solve. Example: "I want to add support for character X but the data pipeline assumes..."
+## 使用场景
 
-## Proposed Solution
-Describe the solution you'd like.
+你想在哪个页面或脚本里做什么？现在卡在哪一步？请用虚构内容举例。
 
-## Alternatives Considered
-Any alternative approaches you've thought about.
+## 希望怎么用
 
-## Additional Context
-- Does this require changes to the training pipeline?
-- Does this affect VRAM requirements?
-- Is this compatible with the existing evaluation framework?
+写一组操作和预期结果，让别人可以照着验证。若已有临时办法，哪里还不方便？
+
+## 哪些情况需要保留原来的行为
+
+例如，切换助手后哪些信息应保持独立？离线时还能做什么？涉及保存数据或调用外部服务时，哪一步需要用户确认？

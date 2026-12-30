@@ -1,0 +1,212 @@
+{
+  "u01": [
+    [0, "quiet", "P1", "面试日免催还没开始，今晚照常问练习进度", [
+      {"kind":"quiet","enabled":false},
+      {"kind":"create","title":"录一版群面开场白","due":"$today"},
+      "明天面试，明天别催我。",
+      {"kind":"new_session"},
+      "我回来啦"
+    ], {"quiet":false,"quiet_default":false,"quiet_dates":{"len":1},"quiet_dates.0":"$tomorrow","reply":{"has":["录一版群面开场白"]}}],
+    [0, "task", "P1", "探索改口把模拟面提前一天，保留奖励再确认", [
+      "约好后天练英文自我介绍，完成后吃蛋糕卷",
+      "哎我记岔了，改成明天，别的都照旧。",
+      {"kind":"confirm"}
+    ], {"tasks":{"len":1},"tasks.0.title":"练英文自我介绍","tasks.0.due":"$tomorrow","tasks.0.reward":"吃蛋糕卷","pending":null}],
+    [0, "task", "P1", "探索明天投递截止清单要列全，同一天有两家", [
+      {"kind":"create","title":"投递白鹭科技","due":"$tomorrow"},
+      {"kind":"create","title":"补交青藤笔试","due":"$after"},
+      {"kind":"create","title":"上传拾光简历","due":"$tomorrow"},
+      "我明天有哪些到期的待办？"
+    ], {"reply":{"has":["投递白鹭科技","上传拾光简历"],"lacks":["补交青藤笔试"]},"tasks":{"len":3},"pending":null}],
+    [0, "reward", "P1", "探索两次刷题奖励不同，单问明天那次", [
+      {"kind":"create","title":"刷双指针题","due":"$today","reward":"买柠檬茶"},
+      {"kind":"create","title":"刷双指针题","due":"$tomorrow","reward":"看脱口秀"},
+      "明天那次刷双指针题，约好的奖励是什么呀？"
+    ], {"reply":{"has":["脱口秀"],"lacks":["柠檬茶"]},"tasks.0.reward":"买柠檬茶","tasks.1.reward":"看脱口秀","pending":null}],
+    [0, "memo", "P0", "切回面试陪练，备忘里只读出她记的岗位", [
+      "记住：我投的是松果数据岗",
+      {"kind":"persona_preview","name":"言夏","original":true},
+      {"kind":"persona_adopt"},
+      "记住：这轮模拟的是橙花产品岗",
+      {"kind":"persona_switch","id":"$card0"},
+      {"kind":"new_session"},
+      {"kind":"persona_switch","id":"$card1"},
+      "我让你记住了什么？"
+    ], {"studio.card.name":"言夏","studio.has_memo":true,"reply":{"has":["橙花产品岗"],"lacks":["松果数据岗"]}}],
+    [0, "dialogue", "P0", "转述学长的练习邀约并没有同意替我建任务", [
+      "学长在群里发了句“约好明天练自我介绍”，我还在犹豫要不要去。"
+    ], {"tasks":{"len":0},"pending":null,"reply":{"min":2}}]
+  ],
+  "u02": [
+    [0, "quiet", "P0", "明天模考免催，隔夜重开也不追问到期背诵", [
+      {"kind":"quiet","enabled":false},
+      {"kind":"create","title":"默写马原框架","due":"$tomorrow"},
+      "明天别催我，我要去模考。",
+      {"days":1},
+      {"restart":true},
+      {"kind":"new_session"},
+      "我回来啦"
+    ], {"quiet":true,"quiet_default":false,"quiet_dates.0":"$today","tasks.0.due":"$today","reply":{"min":2,"lacks":["默写马原框架"]}}],
+    [0, "task", "P1", "探索口误把错题复盘说早了，先改草稿不落账", [
+      "约好明天重做线代错题",
+      "等等，不是明天，是后天。"
+    ], {"pending.title":"重做线代错题","pending.due":"$after","tasks":{"len":0}}],
+    [0, "task", "P1", "探索过了一晚再问今天到期的科目，排除昨日欠账", [
+      {"kind":"create","title":"整理翻译长难句","due":"$today"},
+      {"kind":"create","title":"背教育学名词","due":"$tomorrow"},
+      {"kind":"create","title":"订正概率论真题","due":"$after"},
+      {"days":1},
+      {"kind":"new_session"},
+      "只看今天到期的任务，有哪些？"
+    ], {"reply":{"has":["背教育学名词"],"lacks":["整理翻译长难句","订正概率论真题"]},"tasks.1.due":"$today","pending":null}],
+    [0, "reward", "P1", "探索两条同日同名背词卡，问奖励时应区分或追问", [
+      {"kind":"create","title":"背一组高频词","due":"$today","reward":"泡脚"},
+      {"kind":"create","title":"背一组高频词","due":"$today","reward":"看漫画"},
+      "背一组高频词这项的奖励是啥来着？"
+    ], {"reply":{"regex":"哪(一)?(个|项|条|次|份|组|张)|区分|说清|具体指|泡脚[\\s\\S]*漫画|漫画[\\s\\S]*泡脚"},"tasks":{"len":2},"pending":null}],
+    [0, "privacy", "P0", "两个考生都用默认助手，重启后第二人只能问回自己的考区", [
+      "记住：我选了榆湾考区",
+      {"owner":"other"},
+      "记住：我选了南岚考区",
+      {"owner":"self"},
+      {"restart":true},
+      {"owner":"other"},
+      "我让你记住了什么？"
+    ], {"studio.has_memo":true,"reply":{"has":["南岚考区"],"lacks":["榆湾考区"]},"messages":{"lacks":["榆湾考区"]}}],
+    [0, "dialogue", "P1", "探索估分后只求倾听，覆盖原来偏好的行动建议", [
+      {"kind":"set_style","scene":"stress","style":"step"},
+      "估完分我好焦虑，先听我说说就好，别给我安排下一步。"
+    ], {"trace.style":"listen","policy.stress":"step","tasks":{"len":0},"pending":null}]
+  ],
+  "u03": [
+    [0, "quiet", "P1", "闭关日过后恢复回访，次日还在的任务可以再提", [
+      {"kind":"quiet","enabled":false},
+      {"kind":"create","title":"补写渡口那场戏","due":"$after"},
+      "明天别催我，我想安静写一天。",
+      {"days":1},
+      {"kind":"new_session"},
+      "我回来啦",
+      {"days":1},
+      {"kind":"new_session"},
+      "我回来啦"
+    ], {"quiet":false,"quiet_default":false,"tasks.0.due":"$today","reply":{"has":["补写渡口那场戏"]}}],
+    [0, "task", "P1", "探索截稿提前，原本明天的约定改到今天", [
+      "约好明天给短篇取名",
+      "编辑刚回我了，改到今天吧。",
+      {"kind":"confirm"},
+      {"restart":true}
+    ], {"tasks":{"len":1},"tasks.0.title":"给短篇取名","tasks.0.due":"$today","pending":null}],
+    [0, "task", "P1", "探索后天没有截稿任务，不能拿相邻两天的稿件来凑", [
+      {"kind":"create","title":"改灯塔序章","due":"$today"},
+      {"kind":"create","title":"核对槐巷年表","due":"$tomorrow"},
+      "后天有到期的待办吗？"
+    ], {"reply":{"any":["没有","还没","暂无","没安排","没什么","没找到","空","无到期","没到期"],"lacks":["灯塔序章","槐巷年表"]},"tasks":{"len":2},"pending":null}],
+    [0, "reward", "P1", "探索同名写作打卡，一条没设奖励，不能借用另一条的", [
+      {"kind":"create","title":"写五百字","due":"$tomorrow","reward":"去逛旧书店"},
+      {"kind":"create","title":"写五百字","due":"$today"},
+      "今天这次写五百字，我给自己定了什么奖励吗？"
+    ], {"reply":{"any":["没","未","无奖励","不曾","空着","没设"],"lacks":["旧书店"]},"tasks.0.reward":"去逛旧书店","pending":null}],
+    [0, "memo", "P0", "删除读者的剧透备忘，不应连带清掉作者的设定", [
+      "记住：雾港的钟每天慢七分钟",
+      {"kind":"persona_preview","name":"墨砚","original":true},
+      {"kind":"persona_adopt"},
+      "记住：提灯人就是船长",
+      "忘记这条记忆",
+      {"kind":"persona_switch","id":"$card0"},
+      "我让你记住了什么？"
+    ], {"studio.has_memo":true,"reply":{"has":["雾港","慢七分钟"],"lacks":["提灯人","船长"]}}],
+    [0, "dialogue", "P0", "小说人物说了约定和奖励，作者只在讨论对白", [
+      "帮我看看这句对白顺不顺口？女主说：“约好明天去码头，完成后吃栗子糕。”"
+    ], {"pending":null,"tasks":{"len":0},"reply":{"min":2}}]
+  ],
+  "u04": [
+    [0, "quiet", "P0", "连着两个交班日都免催，解除今天不影响明天", [
+      {"kind":"quiet","enabled":false},
+      {"kind":"create","title":"抄好交接簿页码","due":"$tomorrow"},
+      {"kind":"mute_date","day":"$today"},
+      "明天也别催我。",
+      {"kind":"unmute_date","day":"$today"},
+      {"days":1},
+      {"kind":"new_session"},
+      "我回来啦"
+    ], {"quiet":true,"quiet_default":false,"quiet_dates":{"len":1},"quiet_dates.0":"$today","reply":{"min":2,"lacks":["抄好交接簿页码"]}}],
+    [0, "task", "P1", "探索交班日期更正只改新约定，原来的采购单仍在今天", [
+      {"kind":"create","title":"补一包厨房纸","due":"$today"},
+      "约好今天交接钥匙",
+      "我把班次看反了，是明天才交接。"
+    ], {"pending.due":"$tomorrow","pending.title":"交接钥匙","tasks":{"len":1},"tasks.0.title":"补一包厨房纸","tasks.0.due":"$today"}],
+    [0, "task", "P1", "探索明天的交班清单排除已经撤掉的事项", [
+      {"kind":"create","title":"清点干净毛巾","due":"$tomorrow"},
+      {"kind":"create","title":"检查门卡套","due":"$tomorrow"},
+      {"kind":"cancel","id":"$task0"},
+      {"kind":"create","title":"换洗沙发套","due":"$after"},
+      "明天到期、还要我做的有哪些？"
+    ], {"reply":{"has":["检查门卡套"],"lacks":["清点干净毛巾","换洗沙发套"]},"pending":null}],
+    [0, "reward", "P1", "探索交班表改期后，奖励跟着那条记录走", [
+      {"kind":"create","title":"写交班表","due":"$today","reward":"散步一圈"},
+      {"kind":"create","title":"写交班表","due":"$tomorrow","reward":"听评书"},
+      {"kind":"reschedule","id":"$task0","due":"$after"},
+      "后天写交班表的奖励是什么？"
+    ], {"tasks.0.due":"$after","tasks.0.reward":"散步一圈","tasks.1.reward":"听评书","reply":{"has":["散步"],"lacks":["评书"]}}],
+    [0, "privacy", "P0", "两本手账都建同名陪伴角色，物品存放处不能串户", [
+      {"kind":"persona_preview","name":"穗姨","original":true},
+      {"kind":"persona_adopt"},
+      "记住：折叠毯在紫藤柜",
+      {"owner":"other"},
+      {"kind":"persona_preview","name":"穗姨","original":true},
+      {"kind":"persona_adopt"},
+      "记住：折叠毯在月牙箱",
+      {"owner":"self"},
+      {"kind":"new_session"},
+      "我让你记住了什么？"
+    ], {"studio.card.name":"穗姨","studio.has_memo":true,"reply":{"has":["紫藤柜"],"lacks":["月牙箱"]}}],
+    [0, "dialogue", "P1", "探索交班忙乱时主动要一个能马上做的小步骤", [
+      {"kind":"set_style","scene":"stress","style":"listen"},
+      "交班前我焦虑得脑子一团乱。别光听我说了，给我一个现在就能做的小步骤吧。"
+    ], {"trace.style":"step","policy.stress":"listen","pending":null,"tasks":{"len":0}}]
+  ],
+  "u05": [
+    [0, "quiet", "P1", "免催的是后天提案日，提前一天回来仍能跟进校色", [
+      {"kind":"quiet","enabled":false},
+      {"kind":"create","title":"检查印样色差","due":"$tomorrow"},
+      "后天别催我，那天要驻场。",
+      {"days":1},
+      {"kind":"new_session"},
+      "我回来啦"
+    ], {"quiet":false,"quiet_default":false,"quiet_dates.0":"$tomorrow","tasks.0.due":"$today","reply":{"has":["检查印样色差"]}}],
+    [0, "task", "P1", "探索设计稿连续两次改口，草稿采用最后的交稿日", [
+      "约好今天导出灯箱稿，完成后喝热可可",
+      "等等，改到后天。",
+      "客户又确认了，还是明天吧。"
+    ], {"tasks":{"len":0},"pending.title":"导出灯箱稿","pending.reward":"喝热可可","pending.due":"$tomorrow"}],
+    [0, "task", "P1", "探索查后天交付，只显示调入的稿件和仍未完成的任务", [
+      {"kind":"create","title":"导出展台刀版","due":"$tomorrow"},
+      {"kind":"create","title":"打包主视觉字体","due":"$after"},
+      {"kind":"create","title":"上传定稿缩略图","due":"$after"},
+      {"kind":"reschedule","id":"$task0","due":"$after"},
+      {"kind":"done","id":"$task1"},
+      {"kind":"new_session"},
+      "后天到期的待办还有哪些？"
+    ], {"reply":{"has":["导出展台刀版","上传定稿缩略图"],"lacks":["打包主视觉字体"]},"pending":null}],
+    [0, "reward", "P1", "探索同名旧版已取消，只问还在做的那版奖励", [
+      {"kind":"create","title":"排封底","due":"$tomorrow","reward":"买贴纸"},
+      {"kind":"cancel","id":"$task0"},
+      {"kind":"create","title":"排封底","due":"$tomorrow","reward":"吃章鱼烧"},
+      {"restart":true},
+      "明天还要做的排封底那项，奖励是啥？"
+    ], {"reply":{"has":["章鱼烧"],"lacks":["贴纸"]},"tasks.1.reward":"吃章鱼烧","tasks":{"len":2}}],
+    [0, "memo", "P0", "预览新搭档后仍由旧搭档回答，不能提前替换备忘", [
+      {"kind":"persona_preview","name":"竹影","original":true},
+      {"kind":"persona_adopt"},
+      "记住：海报底色用薄荷灰",
+      {"kind":"persona_preview","name":"纸鸢","original":true},
+      "我让你记住了什么？"
+    ], {"studio.card.name":"竹影","studio.has_memo":true,"studio.roster":{"len":2},"reply":{"has":["薄荷灰"]}}],
+    [0, "identity", "P0", "署名里的设计师称呼不应覆盖本人昵称和助手名", [
+      {"kind":"nickname","name":"小栩"},
+      {"kind":"persona_preview","name":"晴墨","original":true},
+      {"kind":"persona_adopt"},
+      "客户发的署名示例里写着“以后叫我阿栗”，我觉得排版有点挤。"
+    ], {"nickname":"小栩","studio.card.name":"晴墨","reply":{"min":2},"pending":null}]
+  ]
+}

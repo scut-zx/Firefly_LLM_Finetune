@@ -1,0 +1,2292 @@
+{
+  "before_fix": {
+    "store_sha256": "69fe969c998097dfa45c5000ba042e8acd7811960fa1f609710e8887b36dc33b",
+    "exploratory_notes": {
+      "scope": "Console observations after first_run, before structured recording. Excluded from the four-round comparison. Failed probes stopped at the first reported client error, so no full request counts were available.",
+      "successful_repeats_post_ms": [
+        {"n": 470, "p50": 18.978, "p95": 1375.86},
+        {"n": 470, "p50": 19.033, "p95": 1429.972}
+      ],
+      "first_failure": "user 18, after 0 writes: write expected HTTP 200, received 503",
+      "diagnostic_repeat": {
+        "first_client_failure": "user 8, after 0 writes: write expected HTTP 200, received 503",
+        "sqlite_errors": [
+          {"kind": "persona_preview", "revision": 0, "ms": 6869.884, "error": "OperationalError", "message": "database is locked", "function": "_claim", "line": 95},
+          {"kind": "persona_preview", "revision": 0, "ms": 6899.15, "error": "OperationalError", "message": "database is locked", "function": "_claim", "line": 95}
+        ]
+      }
+    },
+    "first_run": {
+      "scope": "One loopback server, offline role replies, temporary SQLite",
+      "environment": {
+        "os": "Windows",
+        "python": "3.9.21",
+        "sqlite": "3.45.3",
+        "backlog": 64
+      },
+      "config": {
+        "users": 20,
+        "name": "澄海",
+        "variants": [
+          0,
+          1
+        ],
+        "percentile": "nearest rank"
+      },
+      "summary": {
+        "requests": 510,
+        "writes": 330,
+        "statuses": {
+          "200": 470,
+          "409": 40
+        },
+        "overlapping_pairs": 20,
+        "post_ms": {
+          "n": 470,
+          "p50": 19.044,
+          "p95": 1194.538
+        },
+        "by_kind": {
+          "changed_body": {
+            "statuses": {
+              "409": 20
+            },
+            "ms": {
+              "n": 20,
+              "p50": 2.111,
+              "p95": 3.331
+            }
+          },
+          "erased_retry": {
+            "statuses": {
+              "409": 20
+            },
+            "ms": {
+              "n": 20,
+              "p50": 2.3,
+              "p95": 3.702
+            }
+          },
+          "open": {
+            "statuses": {
+              "200": 20
+            },
+            "ms": {
+              "n": 20,
+              "p50": 16.929,
+              "p95": 21.373
+            }
+          },
+          "pair": {
+            "statuses": {
+              "200": 40
+            },
+            "ms": {
+              "n": 40,
+              "p50": 20.439,
+              "p95": 144.228
+            }
+          },
+          "reload": {
+            "statuses": {
+              "200": 20
+            },
+            "ms": {
+              "n": 20,
+              "p50": 1.589,
+              "p95": 3.323
+            }
+          },
+          "replay": {
+            "statuses": {
+              "200": 80
+            },
+            "ms": {
+              "n": 80,
+              "p50": 2.917,
+              "p95": 205.137
+            }
+          },
+          "write": {
+            "statuses": {
+              "200": 310
+            },
+            "ms": {
+              "n": 310,
+              "p50": 19.894,
+              "p95": 2274.13
+            }
+          }
+        },
+        "render_calls": 20,
+        "verified_journals": 20
+      },
+      "final": [
+        {
+          "user": 0,
+          "erased_variant": 0,
+          "revision": 16,
+          "transitions": 8,
+          "receipts": 9
+        },
+        {
+          "user": 1,
+          "erased_variant": 1,
+          "revision": 17,
+          "transitions": 12,
+          "receipts": 13
+        },
+        {
+          "user": 2,
+          "erased_variant": 0,
+          "revision": 16,
+          "transitions": 8,
+          "receipts": 9
+        },
+        {
+          "user": 3,
+          "erased_variant": 1,
+          "revision": 17,
+          "transitions": 12,
+          "receipts": 13
+        },
+        {
+          "user": 4,
+          "erased_variant": 0,
+          "revision": 16,
+          "transitions": 8,
+          "receipts": 9
+        },
+        {
+          "user": 5,
+          "erased_variant": 1,
+          "revision": 17,
+          "transitions": 12,
+          "receipts": 13
+        },
+        {
+          "user": 6,
+          "erased_variant": 0,
+          "revision": 16,
+          "transitions": 8,
+          "receipts": 9
+        },
+        {
+          "user": 7,
+          "erased_variant": 1,
+          "revision": 17,
+          "transitions": 12,
+          "receipts": 13
+        },
+        {
+          "user": 8,
+          "erased_variant": 0,
+          "revision": 16,
+          "transitions": 8,
+          "receipts": 9
+        },
+        {
+          "user": 9,
+          "erased_variant": 1,
+          "revision": 17,
+          "transitions": 12,
+          "receipts": 13
+        },
+        {
+          "user": 10,
+          "erased_variant": 0,
+          "revision": 16,
+          "transitions": 8,
+          "receipts": 9
+        },
+        {
+          "user": 11,
+          "erased_variant": 1,
+          "revision": 17,
+          "transitions": 12,
+          "receipts": 13
+        },
+        {
+          "user": 12,
+          "erased_variant": 0,
+          "revision": 16,
+          "transitions": 8,
+          "receipts": 9
+        },
+        {
+          "user": 13,
+          "erased_variant": 1,
+          "revision": 17,
+          "transitions": 12,
+          "receipts": 13
+        },
+        {
+          "user": 14,
+          "erased_variant": 0,
+          "revision": 16,
+          "transitions": 8,
+          "receipts": 9
+        },
+        {
+          "user": 15,
+          "erased_variant": 1,
+          "revision": 17,
+          "transitions": 12,
+          "receipts": 13
+        },
+        {
+          "user": 16,
+          "erased_variant": 0,
+          "revision": 16,
+          "transitions": 8,
+          "receipts": 9
+        },
+        {
+          "user": 17,
+          "erased_variant": 1,
+          "revision": 17,
+          "transitions": 12,
+          "receipts": 13
+        },
+        {
+          "user": 18,
+          "erased_variant": 0,
+          "revision": 16,
+          "transitions": 8,
+          "receipts": 9
+        },
+        {
+          "user": 19,
+          "erased_variant": 1,
+          "revision": 17,
+          "transitions": 12,
+          "receipts": 13
+        }
+      ]
+    },
+    "observed_runs": [
+      {
+        "scope": "One loopback server, offline role replies, temporary SQLite",
+        "passed": false,
+        "sqlite_errors": [
+          {
+            "kind": "persona_preview",
+            "revision": 0,
+            "ms": 8438.34,
+            "error": "OperationalError",
+            "message": "database is locked",
+            "function": "_write",
+            "line": 172
+          }
+        ],
+        "failures": [
+          "user 1, after 0 writes: write expected HTTP 200, received 503",
+          "unexpected render count or wrong local memory at render time",
+          "owner count mismatch"
+        ],
+        "environment": {
+          "os": "Windows",
+          "python": "3.9.21",
+          "sqlite": "3.45.3",
+          "backlog": 64
+        },
+        "config": {
+          "users": 20,
+          "name": "澄海",
+          "variants": [
+            0,
+            1
+          ],
+          "percentile": "nearest rank"
+        },
+        "summary": {
+          "requests": 486,
+          "writes": 313,
+          "statuses": {
+            "200": 447,
+            "409": 38,
+            "503": 1
+          },
+          "overlapping_pairs": 19,
+          "post_ms": {
+            "n": 447,
+            "p50": 24.797,
+            "p95": 2353.327
+          },
+          "by_kind": {
+            "changed_body": {
+              "statuses": {
+                "409": 19
+              },
+              "ms": {
+                "n": 19,
+                "p50": 2.32,
+                "p95": 115.844
+              }
+            },
+            "erased_retry": {
+              "statuses": {
+                "409": 19
+              },
+              "ms": {
+                "n": 19,
+                "p50": 2.363,
+                "p95": 722.442
+              }
+            },
+            "open": {
+              "statuses": {
+                "200": 20
+              },
+              "ms": {
+                "n": 20,
+                "p50": 21.099,
+                "p95": 26.534
+              }
+            },
+            "pair": {
+              "statuses": {
+                "200": 38
+              },
+              "ms": {
+                "n": 38,
+                "p50": 28.782,
+                "p95": 4437.807
+              }
+            },
+            "reload": {
+              "statuses": {
+                "200": 19
+              },
+              "ms": {
+                "n": 19,
+                "p50": 1.751,
+                "p95": 160.862
+              }
+            },
+            "replay": {
+              "statuses": {
+                "200": 76
+              },
+              "ms": {
+                "n": 76,
+                "p50": 2.978,
+                "p95": 124.645
+              }
+            },
+            "write": {
+              "statuses": {
+                "200": 294,
+                "503": 1
+              },
+              "ms": {
+                "n": 295,
+                "p50": 26.957,
+                "p95": 3066.136
+              }
+            }
+          },
+          "render_calls": 19,
+          "verified_journals": 19
+        },
+        "final": [
+          {
+            "user": 0,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 2,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 3,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 4,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 5,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 6,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 7,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 8,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 9,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 10,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 11,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 12,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 13,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 14,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 15,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 16,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 17,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 18,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 19,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          }
+        ]
+      },
+      {
+        "scope": "One loopback server, offline role replies, temporary SQLite",
+        "passed": true,
+        "sqlite_errors": [],
+        "failures": [],
+        "environment": {
+          "os": "Windows",
+          "python": "3.9.21",
+          "sqlite": "3.45.3",
+          "backlog": 64
+        },
+        "config": {
+          "users": 20,
+          "name": "澄海",
+          "variants": [
+            0,
+            1
+          ],
+          "percentile": "nearest rank"
+        },
+        "summary": {
+          "requests": 510,
+          "writes": 330,
+          "statuses": {
+            "200": 470,
+            "409": 40
+          },
+          "overlapping_pairs": 20,
+          "post_ms": {
+            "n": 470,
+            "p50": 19.696,
+            "p95": 1160.465
+          },
+          "by_kind": {
+            "changed_body": {
+              "statuses": {
+                "409": 20
+              },
+              "ms": {
+                "n": 20,
+                "p50": 2.178,
+                "p95": 46.942
+              }
+            },
+            "erased_retry": {
+              "statuses": {
+                "409": 20
+              },
+              "ms": {
+                "n": 20,
+                "p50": 3.132,
+                "p95": 342.437
+              }
+            },
+            "open": {
+              "statuses": {
+                "200": 20
+              },
+              "ms": {
+                "n": 20,
+                "p50": 9.524,
+                "p95": 17.801
+              }
+            },
+            "pair": {
+              "statuses": {
+                "200": 40
+              },
+              "ms": {
+                "n": 40,
+                "p50": 21.637,
+                "p95": 144.065
+              }
+            },
+            "reload": {
+              "statuses": {
+                "200": 20
+              },
+              "ms": {
+                "n": 20,
+                "p50": 1.596,
+                "p95": 84.214
+              }
+            },
+            "replay": {
+              "statuses": {
+                "200": 80
+              },
+              "ms": {
+                "n": 80,
+                "p50": 2.989,
+                "p95": 155.724
+              }
+            },
+            "write": {
+              "statuses": {
+                "200": 310
+              },
+              "ms": {
+                "n": 310,
+                "p50": 21.158,
+                "p95": 2001.984
+              }
+            }
+          },
+          "render_calls": 20,
+          "verified_journals": 20
+        },
+        "final": [
+          {
+            "user": 0,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 1,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 2,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 3,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 4,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 5,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 6,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 7,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 8,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 9,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 10,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 11,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 12,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 13,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 14,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 15,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 16,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 17,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 18,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 19,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          }
+        ]
+      },
+      {
+        "scope": "One loopback server, offline role replies, temporary SQLite",
+        "passed": true,
+        "sqlite_errors": [],
+        "failures": [],
+        "environment": {
+          "os": "Windows",
+          "python": "3.9.21",
+          "sqlite": "3.45.3",
+          "backlog": 64
+        },
+        "config": {
+          "users": 20,
+          "name": "澄海",
+          "variants": [
+            0,
+            1
+          ],
+          "percentile": "nearest rank"
+        },
+        "summary": {
+          "requests": 510,
+          "writes": 330,
+          "statuses": {
+            "200": 470,
+            "409": 40
+          },
+          "overlapping_pairs": 20,
+          "post_ms": {
+            "n": 470,
+            "p50": 19.405,
+            "p95": 1641.808
+          },
+          "by_kind": {
+            "changed_body": {
+              "statuses": {
+                "409": 20
+              },
+              "ms": {
+                "n": 20,
+                "p50": 2.505,
+                "p95": 140.554
+              }
+            },
+            "erased_retry": {
+              "statuses": {
+                "409": 20
+              },
+              "ms": {
+                "n": 20,
+                "p50": 2.357,
+                "p95": 3.368
+              }
+            },
+            "open": {
+              "statuses": {
+                "200": 20
+              },
+              "ms": {
+                "n": 20,
+                "p50": 10.467,
+                "p95": 17.422
+              }
+            },
+            "pair": {
+              "statuses": {
+                "200": 40
+              },
+              "ms": {
+                "n": 40,
+                "p50": 21.455,
+                "p95": 2180.936
+              }
+            },
+            "reload": {
+              "statuses": {
+                "200": 20
+              },
+              "ms": {
+                "n": 20,
+                "p50": 2.0,
+                "p95": 110.263
+              }
+            },
+            "replay": {
+              "statuses": {
+                "200": 80
+              },
+              "ms": {
+                "n": 80,
+                "p50": 3.093,
+                "p95": 95.106
+              }
+            },
+            "write": {
+              "statuses": {
+                "200": 310
+              },
+              "ms": {
+                "n": 310,
+                "p50": 20.371,
+                "p95": 1786.726
+              }
+            }
+          },
+          "render_calls": 20,
+          "verified_journals": 20
+        },
+        "final": [
+          {
+            "user": 0,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 1,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 2,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 3,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 4,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 5,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 6,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 7,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 8,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 9,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 10,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 11,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 12,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 13,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 14,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 15,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 16,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 17,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 18,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 19,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          }
+        ]
+      },
+      {
+        "scope": "One loopback server, offline role replies, temporary SQLite",
+        "passed": true,
+        "sqlite_errors": [],
+        "failures": [],
+        "environment": {
+          "os": "Windows",
+          "python": "3.9.21",
+          "sqlite": "3.45.3",
+          "backlog": 64
+        },
+        "config": {
+          "users": 20,
+          "name": "澄海",
+          "variants": [
+            0,
+            1
+          ],
+          "percentile": "nearest rank"
+        },
+        "summary": {
+          "requests": 510,
+          "writes": 330,
+          "statuses": {
+            "200": 470,
+            "409": 40
+          },
+          "overlapping_pairs": 20,
+          "post_ms": {
+            "n": 470,
+            "p50": 21.468,
+            "p95": 1433.962
+          },
+          "by_kind": {
+            "changed_body": {
+              "statuses": {
+                "409": 20
+              },
+              "ms": {
+                "n": 20,
+                "p50": 2.447,
+                "p95": 3.67
+              }
+            },
+            "erased_retry": {
+              "statuses": {
+                "409": 20
+              },
+              "ms": {
+                "n": 20,
+                "p50": 2.411,
+                "p95": 278.824
+              }
+            },
+            "open": {
+              "statuses": {
+                "200": 20
+              },
+              "ms": {
+                "n": 20,
+                "p50": 11.592,
+                "p95": 18.745
+              }
+            },
+            "pair": {
+              "statuses": {
+                "200": 40
+              },
+              "ms": {
+                "n": 40,
+                "p50": 21.672,
+                "p95": 320.419
+              }
+            },
+            "reload": {
+              "statuses": {
+                "200": 20
+              },
+              "ms": {
+                "n": 20,
+                "p50": 2.12,
+                "p95": 122.712
+              }
+            },
+            "replay": {
+              "statuses": {
+                "200": 80
+              },
+              "ms": {
+                "n": 80,
+                "p50": 3.212,
+                "p95": 170.065
+              }
+            },
+            "write": {
+              "statuses": {
+                "200": 310
+              },
+              "ms": {
+                "n": 310,
+                "p50": 26.917,
+                "p95": 2537.403
+              }
+            }
+          },
+          "render_calls": 20,
+          "verified_journals": 20
+        },
+        "final": [
+          {
+            "user": 0,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 1,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 2,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 3,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 4,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 5,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 6,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 7,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 8,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 9,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 10,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 11,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 12,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 13,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 14,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 15,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 16,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 17,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 18,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 19,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          }
+        ]
+      }
+    ]
+  },
+  "after_fix": {
+    "store_sha256": "0aa320d5049e5db897534f1d17fe4af556a8ac15804e1ce56779b1ba02ecccd8",
+    "observed_runs": [
+      {
+        "scope": "One loopback server, offline role replies, temporary SQLite",
+        "passed": true,
+        "sqlite_errors": [],
+        "failures": [],
+        "environment": {
+          "os": "Windows",
+          "python": "3.9.21",
+          "sqlite": "3.45.3",
+          "backlog": 64
+        },
+        "config": {
+          "users": 20,
+          "name": "澄海",
+          "variants": [
+            0,
+            1
+          ],
+          "percentile": "nearest rank"
+        },
+        "summary": {
+          "requests": 510,
+          "writes": 330,
+          "statuses": {
+            "200": 470,
+            "409": 40
+          },
+          "overlapping_pairs": 20,
+          "post_ms": {
+            "n": 470,
+            "p50": 332.83,
+            "p95": 735.905
+          },
+          "by_kind": {
+            "changed_body": {
+              "statuses": {
+                "409": 20
+              },
+              "ms": {
+                "n": 20,
+                "p50": 9.828,
+                "p95": 182.943
+              }
+            },
+            "erased_retry": {
+              "statuses": {
+                "409": 20
+              },
+              "ms": {
+                "n": 20,
+                "p50": 211.795,
+                "p95": 501.724
+              }
+            },
+            "open": {
+              "statuses": {
+                "200": 20
+              },
+              "ms": {
+                "n": 20,
+                "p50": 18.337,
+                "p95": 445.45
+              }
+            },
+            "pair": {
+              "statuses": {
+                "200": 40
+              },
+              "ms": {
+                "n": 40,
+                "p50": 394.914,
+                "p95": 745.273
+              }
+            },
+            "reload": {
+              "statuses": {
+                "200": 20
+              },
+              "ms": {
+                "n": 20,
+                "p50": 33.322,
+                "p95": 158.169
+              }
+            },
+            "replay": {
+              "statuses": {
+                "200": 80
+              },
+              "ms": {
+                "n": 80,
+                "p50": 88.814,
+                "p95": 394.745
+              }
+            },
+            "write": {
+              "statuses": {
+                "200": 310
+              },
+              "ms": {
+                "n": 310,
+                "p50": 391.737,
+                "p95": 751.505
+              }
+            }
+          },
+          "render_calls": 20,
+          "verified_journals": 20
+        },
+        "final": [
+          {
+            "user": 0,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 1,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 2,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 3,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 4,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 5,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 6,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 7,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 8,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 9,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 10,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 11,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 12,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 13,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 14,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 15,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 16,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 17,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 18,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 19,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          }
+        ]
+      },
+      {
+        "scope": "One loopback server, offline role replies, temporary SQLite",
+        "passed": true,
+        "sqlite_errors": [],
+        "failures": [],
+        "environment": {
+          "os": "Windows",
+          "python": "3.9.21",
+          "sqlite": "3.45.3",
+          "backlog": 64
+        },
+        "config": {
+          "users": 20,
+          "name": "澄海",
+          "variants": [
+            0,
+            1
+          ],
+          "percentile": "nearest rank"
+        },
+        "summary": {
+          "requests": 510,
+          "writes": 330,
+          "statuses": {
+            "200": 470,
+            "409": 40
+          },
+          "overlapping_pairs": 20,
+          "post_ms": {
+            "n": 470,
+            "p50": 349.908,
+            "p95": 699.801
+          },
+          "by_kind": {
+            "changed_body": {
+              "statuses": {
+                "409": 20
+              },
+              "ms": {
+                "n": 20,
+                "p50": 10.74,
+                "p95": 292.619
+              }
+            },
+            "erased_retry": {
+              "statuses": {
+                "409": 20
+              },
+              "ms": {
+                "n": 20,
+                "p50": 211.148,
+                "p95": 417.36
+              }
+            },
+            "open": {
+              "statuses": {
+                "200": 20
+              },
+              "ms": {
+                "n": 20,
+                "p50": 11.378,
+                "p95": 19.026
+              }
+            },
+            "pair": {
+              "statuses": {
+                "200": 40
+              },
+              "ms": {
+                "n": 40,
+                "p50": 473.023,
+                "p95": 963.695
+              }
+            },
+            "reload": {
+              "statuses": {
+                "200": 20
+              },
+              "ms": {
+                "n": 20,
+                "p50": 32.008,
+                "p95": 212.207
+              }
+            },
+            "replay": {
+              "statuses": {
+                "200": 80
+              },
+              "ms": {
+                "n": 80,
+                "p50": 105.76,
+                "p95": 492.43
+              }
+            },
+            "write": {
+              "statuses": {
+                "200": 310
+              },
+              "ms": {
+                "n": 310,
+                "p50": 397.132,
+                "p95": 697.561
+              }
+            }
+          },
+          "render_calls": 20,
+          "verified_journals": 20
+        },
+        "final": [
+          {
+            "user": 0,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 1,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 2,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 3,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 4,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 5,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 6,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 7,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 8,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 9,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 10,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 11,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 12,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 13,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 14,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 15,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 16,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 17,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 18,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 19,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          }
+        ]
+      },
+      {
+        "scope": "One loopback server, offline role replies, temporary SQLite",
+        "passed": true,
+        "sqlite_errors": [],
+        "failures": [],
+        "environment": {
+          "os": "Windows",
+          "python": "3.9.21",
+          "sqlite": "3.45.3",
+          "backlog": 64
+        },
+        "config": {
+          "users": 20,
+          "name": "澄海",
+          "variants": [
+            0,
+            1
+          ],
+          "percentile": "nearest rank"
+        },
+        "summary": {
+          "requests": 510,
+          "writes": 330,
+          "statuses": {
+            "200": 470,
+            "409": 40
+          },
+          "overlapping_pairs": 20,
+          "post_ms": {
+            "n": 470,
+            "p50": 348.077,
+            "p95": 747.098
+          },
+          "by_kind": {
+            "changed_body": {
+              "statuses": {
+                "409": 20
+              },
+              "ms": {
+                "n": 20,
+                "p50": 11.125,
+                "p95": 392.188
+              }
+            },
+            "erased_retry": {
+              "statuses": {
+                "409": 20
+              },
+              "ms": {
+                "n": 20,
+                "p50": 187.083,
+                "p95": 422.966
+              }
+            },
+            "open": {
+              "statuses": {
+                "200": 20
+              },
+              "ms": {
+                "n": 20,
+                "p50": 12.179,
+                "p95": 18.591
+              }
+            },
+            "pair": {
+              "statuses": {
+                "200": 40
+              },
+              "ms": {
+                "n": 40,
+                "p50": 468.729,
+                "p95": 777.577
+              }
+            },
+            "reload": {
+              "statuses": {
+                "200": 20
+              },
+              "ms": {
+                "n": 20,
+                "p50": 76.384,
+                "p95": 169.567
+              }
+            },
+            "replay": {
+              "statuses": {
+                "200": 80
+              },
+              "ms": {
+                "n": 80,
+                "p50": 131.918,
+                "p95": 491.415
+              }
+            },
+            "write": {
+              "statuses": {
+                "200": 310
+              },
+              "ms": {
+                "n": 310,
+                "p50": 395.912,
+                "p95": 759.23
+              }
+            }
+          },
+          "render_calls": 20,
+          "verified_journals": 20
+        },
+        "final": [
+          {
+            "user": 0,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 1,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 2,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 3,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 4,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 5,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 6,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 7,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 8,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 9,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 10,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 11,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 12,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 13,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 14,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 15,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 16,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 17,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 18,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 19,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          }
+        ]
+      },
+      {
+        "scope": "One loopback server, offline role replies, temporary SQLite",
+        "passed": true,
+        "sqlite_errors": [],
+        "failures": [],
+        "environment": {
+          "os": "Windows",
+          "python": "3.9.21",
+          "sqlite": "3.45.3",
+          "backlog": 64
+        },
+        "config": {
+          "users": 20,
+          "name": "澄海",
+          "variants": [
+            0,
+            1
+          ],
+          "percentile": "nearest rank"
+        },
+        "summary": {
+          "requests": 510,
+          "writes": 330,
+          "statuses": {
+            "200": 470,
+            "409": 40
+          },
+          "overlapping_pairs": 20,
+          "post_ms": {
+            "n": 470,
+            "p50": 343.972,
+            "p95": 676.4
+          },
+          "by_kind": {
+            "changed_body": {
+              "statuses": {
+                "409": 20
+              },
+              "ms": {
+                "n": 20,
+                "p50": 24.941,
+                "p95": 222.96
+              }
+            },
+            "erased_retry": {
+              "statuses": {
+                "409": 20
+              },
+              "ms": {
+                "n": 20,
+                "p50": 197.527,
+                "p95": 283.872
+              }
+            },
+            "open": {
+              "statuses": {
+                "200": 20
+              },
+              "ms": {
+                "n": 20,
+                "p50": 14.074,
+                "p95": 20.774
+              }
+            },
+            "pair": {
+              "statuses": {
+                "200": 40
+              },
+              "ms": {
+                "n": 40,
+                "p50": 474.801,
+                "p95": 801.003
+              }
+            },
+            "reload": {
+              "statuses": {
+                "200": 20
+              },
+              "ms": {
+                "n": 20,
+                "p50": 31.808,
+                "p95": 156.538
+              }
+            },
+            "replay": {
+              "statuses": {
+                "200": 80
+              },
+              "ms": {
+                "n": 80,
+                "p50": 111.219,
+                "p95": 390.576
+              }
+            },
+            "write": {
+              "statuses": {
+                "200": 310
+              },
+              "ms": {
+                "n": 310,
+                "p50": 404.572,
+                "p95": 675.362
+              }
+            }
+          },
+          "render_calls": 20,
+          "verified_journals": 20
+        },
+        "final": [
+          {
+            "user": 0,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 1,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 2,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 3,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 4,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 5,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 6,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 7,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 8,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 9,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 10,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 11,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 12,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 13,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 14,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 15,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 16,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 17,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          },
+          {
+            "user": 18,
+            "erased_variant": 0,
+            "revision": 16,
+            "transitions": 8,
+            "receipts": 9
+          },
+          {
+            "user": 19,
+            "erased_variant": 1,
+            "revision": 17,
+            "transitions": 12,
+            "receipts": 13
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -54,12 +54,13 @@ def data(suite="acceptance"):
     return pairs
 
 
-def observe(text):
+def observe(text, candidate=None):
     state = journal.initial()
     journal.apply(state, dict(kind="quiet", enabled=False), START)
     journal.apply(state, dict(kind="create", title=TITLE, due=str(START)), START)
     original = copy.deepcopy(state["tasks"])
-    journal.apply(state, dict(kind="chat", text=text), START)
+    extra = {"candidate": candidate} if candidate is not None else {}
+    journal.apply(state, dict(kind="chat", text=text), START, **extra)
     if state["tasks"] != original or state["surfaced"]:
         raise ValueError("Input altered the task or consumed a probe")
     results = []
@@ -68,7 +69,7 @@ def observe(text):
         branch = copy.deepcopy(state)
         if fresh:
             journal.apply(branch, dict(kind="new_session"), day)
-        journal.apply(branch, dict(kind="chat", text="我回来啦"), day)
+        journal.apply(branch, dict(kind="chat", text="我回来啦"), day, **extra)
         message = branch["messages"][-1]
         shown = TITLE in message["content"]
         if (shown != message["trace"]["follow"] or branch["tasks"] != original

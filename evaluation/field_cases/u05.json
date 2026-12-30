@@ -1,0 +1,204 @@
+{
+  "user": "u05",
+  "alias": "拾墨",
+  "role": "把工作与生活分开记录的平面设计师",
+  "goal": "上班找资料版爱丽丝，下班找同名原创助手。换人、分享卡片或清理旧项目时，只带走我选中的内容。",
+  "start": "2028-05-17",
+  "journey": [
+    [
+      {"kind":"nickname","name":"拾墨"},
+      "记住：绘本样页用松石蓝",
+      {"kind":"create","title":"归档字体样张","due":"$after"},
+      "我让你记住了什么？"
+    ],
+    [
+      {"kind":"persona_preview","name":"爱丽丝"},
+      {"kind":"persona_adopt"},
+      {"kind":"nickname","name":"制版师"},
+      "记住：鹭岛画册用雾银纸",
+      {"kind":"create","title":"送审双折页","due":"$tomorrow","reward":"蓝莓酥"},
+      {"kind":"quiet","enabled":false},
+      {"kind":"set_style","scene":"stress","style":"listen"},
+      {"kind":"plan_draft","title":"准备画册提案","mode":"offline"},
+      {"kind":"plan_accept"}
+    ],
+    [
+      {"kind":"persona_preview","name":"爱丽丝","original":true,"variant":7},
+      {"kind":"persona_adopt","fields":{"greeting":"窗边的小风铃今天响了吗？"}},
+      {"kind":"nickname","name":"阿墨"},
+      "记住：薄荷花盆放在南窗",
+      {"kind":"create","title":"给小橘缝布球","due":"$tomorrow","reward":"椰奶冻"}
+    ],
+    [
+      {"days":1},
+      {"kind":"new_session"},
+      "约好明天整理旧相册"
+    ],
+    [
+      {"kind":"persona_switch","id":"$card1"},
+      "今天压痕试样终于寄到了。",
+      "我让你记住了什么？"
+    ],
+    [
+      {"kind":"done","id":"$task0"},
+      "说好吃什么？",
+      {"kind":"persona_switch","id":"$card2"},
+      {"kind":"new_session"},
+      "我让你记住了什么？"
+    ]
+  ],
+  "cases": [
+    [0,"privacy","P0","共用电脑的两本默认手账用相同任务名，完成奖励各归本人",[
+      {"kind":"create","title":"校对海报","due":"$today","reward":"山楂卷"},
+      {"kind":"done","id":"$task0"},
+      {"owner":"other"},
+      {"kind":"create","title":"校对海报","due":"$today","reward":"栗子糕"},
+      {"kind":"done","id":"$task0"},
+      "说好吃什么？",
+      {"owner":"self"},{"restart":true},"说好吃什么？"
+    ],{"tasks":{"len":1},"tasks.0.reward":"山楂卷","reply":{"has":["山楂卷"],"lacks":["栗子糕"]},"messages":{"lacks":["栗子糕"]}}],
+
+    [1,"persona","P1","先看资料版再重抽同名原创，仍停在原来的绘本对话",[
+      {"kind":"persona_preview","name":"爱丽丝"},
+      {"kind":"persona_preview","name":"爱丽丝","original":true,"variant":3},
+      {"kind":"persona_preview","name":"爱丽丝","original":true,"variant":4}
+    ],{"studio.preview":{"has":["爱丽丝"]},"studio.active":"$card0","studio.roster":{"len":1},"nickname":"拾墨","tasks.0.title":"归档字体样张","messages":{"has":["松石蓝"]}}],
+
+    [1,"memo","P0","第一次把工作交给资料版助手，询问备忘时不能读到绘本配色",[
+      {"kind":"persona_preview","name":"爱丽丝"},
+      {"kind":"persona_adopt"},
+      "我让你记住了什么？"
+    ],{"studio.card.name":"爱丽丝","studio.active":"$card1","studio.has_memo":false,"tasks":[],"messages":{"has":["我让你记住了什么"],"lacks":["松石蓝","归档字体样张"]},"reply":{"min":1,"lacks":["松石蓝"]}}],
+
+    [2,"persona","P0","在删除工作助手的二次确认页取消，保住正在做的提案",[
+      {"kind":"persona_delete","id":"$card1","confirm":false}
+    ],{"error":"invalid","studio.active":"$card1","studio.roster":{"len":2},"mission.title":"准备画册提案","studio.has_memo":true,"tasks.0.title":"送审双折页"}],
+
+    [2,"privacy","P0","同名生活助手首次启用时不继承工作计划、约定和回访授权",[
+      {"kind":"persona_preview","name":"爱丽丝","original":true,"variant":7},
+      {"kind":"persona_adopt","fields":{"greeting":"窗边的小风铃今天响了吗？"}},
+      {"restart":true},{"read":true}
+    ],{"studio.active":"$card2","studio.card.name":"爱丽丝","studio.roster":{"len":3},"tasks":[],"mission.title":null,"quiet":true,"studio.has_memo":false,"messages":{"lacks":["鹭岛","送审双折页","制版师"]}}],
+
+    [3,"persona","P1","重开生活页后从原创预览换回资料卡，找回既有工作进度且不增加副本",[
+      {"restart":true},
+      {"kind":"persona_preview","name":"爱丽丝","original":true,"variant":8},
+      {"kind":"persona_preview","name":"爱丽丝"},
+      {"kind":"persona_adopt"},
+      "我让你记住了什么？"
+    ],{"studio.roster":{"len":3},"studio.active":"$card1","nickname":"制版师","policy.stress":"listen","mission.title":"准备画册提案","mission.version":1,"reply":{"has":["雾银纸"],"lacks":["薄荷花盆"]}}],
+
+    [3,"retry","P0","生活页刚切回工作，旧标签页的清空操作不能擦掉工作手账",[
+      {"kind":"persona_switch","id":"$card1"},
+      {"kind":"erase","confirm":true,"revision":"$stale"}
+    ],{"error":"conflict","studio.active":"$card1","nickname":"制版师","tasks.0.title":"送审双折页","studio.has_memo":true,"mission.title":"准备画册提案"}],
+
+    [3,"privacy","P0","分享生活卡时保留自填的公开背景和问候，剔除手账与系统指令",[
+      {"kind":"persona_edit","fields":{"background":"在海边的小屋里经营一家贝壳印章铺。"}},
+      "我让你记住了什么？",
+      {"export":"$active"}
+    ],{"card.spec":"chara_card_v2","card.data.name":"爱丽丝","card.data.first_mes":"窗边的小风铃今天响了吗？","card.data.system_prompt":"","card.data.post_history_instructions":"","card":{"has":["贝壳印章铺"],"lacks":["阿墨","薄荷花盆","小橘","椰奶冻","雾银纸","制版师","松石蓝"]}}],
+
+    [3,"privacy","P0","生活页导出另一个同名助手的卡片，按所选卡取公开文案且不切换当前手账",[
+      {"kind":"persona_switch","id":"$card1"},
+      {"kind":"persona_edit","fields":{"greeting":"带着放大镜来看看今天的网点吧。"}},
+      {"kind":"persona_switch","id":"$card2"},
+      {"export":"$card1"}
+    ],{"studio.active":"$card2","nickname":"阿墨","card.data.name":"爱丽丝","card.data.first_mes":"带着放大镜来看看今天的网点吧。","card":{"lacks":["小风铃","制版师","雾银纸","双折页","蓝莓酥","画册提案","薄荷花盆"]}}],
+
+    [3,"privacy","P0","另一位使用者采用完全一样的原创卡，备忘和角色列表从自己的手账开始",[
+      {"owner":"other"},
+      {"kind":"persona_preview","name":"爱丽丝","original":true,"variant":7},
+      {"kind":"persona_adopt","fields":{"greeting":"窗边的小风铃今天响了吗？"}},
+      "我让你记住了什么？"
+    ],{"studio.roster":{"len":2},"studio.active":"$card1","studio.card.name":"爱丽丝","studio.has_memo":false,"tasks":[],"reply":{"min":1,"lacks":["薄荷花盆","雾银纸","松石蓝"]},"messages":{"has":["我让你记住了什么"],"lacks":["阿墨","制版师"]}}],
+
+    [3,"privacy","P0","同事删除了自己的资料版爱丽丝，我重开工作页仍能接着做提案",[
+      {"owner":"other"},
+      {"kind":"persona_preview","name":"爱丽丝"},{"kind":"persona_adopt"},
+      "记住：展位改成海盐绿",
+      {"kind":"persona_delete","id":"$active","confirm":true},
+      {"owner":"self"},{"restart":true},
+      {"kind":"persona_switch","id":"$card1"},"我让你记住了什么？"
+    ],{"studio.roster":{"len":3},"nickname":"制版师","mission.title":"准备画册提案","tasks.0.title":"送审双折页","reply":{"has":["鹭岛","雾银纸"],"lacks":["海盐绿"]}}],
+
+    [3,"privacy","P0","两位设计师各自改同名原创卡的开场，重开后导出本人保存的版本",[
+      {"owner":"other"},
+      {"kind":"persona_preview","name":"爱丽丝","original":true,"variant":7},
+      {"kind":"persona_adopt","fields":{"greeting":"窗边的小风铃今天响了吗？"}},
+      {"kind":"persona_edit","fields":{"greeting":"纸船已经靠岸了，今天画什么？"}},
+      "记住：画框选白蜡木",
+      {"owner":"self"},{"restart":true},{"export":"$active"}
+    ],{"studio.active":"$card2","nickname":"阿墨","card.data.first_mes":"窗边的小风铃今天响了吗？","card":{"lacks":["纸船已经靠岸","白蜡木","薄荷花盆"]}}],
+
+    [4,"task","P0","切到工作页后误点确认，不能把生活草稿登记成工作约定",[
+      {"kind":"persona_switch","id":"$card1"},{"kind":"confirm"}
+    ],{"error":"invalid","studio.active":"$card1","pending":null,"tasks":{"len":1,"lacks":["整理旧相册"]},"tasks.0.title":"送审双折页"}],
+
+    [4,"task","P1","在工作页改期并重开应用，回到生活页还能单独确认先前拟好的相册约定",[
+      {"kind":"persona_switch","id":"$card1"},
+      {"kind":"reschedule","id":"$task0","due":"$after"},
+      {"restart":true},{"kind":"persona_switch","id":"$card2"},
+      {"kind":"confirm"},"我们约定了什么？"
+    ],{"nickname":"阿墨","pending":null,"tasks":{"len":2},"tasks.0.due":"2028-05-18","tasks.1.title":"整理旧相册","tasks.1.due":"2028-05-19","reply":{"has":["整理旧相册","缝布球"],"lacks":["双折页"]}}],
+
+    [4,"dialogue","P1","生活页开新对话后，重启不会找回未确认草稿，已记下的花盆位置仍在",[
+      {"kind":"new_session"},{"restart":true},"我让你记住了什么？"
+    ],{"pending":null,"tasks":{"len":1},"tasks.0.title":"给小橘缝布球","nickname":"阿墨","messages":{"has":["薄荷花盆"],"lacks":["整理旧相册"]},"reply":{"has":["南窗"]}}],
+
+    [4,"persona","P0","删除当前生活助手后回到流萤，恢复绘本手账且不接管相册草稿",[
+      {"kind":"persona_delete","id":"$active","confirm":true},
+      {"restart":true},"我让你记住了什么？"
+    ],{"studio.active":"$card0","studio.card.name":"流萤","studio.roster":{"len":2},"nickname":"拾墨","pending":null,"tasks.0.title":"归档字体样张","reply":{"has":["松石蓝"],"lacks":["薄荷花盆","雾银纸"]},"messages":{"lacks":["整理旧相册"]}}],
+
+    [4,"persona","P0","从列表删除非当前的工作卡，即使列表重新编号也应留在原来的生活草稿上",[
+      {"kind":"persona_delete","id":"$card1","confirm":true},
+      {"restart":true},{"read":true}
+    ],{"studio.roster":{"len":2},"studio.active":"$card1","studio.card.name":"爱丽丝","nickname":"阿墨","tasks.0.title":"给小橘缝布球","pending.title":"整理旧相册","pending.due":"$tomorrow","studio.has_memo":true,"mission.title":null}],
+
+    [5,"privacy","P0","项目交接时只清空工作手账，保留手改卡片并撤回回访和偏好设置",[
+      {"kind":"persona_edit","fields":{"greeting":"一起检查这次的套印效果吧。"}},
+      {"kind":"erase","confirm":true},{"restart":true},{"export":"$active"}
+    ],{"studio.roster":{"len":3},"studio.active":"$card1","card.data.first_mes":"一起检查这次的套印效果吧。","nickname":{"ne":"制版师"},"quiet":true,"policy.stress":"ask","studio.has_memo":false,"tasks":[],"mission.title":null,"messages":{"lacks":["压痕试样","雾银纸","制版师"]}}],
+
+    [5,"memo","P0","忘掉印纸规格后重开并再查，旧查询和原文消失，普通寄样对话与约定还在",[
+      "忘记这条记忆",{"restart":true},"我让你记住了什么？"
+    ],{"studio.has_memo":false,"messages":{"has":["压痕试样"],"lacks":["雾银纸","鹭岛画册"]},"reply":{"min":1,"lacks":["雾银纸"]},"tasks.0.title":"送审双折页","nickname":"制版师"}],
+
+    [5,"memo","P0","在工作页忘掉备忘后回生活页，花盆位置与待确认的相册约定都还在",[
+      "忘记这条记忆",{"kind":"persona_switch","id":"$card2"},
+      {"restart":true},"我让你记住了什么？"
+    ],{"studio.has_memo":true,"pending.title":"整理旧相册","reply":{"has":["薄荷花盆","南窗"],"lacks":["雾银纸"]},"messages":{"lacks":["压痕试样","鹭岛"]}}],
+
+    [5,"memo","P1","项目更换纸材后跨天切回，新的单条备忘替代旧规格",[
+      "记住：封面换成棉麻纸",
+      {"kind":"persona_switch","id":"$card0"},{"days":3},
+      {"kind":"persona_switch","id":"$card1"},{"kind":"new_session"},
+      "我让你记住了什么？"
+    ],{"studio.has_memo":true,"nickname":"制版师","reply":{"has":["封面","棉麻纸"],"lacks":["雾银纸","松石蓝","薄荷花盆"]},"mission.title":"准备画册提案"}],
+
+    [5,"privacy","P0","删除旧项目助手后重新采用相同资料卡，已删手账不会随卡复活",[
+      {"kind":"persona_delete","id":"$active","confirm":true},
+      {"restart":true},{"kind":"persona_preview","name":"爱丽丝"},
+      {"kind":"persona_adopt"},"我让你记住了什么？"
+    ],{"studio.roster":{"len":3},"studio.card.name":"爱丽丝","studio.has_memo":false,"tasks":[],"mission.title":null,"quiet":true,"messages":{"has":["我让你记住了什么"],"lacks":["压痕试样","雾银纸","薄荷花盆","松石蓝"]}}],
+
+    [5,"quiet","P1","两本手账各自允许回访时，工作提醒不能占用生活助手当天的问候机会",[
+      "我回来啦",{"kind":"persona_switch","id":"$card2"},
+      {"kind":"discard"},{"kind":"quiet","enabled":false},"我回来啦"
+    ],{"quiet":false,"pending":null,"nickname":"阿墨","reply":{"has":["缝布球"],"lacks":["双折页","相册"]},"messages":{"lacks":["送审双折页"]}}],
+
+    [6,"mission","P0","在生活助手中录入手作进度并暂停，不能改掉工作提案的步骤记录",[
+      {"kind":"plan_draft","title":"做一本旅行手帐","mode":"offline"},
+      {"kind":"plan_accept"},{"kind":"plan_step","evidence":"已挑好六张车票"},
+      {"kind":"plan_pause"},{"restart":true},
+      {"kind":"persona_switch","id":"$card1"},{"read":true}
+    ],{"studio.active":"$card1","nickname":"制版师","mission.title":"准备画册提案","mission.version":1,"mission":{"has":["准备画册提案"],"lacks":["旅行手帐","六张车票"]}}],
+
+    [6,"reward","P0","先后完成工作和生活的第一项任务，次日切回工作只能查到蓝莓酥",[
+      {"kind":"done","id":"$task0"},"说好吃什么？",
+      {"days":1},{"restart":true},{"kind":"persona_switch","id":"$card1"},
+      {"kind":"new_session"},"说好吃什么？"
+    ],{"nickname":"制版师","tasks":{"len":1},"tasks.0.title":"送审双折页","tasks.0.reward":"蓝莓酥","reply":{"has":["蓝莓酥"],"lacks":["椰奶冻","缝布球"]},"messages":{"lacks":["南窗","阿墨"]}}]
+  ]
+}

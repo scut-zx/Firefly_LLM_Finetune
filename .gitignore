@@ -84,6 +84,7 @@ evaluation/report_*.json
 
 # Generated plots
 *.png
+!docs/screenshots/*.png
 
 # OS files
 Desktop.ini

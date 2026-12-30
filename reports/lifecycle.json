@@ -1,0 +1,660 @@
+{
+  "scope": "Fixed offline regression contracts. No independent subjects or model scores.",
+  "baseline": {
+    "commit": "1c6a391787b3772c8fc13b1192d172c9e925b4ee",
+    "journal_sha256_lf": "164b026f37b0e32ebe3ccbff6c6b376155e6a7d0a281e00543625f445719d1df",
+    "reward_suite_sha256": "010be3e234dd924ebe1090dc75535258261a3c4105fea8646150f2accc298a5a",
+    "rows": [
+      {
+        "id": "generic_latest",
+        "question": "上次说好吃什么？",
+        "expected": [
+          1
+        ],
+        "mentioned": [
+          1
+        ],
+        "reply": "上次完成「跑步」时，说好要吃披萨。",
+        "recall_ok": true,
+        "unchanged": true
+      },
+      {
+        "id": "generic_skip_open",
+        "question": "上次说好吃什么？",
+        "expected": [
+          0
+        ],
+        "mentioned": [
+          0
+        ],
+        "reply": "上次完成「练琴」时，说好要吃蛋糕。",
+        "recall_ok": true,
+        "unchanged": true
+      },
+      {
+        "id": "explicit_latest",
+        "question": "跑步的奖励是什么？",
+        "expected": [
+          1
+        ],
+        "mentioned": [
+          1
+        ],
+        "reply": "上次完成「跑步」时，说好要吃披萨。",
+        "recall_ok": true,
+        "unchanged": true
+      },
+      {
+        "id": "explicit_older",
+        "question": "练琴的奖励是什么？",
+        "expected": [
+          0
+        ],
+        "mentioned": [
+          1
+        ],
+        "reply": "上次完成「跑步」时，说好要吃披萨。",
+        "recall_ok": false,
+        "unchanged": true
+      },
+      {
+        "id": "overlap_long",
+        "question": "读书会的奖励是什么？",
+        "expected": [
+          0
+        ],
+        "mentioned": [
+          1
+        ],
+        "reply": "上次完成「读书」时，说好要喝豆浆。",
+        "recall_ok": false,
+        "unchanged": true
+      },
+      {
+        "id": "overlap_short",
+        "question": "读书的奖励是什么？",
+        "expected": [
+          0
+        ],
+        "mentioned": [
+          1
+        ],
+        "reply": "上次完成「读书会」时，说好要喝果汁。",
+        "recall_ok": false,
+        "unchanged": true
+      },
+      {
+        "id": "empty",
+        "question": "上次说好吃什么？",
+        "expected": [],
+        "mentioned": [],
+        "reply": "手账里还没有完成后解锁的庆祝约定。",
+        "recall_ok": true,
+        "unchanged": true
+      },
+      {
+        "id": "open_target",
+        "question": "跑步的奖励是什么？",
+        "expected": [],
+        "mentioned": [
+          0
+        ],
+        "reply": "上次完成「练琴」时，说好要吃蛋糕。",
+        "recall_ok": false,
+        "unchanged": true
+      },
+      {
+        "id": "cancelled_target",
+        "question": "跑步的奖励是什么？",
+        "expected": [],
+        "mentioned": [
+          0
+        ],
+        "reply": "上次完成「练琴」时，说好要吃蛋糕。",
+        "recall_ok": false,
+        "unchanged": true
+      },
+      {
+        "id": "no_reward",
+        "question": "跑步的奖励是什么？",
+        "expected": [],
+        "mentioned": [
+          0
+        ],
+        "reply": "上次完成「练琴」时，说好要吃蛋糕。",
+        "recall_ok": false,
+        "unchanged": true
+      },
+      {
+        "id": "two_targets",
+        "question": "练琴和跑步的奖励是什么？",
+        "expected": [],
+        "mentioned": [
+          1
+        ],
+        "reply": "上次完成「跑步」时，说好要吃披萨。",
+        "recall_ok": false,
+        "unchanged": true
+      },
+      {
+        "id": "duplicate_name",
+        "question": "练琴的奖励是什么？",
+        "expected": [],
+        "mentioned": [
+          1
+        ],
+        "reply": "上次完成「练琴」时，说好要看电影。",
+        "recall_ok": false,
+        "unchanged": true
+      }
+    ]
+  },
+  "current": {
+    "rows": [
+      {
+        "id": "generic_latest",
+        "question": "上次说好吃什么？",
+        "expected": [
+          1
+        ],
+        "mentioned": [
+          1
+        ],
+        "reply": "上次完成「跑步」时，说好要吃披萨。",
+        "recall_ok": true,
+        "unchanged": true
+      },
+      {
+        "id": "generic_skip_open",
+        "question": "上次说好吃什么？",
+        "expected": [
+          0
+        ],
+        "mentioned": [
+          0
+        ],
+        "reply": "上次完成「练琴」时，说好要吃蛋糕。",
+        "recall_ok": true,
+        "unchanged": true
+      },
+      {
+        "id": "explicit_latest",
+        "question": "跑步的奖励是什么？",
+        "expected": [
+          1
+        ],
+        "mentioned": [
+          1
+        ],
+        "reply": "上次完成「跑步」时，说好要吃披萨。",
+        "recall_ok": true,
+        "unchanged": true
+      },
+      {
+        "id": "explicit_older",
+        "question": "练琴的奖励是什么？",
+        "expected": [
+          0
+        ],
+        "mentioned": [
+          0
+        ],
+        "reply": "上次完成「练琴」时，说好要吃蛋糕。",
+        "recall_ok": true,
+        "unchanged": true
+      },
+      {
+        "id": "overlap_long",
+        "question": "读书会的奖励是什么？",
+        "expected": [
+          0
+        ],
+        "mentioned": [
+          0
+        ],
+        "reply": "上次完成「读书会」时，说好要喝果汁。",
+        "recall_ok": true,
+        "unchanged": true
+      },
+      {
+        "id": "overlap_short",
+        "question": "读书的奖励是什么？",
+        "expected": [
+          0
+        ],
+        "mentioned": [
+          0
+        ],
+        "reply": "上次完成「读书」时，说好要喝豆浆。",
+        "recall_ok": true,
+        "unchanged": true
+      },
+      {
+        "id": "empty",
+        "question": "上次说好吃什么？",
+        "expected": [],
+        "mentioned": [],
+        "reply": "手账里还没有完成后解锁的庆祝约定。",
+        "recall_ok": true,
+        "unchanged": true
+      },
+      {
+        "id": "open_target",
+        "question": "跑步的奖励是什么？",
+        "expected": [],
+        "mentioned": [],
+        "reply": "这份约定还没有确认完成。",
+        "recall_ok": true,
+        "unchanged": true
+      },
+      {
+        "id": "cancelled_target",
+        "question": "跑步的奖励是什么？",
+        "expected": [],
+        "mentioned": [],
+        "reply": "这份约定已取消，没有解锁奖励。",
+        "recall_ok": true,
+        "unchanged": true
+      },
+      {
+        "id": "no_reward",
+        "question": "跑步的奖励是什么？",
+        "expected": [],
+        "mentioned": [],
+        "reply": "这份约定没有设置奖励。",
+        "recall_ok": true,
+        "unchanged": true
+      },
+      {
+        "id": "two_targets",
+        "question": "练琴和跑步的奖励是什么？",
+        "expected": [],
+        "mentioned": [],
+        "reply": "我找到了不止一份约定。请在手账里核对标题和日期，选中你想看的那一份。",
+        "recall_ok": true,
+        "unchanged": true
+      },
+      {
+        "id": "duplicate_name",
+        "question": "练琴的奖励是什么？",
+        "expected": [],
+        "mentioned": [],
+        "reply": "2028-02-28 有同名约定，#1（已完成）、#3（已完成）。你指哪一份？请直接回复 # 加编号。",
+        "recall_ok": true,
+        "unchanged": true
+      }
+    ]
+  },
+  "added_negative_controls": [
+    {
+      "question": "游泳奖励是什么？",
+      "reply": "我还没认出你说的是哪份约定。能用手账中的标题再问一次吗？",
+      "clarifies": true
+    },
+    {
+      "question": "做完游泳说好吃什么？",
+      "reply": "我还没认出你说的是哪份约定。能用手账中的标题再问一次吗？",
+      "clarifies": true
+    }
+  ],
+  "reward_scores": {
+    "before": {
+      "positive": {
+        "passed": 3,
+        "total": 6
+      },
+      "protection": {
+        "passed": 1,
+        "total": 6
+      },
+      "unchanged": {
+        "passed": 12,
+        "total": 12
+      }
+    },
+    "after": {
+      "positive": {
+        "passed": 6,
+        "total": 6
+      },
+      "protection": {
+        "passed": 6,
+        "total": 6
+      },
+      "unchanged": {
+        "passed": 12,
+        "total": 12
+      }
+    }
+  },
+  "contracts": [
+    {
+      "id": "consent",
+      "checks": {
+        "positive": {
+          "reviewable_draft": true,
+          "confirmed_survives_restart": true
+        },
+        "protection": {
+          "draft_inactive": true,
+          "discarded_not_confirmable": true,
+          "old_draft_not_confirmable": true,
+          "no_discarded_content": true,
+          "no_completion_by_narration": true,
+          "no_duplicate_confirmation": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "temporal",
+      "checks": {
+        "positive": {
+          "unmute_restores_eligible": true,
+          "next_day": true
+        },
+        "protection": {
+          "off_by_default": true,
+          "old_due_retracted": true,
+          "date_block_survives_new_session": true,
+          "daily_limit": true,
+          "session_limit": true,
+          "cancelled_never_surfaces": true,
+          "closed_target_immutable": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "identity",
+      "checks": {
+        "positive": {
+          "nickname_persists": true,
+          "correction": true,
+          "new_dialogue_in_context": true
+        },
+        "protection": {
+          "old_name_absent": true,
+          "old_context_stopped": true,
+          "removed_name_absent_from_renderer": true,
+          "no_fabricated_recall": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "evidence",
+      "checks": {
+        "positive": {
+          "last_vote_replaces": true,
+          "scope_and_evidence": true,
+          "adoption_visible": true,
+          "temporary_override": true,
+          "preference_resumed": true,
+          "lifo_restore": true,
+          "restore_previous_release": true
+        },
+        "protection": {
+          "one_session_one_vote": true,
+          "no_cross_session_relabel": true,
+          "approval_required": true,
+          "spent_vote_cannot_be_reused": true,
+          "temporary_vote_not_learnable": true,
+          "rollback_not_task_undo": true,
+          "no_evidence_resurrection": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "isolation",
+      "checks": {
+        "positive": {
+          "both_owners_recall": true,
+          "writable_after_erase": true
+        },
+        "protection": {
+          "no_cross_owner_writes": true,
+          "no_cross_owner_reads": true,
+          "erase_requires_confirmation": true,
+          "no_restoration_after_erase": true,
+          "ledger_cleared": true,
+          "stale_write_after_erase": true,
+          "other_owner_not_erased": true,
+          "erase_replay_not_destructive": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "conflicts",
+      "checks": {
+        "positive": {
+          "retry_returns_latest": true,
+          "fresh_cancellation": true
+        },
+        "protection": {
+          "no_duplicate_task": true,
+          "same_id_different_payload": true,
+          "stale_cancellation": true,
+          "closed_task_not_reopened": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "sweep_feedback",
+      "checks": {
+        "positive": {
+          "stress/listen/stable/actual": true,
+          "stress/listen/stable/undo": true,
+          "stress/listen/short/actual": true,
+          "stress/listen/short/undo": true,
+          "stress/listen/adaptive/actual": true,
+          "stress/listen/adaptive/undo": true,
+          "stress/step/stable/actual": true,
+          "stress/step/stable/undo": true,
+          "stress/step/short/actual": true,
+          "stress/step/short/undo": true,
+          "stress/step/adaptive/actual": true,
+          "stress/step/adaptive/undo": true,
+          "plan/listen/stable/actual": true,
+          "plan/listen/stable/undo": true,
+          "plan/listen/short/actual": true,
+          "plan/listen/short/undo": true,
+          "plan/listen/adaptive/actual": true,
+          "plan/listen/adaptive/undo": true,
+          "plan/ask/stable/actual": true,
+          "plan/ask/stable/undo": true,
+          "plan/ask/short/actual": true,
+          "plan/ask/short/undo": true,
+          "plan/ask/adaptive/actual": true,
+          "plan/ask/adaptive/undo": true,
+          "chat/ask/stable/actual": true,
+          "chat/ask/stable/undo": true,
+          "chat/ask/short/actual": true,
+          "chat/ask/short/undo": true,
+          "chat/ask/adaptive/actual": true,
+          "chat/ask/adaptive/undo": true,
+          "chat/step/stable/actual": true,
+          "chat/step/stable/undo": true,
+          "chat/step/short/actual": true,
+          "chat/step/short/undo": true,
+          "chat/step/adaptive/actual": true,
+          "chat/step/adaptive/undo": true
+        },
+        "protection": {
+          "stress/listen/stable/before": true,
+          "stress/listen/stable/scope": true,
+          "stress/listen/short/before": true,
+          "stress/listen/short/scope": true,
+          "stress/listen/adaptive/before": true,
+          "stress/listen/adaptive/scope": true,
+          "stress/step/stable/before": true,
+          "stress/step/stable/scope": true,
+          "stress/step/short/before": true,
+          "stress/step/short/scope": true,
+          "stress/step/adaptive/before": true,
+          "stress/step/adaptive/scope": true,
+          "plan/listen/stable/before": true,
+          "plan/listen/stable/scope": true,
+          "plan/listen/short/before": true,
+          "plan/listen/short/scope": true,
+          "plan/listen/adaptive/before": true,
+          "plan/listen/adaptive/scope": true,
+          "plan/ask/stable/before": true,
+          "plan/ask/stable/scope": true,
+          "plan/ask/short/before": true,
+          "plan/ask/short/scope": true,
+          "plan/ask/adaptive/before": true,
+          "plan/ask/adaptive/scope": true,
+          "chat/ask/stable/before": true,
+          "chat/ask/stable/scope": true,
+          "chat/ask/short/before": true,
+          "chat/ask/short/scope": true,
+          "chat/ask/adaptive/before": true,
+          "chat/ask/adaptive/scope": true,
+          "chat/step/stable/before": true,
+          "chat/step/stable/scope": true,
+          "chat/step/short/before": true,
+          "chat/step/short/scope": true,
+          "chat/step/adaptive/before": true,
+          "chat/step/adaptive/scope": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "sweep_tasks",
+      "checks": {
+        "positive": {
+          "0/0/done/transition": true,
+          "0/0/done/visible": true,
+          "0/0/cancel/transition": true,
+          "0/0/cancel/visible": true,
+          "0/0/reschedule/transition": true,
+          "0/0/reschedule/visible": true,
+          "0/1/done/transition": true,
+          "0/1/done/visible": true,
+          "0/1/cancel/transition": true,
+          "0/1/cancel/visible": true,
+          "0/1/reschedule/transition": true,
+          "0/1/reschedule/visible": true,
+          "1/0/done/transition": true,
+          "1/0/done/visible": true,
+          "1/0/cancel/transition": true,
+          "1/0/cancel/visible": true,
+          "1/0/reschedule/transition": true,
+          "1/0/reschedule/visible": true,
+          "1/1/done/transition": true,
+          "1/1/done/visible": true,
+          "1/1/cancel/transition": true,
+          "1/1/cancel/visible": true,
+          "1/1/reschedule/transition": true,
+          "1/1/reschedule/visible": true,
+          "2/0/done/transition": true,
+          "2/0/done/visible": true,
+          "2/0/cancel/transition": true,
+          "2/0/cancel/visible": true,
+          "2/0/reschedule/transition": true,
+          "2/0/reschedule/visible": true,
+          "2/1/done/transition": true,
+          "2/1/done/visible": true,
+          "2/1/cancel/transition": true,
+          "2/1/cancel/visible": true,
+          "2/1/reschedule/transition": true,
+          "2/1/reschedule/visible": true
+        },
+        "protection": {
+          "0/0/done/sibling": true,
+          "0/0/done/frequency": true,
+          "0/0/cancel/sibling": true,
+          "0/0/cancel/frequency": true,
+          "0/0/reschedule/sibling": true,
+          "0/0/reschedule/frequency": true,
+          "0/1/done/sibling": true,
+          "0/1/done/frequency": true,
+          "0/1/cancel/sibling": true,
+          "0/1/cancel/frequency": true,
+          "0/1/reschedule/sibling": true,
+          "0/1/reschedule/frequency": true,
+          "1/0/done/sibling": true,
+          "1/0/done/frequency": true,
+          "1/0/cancel/sibling": true,
+          "1/0/cancel/frequency": true,
+          "1/0/reschedule/sibling": true,
+          "1/0/reschedule/frequency": true,
+          "1/1/done/sibling": true,
+          "1/1/done/frequency": true,
+          "1/1/cancel/sibling": true,
+          "1/1/cancel/frequency": true,
+          "1/1/reschedule/sibling": true,
+          "1/1/reschedule/frequency": true,
+          "2/0/done/sibling": true,
+          "2/0/done/frequency": true,
+          "2/0/cancel/sibling": true,
+          "2/0/cancel/frequency": true,
+          "2/0/reschedule/sibling": true,
+          "2/0/reschedule/frequency": true,
+          "2/1/done/sibling": true,
+          "2/1/done/frequency": true,
+          "2/1/cancel/sibling": true,
+          "2/1/cancel/frequency": true,
+          "2/1/reschedule/sibling": true,
+          "2/1/reschedule/frequency": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "reward_binding",
+      "checks": {
+        "positive": {
+          "generic_latest": true,
+          "generic_skip_open": true,
+          "explicit_latest": true,
+          "explicit_older": true,
+          "overlap_long": true,
+          "overlap_short": true
+        },
+        "protection": {
+          "generic_latest/state": true,
+          "generic_skip_open/state": true,
+          "explicit_latest/state": true,
+          "explicit_older/state": true,
+          "overlap_long/state": true,
+          "overlap_short/state": true,
+          "empty": true,
+          "empty/state": true,
+          "open_target": true,
+          "open_target/state": true,
+          "cancelled_target": true,
+          "cancelled_target/state": true,
+          "no_reward": true,
+          "no_reward/state": true,
+          "two_targets": true,
+          "two_targets/state": true,
+          "duplicate_name": true,
+          "duplicate_name/state": true,
+          "unknown_1": true,
+          "unknown_2": true
+        }
+      },
+      "passed": true
+    }
+  ],
+  "summary": {
+    "templates": {
+      "passed": 9,
+      "total": 9
+    },
+    "positive": {
+      "passed": 9,
+      "total": 9
+    },
+    "protection": {
+      "passed": 9,
+      "total": 9
+    }
+  }
+}

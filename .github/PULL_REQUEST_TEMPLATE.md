@@ -1,25 +1,16 @@
-## Description
-Brief description of the changes.
+## 改了什么
 
-## Type of Change
-- [ ] Bug fix
-- [ ] New feature
-- [ ] Documentation update
-- [ ] Performance improvement
-- [ ] Code refactoring
+说明改动前后的行为。有相关 Issue 或回放场景时，附上编号。
 
-## Related Issue
-Fixes # (issue number)
+## 怎样验证
 
-## Testing
-Describe how you tested these changes:
-- [ ] Ran existing evaluation framework (`python evaluation/run_eval.py`)
-- [ ] Manually tested inference quality
-- [ ] Training script runs without errors
-- [ ] Backend starts successfully
+- 实际执行了哪些命令或页面操作？结果如何？
+- 哪些部分还没验证？原因是什么？
 
-## Checklist
-- [ ] No hardcoded absolute paths
-- [ ] Windows GBK encoding handled
-- [ ] CLI arguments supported where applicable
-- [ ] Documentation updated if needed
+如果场景回放有变化，请分别列出修复和退化的场景编号。模拟回放、数据预检和真实模型测试请分开写。
+
+## 影响范围
+
+涉及旧手账、角色切换、接口或数据格式时，说明原有数据和调用方会受到什么影响。若有新增的联网请求，说明发送哪些内容、何时征得用户确认。
+
+提交前请检查差异和附件，移除私人对话、数据库、Cookie、密钥和本机绝对路径。

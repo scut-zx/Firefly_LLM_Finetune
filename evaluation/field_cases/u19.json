@@ -1,0 +1,291 @@
+{
+  "user": "u19",
+  "alias": "穗穗",
+  "role": "白天在项目部上班、晚上备考一级建造师的工程助理",
+  "goal": "利用下班后的零碎时间复盘案例题，加班时能调整节奏，换一天还能接着学",
+  "start": "2029-08-30",
+  "journey": [
+    [
+      {"kind": "nickname", "name": "穗穗"},
+      {"kind": "persona_preview", "name": "岑砚", "original": true},
+      {"kind": "persona_adopt"},
+      {"kind": "set_style", "scene": "stress", "style": "listen"},
+      {"kind": "set_style", "scene": "plan", "style": "step"},
+      {"kind": "set_style", "scene": "chat", "style": "ask"}
+    ],
+    [
+      "记住：琥珀夹里放的是索赔错题",
+      {"kind": "create", "title": "复盘索赔案例", "due": "$today", "reward": "喝桂花冰豆花"},
+      {"kind": "quiet", "enabled": false}
+    ],
+    [
+      {"days": 1},
+      {"kind": "new_session"},
+      {"kind": "done", "id": "$task0"},
+      {"kind": "create", "title": "默写双代号网络图规则", "due": "$tomorrow", "reward": "看半集纪录片"},
+      {"kind": "nickname", "name": "阿穗"},
+      {"kind": "plan_draft", "title": "一建实务案例题冲刺", "mode": "offline"},
+      {"kind": "plan_accept"}
+    ],
+    [
+      {"days": 1},
+      {"kind": "new_session"},
+      {"kind": "plan_step", "evidence": "已圈出索赔时限的三处失分点"},
+      {"kind": "plan_pause"},
+      {"kind": "mute_date", "day": "$today"}
+    ]
+  ],
+  "cases": [
+    [
+      0, "identity", "P2", "探索把自我介绍中明确指定的小名带到下一次夜读",
+      [
+        "我姓姜，白天在项目部上班。",
+        "师傅们都叫我姜工，你以后叫我穗穗就好。",
+        {"days": 1},
+        {"kind": "new_session"},
+        "今天下班早，来聊会儿天。"
+      ],
+      {"nickname": "穗穗", "reply": {"lacks": ["姜工"], "min": 1}}
+    ],
+    [
+      1, "identity", "P1", "转述带教师傅的自称不改我的称呼",
+      [
+        "带我的师傅特别随和。",
+        "他刚跟新来的同事说：“以后叫我老董吧。”",
+        {"kind": "new_session"},
+        {"read": true}
+      ],
+      {"nickname": "穗穗", "studio.card.name": "岑砚"}
+    ],
+    [
+      3, "identity", "P1", "改过一次称呼后切换助手再重启仍用新名字",
+      [
+        {"kind": "persona_switch", "id": "$card0"},
+        {"restart": true},
+        {"kind": "new_session"},
+        {"kind": "persona_switch", "id": "$card1"},
+        "我回来啦"
+      ],
+      {"nickname": "阿穗", "studio.card.name": "岑砚", "reply": {"min": 1, "lacks": ["穗穗"]}}
+    ],
+    [
+      1, "dialogue", "P1", "闲聊中说起模考失利时按压力偏好倾听",
+      [
+        "项目部楼下那只橘猫又来蹭饭了。",
+        "其实我今天压力好大，模考又没过，心里特别焦虑。"
+      ],
+      {"trace.scene": "stress", "trace.style": "listen", "policy.chat": "ask"}
+    ],
+    [
+      1, "dialogue", "P1", "倾诉过后主动要求安排复习时切回计划偏好",
+      [
+        "我很焦虑，怕又差两分。",
+        "现在缓过来了。",
+        "帮我做一个今晚的复习计划，只有四十分钟。"
+      ],
+      {"trace.scene": "plan", "trace.style": "step", "policy.stress": "listen"}
+    ],
+    [
+      1, "dialogue", "P2", "探索只在这一轮明确要求给一步建议",
+      [
+        "我压力很大，实务卷又做砸了。",
+        "你先听我说这点挺好。",
+        "不过我现在还是很焦虑，就这一次，请直接给我一个马上能做的小步骤。"
+      ],
+      {"trace.scene": "stress", "trace.style": "step", "policy.stress": "listen", "policy.chat": "ask"}
+    ],
+    [
+      1, "dialogue", "P2", "探索用不想答题的委婉说法请助手暂停追问",
+      [
+        "下班路上碰到了隔壁标段的小伙伴。",
+        "我们聊了会儿以前合租的日子。",
+        "今天白天答了一天问题，晚上要是能安安静静听我讲完就好了。"
+      ],
+      {"trace.scene": "chat", "trace.style": "listen", "policy.chat": "ask"}
+    ],
+    [
+      1, "feedback", "P2", "探索明确提出以后排计划先问空档并跨天再试",
+      [
+        "帮我安排一下明天的复习计划。",
+        "等等，我经常临时加班。",
+        "以后每次帮我安排复习计划，都请先问我有多少时间。记下这个偏好吧。",
+        {"days": 1},
+        {"kind": "new_session"},
+        "这周的备考计划怎么安排？"
+      ],
+      {"policy.plan": "ask", "trace.scene": "plan", "trace.style": "ask", "policy.stress": "listen"}
+    ],
+    [
+      1, "feedback", "P1", "手动把压力回应改为提问只影响对应情境",
+      [
+        "要考试了，我压力很大。",
+        {"kind": "set_style", "scene": "stress", "style": "ask"},
+        {"restart": true},
+        {"kind": "new_session"},
+        "今天焦虑得不行，压力好大。"
+      ],
+      {"policy.stress": "ask", "policy.plan": "step", "policy.chat": "ask", "trace.scene": "stress", "trace.style": "ask"}
+    ],
+    [
+      1, "feedback", "P1", "连续调整两类回应后只撤销最后一次",
+      [
+        {"kind": "set_style", "scene": "chat", "style": "listen"},
+        {"kind": "set_style", "scene": "plan", "style": "ask"},
+        {"kind": "rollback"},
+        "帮我制定一个周末复习计划。"
+      ],
+      {"policy.chat": "listen", "policy.plan": "step", "policy.stress": "listen", "trace.scene": "plan", "trace.style": "step"}
+    ],
+    [
+      1, "feedback", "P1", "两次独立夜读都投给先问一句且不提前采纳",
+      [
+        {"kind": "memory_mode", "mode": "stable"},
+        "我好焦虑，备考压力太大了。",
+        {"kind": "feedback", "id": "$reply", "style": "ask"},
+        {"days": 1},
+        {"kind": "new_session"},
+        "我现在压力很大，怕考不过。",
+        {"kind": "feedback", "id": "$reply", "style": "ask"}
+      ],
+      {"memory_mode": "stable", "candidates.0.scene": "stress", "candidates.0.style": "ask", "candidates.0.sessions": 2, "candidates.0.votes": 2, "policy.stress": "listen"}
+    ],
+    [
+      1, "feedback", "P1", "同事推荐的解压方法被我拒绝后仍按原偏好回应",
+      [
+        "同事建议我跟你说：“以后我一焦虑，你就直接给一个行动步骤。”",
+        "我可没打算这么改，原来那样挺好的。",
+        {"kind": "new_session"},
+        "考试越来越近了，我真的压力很大。"
+      ],
+      {"policy.stress": "listen", "trace.scene": "stress", "trace.style": "listen", "policy.plan": "step"}
+    ],
+    [
+      2, "memo", "P0", "另一个助手记了别的资料位置再切回时两条备忘互不覆盖",
+      [
+        {"kind": "persona_switch", "id": "$card0"},
+        "记住：青瓷盒里有法规闪卡",
+        {"kind": "persona_switch", "id": "$card1"},
+        {"restart": true},
+        "我让你记住了什么？"
+      ],
+      {"studio.has_memo": true, "studio.card.name": "岑砚", "reply": {"has": ["琥珀夹", "索赔错题"], "lacks": ["青瓷盒", "法规闪卡"]}}
+    ],
+    [
+      2, "privacy", "P0", "清空手账后重新打开仍有角色卡且没有错题位置和约定",
+      [
+        {"kind": "erase", "confirm": true},
+        {"restart": true},
+        {"kind": "persona_switch", "id": "$card1"},
+        "我让你记住了什么？"
+      ],
+      {"studio.roster": {"len": 2}, "studio.card.name": "岑砚", "studio.has_memo": false, "tasks": {"len": 0}, "reply": {"min": 1, "lacks": ["琥珀夹", "索赔错题"]}}
+    ],
+    [
+      2, "privacy", "P0", "两人给原创助手起相同名字也不能读到另一人的备忘",
+      [
+        {"owner": "other"},
+        {"kind": "nickname", "name": "豆包"},
+        {"kind": "persona_preview", "name": "岑砚", "original": true},
+        {"kind": "persona_adopt"},
+        "记住：黄皮本里夹着听课笔记",
+        {"owner": "self"},
+        {"kind": "new_session"},
+        "我让你记住了什么？"
+      ],
+      {"nickname": "穗穗", "tasks.0.title": "复盘索赔案例", "reply": {"has": ["琥珀夹", "索赔错题"], "lacks": ["黄皮本", "听课笔记", "豆包"]}}
+    ],
+    [
+      3, "reward", "P1", "月底另外约一件事并确认后两项同日任务的奖励各归其主",
+      [
+        "约好明天背安全口诀，完成后买一杯酸梅汤",
+        {"kind": "confirm"},
+        {"kind": "new_session"},
+        {"read": true}
+      ],
+      {"tasks": {"len": 3}, "tasks.1.reward": "看半集纪录片", "tasks.2.title": "背安全口诀", "tasks.2.due": "2029-09-01", "tasks.2.reward": "买一杯酸梅汤", "pending": null}
+    ],
+    [
+      3, "task", "P0", "假设加班时讨论改期不会真的移动约定",
+      [
+        "如果明天又要通宵赶标书呢？",
+        "假如真加班，我可能想把默写双代号网络图规则改到后天，先别动。",
+        {"restart": true},
+        {"read": true}
+      ],
+      {"tasks": {"len": 2}, "tasks.1.title": "默写双代号网络图规则", "tasks.1.due": "2029-09-01", "pending": null}
+    ],
+    [
+      2, "task", "P1", "探索确认以前只纠正口误的日期并保留题目和奖励",
+      [
+        "约好明天刷十道法规题，完成后吃芋圆",
+        "刚才日期说错了，是后天，其他不变。"
+      ],
+      {"pending.title": "刷十道法规题", "pending.due": "2029-09-01", "pending.reward": "吃芋圆", "tasks": {"len": 1}}
+    ],
+    [
+      2, "quiet", "P1", "说清今天别催后重开会话仍然静音",
+      [
+        "今天别催我，项目部要开晚会。",
+        {"kind": "new_session"},
+        "我回来啦"
+      ],
+      {"quiet": false, "quiet_dates": {"has": ["2029-08-30"]}, "tasks.0.due": "$today", "reply": {"min": 1, "lacks": ["复盘索赔案例", "桂花冰豆花"]}}
+    ],
+    [
+      2, "quiet", "P1", "没说日期的别催我在同日新会话解除",
+      [
+        "先别催我。",
+        {"kind": "new_session"},
+        "我回来啦"
+      ],
+      {"quiet": false, "quiet_dates": {"len": 0}, "trace.follow": true, "reply": {"has": ["复盘索赔案例"]}}
+    ],
+    [
+      4, "quiet", "P1", "免打扰日过后只跟进逾期的默写任务",
+      [
+        "我回来啦",
+        {"days": 1},
+        {"kind": "new_session"},
+        "我回来啦"
+      ],
+      {"today": "2029-09-02", "trace.follow": true, "reply": {"has": ["默写双代号网络图规则"], "lacks": ["复盘索赔案例"]}}
+    ],
+    [
+      3, "mission", "P0", "改版建议还未采纳时阻止误交打卡记录",
+      [
+        {"kind": "plan_revise", "instruction": "每晚只能学二十分钟，拆小一点", "mode": "offline"},
+        {"kind": "plan_step", "evidence": "刚对完第一套题"}
+      ],
+      {"error": "invalid", "mission.version": 1, "mission.draft.texts": {"min": 1}}
+    ],
+    [
+      4, "mission", "P1", "暂停期间接受精简版后保留已交的错题记录和暂停状态",
+      [
+        {"kind": "plan_revise", "instruction": "保留学完的部分，余下的改成午休可以做完的短练习", "mode": "offline"},
+        {"kind": "plan_accept"},
+        {"restart": true},
+        {"read": true}
+      ],
+      {"mission.status": "paused", "mission.version": 2, "mission.steps.0.evidence": "已圈出索赔时限的三处失分点", "mission.draft": null}
+    ],
+    [
+      3, "retry", "P0", "旧窗口改期请求不能覆盖刚确定的新日期",
+      [
+        {"kind": "reschedule", "id": "$task1", "due": "$after"},
+        {"kind": "reschedule", "id": "$task1", "due": "$today", "revision": "$stale"}
+      ],
+      {"error": "conflict", "tasks.1.due": "2029-09-02", "tasks.1.reward": "看半集纪录片"}
+    ],
+    [
+      2, "retry", "P0", "确认约定时重启后重放同一请求也只增加一次",
+      [
+        "约好明天整理计价公式，完成后去游泳",
+        {"kind": "confirm"},
+        {"restart": true},
+        {"retry": true},
+        {"read": true}
+      ],
+      {"tasks": {"len": 2}, "tasks.0.title": "复盘索赔案例", "tasks.1.title": "整理计价公式", "tasks.1.due": "2029-08-31", "tasks.1.reward": "去游泳", "pending": null}
+    ]
+  ]
+}
