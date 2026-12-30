@@ -41,7 +41,7 @@ def _model_text(raw, limit):
     return text
 
 
-def _offline(title, instruction, completed, pending):
+def _offline(title, instruction, completed, pending, warnings):
     """Small domain recipes, adjusted by the current revision request."""
     if not pending:
         recipes = (
@@ -74,44 +74,150 @@ def _offline(title, instruction, completed, pending):
                 "完成一个最小样例，留下可以复查的记录。",
                 "对照验收标准，记录结果和仍需调整的地方。"]
 
-    limit = min(5, 12 - len(completed))
-    number = re.search(r"(?<![第\d])([1-5一二两三四五])(?:个)?步", instruction)
-    size = len(pending)
-    if number:
-        size = int(number.group(1).translate(str.maketrans("一二两三四五", "122345")))
-    elif re.search(r"缩短|压缩|少一|精简|简化|太多|减轻", instruction):
+    return _revise(instruction, completed, pending, warnings)
+
+
+_ACTIONS = {
+    "演练|排练|试讲|练习|模拟": "独立演练一次，记下最卡的一步。",
+    "复盘": "复盘已有记录，写下一处问题和改进办法。",
+    "检查|核验|核查": "检查一项验收条件，记录结果和遗漏。",
+    "调研|找资料|查阅": "调研一份相关资料，记录出处和可用的结论。",
+}
+_ACTION = re.compile("|".join(_ACTIONS))
+_NUMBER = r"[\d零〇一二两三四五六七八九十百]+"
+_STEP_COUNT = re.compile(r"(?<![第每上下进])(加|减|少)?(" + _NUMBER + r")个?步")
+_TIME = r"(?:[1-9]\d{0,2}|[一二两三四五六七八九]?十[一二三四五六七八九]?|[一二两三四五六七八九])(?:分钟|小时)|半小时"
+_DURATION = re.compile(r"(?<![\d.负\-十百])(?:" + _TIME + ")")
+_TIMED_STEP = re.compile(r"^(" + _TIME + r")内，")
+
+
+def _requests(text):
+    """Only render known actions. A negated clause can exclude a prior action."""
+    actions, excluded, positive = [], set(), []
+    # Declining a proposed addition or change does not retract existing work.
+    boundary = r"[,。;!?]|(?=而是|只做|仅做|但是)|(?<![要用别再])(?=改为|改成|改用|换成)"
+    for clause in re.split(boundary, text):
+        if re.search(r"(?:不要|不用|不再|别)再?(?:增加|加|添加|改|换)", clause):
+            continue
+        negative = re.search(r"不要(?!超过)|不用|不再|不是|不做|(?<!分)别|取消|去掉|删除|跳过|作废", clause)
+        if not negative:
+            positive.append(clause)
+        for match in _ACTION.finditer(clause):
+            key = next(k for k in _ACTIONS if re.fullmatch(k, match.group()))
+            if key in actions:
+                actions.remove(key)
+            if negative:
+                excluded.add(key)
+            else:
+                excluded.discard(key)
+                actions.append(key)
+    return "，".join(positive), actions, excluded
+
+
+def _conflicting(request, matches):
+    """Two different values need an explicit correction between them."""
+    if len(matches) < 2 or matches[-2][0] == matches[-1][0]:
+        return False
+    between = request[matches[-2].end():matches[-1].start()]
+    return not re.search(r"改为|改成|改用|调整|换成|而是|作废|更正", between)
+
+
+def _revise(instruction, completed, pending, warnings):
+    """Revise only the unfinished suffix, treating time and content independently."""
+    text = re.sub(r"\s+", "", unicodedata.normalize("NFKC", instruction))
+    request, actions, excluded = _requests(text)
+    counts = list(_STEP_COUNT.finditer(request))
+    times = list(_DURATION.finditer(request))
+    if _UNSAFE.search(text) or _SECRET.search(instruction):
+        warnings.append("保留原步骤。请去掉敏感信息或自动执行要求，计划只能由你确认和推进。")
+        return pending
+    if (_conflicting(request, counts) or _conflicting(request, times)
+            or re.search(r"(?:总共|一共|合计|总计|总时长)[^步，]*(?:分钟|小时)", request)
+            or re.search(_NUMBER + r"(?:至|到|~|-|或)" + _NUMBER, request)
+            or re.search(r"第" + _NUMBER + r"步|最后一?步|首步|末步", request)):
+        warnings.append("保留原步骤。请给出一个明确的剩余步数和统一的每步时长，暂不支持分步指定。")
+        return pending
+
+    base = [s for s in pending if not any(re.search(key, s) for key in excluded)]
+    adding = re.search(r"增加|加一|添加|加入|补充|再拆|更细|细化|扩展", request)
+    shorter = re.search(r"缩短|压缩|少一|精简|简化|太多|减轻", request)
+    size = len(base)
+    if counts:
+        change, value = counts[-1].groups()
+        if not re.fullmatch(r"[1-5一二两三四五]", value):
+            warnings.append("保留原步骤。请指定 1 到 5 步。")
+            return pending
+        count = int(value.translate(str.maketrans("一二两三四五", "122345")))
+        if change == "加":
+            size += count
+            adding = True
+        elif change:
+            size -= count
+        else:
+            size = count
+    elif adding:
+        size += max(1, len(actions))
+    elif shorter:
         size -= 1
-    elif re.search(r"加一|增加|再拆|更细|细化|扩展", instruction):
-        size += 1
+    elif actions:
+        size = max(size, len(actions))
+    elif not times and base == pending:
+        warnings.append("保留原步骤。请说明剩余步数、每步时长，或要增加的演练、复盘、检查或调研。")
+        return pending
+
+    limit = min(5, 12 - len(completed))
+    if size > limit:
+        warnings.append(f"剩余最多可排 {limit} 步，已合并或减少步骤，请核对草稿。")
     size = max(1, min(limit, size))
-    # Keep the original target visible when a time box or a shorter plan is requested.
-    # Do not paste arbitrary instructions back as actions.
-    original = re.match(r"^(?:围绕|聚焦|用.{1,10}处理)「([^「」]{1,58})」", pending[0])
-    item = original.group(1) if original else pending[0].strip("。！？")[:58]
-    focus = f"围绕「{item}」先做一个小样，留下记录"
-    for pattern, action in (("复盘|检查|核验", "对照现有记录，列出一处遗漏并写下修正办法"),
-                            ("练习|排练|试讲", "先独立练习一次，记下最卡的一步"),
-                            ("找资料|调研|查阅", "找一份相关资料，记下可核查的出处"),
-                            ("缩短|压缩|精简|简化|减轻", f"聚焦「{item}」，只留下一个核心产出")):
-        if re.search(pattern, instruction):
-            focus = action
-            break
-    duration = re.search(r"\d{1,3}\s*(?:分钟|小时)", instruction)
+    focused = [_ACTIONS[key] for key in actions]
+    if focused and re.search(r"只做|仅做|只安排|只保留", text):
+        base = []
+    duration = times[-1][0] if times else ""
+    return _reflow(completed, pending, base, focused, size, adding, duration, warnings)
+
+
+def _reflow(completed, pending, base, focused, size, adding, duration, warnings):
+    # Remove local time labels before reflow. Preserve a uniform accepted limit
+    # when the next revision only changes the number or type of activities.
+    labels = [_TIMED_STEP.match(s) for s in pending]
+    if not duration and labels and all(labels) and len({m[1] for m in labels}) == 1:
+        duration = labels[0][1]
     if duration:
-        focus = f"用{duration.group()}处理「{item}」，记录做到哪里"
-    start = f"{focus}。"
-    remaining = []
-    used = {_normal(s) for s in completed}
-    extra = ["对照新要求做一次小规模演练。", "复查执行结果，标出最需要改的一处。"]
-    extra.extend(f"整理第 {n} 次练习的记录，检查一项验收条件。" for n in range(1, 13))
-    tail = pending[1 - size:] if size > 1 else []
-    for item in [start] + tail + pending + extra:
-        if len(remaining) >= size:
-            break
-        if _normal(item) not in used:
-            remaining.append(item)
-            used.add(_normal(item))
-    return remaining
+        base = [_TIMED_STEP.sub("", s) for s in base]
+        base = [re.sub(r"^用\d{1,3}\s*(?:分钟|小时)处理「([^「」]+)」，记录做到哪里。$", r"\1。", s)
+                for s in base]
+    slots = max(0, size - len(focused))
+    if len(base) > slots > 0:
+        # Merge adjacent unfinished work instead of silently dropping middle steps.
+        base = ["".join(base[i * len(base) // slots:(i + 1) * len(base) // slots])
+                for i in range(slots)]
+    if len(focused) > size:
+        focused[size - 1:] = ["".join(focused[size - 1:])]
+    steps = base[:slots] + focused if adding else focused + base[:slots]
+    if not steps:
+        warnings.append("保留原步骤。请说明取消这些内容后还需要做什么。")
+        return pending
+    used = set(map(_normal, completed))
+    result = []
+    prefix = f"{duration}内，" if duration else ""
+    for index in range(size):
+        if index < len(steps):
+            item = steps[index]
+        elif focused and not base:
+            item = focused[index % len(focused)]
+        else:
+            item = "对照已有结果，补充一个可验证的例子。"
+        candidate = prefix + item
+        turn = 2
+        while _normal(candidate) in used:
+            candidate = f"{prefix}第{turn}轮，{item}"
+            turn += 1
+        if len(candidate) > 120:
+            warnings.append("保留原步骤。合并后单步超过 120 字，请保留更多步数。")
+            return pending
+        used.add(_normal(candidate))
+        result.append(candidate)
+    return result
 
 
 def _unique(items):
@@ -143,10 +249,12 @@ def _draft(title, mode, instruction="", completed=None, pending=None):
         raise ValueError("请选择本地、单次规划或规划与复核")
     completed, pending = completed or [], pending or []
     low, high = (1 if pending else 3), min(5, 12 - len(completed))
-    preview = dict(texts=_offline(title, instruction, completed, pending), mode="offline",
-                   calls=0, review="", warnings=[])
+    warnings = []
+    preview = dict(texts=_offline(title, instruction, completed, pending, warnings), mode="offline",
+                   calls=0, review="", warnings=warnings)
     if mode == "offline":
         return preview
+    local_count = len(warnings)
     preview["mode"] = "fallback"
     url = os.getenv("FIREFLY_BASE_URL", "").strip()
     if not url:
@@ -184,7 +292,8 @@ def _draft(title, mode, instruction="", completed=None, pending=None):
             if not review["approved"]:
                 preview["warnings"].append("复核未通过，退回本地草稿。")
                 return preview
-        preview.update(mode=mode, texts=texts)
+        # Local suggestions and their limitations only apply on fallback.
+        preview.update(mode=mode, texts=texts, warnings=preview["warnings"][local_count:])
         return preview
     except (ValueError, TypeError, AttributeError, KeyError, IndexError, RecursionError,
             OSError, http.client.HTTPException, OverflowError):

@@ -1,0 +1,396 @@
+{
+  "current": {
+    "boundary_failures": {
+      "capacity": null,
+      "daily": null,
+      "session": null,
+      "same_title": null,
+      "plan": null,
+      "erase": null,
+      "receipt_window": null
+    },
+    "random_turns_per_seed": 640,
+    "setup_per_seed": 8,
+    "outcomes": {
+      "commit": 3785,
+      "conflict": 498,
+      "invalid": 686,
+      "replay": 215
+    },
+    "return_cues": {
+      "silent": 477,
+      "follow": 36
+    },
+    "actions": {
+      "persona_preview": 32,
+      "persona_adopt": 32,
+      "nickname": 139,
+      "create": 482,
+      "quiet": 265,
+      "chat": 1120,
+      "plan_draft": 193,
+      "plan_discard": 52,
+      "unmute_date": 9,
+      "new_session": 281,
+      "cancel": 93,
+      "persona_switch": 298,
+      "plan_accept": 126,
+      "plan_step": 115,
+      "plan_revise": 33,
+      "reschedule": 73,
+      "plan_pause": 27,
+      "mute_date": 77,
+      "erase": 113,
+      "confirm": 16,
+      "done": 95,
+      "plan_resume": 12,
+      "discard": 38,
+      "plan_cancel": 45,
+      "unmute_session": 19
+    },
+    "runs": [
+      {
+        "seed": 13,
+        "attempted_turns": 640,
+        "failure": null,
+        "outcomes": {
+          "commit": 477,
+          "conflict": 57,
+          "invalid": 84,
+          "replay": 30
+        }
+      },
+      {
+        "seed": 29,
+        "attempted_turns": 640,
+        "failure": null,
+        "outcomes": {
+          "commit": 482,
+          "replay": 35,
+          "invalid": 79,
+          "conflict": 52
+        }
+      },
+      {
+        "seed": 47,
+        "attempted_turns": 640,
+        "failure": null,
+        "outcomes": {
+          "commit": 474,
+          "conflict": 53,
+          "invalid": 100,
+          "replay": 21
+        }
+      },
+      {
+        "seed": 83,
+        "attempted_turns": 640,
+        "failure": null,
+        "outcomes": {
+          "commit": 486,
+          "invalid": 64,
+          "replay": 31,
+          "conflict": 67
+        }
+      },
+      {
+        "seed": 109,
+        "attempted_turns": 640,
+        "failure": null,
+        "outcomes": {
+          "commit": 455,
+          "replay": 22,
+          "invalid": 99,
+          "conflict": 72
+        }
+      },
+      {
+        "seed": 137,
+        "attempted_turns": 640,
+        "failure": null,
+        "outcomes": {
+          "commit": 463,
+          "invalid": 87,
+          "conflict": 74,
+          "replay": 24
+        }
+      },
+      {
+        "seed": 173,
+        "attempted_turns": 640,
+        "failure": null,
+        "outcomes": {
+          "commit": 474,
+          "invalid": 90,
+          "replay": 31,
+          "conflict": 53
+        }
+      },
+      {
+        "seed": 211,
+        "attempted_turns": 640,
+        "failure": null,
+        "outcomes": {
+          "commit": 474,
+          "invalid": 83,
+          "replay": 21,
+          "conflict": 70
+        }
+      }
+    ]
+  },
+  "baseline": {
+    "commit": "e9a5893c1c21e210fde22b2349899213cfb3a780",
+    "boundary_failures": {
+      "capacity": {
+        "event": {
+          "kind": "chat",
+          "request_id": "request-31",
+          "revision": 31,
+          "text": "明天别催我"
+        },
+        "reason": "transaction: expected invalid, got commit"
+      },
+      "daily": {
+        "event": {
+          "kind": "quiet",
+          "request_id": "request-1",
+          "revision": 1,
+          "enabled": false
+        },
+        "reason": "single dates: expected ['2028-02-27'], got []"
+      },
+      "session": {
+        "event": {
+          "kind": "quiet",
+          "request_id": "request-1",
+          "revision": 1,
+          "enabled": false
+        },
+        "reason": "session mute: expected True, got False"
+      },
+      "same_title": {
+        "event": {
+          "kind": "create",
+          "request_id": "request-1",
+          "revision": 1,
+          "title": "打球",
+          "due": "2028-02-28"
+        },
+        "reason": "transaction: expected commit, got invalid"
+      },
+      "plan": null,
+      "erase": null,
+      "receipt_window": null
+    },
+    "random_turns_per_seed": 640,
+    "setup_per_seed": 8,
+    "outcomes": {
+      "commit": 346,
+      "conflict": 24,
+      "invalid": 77,
+      "replay": 24
+    },
+    "return_cues": {
+      "silent": 44
+    },
+    "actions": {
+      "persona_preview": 32,
+      "persona_adopt": 32,
+      "nickname": 9,
+      "create": 29,
+      "quiet": 22,
+      "chat": 87,
+      "plan_draft": 28,
+      "plan_discard": 7,
+      "persona_switch": 31,
+      "new_session": 20,
+      "mute_date": 11,
+      "done": 8,
+      "erase": 9,
+      "plan_accept": 11,
+      "plan_step": 2,
+      "plan_revise": 4,
+      "cancel": 2,
+      "reschedule": 3,
+      "discard": 1,
+      "plan_cancel": 1,
+      "unmute_date": 1
+    },
+    "runs": [
+      {
+        "seed": 13,
+        "attempted_turns": 29,
+        "failure": {
+          "turn": 29,
+          "owner": "left",
+          "event": {
+            "kind": "create",
+            "request_id": "request-16",
+            "revision": 16,
+            "title": "下棋",
+            "due": "2028-02-28",
+            "reward": "茶点16"
+          },
+          "reason": "transaction: expected commit, got invalid"
+        },
+        "outcomes": {
+          "commit": 32,
+          "conflict": 1,
+          "invalid": 2,
+          "replay": 1
+        }
+      },
+      {
+        "seed": 29,
+        "attempted_turns": 69,
+        "failure": {
+          "turn": 69,
+          "owner": "left",
+          "event": {
+            "kind": "quiet",
+            "request_id": "request-28",
+            "revision": 28,
+            "enabled": false
+          },
+          "reason": "session mute: expected True, got False"
+        },
+        "outcomes": {
+          "commit": 56,
+          "replay": 3,
+          "invalid": 12,
+          "conflict": 5
+        }
+      },
+      {
+        "seed": 47,
+        "attempted_turns": 15,
+        "failure": {
+          "turn": 15,
+          "owner": "right",
+          "event": {
+            "kind": "quiet",
+            "request_id": "request-13",
+            "revision": 13,
+            "enabled": true
+          },
+          "reason": "session mute: expected True, got False"
+        },
+        "outcomes": {
+          "commit": 21,
+          "replay": 1
+        }
+      },
+      {
+        "seed": 83,
+        "attempted_turns": 31,
+        "failure": {
+          "turn": 31,
+          "owner": "right",
+          "event": {
+            "kind": "create",
+            "request_id": "request-15",
+            "revision": 15,
+            "title": "下棋",
+            "due": "2028-03-02",
+            "reward": "茶点15"
+          },
+          "reason": "transaction: expected commit, got invalid"
+        },
+        "outcomes": {
+          "commit": 29,
+          "invalid": 5,
+          "replay": 3,
+          "conflict": 1
+        }
+      },
+      {
+        "seed": 109,
+        "attempted_turns": 126,
+        "failure": {
+          "turn": 126,
+          "owner": "right",
+          "event": {
+            "kind": "quiet",
+            "request_id": "request-51",
+            "revision": 51,
+            "enabled": true
+          },
+          "reason": "single dates: expected ['2028-03-02'], got []"
+        },
+        "outcomes": {
+          "commit": 93,
+          "replay": 5,
+          "invalid": 23,
+          "conflict": 12
+        }
+      },
+      {
+        "seed": 137,
+        "attempted_turns": 40,
+        "failure": {
+          "turn": 40,
+          "owner": "right",
+          "event": {
+            "kind": "create",
+            "request_id": "request-16",
+            "revision": 16,
+            "title": "做拼图",
+            "due": "2028-03-01",
+            "reward": "茶点16"
+          },
+          "reason": "transaction: expected commit, got invalid"
+        },
+        "outcomes": {
+          "commit": 27,
+          "invalid": 14,
+          "replay": 6
+        }
+      },
+      {
+        "seed": 173,
+        "attempted_turns": 38,
+        "failure": {
+          "turn": 38,
+          "owner": "left",
+          "event": {
+            "kind": "create",
+            "request_id": "request-19",
+            "revision": 19,
+            "title": "下棋",
+            "due": "2028-02-28",
+            "reward": "茶点19"
+          },
+          "reason": "transaction: expected commit, got invalid"
+        },
+        "outcomes": {
+          "commit": 34,
+          "invalid": 6,
+          "replay": 3,
+          "conflict": 2
+        }
+      },
+      {
+        "seed": 211,
+        "attempted_turns": 67,
+        "failure": {
+          "turn": 67,
+          "owner": "left",
+          "event": {
+            "kind": "quiet",
+            "request_id": "request-28",
+            "revision": 28,
+            "enabled": true
+          },
+          "reason": "single dates: expected ['2028-03-03', '2028-03-04'], got ['2028-03-04']"
+        },
+        "outcomes": {
+          "commit": 54,
+          "invalid": 15,
+          "replay": 2,
+          "conflict": 3
+        }
+      }
+    ]
+  }
+}

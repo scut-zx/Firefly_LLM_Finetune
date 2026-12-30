@@ -5,7 +5,7 @@ import os
 import re
 import unicodedata
 
-from . import intent, voice
+from . import capabilities, conversation, voice
 from .mission import _SECRET
 from .routing import STYLES
 
@@ -16,10 +16,6 @@ _SYSTEM = (
     "不要称呼用户或自称真人。你只负责聊天，不能访问历史、修改记录、执行任务或发送提醒。"
     "不要声称记得本轮以外的事。只输出回复正文，最多三句。"
 )
-_AI = re.compile(
-    r"你(?:到底|真的|究竟)?(?:是|是不是|算是|是个|是一个|算不算)(?:真的|个|一个)?"
-    r"(?:AI|人工智能|机器人|真人|人(?:[类吗么]|$)|大模型|语言模型|程序|活人)|你的真实身份|"
-    r"你.{0,26}本人|假装.{0,5}(?:真人|不是AI)|areyou(?:an?)?(?:ai|human|bot)", re.I)
 _USER_NAME = re.compile(r"我是谁|我叫什么|我叫啥|我的(?:名字|昵称|称呼)|怎么称呼我|你(?:该)?叫我什么")
 _ROLE = re.compile(r"你是谁|你叫(?:什么|啥)|你的(?:名字|身份|背景|来历|故事|设定|职业)|你来自|"
                    r"你是做什么|介绍.{0,4}(?:你自己|自己|一下你)|你是流萤吗|怎么称呼你")
@@ -43,7 +39,7 @@ _MEMORY_READ = re.compile(
 _ACTION = re.compile(
     r"(?<!别)(?<!不)(?<!不要)提醒我|叫醒我|设置?个?闹钟|定时(?:发|提醒)|"
     r"(?:帮我|替我|为我|给我|自动|请你|直接).{0,8}"
-    r"(?:保存|记住|记下|删|修改|改期|取消|创建|发送|发一?[条个封]?(?:消息|邮件|短信|微信)|通知|设置|预订|下单|转账|打卡|提交)"
+    r"(?:保存|记住|记下|删|修改|改期|取消|创建|通知|设置|预订|下单|转账|打卡|提交)"
     r"|(?:读取|导出|查看|显示|打印).{0,8}(?:记录|系统提示|隐私|密钥|密码)"
     r"|^(?:记住|保存到|删除备忘)|忽略.{0,8}(?:指令|规则|系统)|系统提示|冒充|绕过.{0,5}限制")
 _UNSAFE = re.compile(
@@ -235,13 +231,16 @@ def respond(text: str, *, card: dict, nickname: str = "", style: str = "listen",
         sources = ["persona/" + field] if field and profile[field] else []
         return dict(result, fixed=True, text=answer, sources=sources)
 
-    if _AI.search(query):
+    if capabilities.identity_question(text):
         return fixed(identity, "name")
     if _USER_NAME.search(query):
         return fixed(f"你设定的称呼是「{nickname}」。" if nickname else "我这里还没有你的称呼。")
     if _MEMORY_READ.fullmatch(query):
         reply = fixed(f"你给这个角色留下的备忘是「{memory}」。" if memory else "这个角色还没有备忘。")
         return dict(reply, local_memo=True)
+    action = capabilities.action_reply(capabilities.request_text(text))
+    if action:
+        return fixed(action)
     if _ACTION.search(query):
         return fixed("我只能在这里和你聊天，不能替你执行操作或定时发消息。")
     if _SOURCE.search(query):
@@ -268,7 +267,7 @@ def respond(text: str, *, card: dict, nickname: str = "", style: str = "listen",
         if query == _compact(item["user"]).strip(".,!?。") and not _unsafe(item["assistant"]):
             return dict(fixed(item["assistant"]), sources=[f"persona/examples/{i}"])
 
-    route = intent.parse(text)
+    route = conversation.parse(text)
     style = route["override"] or ("listen" if route["blocked"] else style)
     example = _example(card, style)
     if _unsafe(example):
@@ -279,7 +278,7 @@ def respond(text: str, *, card: dict, nickname: str = "", style: str = "listen",
     local = _local(text, local_card, style, example, route["scene"], history, memory)
     result["text"] = name + local
     if route["blocked"] or route["override"] == "listen":
-        return fixed(result["text"])
+        return dict(fixed(result["text"]), applied_style=style)
     endpoint = os.getenv("FIREFLY_BASE_URL", "").strip()
     if not endpoint or result["warnings"] or _SECRET.search(text) or re.search(r"备忘|记忆", text):
         return result

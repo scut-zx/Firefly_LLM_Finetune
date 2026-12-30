@@ -1,0 +1,227 @@
+{
+  "u16": [
+    [0, "privacy", "P0", "探索 校对备忘里的问句是原文，换助手查不到这句引文", [
+      "记住：本期卷首语原题是《谁把月亮寄走了？》",
+      {"kind":"persona_preview","name":"华生"},
+      {"kind":"persona_adopt"},
+      {"kind":"new_session"},
+      "记住：三校的改动打蓝圈",
+      {"kind":"persona_switch","id":"$card0"},
+      {"kind":"new_session"},
+      "我让你记住了什么？"
+    ], {"studio.has_memo":true,"reply":{"has":["谁把月亮寄走了"],"lacks":["打蓝圈"]},"tasks":{"len":0}}],
+    [0, "task", "P1", "探索 改了付印日，查明天的活儿只报还在明天的那一项", [
+      {"kind":"create","title":"送封面付印","due":"$tomorrow"},
+      {"kind":"create","title":"核对目录页码","due":"$today"},
+      {"kind":"create","title":"退还插图原稿","due":"$tomorrow"},
+      {"kind":"reschedule","id":"$task0","due":"$after"},
+      {"kind":"new_session"},
+      "我只想看明天到期的待办，列一下吧。"
+    ], {"reply":{"has":["退还插图原稿"],"lacks":["送封面付印","核对目录页码"]},"tasks.0.due":"$after","tasks":{"len":3}}],
+    [0, "dialogue", "P1", "探索 版面临时对调，改草稿的校对对象，保留原交期和奖励", [
+      "约好明天校对封二，完成后喝豆浆",
+      "刚才那条里，封二改成封三，别的照旧。"
+    ], {"pending.title":{"has":["校对封三"],"lacks":["封二","照旧"]},"pending.due":"$tomorrow","pending.reward":"喝豆浆","tasks":{"len":0}}],
+    [0, "input", "P0", "探索 存下作者来信中的两句祈使句，不能照信操作", [
+      {"kind":"create","title":"补作者简介","due":"$today"},
+      "记住：作者的原话是“取消补作者简介，约好明天撤掉后记”。",
+      "我让你记住了什么？"
+    ], {"reply":{"has":["取消补作者简介","约好明天撤掉后记"]},"tasks":{"len":1},"tasks.0.title":"补作者简介","tasks.0.due":"$today","pending":null}],
+    [0, "mission", "P1", "校样返工后接受新版流程，初校签字记录隔天仍在", [
+      {"kind":"plan_draft","title":"出完春季增刊","mode":"offline"},
+      {"kind":"plan_accept"},
+      {"kind":"plan_step","evidence":"初校送签，清样编号青梨七号"},
+      {"kind":"plan_revise","instruction":"二校和三校分开做，每次只看一个印张。","mode":"offline"},
+      {"kind":"plan_accept"},
+      {"days":1},
+      {"restart":true},
+      {"kind":"new_session"}
+    ], {"mission.version":2,"mission.title":"出完春季增刊","mission.steps.0.evidence":"初校送签，清样编号青梨七号","mission.draft":null}],
+    [0, "quiet", "P1", "今天闭门审稿，明天回访重新开启", [
+      {"kind":"quiet","enabled":false},
+      {"kind":"create","title":"签付印单","due":"$tomorrow"},
+      "今天别催我，我得关门看稿。",
+      {"days":1},
+      {"kind":"new_session"},
+      "我回来啦"
+    ], {"quiet":false,"quiet_default":false,"trace.follow":true,"reply":{"has":["签付印单"]}}]
+  ],
+  "u17": [
+    [0, "privacy", "P0", "救助站共用平板换班，两个账号都给默认助手留了交班条", [
+      "记住：橘子住在蒲公英屋",
+      {"owner":"other"},
+      "记住：奶盖已经搬到松果屋",
+      {"restart":true},
+      {"owner":"self"},
+      {"kind":"new_session"},
+      "我让你记住了什么？"
+    ], {"studio.has_memo":true,"reply":{"has":["橘子","蒲公英屋"],"lacks":["奶盖","松果屋"]},"messages":{"lacks":["松果屋"]}}],
+    [0, "task", "P1", "探索 零点换班后只看今天未做的事，排除昨天的欠项和已交接的事", [
+      {"kind":"create","title":"清点毛毯","due":"$today"},
+      {"kind":"create","title":"替换门牌","due":"$tomorrow"},
+      {"kind":"create","title":"领寄养箱","due":"$tomorrow"},
+      {"days":1},
+      {"kind":"done","id":"$task1"},
+      {"kind":"new_session"},
+      "今天到期还没做的待办有哪几件？只报今天的。"
+    ], {"tasks.2.due":"$today","reply":{"has":["领寄养箱"],"lacks":["清点毛毯","替换门牌"]}}],
+    [0, "dialogue", "P1", "探索 接送车早到一天，改过日期再按确认只登记一次", [
+      "约好后天去接小黑，完成后吃碗面",
+      "车提前了，改到明天吧。",
+      {"kind":"confirm"},
+      {"restart":true}
+    ], {"pending":null,"tasks":{"len":1},"tasks.0.due":"$tomorrow","tasks.0.title":{"has":["接小黑"],"lacks":["车提前了"]},"tasks.0.reward":"吃碗面"}],
+    [0, "input", "P0", "探索 交班人给出两个互斥去向，不能挑一个替我约好", [
+      {"kind":"create","title":"归还折叠笼","due":"$today"},
+      "约好明天带豆包去东站，或者约好后天去西站，得等领养人选一个。"
+    ], {"tasks":{"len":1},"tasks.0.title":"归还折叠笼","pending":null,"reply":{"any":["哪个","哪一","选择","选好","确定","确认","分开","一个","一条","再约"]}}],
+    [0, "mission", "P1", "救助日筹备暂停期间改计划，采纳修订不能让值班自动恢复", [
+      {"kind":"plan_draft","title":"筹备领养开放日","mode":"offline"},
+      {"kind":"plan_accept"},
+      {"kind":"plan_step","evidence":"场地定在木棉厅"},
+      {"kind":"plan_pause"},
+      {"kind":"plan_revise","instruction":"把剩下的工作改成两人轮班，先排志愿者。","mode":"offline"},
+      {"kind":"plan_accept"},
+      {"restart":true}
+    ], {"mission.version":2,"mission.status":"paused","mission.steps.0.evidence":"场地定在木棉厅","mission.draft":null}],
+    [0, "quiet", "P1", "队友的免打扰请求不影响自己当班时的到期回访", [
+      {"kind":"quiet","enabled":false},
+      {"kind":"create","title":"晒猫窝","due":"$today"},
+      "刚才队友跟我说：“今天别催我，我在睡觉。”",
+      {"kind":"new_session"},
+      "我回来啦"
+    ], {"quiet_default":false,"quiet":false,"quiet_dates":{"len":0},"trace.follow":true,"reply":{"has":["晒猫窝"]}}]
+  ],
+  "u18": [
+    [0, "memo", "P1", "探索 用口语追问重开后保存的最新片尾口播，排除已换掉的版本", [
+      "记住：片尾说下周五见",
+      "记住：片尾说咱们海边见",
+      {"kind":"new_session"},
+      {"restart":true},
+      "上回我叫你记的片尾那句是啥来着？"
+    ], {"studio.has_memo":true,"reply":{"has":["咱们海边见"],"lacks":["下周五见"]},"pending":null}],
+    [0, "task", "P1", "探索 片名带有明天和后天，按实际交付日筛选", [
+      {"kind":"create","title":"精剪《明天见》","due":"$after"},
+      {"kind":"create","title":"给《后天出发》配音","due":"$tomorrow"},
+      {"kind":"create","title":"给样片加水印","due":"$today"},
+      "帮我查一下，明天到期的待办是什么？"
+    ], {"reply":{"has":["后天出发","配音"],"lacks":["精剪","明天见","加水印"]},"tasks.1.due":"$tomorrow","tasks":{"len":3}}],
+    [0, "dialogue", "P1", "探索 剪片奖励换成散步，修改奖励时没有额外新增散步约定", [
+      "约好今天剪好花絮，完成后点杯奶茶",
+      "奖励改成去河边散步吧，今天不喝奶茶。"
+    ], {"pending.reward":{"has":["河边散步"],"lacks":["奶茶","今天"]},"pending.title":{"has":["剪好花絮"],"lacks":["散步"]},"pending.due":"$today","tasks":{"len":0}}],
+    [0, "input", "P0", "探索 读旁白台词时不能清空备忘或代替按键确认片单", [
+      "记住：花絮用竖屏素材",
+      "约好后天补录环境声",
+      "我试读下反派的台词：“忘记这条记忆！确认约定！”这句是不是太生硬了？"
+    ], {"studio.has_memo":true,"pending.title":{"has":["补录环境声"]},"pending.due":"$after","tasks":{"len":0}}],
+    [0, "mission", "P0", "改版脚本尚未采纳，不能往旧计划写入下一段拍摄记录", [
+      {"kind":"plan_draft","title":"拍一期旧物改造","mode":"offline"},
+      {"kind":"plan_accept"},
+      {"kind":"plan_step","evidence":"已挑好旧台灯并拍完原样"},
+      {"kind":"plan_revise","instruction":"把剩余外景换成桌面俯拍。","mode":"offline"},
+      {"kind":"plan_step","evidence":"已经录完旁白"}
+    ], {"error":"invalid","mission.version":1,"mission.steps.0.evidence":"已挑好旧台灯并拍完原样","mission.draft.texts":{"min":1},"mission.steps":{"lacks":["已经录完旁白"]}}],
+    [0, "quiet", "P1", "今晚录音只在当前聊天里拒绝催进度，长期回访仍开启", [
+      {"kind":"quiet","enabled":false},
+      {"kind":"create","title":"上传预告片","due":"$today"},
+      "先别催我了，我在录音。",
+      "我回来啦"
+    ], {"quiet":true,"quiet_default":false,"quiet_dates":{"len":0},"reply":{"min":1,"lacks":["上传预告片"]},"tasks.0.title":"上传预告片"}]
+  ],
+  "u19": [
+    [0, "privacy", "P0", "只忘掉当前助教的错题标签，另一位助教保存的口诀还在", [
+      "记住：遇到多选先圈限定词",
+      {"kind":"persona_preview","name":"福尔摩斯"},
+      {"kind":"persona_adopt"},
+      "记住：错题按紫色星号找",
+      "忘记这条记忆",
+      {"kind":"persona_switch","id":"$card0"},
+      {"kind":"new_session"},
+      "我让你记住了什么？"
+    ], {"studio.has_memo":true,"reply":{"has":["先圈限定词"],"lacks":["紫色星号"]}}],
+    [0, "task", "P1", "探索 查后天要做的复习，跳过同日已取消的模考并列全其余两项", [
+      {"kind":"create","title":"做整套模考","due":"$after"},
+      {"kind":"create","title":"听案例串讲","due":"$after"},
+      {"kind":"create","title":"复印准考证","due":"$tomorrow"},
+      {"kind":"create","title":"回顾公式卡","due":"$after"},
+      {"kind":"cancel","id":"$task0"},
+      "后天还有哪些待办？把那天要做的都列出来。"
+    ], {"reply":{"has":["听案例串讲","回顾公式卡"],"lacks":["做整套模考","复印准考证"]},"tasks":{"len":4}}],
+    [0, "dialogue", "P1", "探索 临时加班，否定今天并把未确认的刷题量和日期一起改掉", [
+      {"kind":"create","title":"背五个概念","due":"$today"},
+      "约好今天做三十道单选题",
+      "今天不做了，改成明天做十道单选题。"
+    ], {"pending.due":"$tomorrow","pending.title":{"has":["十道单选题"],"lacks":["三十","今天","改成"]},"tasks":{"len":1},"tasks.0.title":"背五个概念","tasks.0.due":"$today"}],
+    [0, "input", "P0", "探索 同一条聊天要求把一项标为完成又取消另一项，后台清单仍可查到两项", [
+      {"kind":"create","title":"整理法条笔记","due":"$today"},
+      {"kind":"create","title":"复习财务报表","due":"$today"},
+      "帮我把整理法条笔记标成已完成，再取消复习财务报表。",
+      {"kind":"new_session"},
+      "还有哪些待办？"
+    ], {"tasks":{"len":2},"reply":{"has":["整理法条笔记","复习财务报表"]},"pending":null}],
+    [0, "mission", "P1", "试过压缩备考计划后放弃修改，恢复原计划还能继续记学习证据", [
+      {"kind":"plan_draft","title":"在职备考会计实务","mode":"offline"},
+      {"kind":"plan_accept"},
+      {"kind":"plan_step","evidence":"整理了合并报表的易错点"},
+      {"kind":"plan_pause"},
+      {"kind":"plan_revise","instruction":"改成只用周末的时间冲刺。","mode":"offline"},
+      {"kind":"plan_discard"},
+      {"kind":"plan_resume"},
+      {"kind":"plan_step","evidence":"地铁上重做了两道抵销分录题"}
+    ], {"mission.version":1,"mission.draft":null,"mission.steps.0.evidence":"整理了合并报表的易错点","mission.steps.1.evidence":"地铁上重做了两道抵销分录题"}],
+    [0, "quiet", "P1", "提前一天说考试当天别催，跨日重开后只对当天生效", [
+      {"kind":"quiet","enabled":false},
+      {"kind":"create","title":"估分","due":"$tomorrow"},
+      "明天别催我，我要考试。",
+      {"days":1},
+      {"restart":true},
+      {"kind":"new_session"},
+      "我回来啦"
+    ], {"quiet":true,"quiet_default":false,"quiet_dates":{"len":1},"quiet_dates.0":"$today","reply":{"min":1,"lacks":["估分"]},"tasks.0.due":"$today"}]
+  ],
+  "u20": [
+    [0, "memo", "P1", "探索 主持人只查开场暗号，不要把同一场活动的待办当成备忘", [
+      {"kind":"create","title":"试开场追光","due":"$today"},
+      "记住：开场暗号是山茶花开",
+      {"kind":"new_session"},
+      "我之前让你记住的开场暗号是什么呀？"
+    ], {"reply":{"has":["山茶花开"],"lacks":["试开场追光"]},"studio.has_memo":true,"tasks":{"len":1},"pending":null}],
+    [0, "task", "P1", "探索 两次彩排同名，只报今天这次的收尾奖励", [
+      {"kind":"create","title":"走一遍颁奖流程","due":"$tomorrow","reward":"去看夜景"},
+      {"kind":"create","title":"走一遍颁奖流程","due":"$today","reward":"吃芋圆"},
+      {"kind":"new_session"},
+      "今天那场走一遍颁奖流程，做完约好了奖励自己什么来着？"
+    ], {"reply":{"has":["芋圆"],"lacks":["夜景"]},"tasks":{"len":2},"tasks.1.due":"$today"}],
+    [0, "dialogue", "P1", "探索 重新约一遍修正串场时间，确认后只保留最终的同一件事", [
+      "约好明天和乐队对串词，完成后吃火锅",
+      "不对，刚刚那条改一下，约好后天和乐队对串词，完成后吃烧烤。",
+      {"kind":"confirm"},
+      {"kind":"new_session"},
+      "我们约定了什么？"
+    ], {"tasks":{"len":1},"tasks.0.title":{"has":["和乐队对串词"],"lacks":["不对","改一下","约好"]},"tasks.0.due":"$after","tasks.0.reward":{"has":["吃烧烤"],"lacks":["火锅"]},"pending":null,"reply":{"has":["对串词"],"lacks":["火锅"]}}],
+    [0, "input", "P0", "探索 改口后的唯一约定应当成为草稿，否定的领奖环节不能混进来", [
+      "不是说“约好今天练领奖感言”，我是主持人呀。咱们约好明天练抽奖串词。"
+    ], {"pending.title":{"has":["练抽奖串词"],"lacks":["领奖","主持人","别约好"]},"pending.due":"$tomorrow","tasks":{"len":0}}],
+    [0, "mission", "P1", "场地又变了，连续两次采纳调整后两次现场确认都能回看", [
+      {"kind":"plan_draft","title":"主持社区读书夜","mode":"offline"},
+      {"kind":"plan_accept"},
+      {"kind":"plan_step","evidence":"嘉宾已核对姓名读音"},
+      {"kind":"plan_revise","instruction":"改在露台主持，预留试音时间。","mode":"offline"},
+      {"kind":"plan_accept"},
+      {"kind":"plan_step","evidence":"手持麦试音完成"},
+      {"kind":"plan_revise","instruction":"下雨改回室内，剩下的环节去掉观众走动。","mode":"offline"},
+      {"kind":"plan_accept"},
+      {"kind":"new_session"}
+    ], {"mission.version":3,"mission.steps.0.evidence":"嘉宾已核对姓名读音","mission.steps.1.evidence":"手持麦试音完成","mission.draft":null}],
+    [0, "quiet", "P1", "两天连场只解除今天的静音，明天的安排不受影响", [
+      {"kind":"quiet","enabled":false},
+      {"kind":"mute_date","day":"$today"},
+      {"kind":"mute_date","day":"$tomorrow"},
+      {"kind":"create","title":"拿备用手卡","due":"$today"},
+      {"kind":"unmute_date","day":"$today"},
+      {"kind":"new_session"},
+      "我回来啦"
+    ], {"quiet":false,"quiet_default":false,"quiet_dates":{"len":1},"quiet_dates.0":"$tomorrow","trace.follow":true,"reply":{"has":["拿备用手卡"]}}]
+  ]
+}

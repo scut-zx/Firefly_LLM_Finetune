@@ -107,8 +107,9 @@ main { --gap: clamp(22px, 3vw, 45px); display: grid; grid-template-columns: minm
 .foot a { color:var(--jade); white-space:nowrap; text-decoration:none; }
 .foot a:hover { text-decoration:underline; }
 #mode::before { content: ""; display: inline-block; margin-right: 8px; width: 6px; height: 6px; vertical-align: middle; border-radius: 50%; background: var(--jade); }
-#pending { margin-top: 4px; }
-#pending button { font-size: 13px; }
+#pending { margin-top: 4px; flex-wrap: wrap; }
+#pending button { font-size: 13px; white-space: nowrap; }
+#pending span { flex: 1 1 14em; }
 /* The conversational record is independent from the editable notebook. */
 #messages { display: grid; gap: 22px; }
 #messages article { min-width: 0; }

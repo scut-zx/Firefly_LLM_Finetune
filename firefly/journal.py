@@ -3,14 +3,13 @@ import os
 import re
 from datetime import date, timedelta
 
-from . import studio, voice
+from . import agenda, date_scope, draft_dates, preferences, rewards, studio, voice
 from .learning import candidates, change
 from .routing import DEFAULT, LABEL, SCENES, STYLES, decide
 from .intent import parse, own_text
+from .conversation import parse as parse_conversation
 
-DRAFT = re.compile(
-    r"^(?:流萤[，, ]*)?(?:我们)?(?:约好|约定|说好|记一下|提醒我|帮我记下|我们约)"
-    r"[，,：: ]*(今天|明天|后天|\d{4}-\d{2}-\d{2})[，, ]*(.+)$")
+DRAFT = draft_dates.DRAFT
 CHECK = re.compile(r"(?:约定|任务|待办).{0,6}(?:什么|哪|还在吗|还记得吗)|(?:什么|哪些|哪几[个条项]?|查看|看看|查一下).{0,4}(?:约定|任务|待办)|"
                    r"记得.{0,6}约定吗|还有什么要做|约好.{0,5}什么|查一下约定")
 CHANGES = re.compile(r"取消|改期|改到|改成|推迟|提前到|算了不|删掉|划掉|不要了|不做了|标记完成|打勾")
@@ -32,7 +31,8 @@ def public(state, today):
                 studio=studio.view(state),
                 mission=state.get("mission"),
                 model=bool(os.getenv("FIREFLY_BASE_URL", "").strip()), today=str(today),
-                quiet=muted(state, today), quiet_dates=quiet_dates(state, today))
+                quiet=muted(state, today), quiet_default=state["quiet"],
+                quiet_session=state["muted_session"], quiet_dates=quiet_dates(state, today))
 
 
 def quiet_dates(state, today):
@@ -111,14 +111,17 @@ def quiet_scope(state, own, today):
     return apply_quiet(state, selected, session, today)
 
 
-def apply_quiet(state, selected, session, today):
+def apply_quiet(state, selected, session, today, *, horizon=2):
     """Only narrow permissions, never clear a previously committed restriction."""
     if type(session) is not bool or not isinstance(selected, set) or not selected.issubset(
-            {str(today + timedelta(days=n)) for n in range(3)}):
+            {str(today + timedelta(days=n)) for n in range(horizon + 1)}):
         raise ValueError("无效的免打扰范围")
     if not selected and not session:
         return ""
-    state["quiet_dates"] = sorted(set(quiet_dates(state, today)) | selected)
+    dates = set(quiet_dates(state, today)) | selected
+    if len(dates) > 31:
+        raise ValueError("最多可预留 31 个免打扰日期，原设置未变")
+    state["quiet_dates"] = sorted(dates)
     state["muted_session"] |= session
     state["context_start"] = state["revision"]
     periods = sorted(selected) + (["本段对话"] if session else [])
@@ -144,14 +147,28 @@ def future(raw, today):
         raise ValueError("请选择今天或之后的有效日期") from None
 
 
+def due_date(when, today):
+    days = ("今天", "明天", "后天")
+    if when in days:
+        return str(today + timedelta(days=days.index(when)))
+    return future(when, today)
+
+
 def draft(text, today):
+    # A reported plan must never create a draft. Only consider a new, explicit
+    # first-person request addressed to this assistant outside paired quotes.
+    if re.search(r"(?:我(?:想|要)?(?:和|跟)你|咱们)(?:约好|约定|说好)", text):
+        clean = _PREFERRED_QUOTE.sub("。", text).rstrip("。！ ")
+        tail = re.split(r"[。！？；\n]", clean)[-1].strip(" ，,")
+        if re.match(r"^(?:我(?:想|要)?(?:和|跟)你|咱们)(?:约好|约定|说好)", tail):
+            text = re.sub(r"^(?:我(?:想|要)?(?:和|跟)你|咱们)", "", tail)
+    text, corrected = draft_dates.split_correction(text)
     match = DRAFT.fullmatch(text.rstrip("。！! "))
     if not match:
         return None
     when, title = match.groups()
-    days = ("今天", "明天", "后天")
-    due = str(today + timedelta(days=days.index(when))) if when in days else future(when, today)
-    pieces = re.split(r"[，,]\s*(?:做完|结束|完成|打勾)(?:之)?后", title, maxsplit=1)
+    due = due_date(corrected or when, today)
+    pieces = draft_dates.REWARD.split(title, maxsplit=1)
     return dict(title=field({"title": pieces[0]}, "title", 80), due=due,
                 reward=field({"reward": pieces[1] if len(pieces) == 2 else ""}, "reward", 60, True))
 
@@ -174,7 +191,7 @@ _GENERIC_REWARD = re.compile(
     r"(?:是|去|要|要去)?(?:吃|喝|做|去|怎么庆祝)?(?:什么|啥|呢|哪种|哪一个)(?:呀|啊|吗|呢)?$")
 
 
-def reward_answer(tasks, text):
+def reward_titles(tasks, text):
     """Resolve explicit references before looking at completion or recency."""
     spans = []
     for title in {t["title"] for t in tasks}:
@@ -187,6 +204,11 @@ def reward_answer(tasks, text):
         if occupied.isdisjoint(range(left, right)):
             occupied.update(range(left, right))
             names.add(title)
+    return names
+
+
+def reward_answer(tasks, text):
+    names = reward_titles(tasks, text)
     if names:
         matches = [t for t in tasks if t["title"] in names]
         if len(matches) != 1:
@@ -210,24 +232,50 @@ def reward_answer(tasks, text):
 
 
 def chat(state, text, today, *, candidate=None):
+    previous_reward = state.pop("_reward_query", None)
     card = studio.active_card(state)
     if card:
         text = re.sub(r"^" + re.escape(card["name"]) + r"[，,、：: ]+", "", text, count=1).strip() or "你好"
     if studio.handle_memo(state, text):
+        return
+    name = preferences.nickname(text)
+    if name is not None:
+        if not name:
+            note(state, "称呼没有改变。若要改称呼，请点「设置称呼」或当前称呼。我不能定时叫你。", "assistant")
+        elif os.getenv("FIREFLY_BASE_URL", "").strip():
+            note(state, "已启用模型接口，称呼可能发给模型。请点「设置称呼」或当前称呼，确认后保存。", "assistant")
+        else:
+            state.update(nickname=name, context_start=state["revision"])
+            note(state, f"好，以后在这本手账里叫你「{name}」。点称呼可以修改或清空。", "assistant")
         return
     proposal = draft(text, today)
     note(state, text, "user")
     if proposal:
         if state["pending"]:
             raise ValueError("请先确认或放弃上一份草稿")
+        if draft_dates.has_alternatives(proposal["title"]) or draft_dates.has_alternatives(proposal["reward"]):
+            note(state, "这里有不同的日期。请先选择一个日期和事项，再告诉我一条约定。", "assistant")
+            return
         state["pending"] = proposal
         note(state, "先核对一下这份草稿吧。确认后才会记入手账，我不会在后台发通知。", "assistant")
         return
+    if state["pending"]:
+        when = draft_dates.correction(text)
+        if when:
+            original = draft_dates.original_day(text)
+            if original and due_date(original, today) != state["pending"]["due"]:
+                note(state, "原日期和这份草稿不一致。请先核对，草稿未变。", "assistant")
+                return
+            due = due_date(when, today)
+            state["pending"]["due"] = due
+            next_action = "请点「编辑草稿」核对其余改动。" if state["pending"].get("needs_review") else "请核对后再确认。"
+            note(state, f"草稿的日期改为 {due}，其他内容保留。" + next_action, "assistant")
+            return
 
     tasks = active(state)
     own = own_text(text)
     cue = bool(RETURN.fullmatch(text))
-    route_fn = candidate.parse if candidate else parse
+    route_fn = candidate.parse if candidate else parse_conversation
     route = route_fn(text) if not cue else dict(scene="chat", method="回访招呼",
                                                override=None, blocked=False, suppress=False)
     if _MUTE_OFF.search(own):
@@ -238,9 +286,17 @@ def chat(state, text, today, *, candidate=None):
         selected, session = candidate.quiet_decision(text, today)
         quiet_reply = apply_quiet(state, selected, session, today)
     else:
-        quiet_reply = quiet_scope(state, scope, today) if route["blocked"] or _PAUSE.search(scope) or _TOPIC.search(scope) else ""
+        interval = date_scope.parse_scope(text, today)
+        if interval:
+            quiet_reply = apply_quiet(state, interval, False, today, horizon=30)
+        else:
+            quiet_reply = quiet_scope(state, scope, today) if route["blocked"] or _PAUSE.search(scope) or _TOPIC.search(scope) else ""
     if quiet_reply:
         route.update(blocked=True, suppress=True)
+    if state["pending"] and draft_dates.needs_review(text):
+        state["pending"]["needs_review"] = True
+        note(state, quiet_reply + "我没能确认要改哪些内容。草稿保留原值，请点「编辑草稿」核对后再保存。", "assistant")
+        return
     # A reference to a past commitment is a legitimate read query. The
     # current-speaker filter intentionally ignores historical instructions.
     query = own_text(re.sub(r"^(?:上次|昨天|之前|前天|以前)(?:我们)?", "", text))
@@ -260,15 +316,30 @@ def chat(state, text, today, *, candidate=None):
         note(state, reply, "assistant")
         return
     if CHANGES.search(own) and not REWARD.search(own) and (tasks or state["pending"]):
-        note(state, quiet_reply + "约定还没改动。请在对应的约定上确认操作，草稿也可以直接放弃。", "assistant")
+        help_text = ("可以点「编辑草稿」核对事项、日期和奖励，再确认。" if state["pending"]
+                     else "请在对应的约定上确认操作。")
+        note(state, quiet_reply + "约定还没改动。" + help_text, "assistant")
         return
     if quiet_reply and not route["override"]:
         note(state, quiet_reply, "assistant")
         return
-    if REWARD.search(query) and not route["blocked"] and route["override"] != "listen":
-        note(state, reward_answer(state["tasks"], text), "assistant")
-        return
-    if CHECK.search(query) and not route["blocked"] and route["override"] != "listen":
+    if not route["blocked"] and route["override"] != "listen":
+        if preferences.wants_plan_rule(text):
+            note(state, "目前可以在给建议前先问你的意愿，还不能固定每次问可用时间。"
+                 "长期偏好没有改变，请在「推进计划时」选择并确认。", "assistant", edit_scene="plan")
+            return
+        dated = agenda.answer(tasks, text, today)
+        if dated is not None:
+            note(state, dated, "assistant")
+            return
+        if previous_reward:
+            state["_reward_query"] = previous_reward
+        answer = rewards.answer(state, text, today)
+        if answer is not None:
+            note(state, answer, "assistant")
+            return
+    if (CHECK.search(query) and agenda.general_query_allowed(text)
+            and not route["blocked"] and route["override"] != "listen"):
         titles = [f"{t['due']} · {t['title']}" for t in tasks[:5]]
         note(state, ("还在进行的约定\n" + "\n".join(titles) if titles else "目前没有正在进行的约定。"), "assistant")
         return
@@ -314,6 +385,11 @@ def chat(state, text, today, *, candidate=None):
             if generated.get("local_memo"):
                 state["messages"][-1]["local_memo"] = True
                 note(state, generated["text"], "assistant", local_memo=True)
+            elif generated.get("applied_style"):
+                trace = dict(scene=scene, style=generated["applied_style"], reason="本轮按要求在本地回应",
+                             learnable=False, feedback="", suppress=True, follow=False, dialogue=False,
+                             version=state["version"], **{k: generated[k] for k in ("sources", "mode", "warnings")})
+                note(state, generated["text"], "assistant", trace=trace)
             else:
                 note(state, generated["text"], "assistant")
             return
@@ -352,6 +428,8 @@ def apply(state, event, today, *, candidate=None):
     """Apply to an isolated snapshot. The store checks revision again on commit."""
     kind = event.get("kind")
     state["revision"] += 1
+    if kind != "chat":
+        state.pop("_reward_query", None)
     if kind == "chat":
         # Candidate injection is only for isolated evaluation. The HTTP payload
         # cannot opt itself into an unapproved strategy.
@@ -390,10 +468,17 @@ def apply(state, event, today, *, candidate=None):
     elif kind == "quiet":
         if type(event.get("enabled")) is not bool:
             raise ValueError("请指定是否免打扰")
-        # Toggling today's switch never silently cancels tomorrow's exception.
-        state.update(quiet=event["enabled"], quiet_dates=[d for d in quiet_dates(state, today) if d > str(today)],
-                     muted_day="", muted_session=False)
-        note(state, "免打扰已开启" if state["quiet"] else "回来打招呼时，我可以问一次到期约定了")
+        # This event controls only the standing preference. One-off refusals
+        # require an explicit removal, so temporarily toggling cannot erase them.
+        state["quiet"] = event["enabled"]
+        note(state, "长期免打扰已开启" if state["quiet"] else (
+            "长期免打扰已关闭，临时免打扰仍在生效。" if muted(state, today)
+            else "回来打招呼时，我可以问一次到期约定了"))
+    elif kind == "unmute_session":
+        if not state["muted_session"]:
+            raise ValueError("当前对话没有临时免打扰设置")
+        state["muted_session"] = False
+        note(state, "本段对话的临时免打扰已解除，其他设置不变。")
     elif kind == "mute_date":
         day = future(event.get("day"), today)
         dates = set(quiet_dates(state, today))
@@ -410,15 +495,23 @@ def apply(state, event, today, *, candidate=None):
             raise ValueError("这一天没有单独设置免打扰")
         state.update(quiet_dates=[d for d in days if d != day], muted_day="")
         note(state, f"已移除 {day} 的单日免打扰，其他设置不变。")
+    elif kind == "edit_draft":
+        if not state["pending"]:
+            raise ValueError("没有可编辑的草稿")
+        state["pending"] = dict(title=field(event, "title", 80), due=future(event.get("due"), today),
+                                reward=field(event, "reward", 60, True))
+        note(state, "已更新草稿。请核对，确认后才会记入手账。")
     elif kind in ("create", "confirm"):
         spec = state["pending"] if kind == "confirm" else event
         if not spec:
             raise ValueError("没有可确认的草稿")
+        if kind == "confirm" and spec.get("needs_review"):
+            raise ValueError("修改尚未核对。请先点「编辑草稿」核对并更新，再记下约定。")
         due = future(spec.get("due"), today)
         title = field(spec, "title", 80)
         reward = field({"reward": spec.get("reward", "")}, "reward", 60, True)
-        if any(t["title"] == title for t in active(state)):
-            raise ValueError("已有同名约定，可以直接改期")
+        # Commitments are separate events. Retrying a single event is deduped
+        # in Store by request ID, never by a user-visible label.
         state["tasks"].append(dict(title=title, due=due, status="open", id=state["revision"], reward=reward))
         if kind == "confirm":
             state["pending"] = None
@@ -435,7 +528,8 @@ def apply(state, event, today, *, candidate=None):
             task["due"] = future(event.get("due"), today)
             note(state, f"已改期 · {task['due']} {title}")
         else:
-            task.update(status="done" if kind == "done" else "cancelled", closed=state["revision"])
+            task.update(status="done" if kind == "done" else "cancelled",
+                        closed=state["revision"], closed_on=str(today))
             if kind == "done":
                 end = "说好了，" + task["reward"] + "。" if task["reward"] else "这一步走完了，真好。"
                 note(state, f"已完成「{title}」。{end}")

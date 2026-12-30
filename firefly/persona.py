@@ -304,6 +304,8 @@ def edit(card: dict, fields: dict) -> dict:
         updated[key] = text.strip()
     if updated != card:
         updated["customized"] = True
+        updated["provenance"] = ("用户已编辑，参考链接只对应原始设定。"
+                                 if card.get("sources") else "原创角色，用户已编辑。")
     return updated
 
 

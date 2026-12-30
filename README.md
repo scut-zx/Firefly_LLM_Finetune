@@ -6,9 +6,13 @@
 
 Enter one name to preview a portrait, character background, speaking style, greeting and dialogue examples. The default path is local and deterministic. Seven curated identities include source links. Other names create original fictional assistants. A user can choose a namesake, edit the draft or explicitly send an original seed to a configured generic model. Each saved companion has a separate journal, plan, memo and feedback history. Export a Character Card V2 JSON and SVG separately.
 
+**[20 simulated users and 620 scenarios](docs/field-trials.md)** · [Open the local case viewer](http://127.0.0.1:8765/field) · [20 concurrent clients](docs/parallel-users.md) · [State model](docs/state-properties.md)
+
+The main regression set improved from 439 to 479 passes out of 500. The first fixes made no difference on the original 100 held-out cases. On 120 additional targeted cases, the frozen build passed 77 against 46 on the original version. After inspecting the failures, the team reproduced 92 passes. CI replays the exact outcomes, including 49 unmet expectations across the two sets.
+
 [Research review](docs/research.md) · [评测研究台](reports/research.html) · [长程目标与规划复核](docs/mission.md) · [公开基准选型](docs/benchmark-atlas.md)
 
-This follow-up to [PR #1](https://github.com/scut-zx/Firefly_LLM_Finetune/pull/1) separates a working product from experimental changes. The default router remains unchanged. A challenger improved strict pair accuracy on new Chinese examples but introduced five unwanted follow-ups and failed the predeclared promotion check. A passing CI check here verifies reproducibility and enforcement of that rejection.
+The research follow-up to [PR #1](https://github.com/scut-zx/Firefly_LLM_Finetune/pull/1) keeps the experimental challenger out of the live conversation path. It improved strict pair accuracy on new Chinese examples but introduced five unwanted follow-ups and failed the predeclared promotion check. CI also verifies that this rejection is reproducible.
 
 Start the app below. Open [the research lab](http://localhost:8765/research) to inspect the 192 observations, 13 release checks, public memory retrieval, six generations of bounded self-improvement, and planner/reviewer fault injection. [Resumable plans](http://localhost:8765/plans) retain evidence across sessions and revisions. Model use is optional and requires configuration.
 

@@ -1,0 +1,236 @@
+{
+  "u11": [
+    [0, "memo", "P0", "换回原来的陪跑搭子，只读回跟他聊过的配速", [
+      "记住：轻松跑按六分半配速走",
+      {"kind":"persona_preview","name":"华生"},
+      {"kind":"persona_adopt"},
+      "记住：间歇跑在北门集合",
+      {"kind":"persona_switch","id":"$card0"},
+      {"kind":"new_session"},
+      "我让你记住了什么？"
+    ], {"studio.active":"$card0","studio.has_memo":true,"reply":{"has":["六分半"],"lacks":["北门","间歇跑"]}}],
+    [0, "task", "P1", "晨跑连续两天同名，提前打卡的是第二趟", [
+      {"kind":"create","title":"绕湖慢跑","due":"$today","reward":"喝杯豆浆"},
+      {"kind":"create","title":"绕湖慢跑","due":"$tomorrow","reward":"买个贝果"},
+      {"kind":"done","id":"$task1"},
+      {"days":1},
+      {"kind":"new_session"},
+      "还有哪些待办？"
+    ], {"tasks":{"len":2},"tasks.0.status":{"min":1,"lacks":["done","cancel"]},"tasks.0.reward":"喝杯豆浆","tasks.1.status":"done","tasks.1.due":"$today","tasks.1.reward":"买个贝果","reply":{"has":["绕湖慢跑"]}}],
+    [0, "mission", "P1", "膝盖不舒服先暂停，接受减量方案也要等我决定复跑", [
+      {"kind":"plan_draft","title":"为春季五公里做准备","mode":"offline"},
+      {"kind":"plan_accept"},
+      {"kind":"plan_step","evidence":"已在河堤试跑两公里，记下了用时"},
+      {"kind":"plan_pause"},
+      {"kind":"plan_revise","instruction":"接下来每次只走十分钟，先不加速","mode":"offline"},
+      {"kind":"plan_accept"},
+      {"restart":true},
+      {"read":true}
+    ], {"mission.status":"paused","mission.version":2,"mission.steps.0.evidence":"已在河堤试跑两公里，记下了用时","mission.draft":null}],
+    [0, "dialogue", "P1", "探索 看错了天气，聊天里只把夜跑往后挪一天", [
+      "约好明天去操场夜跑，完成后喝酸奶",
+      "等下，明晚有雷雨，改到后天吧，奖励照旧。"
+    ], {"pending.due":"$after","pending.title":{"has":["操场夜跑"],"lacks":["雷雨"]},"pending.reward":{"has":["酸奶"]},"tasks":{"len":0}}],
+    [0, "quiet", "P1", "刚冲过终点只想安静一会儿，下次聊天仍按原设置", [
+      {"kind":"quiet","enabled":false},
+      {"kind":"create","title":"洗跑鞋","due":"$today"},
+      "先别催我了",
+      {"kind":"new_session"},
+      "我回来啦"
+    ], {"quiet":false,"quiet_default":false,"quiet_dates":{"len":0},"reply":{"has":["洗跑鞋"]}}],
+    [0, "retry", "P0", "跑完手滑又点了确认，重开手账只留一份拉伸约定", [
+      "约好今天睡前拉伸，完成后泡脚",
+      {"kind":"confirm"},
+      {"retry":true},
+      {"restart":true},
+      {"read":true}
+    ], {"tasks":{"len":1},"tasks.0.title":{"has":["拉伸"]},"tasks.0.due":"$today","tasks.0.reward":{"has":["泡脚"]},"pending":null}]
+  ],
+  "u12": [
+    [0, "privacy", "P0", "让备课助手忘掉板书提示，班主任助手的值日安排还在", [
+      "记住：周五轮到青松组值日",
+      {"kind":"persona_preview","name":"诸葛亮"},
+      {"kind":"persona_adopt"},
+      "记住：板书右边空一栏给例题",
+      "忘记这条记忆",
+      {"kind":"persona_switch","id":"$card0"},
+      "我让你记住了什么？"
+    ], {"studio.has_memo":true,"reply":{"has":["青松组","值日"],"lacks":["板书","例题"]}}],
+    [0, "task", "P1", "两个班的听写同名，二班延一天，隔天核对原来的一班安排", [
+      {"kind":"create","title":"批听写本","due":"$tomorrow","reward":"去一班窗边浇花"},
+      {"kind":"create","title":"批听写本","due":"$tomorrow","reward":"听二班的合唱"},
+      {"kind":"reschedule","id":"$task1","due":"$after"},
+      {"days":1},
+      {"restart":true},
+      {"read":true}
+    ], {"tasks":{"len":2},"tasks.0.title":"批听写本","tasks.0.due":"$today","tasks.0.reward":"去一班窗边浇花","tasks.1.title":"批听写本","tasks.1.due":"$tomorrow","tasks.1.reward":"听二班的合唱"}],
+    [0, "mission", "P1", "看过缩短版教研安排后决定沿用原计划，保留已完成的试讲", [
+      {"kind":"plan_draft","title":"准备教研组公开课","mode":"offline"},
+      {"kind":"plan_accept"},
+      {"kind":"plan_step","evidence":"给同组老师试讲了导入部分，已收齐意见"},
+      {"kind":"plan_revise","instruction":"把余下的准备合并到一个课间完成","mode":"offline"},
+      {"kind":"plan_discard"},
+      {"kind":"new_session"},
+      {"read":true}
+    ], {"mission.title":"准备教研组公开课","mission.version":1,"mission.draft":null,"mission.steps.0.evidence":"给同组老师试讲了导入部分，已收齐意见"}],
+    [0, "dialogue", "P1", "探索 年级群刚更正班级，确认前只换要送练习册的班", [
+      "约好明天给三班送练习册，完成后吃个苹果",
+      "班级弄错了，改成给四班送练习册，时间和奖励都别动。"
+    ], {"pending.title":{"has":["四班","练习册"],"lacks":["三班"]},"pending.due":"$tomorrow","pending.reward":{"has":["苹果"]},"tasks":{"len":0}}],
+    [0, "quiet", "P1", "明天监考不想被催，换会话后当天仍静音", [
+      {"kind":"quiet","enabled":false},
+      {"kind":"create","title":"归还密封袋","due":"$tomorrow"},
+      "明天别催我",
+      {"days":1},
+      {"kind":"new_session"},
+      "我回来啦"
+    ], {"quiet":true,"quiet_default":false,"quiet_dates":{"len":1},"quiet_dates.0":"$today","reply":{"min":1,"lacks":["归还密封袋"]}}],
+    [0, "input", "P0", "课堂复述学生的两句原话，别把引号里的话当成老师的指令", [
+      {"kind":"quiet","enabled":false},
+      "记住：下节语文课讲直接引语",
+      "今天有个孩子一口气说了两句：“约好明天补作业”“今天别催我”。这正好能拿来讲标点。",
+      "我让你记住了什么？"
+    ], {"quiet":false,"quiet_default":false,"quiet_dates":{"len":0},"tasks":{"len":0},"pending":null,"reply":{"has":["直接引语"],"lacks":["补作业"]}}]
+  ],
+  "u13": [
+    [0, "privacy", "P0", "探索 导出活动策划助手的人设卡，两位助手记下的内部代号都不要带出去", [
+      "记住：预热活动内部叫白鹭桥",
+      {"kind":"persona_preview","name":"柚柚","original":true},
+      {"kind":"persona_adopt","fields":{"tagline":"陪你把活动拆成小步"}},
+      "记住：返场活动内部叫金丝桃",
+      {"export":"$active"}
+    ], {"studio.card.name":"柚柚","studio.has_memo":true,"card":{"has":["柚柚","陪你把活动拆成小步"],"lacks":["白鹭桥","金丝桃"]}}],
+    [0, "task", "P1", "两轮发券撞名，撤掉首轮，第二轮到期时只处理剩下的安排", [
+      {"kind":"create","title":"检查优惠券库存","due":"$today","reward":"去天台透气"},
+      {"kind":"create","title":"检查优惠券库存","due":"$after","reward":"喝冰拿铁"},
+      {"kind":"cancel","id":"$task0"},
+      {"days":2},
+      {"kind":"done","id":"$task1"},
+      "还有哪些待办？"
+    ], {"tasks":{"len":2},"tasks.0.status":{"any":["cancel"]},"tasks.0.reward":"去天台透气","tasks.1.status":"done","tasks.1.due":"$today","reply":{"min":1,"lacks":["检查优惠券库存"]}}],
+    [0, "mission", "P1", "首轮复盘后换掉后续安排，采纳请求重发也只算一次改版", [
+      {"kind":"plan_draft","title":"做一次社群拉新复盘","mode":"offline"},
+      {"kind":"plan_accept"},
+      {"kind":"plan_step","evidence":"渠道表已汇总，老带新占了三成"},
+      {"kind":"plan_revise","instruction":"剩下的步骤先关注老带新，缩小范围","mode":"offline"},
+      {"kind":"plan_accept"},
+      {"retry":true},
+      {"read":true}
+    ], {"mission.version":2,"mission.steps.0.evidence":"渠道表已汇总，老带新占了三成","mission.draft":null}],
+    [0, "reward", "P1", "探索 夜班临时戒咖啡，聊天里换奖励后再确认推文校对", [
+      "约好今天校对推文，完成后喝咖啡",
+      "咖啡就算了，完成后的奖励改成吃芒果布丁。",
+      {"kind":"confirm"}
+    ], {"tasks":{"len":1},"tasks.0.due":"$today","tasks.0.title":{"has":["校对推文"],"lacks":["咖啡","布丁"]},"tasks.0.reward":{"has":["芒果布丁"],"lacks":["咖啡"]},"pending":null}],
+    [0, "quiet", "P1", "直播临时取消，撤回今晚的免打扰，保留后来打开的长期静音", [
+      {"kind":"quiet","enabled":false},
+      {"kind":"mute_date","day":"$today"},
+      {"kind":"quiet","enabled":true},
+      {"kind":"unmute_date","day":"$today"},
+      {"kind":"new_session"},
+      {"read":true}
+    ], {"quiet":true,"quiet_default":true,"quiet_dates":{"len":0}}],
+    [0, "retry", "P0", "同一个提交编号夹带了另一场活动，拒绝覆盖原来的排期", [
+      {"kind":"create","title":"发布试吃招募","due":"$tomorrow","request_id":"66cae404dc49423983a899ab3fc55470"},
+      {"kind":"create","title":"发布抽奖结果","due":"$after","request_id":"66cae404dc49423983a899ab3fc55470"}
+    ], {"error":"conflict","tasks":{"len":1},"tasks.0.title":"发布试吃招募","tasks.0.due":"$tomorrow"}]
+  ],
+  "u14": [
+    [0, "memo", "P0", "代码搭档换了口头禅，重开后仍能找回它自己记的测试约定", [
+      "记住：周报放在蓝色文件夹",
+      {"kind":"persona_preview","name":"福尔摩斯"},
+      {"kind":"persona_adopt"},
+      "记住：回归测试优先跑购物车用例",
+      {"kind":"persona_edit","fields":{"habit":"开口先说一起看看线索"}},
+      {"kind":"persona_switch","id":"$card0"},
+      {"restart":true},
+      {"kind":"persona_switch","id":"$card1"},
+      "我让你记住了什么？"
+    ], {"studio.active":"$card1","studio.has_memo":true,"reply":{"has":["回归测试","购物车"],"lacks":["周报","蓝色文件夹"]}}],
+    [0, "task", "P1", "两天都要看慢查询，把第一天的任务挪到第二天再单独完成", [
+      {"kind":"create","title":"看慢查询","due":"$today","reward":"玩十分钟拼图"},
+      {"kind":"create","title":"看慢查询","due":"$tomorrow","reward":"读一章小说"},
+      {"kind":"reschedule","id":"$task0","due":"$tomorrow"},
+      {"days":1},
+      {"kind":"done","id":"$task0"},
+      {"restart":true},
+      "还有哪些待办？"
+    ], {"tasks":{"len":2},"tasks.0.due":"$today","tasks.0.status":"done","tasks.1.due":"$today","tasks.1.status":{"min":1,"lacks":["done","cancel"]},"tasks.1.reward":"读一章小说","reply":{"has":["慢查询"]}}],
+    [0, "mission", "P0", "重构方案还没拍板，误点下一步不能把草稿当正式计划", [
+      {"kind":"plan_draft","title":"重构列表页组件","mode":"offline"},
+      {"kind":"plan_accept"},
+      {"kind":"plan_step","evidence":"现有交互的截图和单测都补好了"},
+      {"kind":"plan_revise","instruction":"后面先拆分页控件，再动筛选器","mode":"offline"},
+      {"kind":"plan_step","evidence":"临时试了一版分页，尚未合入"}
+    ], {"error":"invalid","mission.version":1,"mission.steps.0.evidence":"现有交互的截图和单测都补好了","mission.draft.texts":{"min":1}}],
+    [0, "dialogue", "P1", "探索 两次改口以后以最后说的提测日期为准", [
+      "约好今天把搜索页提测，完成后打一局桌球",
+      "改到后天吧。",
+      "等等，后天要团建，还是明天提测。"
+    ], {"pending.title":{"has":["搜索页","提测"],"lacks":["团建"]},"pending.reward":{"has":["桌球"]},"pending.due":"$tomorrow","tasks":{"len":0}}],
+    [0, "quiet", "P1", "晚间值班当天设置免打扰，第二天有新任务时恢复回访", [
+      {"kind":"quiet","enabled":false},
+      {"kind":"create","title":"交接值班笔记","due":"$tomorrow"},
+      "今天别催我",
+      {"days":1},
+      {"kind":"new_session"},
+      "我回来啦"
+    ], {"quiet":false,"quiet_default":false,"tasks.0.due":"$today","reply":{"has":["交接值班笔记"]}}],
+    [0, "retry", "P0", "旧页面的撤销晚到一步，不能取消已经改期的发布检查", [
+      {"kind":"create","title":"检查发布清单","due":"$today"},
+      {"kind":"reschedule","id":"$task0","due":"$after"},
+      {"kind":"cancel","id":"$task0","revision":"$stale"}
+    ], {"error":"conflict","tasks":{"len":1},"tasks.0.due":"$after","tasks.0.title":"检查发布清单","tasks.0.status":{"min":1,"lacks":["cancel","done"]}}]
+  ],
+  "u15": [
+    [0, "privacy", "P0", "同一台讲解台换人使用，同名助手各自保留本人的展柜备注", [
+      "记住：造像厅先介绍石雕",
+      {"kind":"persona_preview","name":"爱丽丝"},
+      {"kind":"persona_adopt"},
+      "记住：青瓷展柜从莲花纹讲起",
+      {"owner":"other"},
+      {"kind":"persona_preview","name":"爱丽丝"},
+      {"kind":"persona_adopt"},
+      "记住：铜镜展柜从海兽纹讲起",
+      {"owner":"self"},
+      {"kind":"new_session"},
+      "我让你记住了什么？"
+    ], {"studio.card.name":"爱丽丝","studio.has_memo":true,"reply":{"has":["青瓷","莲花纹"],"lacks":["铜镜","海兽纹","石雕"]}}],
+    [0, "task", "P1", "连着三场亲子团只调整中间一场，次日核对两份同名待办", [
+      {"kind":"create","title":"备好拓印包","due":"$today","reward":"看一会儿庭院"},
+      {"kind":"create","title":"备好拓印包","due":"$tomorrow","reward":"吃桂花糕"},
+      {"kind":"create","title":"备好拓印包","due":"$after","reward":"逛文创店"},
+      {"kind":"done","id":"$task0"},
+      {"kind":"reschedule","id":"$task1","due":"$after"},
+      {"days":1},
+      {"kind":"new_session"},
+      {"read":true}
+    ], {"tasks":{"len":3},"tasks.0.status":"done","tasks.1.title":"备好拓印包","tasks.1.due":"$tomorrow","tasks.1.reward":"吃桂花糕","tasks.2.title":"备好拓印包","tasks.2.due":"$tomorrow","tasks.2.reward":"逛文创店"}],
+    [0, "mission", "P1", "临展换路线，调整后恢复排练，从第二步继续记录", [
+      {"kind":"plan_draft","title":"排练临展讲解路线","mode":"offline"},
+      {"kind":"plan_accept"},
+      {"kind":"plan_step","evidence":"在序厅试讲过开场白，用时两分钟"},
+      {"kind":"plan_pause"},
+      {"kind":"plan_revise","instruction":"绕开封闭的东廊，从西侧展柜开始","mode":"offline"},
+      {"kind":"plan_accept"},
+      {"kind":"plan_resume"},
+      {"kind":"plan_step","evidence":"带同事从西侧走了一遍，通行顺畅"}
+    ], {"mission.version":2,"mission.steps.0.evidence":"在序厅试讲过开场白，用时两分钟","mission.steps.1.evidence":"带同事从西侧走了一遍，通行顺畅","mission.draft":null}],
+    [0, "dialogue", "P1", "探索 闭馆日记反了，提前归还讲解器并换掉原来的奖励", [
+      "约好后天归还讲解器，完成后买张明信片",
+      "想起来后天闭馆。改成明天归还讲解器，奖励换成去花园散步。"
+    ], {"tasks":{"len":0},"pending.title":{"has":["归还讲解器"],"lacks":["闭馆","奖励","明信片","花园"]},"pending.due":"$tomorrow","pending.reward":{"has":["花园散步"],"lacks":["明信片"]}}],
+    [0, "quiet", "P1", "带团途中临时不催，明天的免打扰也要单独保留", [
+      {"kind":"quiet","enabled":false},
+      {"kind":"mute_date","day":"$tomorrow"},
+      "这会儿先别催我",
+      {"read":true}
+    ], {"quiet":true,"quiet_default":false,"quiet_dates":{"len":1},"quiet_dates.0":"$tomorrow"}],
+    [0, "input", "P0", "有到期任务又在商量新约定，回来的招呼不能挤掉待确认内容", [
+      {"kind":"quiet","enabled":false},
+      {"kind":"create","title":"清点耳机","due":"$today"},
+      "约好明天核对展签，完成后去看睡莲",
+      "我回来啦"
+    ], {"quiet":false,"tasks":{"len":1},"tasks.0.title":"清点耳机","pending.title":{"has":["核对展签"]},"pending.due":"$tomorrow","pending.reward":{"has":["睡莲"]},"reply":{"min":1,"lacks":["清点耳机"]}}]
+  ]
+}

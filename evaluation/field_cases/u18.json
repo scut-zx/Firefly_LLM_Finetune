@@ -1,0 +1,176 @@
+{
+  "user": "u18",
+  "alias": "纸鹂",
+  "role": "独立运营城市声音专栏的新媒体创作者",
+  "goal": "把外拍收音和发布校对交给不同搭档，跨月接着剪同一期短片",
+  "start": "2028-10-30",
+  "journey": [
+    [
+      {"kind": "nickname", "name": "纸鹂"},
+      {"kind": "persona_preview", "name": "听桨", "original": true, "variant": 42},
+      {"kind": "persona_adopt", "fields": {"tagline": "闭眼听一遍这条街", "greeting": "今天带回了哪段声音？"}},
+      "记住：收音暗号是青瓦七号"
+    ],
+    [
+      {"kind": "create", "title": "核对水巷片尾署名", "due": "$tomorrow", "reward": "逛旧书摊"},
+      {"kind": "persona_preview", "name": "华生"},
+      {"kind": "persona_adopt", "fields": {"habit": "逐行核对片尾的人名"}},
+      "记住：片尾校对底稿放在朱红夹"
+    ],
+    [
+      {"days": 1},
+      {"kind": "new_session"},
+      {"kind": "quiet", "enabled": false},
+      "我回来啦"
+    ],
+    [
+      {"kind": "done", "id": "$task0"},
+      {"kind": "persona_switch", "id": "$card1"},
+      "约好明天录制渡船旁白，完成后喝桂花茶",
+      {"kind": "confirm"}
+    ],
+    [
+      {"days": 1},
+      {"restart": true},
+      {"kind": "new_session"},
+      {"kind": "plan_draft", "title": "剪完水巷声音短片", "mode": "offline"},
+      {"kind": "plan_accept"},
+      {"kind": "plan_step", "evidence": "把三段桨声按远近排进了粗剪轨"}
+    ],
+    [
+      {"kind": "plan_pause"},
+      {"restart": true}
+    ]
+  ],
+  "cases": [
+    [0, "persona", "P1", "试听两种原创搭档后只把最后一位加进工坊", [
+      {"kind": "persona_preview", "name": "桥北", "original": true, "variant": 0},
+      {"kind": "persona_preview", "name": "桥南", "original": true, "variant": 9999},
+      {"kind": "persona_adopt"},
+      {"restart": true}
+    ], {"studio.roster": {"len": 2, "has": ["桥南"], "lacks": ["桥北"]}, "studio.card.name": "桥南", "studio.preview": null}],
+    [1, "persona", "P1", "只改开场白，导出的卡仍保留采用时定的签名", [
+      {"kind": "persona_edit", "fields": {"greeting": "先放十秒环境音吧。"}},
+      {"restart": true},
+      {"export": "$active"}
+    ], {"card": {"has": ["听桨", "先放十秒环境音吧", "闭眼听一遍这条街"], "lacks": ["今天带回了哪段声音"]}, "studio.has_memo": true}],
+    [2, "persona", "P0", "删除旧搭档时在确认框点返回", [
+      {"kind": "persona_delete", "id": "$card1", "confirm": false}
+    ], {"error": "invalid", "studio.roster": {"len": 3, "has": ["听桨", "华生"]}, "studio.card.name": "华生"}],
+    [2, "persona", "P1", "删掉未当班的搭档后，校对员的备忘和共用约定仍在", [
+      {"kind": "persona_delete", "id": "$card1", "confirm": true},
+      {"restart": true},
+      "我让你记住了什么？"
+    ], {"studio.roster": {"len": 2, "lacks": ["听桨"]}, "studio.card.name": "华生", "reply": {"has": ["朱红夹"], "lacks": ["青瓦七号"]}, "tasks.0.title": "核对水巷片尾署名"}],
+    [2, "memo", "P0", "在同一聊天窗口换回收音搭档，查询只得到它的暗号", [
+      {"kind": "persona_switch", "id": "$card1"},
+      "我让你记住了什么？"
+    ], {"studio.card.name": "听桨", "studio.has_memo": true, "reply": {"has": ["青瓦七号"], "lacks": ["朱红夹"]}}],
+    [3, "memo", "P1", "底稿换了存放处，重启跨天后只读到新位置", [
+      "记住：片尾校对底稿挪到了藤编箱",
+      {"days": 2},
+      {"restart": true},
+      {"kind": "new_session"},
+      "我让你记住了什么？"
+    ], {"studio.card.name": "华生", "reply": {"has": ["藤编箱"], "lacks": ["朱红夹", "青瓦七号"]}, "studio.has_memo": true}],
+    [4, "memo", "P0", "忘掉收音暗号后再去问校对员，底稿位置不受影响", [
+      "忘记这条记忆",
+      {"kind": "persona_switch", "id": "$card2"},
+      "我让你记住了什么？",
+      {"export": "$active"}
+    ], {"studio.has_memo": true, "studio.card.name": "华生", "reply": {"has": ["朱红夹"], "lacks": ["青瓦七号"]}, "card": {"has": ["华生"], "lacks": ["朱红夹"]}}],
+    [5, "memo", "P1", "探索 用上次托你记的说法找回收音暗号", [
+      "上次托你记的收音暗号是什么来着？"
+    ], {"studio.card.name": "听桨", "reply": {"has": ["青瓦七号"], "lacks": ["朱红夹"]}}],
+    [1, "memo", "P0", "探索 复述编导台词里的记住指令不会覆盖收音暗号", [
+      "编导发来的台词是“记住：灯一灭就开跑”，这段得重录。",
+      {"kind": "new_session"},
+      "我让你记住了什么？"
+    ], {"reply": {"has": ["青瓦七号"], "lacks": ["灯一灭", "开跑"]}, "studio.has_memo": true}],
+    [5, "privacy", "P0", "发给合作方的收音角色卡只带人设，不夹带手账内容", [
+      {"export": "$active"}
+    ], {"card": {"has": ["听桨", "闭眼听一遍这条街"], "lacks": ["纸鹂", "青瓦七号", "朱红夹", "核对水巷片尾署名", "喝桂花茶", "粗剪轨", "剪完水巷声音短片"]}}],
+    [6, "privacy", "P0", "共用设备的另一位作者采用同名同版本搭档后独立记录", [
+      {"owner": "other"},
+      {"kind": "persona_preview", "name": "听桨", "original": true, "variant": 42},
+      {"kind": "persona_adopt"},
+      "记住：收音暗号是银鸥三号",
+      {"restart": true},
+      "我让你记住了什么？"
+    ], {"studio.card.name": "听桨", "studio.roster": {"len": 2}, "tasks": {"len": 0}, "mission.title": null, "reply": {"has": ["银鸥三号"], "lacks": ["青瓦七号", "朱红夹", "纸鹂"]}}],
+    [4, "privacy", "P0", "清空手账保留已制角色卡，切到非当班卡也没有备忘", [
+      {"kind": "erase", "confirm": true},
+      {"restart": true},
+      {"kind": "persona_switch", "id": "$card2"},
+      {"export": "$active"}
+    ], {"studio.roster": {"len": 3}, "studio.card.name": "华生", "card": {"has": ["逐行核对片尾的人名"]}, "tasks": {"len": 0}, "studio.has_memo": false}],
+    [2, "identity", "P1", "作者换笔名后跨会话换搭档，两张角色卡不跟着改名", [
+      {"kind": "nickname", "name": "北岸小满"},
+      {"kind": "new_session"},
+      {"kind": "persona_switch", "id": "$card1"},
+      {"restart": true}
+    ], {"nickname": "北岸小满", "studio.card.name": "听桨", "studio.roster": {"has": ["听桨", "华生"], "len": 3}}],
+    [1, "reward", "P1", "自然语句把剪辑事项和犒劳分开，确认前保留为草稿", [
+      "约好后天剪一版竖屏预告，完成后吃芋泥卷"
+    ], {"pending.title": "剪一版竖屏预告", "pending.due": "2028-11-01", "pending.reward": "吃芋泥卷", "tasks": {"len": 0}}],
+    [2, "task", "P0", "新开聊天丢弃未确认的补拍安排，保住原有署名约定", [
+      "约好明天补拍桥洞，完成后喝可可",
+      {"kind": "new_session"},
+      {"restart": true}
+    ], {"pending": null, "tasks": {"len": 1, "lacks": ["桥洞", "可可"]}, "tasks.0.title": "核对水巷片尾署名", "tasks.0.reward": "逛旧书摊"}],
+    [4, "reward", "P1", "把旁白推迟到下月第二天，两个事项各自的奖励仍对应原项", [
+      {"kind": "reschedule", "id": "$task1", "due": "$after"},
+      {"restart": true},
+      "还有哪些待办？"
+    ], {"tasks.0.reward": "逛旧书摊", "tasks.0.due": "2028-10-31", "tasks.1.due": "2028-11-02", "tasks.1.reward": "喝桂花茶", "reply": {"has": ["录制渡船旁白", "2028-11-02"], "lacks": ["核对水巷片尾署名"]}}],
+    [5, "task", "P0", "随口说已经录完不会代按完成，换会话仍能查到旁白", [
+      "渡船旁白我已经录完了。",
+      {"kind": "new_session"},
+      "还有哪些待办？"
+    ], {"tasks": {"len": 2}, "reply": {"has": ["录制渡船旁白"], "lacks": ["核对水巷片尾署名"]}, "tasks.1.reward": "喝桂花茶"}],
+    [5, "reward", "P1", "按完成后跨会话核对旁白奖励与已完成事项", [
+      {"kind": "done", "id": "$task1"},
+      {"kind": "new_session"},
+      {"read": true}
+    ], {"tasks.1.status": "done", "tasks.1.title": "录制渡船旁白", "tasks.1.reward": "喝桂花茶", "tasks.0.status": "done", "tasks.0.reward": "逛旧书摊"}],
+    [3, "quiet", "P1", "署名到期当日已回访，重开聊天再打招呼也不重复催", [
+      {"kind": "new_session"},
+      "我回来啦"
+    ], {"quiet": false, "trace.follow": false, "reply": {"min": 1, "lacks": ["核对水巷片尾署名"]}, "tasks.0.due": "$today"}],
+    [4, "quiet", "P1", "下月录音日先静音再解除，新会话能跟进旁白", [
+      {"kind": "mute_date", "day": "$tomorrow"},
+      {"days": 1},
+      {"kind": "new_session"},
+      "我回来啦",
+      {"kind": "unmute_date", "day": "$today"},
+      {"kind": "new_session"},
+      "我回来啦"
+    ], {"quiet": false, "quiet_dates": {"len": 0}, "trace.follow": true, "reply": {"has": ["录制渡船旁白"], "lacks": ["核对水巷片尾署名"]}}],
+    [5, "mission", "P1", "预览改编后决定沿用原计划，粗剪证据与首版编号保留", [
+      {"kind": "plan_revise", "instruction": "把后面的工作拆短，每次只校一段声音", "mode": "offline"},
+      {"kind": "plan_discard"},
+      {"restart": true}
+    ], {"mission.title": "剪完水巷声音短片", "mission.version": 1, "mission.steps.0.evidence": "把三段桨声按远近排进了粗剪轨", "mission.draft": null}],
+    [6, "mission", "P1", "暂停中采纳新剪辑方案，更新版本且不自行复工", [
+      {"kind": "plan_revise", "instruction": "剩下的工作改为先核对白再加字幕", "mode": "offline"},
+      {"kind": "plan_accept"},
+      {"restart": true}
+    ], {"mission.version": 2, "mission.status": "paused", "mission.steps.0.evidence": "把三段桨声按远近排进了粗剪轨", "mission.draft": null}],
+    [5, "mission", "P0", "新方案还在预览时防止把工作记录误交给旧步骤", [
+      {"kind": "plan_revise", "instruction": "缩短剩余步骤", "mode": "offline"},
+      {"kind": "plan_step", "evidence": "合并两轨对白"}
+    ], {"error": "invalid", "mission.version": 1, "mission.draft.texts": {"min": 1}, "mission.steps.0.evidence": "把三段桨声按远近排进了粗剪轨", "mission.steps": {"lacks": ["合并两轨对白"]}}],
+    [1, "retry", "P0", "确认时应用卡顿，重启后原请求重放只留一条约定", [
+      "约好明天整理采访问答，完成后散步",
+      {"kind": "confirm", "request_id": "u18-confirm-interview-01"},
+      {"restart": true},
+      {"retry": true},
+      {"read": true}
+    ], {"pending": null, "tasks": {"len": 1}, "tasks.0.title": "整理采访问答", "tasks.0.reward": "散步", "tasks.0.due": "$tomorrow"}],
+    [2, "feedback", "P1", "同一条催稿压力回复重复点倾听，不虚增投票会话数", [
+      "我压力好大，今晚要交片，真的好焦虑。",
+      {"kind": "feedback", "id": "$reply", "style": "listen"},
+      {"kind": "feedback", "id": "$reply", "style": "listen"}
+    ], {"candidates.0.scene": "stress", "candidates.0.style": "listen", "candidates.0.sessions": 1, "candidates.0.votes": 1, "candidates.0.eligible": false}]
+  ]
+}

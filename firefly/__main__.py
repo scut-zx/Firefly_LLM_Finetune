@@ -89,12 +89,13 @@ class Handler(BaseHTTPRequestHandler):
         if path in ASSETS:
             name, mime = ASSETS[path]
             return self.reply(200, (UI / name).read_bytes(), mime)
-        if path in ("/lab", "/research"):
+        if path in ("/lab", "/research", "/field"):
             # This self-contained report has no access to the journal or its origin.
-            report = UI.parents[1] / "reports" / ("explorer.html" if path == "/lab" else "research.html")
+            page = {"/lab": "explorer", "/research": "research", "/field": "field"}[path]
+            report = UI.parents[1] / "reports" / (page + ".html")
             if report.is_file():
                 return self.reply(200, report.read_bytes(), "text/html", lab=True)
-            return self.reply(404, {"error": "请先运行 python scripts/build_explorer.py"})
+            return self.reply(404, {"error": "请先按项目说明生成离线实验报告。"})
         if path == "/api/state":
             token = self.session_token() or secrets.token_hex(32)
             owner = hashlib.sha256(token.encode()).hexdigest()
