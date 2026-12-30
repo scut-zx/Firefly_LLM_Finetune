@@ -198,6 +198,8 @@ function showPrivacy() {
 }
 function render() {
   const m = state.mission;
+  $('owner-name').textContent = state.studio.card.name;
+  document.title = state.studio.card.name + ' · 长程计划';
   const finished = m ? m.steps.filter(s => s.evidence) : [];
   const steps = !m ? [] : m.draft ? [...finished, ...m.draft.texts.map(text => ({text}))] : m.steps;
   renderHeader(m, finished, steps);

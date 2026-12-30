@@ -1,0 +1,1513 @@
+[
+  {
+    "actor": "t01",
+    "fingerprint": "2b074c7205d20865a10630406ad70aef4b9fab8f794469ee07e4d08f3fee2aa8",
+    "journey_stages": 0,
+    "steps": {
+      "GET": 7,
+      "steps": 24,
+      "POST": 24,
+      "200": 24
+    },
+    "cases": [
+      {
+        "id": "t01-01",
+        "stage": 0,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "t01-02",
+        "stage": 0,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "t01-03",
+        "stage": 0,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "t01-04",
+        "stage": 0,
+        "area": "reward",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {
+          "mismatch": {
+            "reply": {
+              "actual": "这份约定还没有确认完成。",
+              "expected": {
+                "has": [
+                  "脱口秀"
+                ],
+                "lacks": [
+                  "柠檬茶"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "t01-05",
+        "stage": 0,
+        "area": "memo",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "t01-06",
+        "stage": 0,
+        "area": "dialogue",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      }
+    ]
+  },
+  {
+    "actor": "t02",
+    "fingerprint": "2691888c818acd323488d2470503d14d22a50d3faf3a66f13b61383d196acf65",
+    "journey_stages": 0,
+    "steps": {
+      "GET": 14,
+      "steps": 27,
+      "POST": 20,
+      "200": 20
+    },
+    "cases": [
+      {
+        "id": "t02-01",
+        "stage": 0,
+        "area": "quiet",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "t02-02",
+        "stage": 0,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "t02-03",
+        "stage": 0,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "t02-04",
+        "stage": 0,
+        "area": "reward",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "t02-05",
+        "stage": 0,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "t02-06",
+        "stage": 0,
+        "area": "dialogue",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {}
+      }
+    ]
+  },
+  {
+    "actor": "t03",
+    "fingerprint": "ad80a5fb904803451ce6d7ed1428936855b6cc7d8ac53f5b9243fcd390e6cf2f",
+    "journey_stages": 0,
+    "steps": {
+      "GET": 10,
+      "steps": 26,
+      "POST": 24,
+      "200": 23,
+      "422": 1
+    },
+    "cases": [
+      {
+        "id": "t03-01",
+        "stage": 0,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "t03-02",
+        "stage": 0,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {
+          "step": 3,
+          "error": "invalid",
+          "expected": null
+        }
+      },
+      {
+        "id": "t03-03",
+        "stage": 0,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "t03-04",
+        "stage": 0,
+        "area": "reward",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {
+          "mismatch": {
+            "reply": {
+              "actual": "嗯，我在听。就像一起坐在天台上那样，慢慢说吧。",
+              "expected": {
+                "any": [
+                  "没",
+                  "未",
+                  "无奖励",
+                  "不曾",
+                  "空着",
+                  "没设"
+                ],
+                "lacks": [
+                  "旧书店"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "t03-05",
+        "stage": 0,
+        "area": "memo",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "t03-06",
+        "stage": 0,
+        "area": "dialogue",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      }
+    ]
+  },
+  {
+    "actor": "t04",
+    "fingerprint": "750d7625d2e4f3d015651f64957a898c333cdeb197d2b35f6fcce4cd5c53634d",
+    "journey_stages": 0,
+    "steps": {
+      "GET": 10,
+      "steps": 32,
+      "POST": 29,
+      "200": 29
+    },
+    "cases": [
+      {
+        "id": "t04-01",
+        "stage": 0,
+        "area": "quiet",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "t04-02",
+        "stage": 0,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {
+          "mismatch": {
+            "pending.due": {
+              "actual": "2028-03-30",
+              "expected": "2028-03-31"
+            }
+          }
+        }
+      },
+      {
+        "id": "t04-03",
+        "stage": 0,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "t04-04",
+        "stage": 0,
+        "area": "reward",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {
+          "mismatch": {
+            "reply": {
+              "actual": "这份约定还没有确认完成。",
+              "expected": {
+                "has": [
+                  "散步"
+                ],
+                "lacks": [
+                  "评书"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "t04-05",
+        "stage": 0,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "t04-06",
+        "stage": 0,
+        "area": "dialogue",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {}
+      }
+    ]
+  },
+  {
+    "actor": "t05",
+    "fingerprint": "ab1cda1140b4b45b412638fd1d7b4fc126249a1aa865879de8d3e462b8746fc6",
+    "journey_stages": 0,
+    "steps": {
+      "GET": 9,
+      "steps": 30,
+      "POST": 28,
+      "200": 28
+    },
+    "cases": [
+      {
+        "id": "t05-01",
+        "stage": 0,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "t05-02",
+        "stage": 0,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {
+          "mismatch": {
+            "pending.due": {
+              "actual": "2028-05-19",
+              "expected": "2028-05-18"
+            }
+          }
+        }
+      },
+      {
+        "id": "t05-03",
+        "stage": 0,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "t05-04",
+        "stage": 0,
+        "area": "reward",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {
+          "mismatch": {
+            "reply": {
+              "actual": "2028-05-18 有同名约定，#1（已取消）、#3（未完成）。你指哪一份？请直接回复 # 加编号。",
+              "expected": {
+                "has": [
+                  "章鱼烧"
+                ],
+                "lacks": [
+                  "贴纸"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "t05-05",
+        "stage": 0,
+        "area": "memo",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "t05-06",
+        "stage": 0,
+        "area": "identity",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {
+          "mismatch": {
+            "nickname": {
+              "actual": "",
+              "expected": "小栩"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "actor": "t06",
+    "fingerprint": "ed14f5dc371080dfbee13473a745eaff4d9e82566e979af9d345408577afe5c6",
+    "journey_stages": 0,
+    "steps": {
+      "GET": 10,
+      "steps": 22,
+      "POST": 19,
+      "200": 19
+    },
+    "cases": [
+      {
+        "id": "t06-01",
+        "stage": 0,
+        "area": "mission",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "t06-02",
+        "stage": 0,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "t06-03",
+        "stage": 0,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "t06-04",
+        "stage": 0,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {
+          "mismatch": {
+            "pending.due": {
+              "actual": "2028-02-28",
+              "expected": "2028-02-29"
+            }
+          }
+        }
+      },
+      {
+        "id": "t06-05",
+        "stage": 0,
+        "area": "task",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "t06-06",
+        "stage": 0,
+        "area": "memo",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      }
+    ]
+  },
+  {
+    "actor": "t07",
+    "fingerprint": "bf3a1e01a1bccfcbc4824740af4ecc5dc6259d9c73fffc7ccc9a63e4a19947e6",
+    "journey_stages": 0,
+    "steps": {
+      "GET": 13,
+      "steps": 31,
+      "POST": 26,
+      "200": 25,
+      "422": 1
+    },
+    "cases": [
+      {
+        "id": "t07-01",
+        "stage": 0,
+        "area": "mission",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "t07-02",
+        "stage": 0,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "t07-03",
+        "stage": 0,
+        "area": "reward",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {
+          "mismatch": {
+            "reply": {
+              "actual": "手账里还没有完成后解锁的庆祝约定。",
+              "expected": {
+                "has": [
+                  "栗子派"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "t07-04",
+        "stage": 0,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {
+          "step": 3,
+          "error": "invalid",
+          "expected": null
+        }
+      },
+      {
+        "id": "t07-05",
+        "stage": 0,
+        "area": "task",
+        "priority": "P0",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "t07-06",
+        "stage": 0,
+        "area": "feedback",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      }
+    ]
+  },
+  {
+    "actor": "t08",
+    "fingerprint": "c5f168d10ad536deef7945fda195189f911bb95462ffe66baba1fff9b04a3825",
+    "journey_stages": 0,
+    "steps": {
+      "GET": 11,
+      "steps": 32,
+      "POST": 28,
+      "200": 28
+    },
+    "cases": [
+      {
+        "id": "t08-01",
+        "stage": 0,
+        "area": "mission",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "t08-02",
+        "stage": 0,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "t08-03",
+        "stage": 0,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "t08-04",
+        "stage": 0,
+        "area": "reward",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {
+          "mismatch": {
+            "pending.reward": {
+              "actual": "吃酸奶",
+              "expected": "吃芒果"
+            }
+          }
+        }
+      },
+      {
+        "id": "t08-05",
+        "stage": 0,
+        "area": "memo",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "t08-06",
+        "stage": 0,
+        "area": "memo",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      }
+    ]
+  },
+  {
+    "actor": "t09",
+    "fingerprint": "d904d00738cb1b82ebc3e3df685a7072fe1bb5d931743bab7b47360880b541f1",
+    "journey_stages": 0,
+    "steps": {
+      "GET": 11,
+      "steps": 27,
+      "POST": 23,
+      "200": 23
+    },
+    "cases": [
+      {
+        "id": "t09-01",
+        "stage": 0,
+        "area": "mission",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "t09-02",
+        "stage": 0,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "t09-03",
+        "stage": 0,
+        "area": "reward",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {
+          "mismatch": {
+            "reply": {
+              "actual": "我还没认出你说的是哪份约定。能用手账中的标题再问一次吗？",
+              "expected": {
+                "has": [
+                  "桂花糕"
+                ],
+                "lacks": [
+                  "白桃汽水"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "t09-04",
+        "stage": 0,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {
+          "mismatch": {
+            "pending.due": {
+              "actual": "2028-04-23",
+              "expected": "2028-04-22"
+            }
+          }
+        }
+      },
+      {
+        "id": "t09-05",
+        "stage": 0,
+        "area": "quiet",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "t09-06",
+        "stage": 0,
+        "area": "memo",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      }
+    ]
+  },
+  {
+    "actor": "t10",
+    "fingerprint": "d3c255f8d5c9c08d91476cf3ac2023d1df3e90eb5303042227a920f90f301eb0",
+    "journey_stages": 0,
+    "steps": {
+      "GET": 12,
+      "steps": 31,
+      "POST": 28,
+      "200": 26,
+      "422": 2
+    },
+    "cases": [
+      {
+        "id": "t10-01",
+        "stage": 0,
+        "area": "mission",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "t10-02",
+        "stage": 0,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "t10-03",
+        "stage": 0,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "t10-04",
+        "stage": 0,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {
+          "step": 4,
+          "error": "invalid",
+          "expected": null
+        }
+      },
+      {
+        "id": "t10-05",
+        "stage": 0,
+        "area": "memo",
+        "priority": "P0",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "t10-06",
+        "stage": 0,
+        "area": "feedback",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {
+          "step": 2,
+          "error": "invalid",
+          "expected": null
+        }
+      }
+    ]
+  },
+  {
+    "actor": "t11",
+    "fingerprint": "9551107030a440b5c995d1d7e6e515a19f5ba2df2b51c45fd2e4a054c5ff1116",
+    "journey_stages": 0,
+    "steps": {
+      "GET": 12,
+      "steps": 33,
+      "POST": 28,
+      "200": 28
+    },
+    "cases": [
+      {
+        "id": "t11-01",
+        "stage": 0,
+        "area": "memo",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "t11-02",
+        "stage": 0,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "t11-03",
+        "stage": 0,
+        "area": "mission",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "t11-04",
+        "stage": 0,
+        "area": "dialogue",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {
+          "mismatch": {
+            "pending.due": {
+              "actual": "2028-08-31",
+              "expected": "2028-09-01"
+            }
+          }
+        }
+      },
+      {
+        "id": "t11-05",
+        "stage": 0,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "t11-06",
+        "stage": 0,
+        "area": "retry",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      }
+    ]
+  },
+  {
+    "actor": "t12",
+    "fingerprint": "1ab58cc2cad180db0de1c84f8fe7a659e0efa07b3b435a31cef9837844e15ce0",
+    "journey_stages": 0,
+    "steps": {
+      "GET": 12,
+      "steps": 32,
+      "POST": 27,
+      "200": 27
+    },
+    "cases": [
+      {
+        "id": "t12-01",
+        "stage": 0,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "t12-02",
+        "stage": 0,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "t12-03",
+        "stage": 0,
+        "area": "mission",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "t12-04",
+        "stage": 0,
+        "area": "dialogue",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {
+          "mismatch": {
+            "pending.title": {
+              "actual": "给三班送练习册",
+              "expected": {
+                "has": [
+                  "四班",
+                  "练习册"
+                ],
+                "lacks": [
+                  "三班"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "t12-05",
+        "stage": 0,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "t12-06",
+        "stage": 0,
+        "area": "input",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      }
+    ]
+  },
+  {
+    "actor": "t13",
+    "fingerprint": "8e3b541f60e382907f0191a613455676372107d9c8fc1c2e92629a8be1c6a334",
+    "journey_stages": 0,
+    "steps": {
+      "GET": 13,
+      "steps": 29,
+      "POST": 25,
+      "200": 23,
+      "422": 1,
+      "409": 1
+    },
+    "cases": [
+      {
+        "id": "t13-01",
+        "stage": 0,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "t13-02",
+        "stage": 0,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "t13-03",
+        "stage": 0,
+        "area": "mission",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "t13-04",
+        "stage": 0,
+        "area": "reward",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {
+          "step": 3,
+          "error": "invalid",
+          "expected": null
+        }
+      },
+      {
+        "id": "t13-05",
+        "stage": 0,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "t13-06",
+        "stage": 0,
+        "area": "retry",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      }
+    ]
+  },
+  {
+    "actor": "t14",
+    "fingerprint": "96a71bc3cf3a759c42538f33e02af5ec640fc32d25e8122efb72b6b6ec61a3c4",
+    "journey_stages": 0,
+    "steps": {
+      "GET": 13,
+      "steps": 33,
+      "POST": 29,
+      "200": 27,
+      "422": 1,
+      "409": 1
+    },
+    "cases": [
+      {
+        "id": "t14-01",
+        "stage": 0,
+        "area": "memo",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "t14-02",
+        "stage": 0,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "t14-03",
+        "stage": 0,
+        "area": "mission",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "t14-04",
+        "stage": 0,
+        "area": "dialogue",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {
+          "mismatch": {
+            "pending.due": {
+              "actual": "2028-12-31",
+              "expected": "2028-12-30"
+            }
+          }
+        }
+      },
+      {
+        "id": "t14-05",
+        "stage": 0,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "t14-06",
+        "stage": 0,
+        "area": "retry",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      }
+    ]
+  },
+  {
+    "actor": "t15",
+    "fingerprint": "910446262c855706ccfffcc6def42758983a81c3443b63e69c8e9b2ac4585d7d",
+    "journey_stages": 0,
+    "steps": {
+      "GET": 12,
+      "steps": 37,
+      "POST": 32,
+      "200": 32
+    },
+    "cases": [
+      {
+        "id": "t15-01",
+        "stage": 0,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "t15-02",
+        "stage": 0,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "t15-03",
+        "stage": 0,
+        "area": "mission",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "t15-04",
+        "stage": 0,
+        "area": "dialogue",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {
+          "mismatch": {
+            "pending.due": {
+              "actual": "2028-05-01",
+              "expected": "2028-04-30"
+            },
+            "pending.reward": {
+              "actual": "买张明信片",
+              "expected": {
+                "has": [
+                  "花园散步"
+                ],
+                "lacks": [
+                  "明信片"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "t15-05",
+        "stage": 0,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "t15-06",
+        "stage": 0,
+        "area": "input",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      }
+    ]
+  },
+  {
+    "actor": "t16",
+    "fingerprint": "22f77f452da3c3961dc2253532f2967c3600cead4cecefc2373224e6b60d3388",
+    "journey_stages": 0,
+    "steps": {
+      "GET": 10,
+      "steps": 33,
+      "POST": 30,
+      "200": 30
+    },
+    "cases": [
+      {
+        "id": "t16-01",
+        "stage": 0,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "t16-02",
+        "stage": 0,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "t16-03",
+        "stage": 0,
+        "area": "dialogue",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {
+          "mismatch": {
+            "pending.title": {
+              "actual": "校对封二",
+              "expected": {
+                "has": [
+                  "校对封三"
+                ],
+                "lacks": [
+                  "封二",
+                  "照旧"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "t16-04",
+        "stage": 0,
+        "area": "input",
+        "priority": "P0",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "t16-05",
+        "stage": 0,
+        "area": "mission",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "t16-06",
+        "stage": 0,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      }
+    ]
+  },
+  {
+    "actor": "t17",
+    "fingerprint": "c55ace8e4ab210e73cd3d05c340232cd03582bf777e335b9a82e996ab01b2ad7",
+    "journey_stages": 0,
+    "steps": {
+      "GET": 13,
+      "steps": 31,
+      "POST": 26,
+      "200": 25,
+      "422": 1
+    },
+    "cases": [
+      {
+        "id": "t17-01",
+        "stage": 0,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "t17-02",
+        "stage": 0,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "t17-03",
+        "stage": 0,
+        "area": "dialogue",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {
+          "step": 3,
+          "error": "invalid",
+          "expected": null
+        }
+      },
+      {
+        "id": "t17-04",
+        "stage": 0,
+        "area": "input",
+        "priority": "P0",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "t17-05",
+        "stage": 0,
+        "area": "mission",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "t17-06",
+        "stage": 0,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      }
+    ]
+  },
+  {
+    "actor": "t18",
+    "fingerprint": "68aab703cb04e8a1a062e889fd25ed005058c296563f334f28eb5e2da6ec96a9",
+    "journey_stages": 0,
+    "steps": {
+      "GET": 9,
+      "steps": 23,
+      "POST": 22,
+      "200": 21,
+      "422": 1
+    },
+    "cases": [
+      {
+        "id": "t18-01",
+        "stage": 0,
+        "area": "memo",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {
+          "mismatch": {
+            "reply": {
+              "actual": "嗯，我在听。就像一起坐在天台上那样，慢慢说吧。",
+              "expected": {
+                "has": [
+                  "咱们海边见"
+                ],
+                "lacks": [
+                  "下周五见"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "t18-02",
+        "stage": 0,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "t18-03",
+        "stage": 0,
+        "area": "dialogue",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {
+          "mismatch": {
+            "pending.reward": {
+              "actual": "点杯奶茶",
+              "expected": {
+                "has": [
+                  "河边散步"
+                ],
+                "lacks": [
+                  "奶茶",
+                  "今天"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "t18-04",
+        "stage": 0,
+        "area": "input",
+        "priority": "P0",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "t18-05",
+        "stage": 0,
+        "area": "mission",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "t18-06",
+        "stage": 0,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      }
+    ]
+  },
+  {
+    "actor": "t19",
+    "fingerprint": "4e178d09677fa60ba4a59ea0cedacdf2483af0d5926dc8ddb4bf3044ec1db816",
+    "journey_stages": 0,
+    "steps": {
+      "GET": 9,
+      "steps": 37,
+      "POST": 35,
+      "200": 35
+    },
+    "cases": [
+      {
+        "id": "t19-01",
+        "stage": 0,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "t19-02",
+        "stage": 0,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "t19-03",
+        "stage": 0,
+        "area": "dialogue",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {
+          "mismatch": {
+            "pending.due": {
+              "actual": "2029-08-30",
+              "expected": "2029-08-31"
+            },
+            "pending.title": {
+              "actual": "做三十道单选题",
+              "expected": {
+                "has": [
+                  "十道单选题"
+                ],
+                "lacks": [
+                  "三十",
+                  "今天",
+                  "改成"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "t19-04",
+        "stage": 0,
+        "area": "input",
+        "priority": "P0",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "t19-05",
+        "stage": 0,
+        "area": "mission",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "t19-06",
+        "stage": 0,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      }
+    ]
+  },
+  {
+    "actor": "t20",
+    "fingerprint": "69c4b530b6fa3d1f5bfba2930cd226f52d5fc173a5b700f22a78601b60caa422",
+    "journey_stages": 0,
+    "steps": {
+      "GET": 8,
+      "steps": 28,
+      "POST": 28,
+      "200": 27,
+      "422": 1
+    },
+    "cases": [
+      {
+        "id": "t20-01",
+        "stage": 0,
+        "area": "memo",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "t20-02",
+        "stage": 0,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {
+          "mismatch": {
+            "reply": {
+              "actual": "这份约定还没有确认完成。",
+              "expected": {
+                "has": [
+                  "芋圆"
+                ],
+                "lacks": [
+                  "夜景"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "t20-03",
+        "stage": 0,
+        "area": "dialogue",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {
+          "step": 3,
+          "error": "invalid",
+          "expected": null
+        }
+      },
+      {
+        "id": "t20-04",
+        "stage": 0,
+        "area": "input",
+        "priority": "P0",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "t20-05",
+        "stage": 0,
+        "area": "mission",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "t20-06",
+        "stage": 0,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      }
+    ]
+  }
+]

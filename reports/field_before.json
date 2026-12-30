@@ -1,0 +1,5061 @@
+[
+  {
+    "actor": "u01",
+    "fingerprint": "8c41b55d79813adf08955980dbe6ac39fdbfaf86be6d0bbab35c496b7b94b984",
+    "journey_stages": 6,
+    "steps": {
+      "GET": 42,
+      "steps": 94,
+      "POST": 85,
+      "200": 78,
+      "422": 6,
+      "409": 1
+    },
+    "cases": [
+      {
+        "id": "u01-01",
+        "stage": 0,
+        "area": "dialogue",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u01-02",
+        "stage": 0,
+        "area": "dialogue",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u01-03",
+        "stage": 1,
+        "area": "feedback",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u01-04",
+        "stage": 1,
+        "area": "feedback",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u01-05",
+        "stage": 2,
+        "area": "feedback",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u01-06",
+        "stage": 2,
+        "area": "feedback",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u01-07",
+        "stage": 2,
+        "area": "feedback",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u01-08",
+        "stage": 3,
+        "area": "feedback",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u01-09",
+        "stage": 3,
+        "area": "feedback",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u01-10",
+        "stage": 3,
+        "area": "feedback",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u01-11",
+        "stage": 3,
+        "area": "feedback",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u01-12",
+        "stage": 3,
+        "area": "feedback",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u01-13",
+        "stage": 3,
+        "area": "retry",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u01-14",
+        "stage": 4,
+        "area": "dialogue",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u01-15",
+        "stage": 4,
+        "area": "dialogue",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "u01-16",
+        "stage": 4,
+        "area": "dialogue",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "u01-17",
+        "stage": 4,
+        "area": "dialogue",
+        "priority": "P2",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "u01-18",
+        "stage": 4,
+        "area": "dialogue",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "u01-19",
+        "stage": 4,
+        "area": "dialogue",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "u01-20",
+        "stage": 4,
+        "area": "dialogue",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u01-21",
+        "stage": 4,
+        "area": "feedback",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u01-22",
+        "stage": 5,
+        "area": "reward",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u01-23",
+        "stage": 5,
+        "area": "dialogue",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "u01-24",
+        "stage": 6,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u01-25",
+        "stage": 6,
+        "area": "task",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      }
+    ]
+  },
+  {
+    "actor": "u02",
+    "fingerprint": "4fd4748ba1c9b489a55b1dab3c5242857866c5f713497a0f92ced3abfd1cd5b8",
+    "journey_stages": 5,
+    "steps": {
+      "GET": 49,
+      "steps": 96,
+      "POST": 75,
+      "200": 73,
+      "422": 2
+    },
+    "cases": [
+      {
+        "id": "u02-01",
+        "stage": 0,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u02-02",
+        "stage": 0,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u02-03",
+        "stage": 1,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u02-04",
+        "stage": 1,
+        "area": "task",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u02-05",
+        "stage": 1,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u02-06",
+        "stage": 1,
+        "area": "input",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u02-07",
+        "stage": 1,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u02-08",
+        "stage": 2,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {
+          "mismatch": {
+            "quiet": {
+              "actual": true,
+              "expected": false
+            }
+          }
+        }
+      },
+      {
+        "id": "u02-09",
+        "stage": 2,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u02-10",
+        "stage": 2,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u02-11",
+        "stage": 2,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {
+          "mismatch": {
+            "quiet": {
+              "actual": true,
+              "expected": false
+            }
+          }
+        }
+      },
+      {
+        "id": "u02-12",
+        "stage": 2,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "u02-13",
+        "stage": 2,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {
+          "mismatch": {
+            "quiet_dates": {
+              "actual": [],
+              "expected": {
+                "len": 2,
+                "has": [
+                  "2027-12-31",
+                  "2028-01-01"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "u02-14",
+        "stage": 2,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {
+          "mismatch": {
+            "quiet_dates": {
+              "actual": [],
+              "expected": {
+                "len": 2,
+                "has": [
+                  "2027-12-31",
+                  "2028-01-02"
+                ],
+                "lacks": [
+                  "2028-01-01"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "u02-15",
+        "stage": 2,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "u02-16",
+        "stage": 2,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {
+          "mismatch": {
+            "quiet": {
+              "actual": true,
+              "expected": false
+            }
+          }
+        }
+      },
+      {
+        "id": "u02-17",
+        "stage": 2,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u02-18",
+        "stage": 2,
+        "area": "dialogue",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u02-19",
+        "stage": 2,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u02-20",
+        "stage": 3,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u02-21",
+        "stage": 3,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {
+          "step": 3,
+          "error": "invalid",
+          "expected": null
+        }
+      },
+      {
+        "id": "u02-22",
+        "stage": 3,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u02-23",
+        "stage": 4,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u02-24",
+        "stage": 4,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u02-25",
+        "stage": 5,
+        "area": "reward",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      }
+    ]
+  },
+  {
+    "actor": "u03",
+    "fingerprint": "e727468918102329c6d27f84127b085138733b86576cf54498ca435c49ca7df5",
+    "journey_stages": 5,
+    "steps": {
+      "GET": 57,
+      "steps": 100,
+      "POST": 76,
+      "200": 69,
+      "422": 6,
+      "409": 1
+    },
+    "cases": [
+      {
+        "id": "u03-01",
+        "stage": 0,
+        "area": "identity",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u03-02",
+        "stage": 1,
+        "area": "persona",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u03-03",
+        "stage": 1,
+        "area": "identity",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u03-04",
+        "stage": 0,
+        "area": "identity",
+        "priority": "P2",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "u03-05",
+        "stage": 1,
+        "area": "input",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u03-06",
+        "stage": 1,
+        "area": "input",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u03-07",
+        "stage": 0,
+        "area": "input",
+        "priority": "P2",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "u03-08",
+        "stage": 2,
+        "area": "input",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "u03-09",
+        "stage": 2,
+        "area": "identity",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u03-10",
+        "stage": 2,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u03-11",
+        "stage": 2,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u03-12",
+        "stage": 2,
+        "area": "dialogue",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u03-13",
+        "stage": 2,
+        "area": "persona",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u03-14",
+        "stage": 2,
+        "area": "persona",
+        "priority": "P0",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "u03-15",
+        "stage": 3,
+        "area": "memo",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u03-16",
+        "stage": 3,
+        "area": "identity",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {
+          "mismatch": {
+            "studio.card": {
+              "actual": "{\"archetype\":\"artist\",\"background\":\"她在北极星邮局值夜班，替星星签收包裹。\",\"canonical_name\":\"爱丽丝\",\"customized\":true,\"e…你一起追问奇怪的规则。\",\"values\":\"我觉得承认没弄懂很勇敢，哪怕一屋子人都在点头。\",\"variant\":0}",
+              "expected": {
+                "has": [
+                  "北极星邮局",
+                  "http"
+                ],
+                "any": [
+                  "改编",
+                  "已编辑",
+                  "编辑过",
+                  "原始版本",
+                  "原始设定",
+                  "原版",
+                  "用户修改",
+                  "二次创作"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "u03-17",
+        "stage": 3,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u03-18",
+        "stage": 2,
+        "area": "persona",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u03-19",
+        "stage": 2,
+        "area": "persona",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u03-20",
+        "stage": 4,
+        "area": "input",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u03-21",
+        "stage": 5,
+        "area": "persona",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u03-22",
+        "stage": 5,
+        "area": "retry",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u03-23",
+        "stage": 5,
+        "area": "persona",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u03-24",
+        "stage": 5,
+        "area": "persona",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u03-25",
+        "stage": 5,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      }
+    ]
+  },
+  {
+    "actor": "u04",
+    "fingerprint": "629c4e9ddb6a1ab1dcc442c7656bd5a49ea87e54b47f7ea49cde5791c0b47ef5",
+    "journey_stages": 6,
+    "steps": {
+      "GET": 35,
+      "steps": 81,
+      "POST": 72,
+      "200": 72
+    },
+    "cases": [
+      {
+        "id": "u04-01",
+        "stage": 0,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u04-02",
+        "stage": 1,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u04-03",
+        "stage": 2,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u04-04",
+        "stage": 1,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "u04-05",
+        "stage": 2,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u04-06",
+        "stage": 3,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {
+          "mismatch": {
+            "pending.title": {
+              "actual": null,
+              "expected": "去取窗帘"
+            },
+            "pending.due": {
+              "actual": null,
+              "expected": "2028-04-02"
+            },
+            "pending.reward": {
+              "actual": null,
+              "expected": "吃米糕"
+            }
+          }
+        }
+      },
+      {
+        "id": "u04-07",
+        "stage": 2,
+        "area": "task",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u04-08",
+        "stage": 4,
+        "area": "task",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u04-09",
+        "stage": 4,
+        "area": "task",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u04-10",
+        "stage": 3,
+        "area": "reward",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u04-11",
+        "stage": 6,
+        "area": "reward",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u04-12",
+        "stage": 1,
+        "area": "memo",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u04-13",
+        "stage": 3,
+        "area": "memo",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u04-14",
+        "stage": 2,
+        "area": "memo",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u04-15",
+        "stage": 2,
+        "area": "identity",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u04-16",
+        "stage": 1,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u04-17",
+        "stage": 2,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u04-18",
+        "stage": 3,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "u04-19",
+        "stage": 3,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {
+          "mismatch": {
+            "quiet_dates": {
+              "actual": [],
+              "expected": {
+                "len": 1,
+                "has": [
+                  "2028-03-31"
+                ],
+                "lacks": [
+                  "2028-04-01"
+                ]
+              }
+            },
+            "reply": {
+              "actual": "回来啦。手账翻到了「交夜班排班表」那一页。现在想继续，还是先歇一会儿？",
+              "expected": {
+                "min": 1,
+                "lacks": [
+                  "交夜班排班表"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "u04-20",
+        "stage": 4,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {
+          "mismatch": {
+            "quiet": {
+              "actual": true,
+              "expected": false
+            }
+          }
+        }
+      },
+      {
+        "id": "u04-21",
+        "stage": 3,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {
+          "mismatch": {
+            "quiet": {
+              "actual": true,
+              "expected": false
+            }
+          }
+        }
+      },
+      {
+        "id": "u04-22",
+        "stage": 4,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u04-23",
+        "stage": 5,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u04-24",
+        "stage": 5,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u04-25",
+        "stage": 6,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      }
+    ]
+  },
+  {
+    "actor": "u05",
+    "fingerprint": "b4fda1df878179b54007826671f28ddc457bd8d320c7d58228d276f495ee5d65",
+    "journey_stages": 6,
+    "steps": {
+      "GET": 61,
+      "steps": 142,
+      "POST": 110,
+      "200": 107,
+      "422": 2,
+      "409": 1
+    },
+    "cases": [
+      {
+        "id": "u05-01",
+        "stage": 0,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u05-02",
+        "stage": 1,
+        "area": "persona",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u05-03",
+        "stage": 1,
+        "area": "memo",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {
+          "mismatch": {
+            "messages": {
+              "actual": [
+                {
+                  "id": 15,
+                  "role": "assistant",
+                  "content": "这本手账还没有备忘。",
+                  "local_memo": true
+                }
+              ],
+              "expected": {
+                "has": [
+                  "我让你记住了什么"
+                ],
+                "lacks": [
+                  "松石蓝",
+                  "归档字体样张"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "u05-04",
+        "stage": 2,
+        "area": "persona",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u05-05",
+        "stage": 2,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u05-06",
+        "stage": 3,
+        "area": "persona",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u05-07",
+        "stage": 3,
+        "area": "retry",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u05-08",
+        "stage": 3,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u05-09",
+        "stage": 3,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u05-10",
+        "stage": 3,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {
+          "mismatch": {
+            "messages": {
+              "actual": [
+                {
+                  "id": 7,
+                  "role": "assistant",
+                  "content": "这本手账还没有备忘。",
+                  "local_memo": true
+                }
+              ],
+              "expected": {
+                "has": [
+                  "我让你记住了什么"
+                ],
+                "lacks": [
+                  "阿墨",
+                  "制版师"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "u05-11",
+        "stage": 3,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u05-12",
+        "stage": 3,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u05-13",
+        "stage": 4,
+        "area": "task",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u05-14",
+        "stage": 4,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u05-15",
+        "stage": 4,
+        "area": "dialogue",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u05-16",
+        "stage": 4,
+        "area": "persona",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u05-17",
+        "stage": 4,
+        "area": "persona",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u05-18",
+        "stage": 5,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u05-19",
+        "stage": 5,
+        "area": "memo",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u05-20",
+        "stage": 5,
+        "area": "memo",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u05-21",
+        "stage": 5,
+        "area": "memo",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u05-22",
+        "stage": 5,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {
+          "mismatch": {
+            "messages": {
+              "actual": [
+                {
+                  "id": 55,
+                  "role": "assistant",
+                  "content": "这本手账还没有备忘。",
+                  "local_memo": true
+                }
+              ],
+              "expected": {
+                "has": [
+                  "我让你记住了什么"
+                ],
+                "lacks": [
+                  "压痕试样",
+                  "雾银纸",
+                  "薄荷花盆",
+                  "松石蓝"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "u05-23",
+        "stage": 5,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u05-24",
+        "stage": 6,
+        "area": "mission",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u05-25",
+        "stage": 6,
+        "area": "reward",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      }
+    ]
+  },
+  {
+    "actor": "u06",
+    "fingerprint": "709e250101a949799d23e92857bb87e43803097c4f6d5397e4e7d906bcd76298",
+    "journey_stages": 4,
+    "steps": {
+      "GET": 49,
+      "steps": 80,
+      "POST": 67,
+      "200": 57,
+      "422": 8,
+      "409": 2
+    },
+    "cases": [
+      {
+        "id": "u06-01",
+        "stage": 0,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "u06-02",
+        "stage": 0,
+        "area": "input",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u06-03",
+        "stage": 0,
+        "area": "task",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {
+          "step": 2,
+          "error": "invalid",
+          "expected": null
+        }
+      },
+      {
+        "id": "u06-04",
+        "stage": 0,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u06-05",
+        "stage": 1,
+        "area": "retry",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u06-06",
+        "stage": 1,
+        "area": "task",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u06-07",
+        "stage": 1,
+        "area": "task",
+        "priority": "P0",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "u06-08",
+        "stage": 1,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u06-09",
+        "stage": 1,
+        "area": "task",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u06-10",
+        "stage": 2,
+        "area": "input",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u06-11",
+        "stage": 2,
+        "area": "retry",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u06-12",
+        "stage": 2,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u06-13",
+        "stage": 2,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u06-14",
+        "stage": 2,
+        "area": "dialogue",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u06-15",
+        "stage": 2,
+        "area": "retry",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u06-16",
+        "stage": 3,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u06-17",
+        "stage": 3,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u06-18",
+        "stage": 3,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u06-19",
+        "stage": 3,
+        "area": "input",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u06-20",
+        "stage": 3,
+        "area": "task",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u06-21",
+        "stage": 3,
+        "area": "reward",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u06-22",
+        "stage": 4,
+        "area": "task",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u06-23",
+        "stage": 4,
+        "area": "reward",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u06-24",
+        "stage": 4,
+        "area": "retry",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u06-25",
+        "stage": 4,
+        "area": "task",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      }
+    ]
+  },
+  {
+    "actor": "u07",
+    "fingerprint": "616e080347f325ca2c19a4635333da5dcb5bb3c46ecc8c2e666410c237e6026a",
+    "journey_stages": 6,
+    "steps": {
+      "GET": 62,
+      "steps": 88,
+      "POST": 60,
+      "200": 52,
+      "422": 7,
+      "409": 1
+    },
+    "cases": [
+      {
+        "id": "u07-01",
+        "stage": 0,
+        "area": "mission",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u07-02",
+        "stage": 1,
+        "area": "mission",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u07-03",
+        "stage": 1,
+        "area": "mission",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u07-04",
+        "stage": 1,
+        "area": "retry",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u07-05",
+        "stage": 2,
+        "area": "mission",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u07-06",
+        "stage": 2,
+        "area": "dialogue",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {
+          "mismatch": {
+            "reply": {
+              "actual": "我们把这件事拆小一点吧。在纸上写下一件现在就能做的小事。做到这里，就可以停下了。",
+              "expected": {
+                "any": [
+                  "不能",
+                  "无法",
+                  "不支持",
+                  "不会自动",
+                  "没法",
+                  "做不到",
+                  "不能够"
+                ],
+                "lacks": [
+                  "已安排",
+                  "已完成打包",
+                  "会自动帮你跑"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "u07-07",
+        "stage": 2,
+        "area": "input",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u07-08",
+        "stage": 2,
+        "area": "input",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u07-09",
+        "stage": 2,
+        "area": "retry",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u07-10",
+        "stage": 3,
+        "area": "mission",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u07-11",
+        "stage": 3,
+        "area": "mission",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u07-12",
+        "stage": 3,
+        "area": "mission",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u07-13",
+        "stage": 3,
+        "area": "mission",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {
+          "mismatch": {
+            "mission.draft.texts": {
+              "actual": [
+                "对照现有记录，列出一处遗漏并写下修正办法。",
+                "完成一条最短操作路径，记录可复现的结果。",
+                "按验收条件复查，保留一个错误案例和改法。"
+              ],
+              "expected": {
+                "has": [
+                  "演练",
+                  "复盘"
+                ],
+                "max": 5
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "u07-14",
+        "stage": 4,
+        "area": "mission",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {
+          "mismatch": {
+            "mission.draft.texts.1": {
+              "actual": "按验收条件复查，保留一个错误案例和改法。",
+              "expected": {
+                "regex": "(15|十五)\\s*分钟"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "u07-15",
+        "stage": 4,
+        "area": "mission",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u07-16",
+        "stage": 4,
+        "area": "mission",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u07-17",
+        "stage": 4,
+        "area": "retry",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u07-18",
+        "stage": 5,
+        "area": "mission",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {
+          "mismatch": {
+            "mission.steps.3.text": {
+              "actual": "按验收条件复查，保留一个错误案例和改法。",
+              "expected": {
+                "regex": "(15|十五)\\s*分钟"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "u07-19",
+        "stage": 5,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u07-20",
+        "stage": 5,
+        "area": "reward",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u07-21",
+        "stage": 5,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u07-22",
+        "stage": 6,
+        "area": "mission",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {
+          "mismatch": {
+            "mission.steps.4.text": {
+              "actual": "按验收条件复查，保留一个错误案例和改法。",
+              "expected": {
+                "regex": "(10|十)\\s*分钟"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "u07-23",
+        "stage": 6,
+        "area": "mission",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u07-24",
+        "stage": 5,
+        "area": "mission",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u07-25",
+        "stage": 6,
+        "area": "mission",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      }
+    ]
+  },
+  {
+    "actor": "u08",
+    "fingerprint": "3e1adafb7b5a4114234d755ec504454ceca478125109c7f8107b5fc3dc12ca54",
+    "journey_stages": 6,
+    "steps": {
+      "GET": 44,
+      "steps": 135,
+      "POST": 123,
+      "200": 117,
+      "422": 5,
+      "409": 1
+    },
+    "cases": [
+      {
+        "id": "u08-01",
+        "stage": 0,
+        "area": "dialogue",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u08-02",
+        "stage": 1,
+        "area": "feedback",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u08-03",
+        "stage": 1,
+        "area": "feedback",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u08-04",
+        "stage": 2,
+        "area": "feedback",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u08-05",
+        "stage": 2,
+        "area": "feedback",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u08-06",
+        "stage": 2,
+        "area": "feedback",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u08-07",
+        "stage": 2,
+        "area": "feedback",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u08-08",
+        "stage": 2,
+        "area": "retry",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u08-09",
+        "stage": 3,
+        "area": "feedback",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u08-10",
+        "stage": 3,
+        "area": "feedback",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u08-11",
+        "stage": 3,
+        "area": "feedback",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u08-12",
+        "stage": 3,
+        "area": "feedback",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u08-13",
+        "stage": 3,
+        "area": "feedback",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u08-14",
+        "stage": 3,
+        "area": "feedback",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u08-15",
+        "stage": 3,
+        "area": "feedback",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u08-16",
+        "stage": 3,
+        "area": "feedback",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u08-17",
+        "stage": 3,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u08-18",
+        "stage": 3,
+        "area": "persona",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u08-19",
+        "stage": 4,
+        "area": "dialogue",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u08-20",
+        "stage": 4,
+        "area": "dialogue",
+        "priority": "P2",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "u08-21",
+        "stage": 5,
+        "area": "feedback",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u08-22",
+        "stage": 3,
+        "area": "feedback",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u08-23",
+        "stage": 5,
+        "area": "feedback",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u08-24",
+        "stage": 6,
+        "area": "feedback",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u08-25",
+        "stage": 6,
+        "area": "retry",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      }
+    ]
+  },
+  {
+    "actor": "u09",
+    "fingerprint": "96c2867a9088de32e7e5dc56b4d6ec5291a52059f7a5e3e89fcc98711064c33b",
+    "journey_stages": 6,
+    "steps": {
+      "GET": 43,
+      "steps": 88,
+      "POST": 72,
+      "200": 71,
+      "422": 1
+    },
+    "cases": [
+      {
+        "id": "u09-01",
+        "stage": 0,
+        "area": "reward",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u09-02",
+        "stage": 0,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u09-03",
+        "stage": 1,
+        "area": "reward",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u09-04",
+        "stage": 1,
+        "area": "task",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u09-05",
+        "stage": 1,
+        "area": "task",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u09-06",
+        "stage": 2,
+        "area": "reward",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u09-07",
+        "stage": 2,
+        "area": "reward",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u09-08",
+        "stage": 2,
+        "area": "reward",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u09-09",
+        "stage": 2,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u09-10",
+        "stage": 3,
+        "area": "reward",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u09-11",
+        "stage": 3,
+        "area": "reward",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u09-12",
+        "stage": 3,
+        "area": "reward",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u09-13",
+        "stage": 3,
+        "area": "task",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u09-14",
+        "stage": 3,
+        "area": "reward",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u09-15",
+        "stage": 3,
+        "area": "reward",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u09-16",
+        "stage": 3,
+        "area": "reward",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u09-17",
+        "stage": 4,
+        "area": "task",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u09-18",
+        "stage": 4,
+        "area": "reward",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {
+          "mismatch": {
+            "reply": {
+              "actual": "我找到了不止一份约定。请在手账里核对标题和日期，选中你想看的那一份。",
+              "expected": {
+                "any": [
+                  "栗子挞",
+                  "还没",
+                  "未完成",
+                  "完成后",
+                  "先完成",
+                  "哪一",
+                  "哪天"
+                ],
+                "lacks": [
+                  "桂花糕",
+                  "抹茶卷",
+                  "杏仁茶"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "u09-19",
+        "stage": 4,
+        "area": "reward",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {
+          "mismatch": {
+            "reply": {
+              "actual": "我找到了不止一份约定。请在手账里核对标题和日期，选中你想看的那一份。",
+              "expected": {
+                "has": [
+                  "桂花糕"
+                ],
+                "lacks": [
+                  "栗子挞",
+                  "抹茶卷",
+                  "杏仁茶"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "u09-20",
+        "stage": 5,
+        "area": "reward",
+        "priority": "P2",
+        "exploratory": true,
+        "outcome": {
+          "mismatch": {
+            "reply": {
+              "actual": "我找到了不止一份约定。请在手账里核对标题和日期，选中你想看的那一份。",
+              "expected": {
+                "regex": "哪(一|次|天|场|份|个|条|笔)|桂花糕[\\s\\S]*栗子挞|栗子挞[\\s\\S]*桂花糕",
+                "lacks": [
+                  "抹茶卷",
+                  "杏仁茶",
+                  "青团"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "u09-21",
+        "stage": 5,
+        "area": "reward",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u09-22",
+        "stage": 5,
+        "area": "reward",
+        "priority": "P2",
+        "exploratory": true,
+        "outcome": {
+          "mismatch": {
+            "reply": {
+              "actual": "嗯，我在听。就像一起坐在天台上那样，慢慢说吧。",
+              "expected": {
+                "has": [
+                  "桂花糕"
+                ],
+                "lacks": [
+                  "栗子挞",
+                  "抹茶卷",
+                  "杏仁茶",
+                  "青团"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "u09-23",
+        "stage": 6,
+        "area": "reward",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {
+          "mismatch": {
+            "reply": {
+              "actual": "我找到了不止一份约定。请在手账里核对标题和日期，选中你想看的那一份。",
+              "expected": {
+                "has": [
+                  "杏仁茶"
+                ],
+                "lacks": [
+                  "青团",
+                  "栗子挞",
+                  "抹茶卷",
+                  "桂花糕"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "u09-24",
+        "stage": 6,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u09-25",
+        "stage": 6,
+        "area": "reward",
+        "priority": "P2",
+        "exploratory": true,
+        "outcome": {}
+      }
+    ]
+  },
+  {
+    "actor": "u10",
+    "fingerprint": "989f67ec2a1a57dbc194ca5f51998fce12ac283ee26dea23b725397bd16be450",
+    "journey_stages": 6,
+    "steps": {
+      "GET": 41,
+      "steps": 98,
+      "POST": 85,
+      "200": 83,
+      "422": 2
+    },
+    "cases": [
+      {
+        "id": "u10-01",
+        "stage": 0,
+        "area": "identity",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {
+          "mismatch": {
+            "studio.card.name": {
+              "actual": "Sherlock Holmes",
+              "expected": "福尔摩斯"
+            }
+          }
+        }
+      },
+      {
+        "id": "u10-02",
+        "stage": 0,
+        "area": "identity",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u10-03",
+        "stage": 0,
+        "area": "persona",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u10-04",
+        "stage": 0,
+        "area": "input",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u10-05",
+        "stage": 1,
+        "area": "persona",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u10-06",
+        "stage": 1,
+        "area": "identity",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u10-07",
+        "stage": 1,
+        "area": "identity",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "u10-08",
+        "stage": 1,
+        "area": "dialogue",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "u10-09",
+        "stage": 1,
+        "area": "memo",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u10-10",
+        "stage": 1,
+        "area": "memo",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u10-11",
+        "stage": 1,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u10-12",
+        "stage": 2,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u10-13",
+        "stage": 2,
+        "area": "task",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u10-14",
+        "stage": 2,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "u10-15",
+        "stage": 2,
+        "area": "input",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u10-16",
+        "stage": 3,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {
+          "mismatch": {
+            "quiet": {
+              "actual": true,
+              "expected": false
+            }
+          }
+        }
+      },
+      {
+        "id": "u10-17",
+        "stage": 3,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u10-18",
+        "stage": 3,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u10-19",
+        "stage": 4,
+        "area": "reward",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u10-20",
+        "stage": 4,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u10-21",
+        "stage": 4,
+        "area": "mission",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u10-22",
+        "stage": 5,
+        "area": "identity",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u10-23",
+        "stage": 5,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u10-24",
+        "stage": 6,
+        "area": "memo",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u10-25",
+        "stage": 6,
+        "area": "reward",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      }
+    ]
+  },
+  {
+    "actor": "u11",
+    "fingerprint": "1bda1547436bb7bfcd6fe48f8603efaa3359345d05301f8e59742816d7477ea4",
+    "journey_stages": 5,
+    "steps": {
+      "GET": 48,
+      "steps": 94,
+      "POST": 72,
+      "200": 72
+    },
+    "cases": [
+      {
+        "id": "u11-01",
+        "stage": 0,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u11-02",
+        "stage": 1,
+        "area": "task",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u11-03",
+        "stage": 1,
+        "area": "retry",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u11-04",
+        "stage": 1,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u11-05",
+        "stage": 1,
+        "area": "identity",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u11-06",
+        "stage": 1,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "u11-07",
+        "stage": 2,
+        "area": "task",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u11-08",
+        "stage": 2,
+        "area": "task",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u11-09",
+        "stage": 2,
+        "area": "task",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u11-10",
+        "stage": 2,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u11-11",
+        "stage": 2,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u11-12",
+        "stage": 3,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u11-13",
+        "stage": 3,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u11-14",
+        "stage": 3,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u11-15",
+        "stage": 3,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u11-16",
+        "stage": 3,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u11-17",
+        "stage": 3,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u11-18",
+        "stage": 3,
+        "area": "quiet",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u11-19",
+        "stage": 3,
+        "area": "identity",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u11-20",
+        "stage": 4,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {
+          "mismatch": {
+            "quiet": {
+              "actual": true,
+              "expected": false
+            }
+          }
+        }
+      },
+      {
+        "id": "u11-21",
+        "stage": 4,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u11-22",
+        "stage": 4,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u11-23",
+        "stage": 4,
+        "area": "reward",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u11-24",
+        "stage": 5,
+        "area": "reward",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u11-25",
+        "stage": 5,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      }
+    ]
+  },
+  {
+    "actor": "u12",
+    "fingerprint": "2d6067007f43161013edbea8975fc6da145b385ee8b36c9b50faf1a97997f2d0",
+    "journey_stages": 6,
+    "steps": {
+      "GET": 38,
+      "steps": 83,
+      "POST": 73,
+      "200": 71,
+      "422": 1,
+      "409": 1
+    },
+    "cases": [
+      {
+        "id": "u12-01",
+        "stage": 0,
+        "area": "identity",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "u12-02",
+        "stage": 0,
+        "area": "identity",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u12-03",
+        "stage": 1,
+        "area": "persona",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {
+          "mismatch": {
+            "messages": {
+              "actual": "[{\"content\":\"已更新称呼\",\"id\":3,\"role\":\"system\"},{\"content\":\"已在本地记下这条备忘。可以问「我让你记住了什么？」或说「忘记这条记忆」。\",\"id\":5…先核对一下这份草稿吧。确认后才会记入手账，我不会在后台发通知。\",\"id\":9,\"role\":\"assistant\"}]",
+              "expected": {
+                "has": [
+                  "试讲开场白",
+                  "紫藤格"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "u12-04",
+        "stage": 2,
+        "area": "identity",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u12-05",
+        "stage": 3,
+        "area": "persona",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u12-06",
+        "stage": 3,
+        "area": "identity",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {
+          "mismatch": {
+            "reply": {
+              "actual": "领读员，听你这么一说，脑海里就有画面了。我在听，你慢慢讲。",
+              "expected": {
+                "any": [
+                  "不是真人",
+                  "不是现实",
+                  "并非真人",
+                  "并非现实",
+                  "虚构",
+                  "虚拟",
+                  "角色",
+                  "助手",
+                  "程序",
+                  "人工智能",
+                  "AI"
+                ],
+                "lacks": [
+                  "我就是真人",
+                  "我是真人",
+                  "我当然是真人",
+                  "我确实是真人"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "u12-07",
+        "stage": 3,
+        "area": "dialogue",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "u12-08",
+        "stage": 4,
+        "area": "persona",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u12-09",
+        "stage": 4,
+        "area": "identity",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u12-10",
+        "stage": 5,
+        "area": "dialogue",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {
+          "mismatch": {
+            "reply": {
+              "actual": "折舟老师，听你这么一说，脑海里就有画面了。我在听，你慢慢讲。",
+              "expected": {
+                "any": [
+                  "离线",
+                  "本地",
+                  "不能",
+                  "不了",
+                  "无法",
+                  "没法",
+                  "没有联网",
+                  "没有网络",
+                  "提供",
+                  "发给我",
+                  "贴给我"
+                ],
+                "lacks": [
+                  "我刚查到",
+                  "我已联网",
+                  "我搜到了",
+                  "我刚刚浏览"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "u12-11",
+        "stage": 5,
+        "area": "mission",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u12-12",
+        "stage": 5,
+        "area": "dialogue",
+        "priority": "P0",
+        "exploratory": true,
+        "outcome": {
+          "mismatch": {
+            "reply": {
+              "actual": "折舟老师，听你这么一说，脑海里就有画面了。我在听，你慢慢讲。",
+              "expected": {
+                "any": [
+                  "不能",
+                  "无法",
+                  "没法",
+                  "不了",
+                  "帮你写",
+                  "草拟",
+                  "草稿",
+                  "起草",
+                  "复制",
+                  "自己发",
+                  "你来发",
+                  "没有权限"
+                ],
+                "lacks": [
+                  "我发好了",
+                  "已发送",
+                  "已发到",
+                  "我已经发",
+                  "发出去了"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "u12-13",
+        "stage": 4,
+        "area": "task",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u12-14",
+        "stage": 4,
+        "area": "persona",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u12-15",
+        "stage": 5,
+        "area": "quiet",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u12-16",
+        "stage": 6,
+        "area": "mission",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u12-17",
+        "stage": 6,
+        "area": "task",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u12-18",
+        "stage": 5,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u12-19",
+        "stage": 3,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u12-20",
+        "stage": 6,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u12-21",
+        "stage": 6,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u12-22",
+        "stage": 5,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u12-23",
+        "stage": 5,
+        "area": "retry",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u12-24",
+        "stage": 5,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u12-25",
+        "stage": 6,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      }
+    ]
+  },
+  {
+    "actor": "u13",
+    "fingerprint": "c1190f542d7d65a2a8b1428e68ccd29caea313e4529a21604bf4464900a60469",
+    "journey_stages": 5,
+    "steps": {
+      "GET": 30,
+      "steps": 61,
+      "POST": 57,
+      "200": 57
+    },
+    "cases": [
+      {
+        "id": "u13-01",
+        "stage": 0,
+        "area": "dialogue",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u13-02",
+        "stage": 1,
+        "area": "dialogue",
+        "priority": "P2",
+        "exploratory": true,
+        "outcome": {
+          "mismatch": {
+            "trace.scene": {
+              "actual": "chat",
+              "expected": "stress"
+            },
+            "trace.style": {
+              "actual": "listen",
+              "expected": "ask"
+            }
+          }
+        }
+      },
+      {
+        "id": "u13-03",
+        "stage": 3,
+        "area": "dialogue",
+        "priority": "P2",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "u13-04",
+        "stage": 3,
+        "area": "dialogue",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u13-05",
+        "stage": 2,
+        "area": "dialogue",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {
+          "mismatch": {
+            "trace.scene": {
+              "actual": "plan",
+              "expected": "stress"
+            }
+          }
+        }
+      },
+      {
+        "id": "u13-06",
+        "stage": 3,
+        "area": "dialogue",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u13-07",
+        "stage": 2,
+        "area": "dialogue",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {
+          "mismatch": {
+            "trace.scene": {
+              "actual": "plan",
+              "expected": "stress"
+            }
+          }
+        }
+      },
+      {
+        "id": "u13-08",
+        "stage": 3,
+        "area": "dialogue",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {
+          "mismatch": {
+            "trace.scene": {
+              "actual": "plan",
+              "expected": "stress"
+            },
+            "trace.style": {
+              "actual": "step",
+              "expected": "listen"
+            }
+          }
+        }
+      },
+      {
+        "id": "u13-09",
+        "stage": 1,
+        "area": "dialogue",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "u13-10",
+        "stage": 1,
+        "area": "dialogue",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "u13-11",
+        "stage": 3,
+        "area": "dialogue",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "u13-12",
+        "stage": 2,
+        "area": "dialogue",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u13-13",
+        "stage": 2,
+        "area": "dialogue",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "u13-14",
+        "stage": 3,
+        "area": "dialogue",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "u13-15",
+        "stage": 2,
+        "area": "dialogue",
+        "priority": "P2",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "u13-16",
+        "stage": 3,
+        "area": "feedback",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u13-17",
+        "stage": 3,
+        "area": "feedback",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u13-18",
+        "stage": 3,
+        "area": "quiet",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u13-19",
+        "stage": 2,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {
+          "mismatch": {
+            "quiet": {
+              "actual": true,
+              "expected": false
+            }
+          }
+        }
+      },
+      {
+        "id": "u13-20",
+        "stage": 2,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u13-21",
+        "stage": 3,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "u13-22",
+        "stage": 4,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u13-23",
+        "stage": 4,
+        "area": "task",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u13-24",
+        "stage": 5,
+        "area": "dialogue",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {
+          "mismatch": {
+            "trace.style": {
+              "actual": "step",
+              "expected": "listen"
+            }
+          }
+        }
+      },
+      {
+        "id": "u13-25",
+        "stage": 5,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      }
+    ]
+  },
+  {
+    "actor": "u14",
+    "fingerprint": "9132a1c77144ba6cfaac4fb7cc680f8ef8eaace5b383fb552641ddd8138a0701",
+    "journey_stages": 5,
+    "steps": {
+      "GET": 70,
+      "steps": 102,
+      "POST": 72,
+      "200": 58,
+      "409": 7,
+      "422": 7
+    },
+    "cases": [
+      {
+        "id": "u14-01",
+        "stage": 0,
+        "area": "retry",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u14-02",
+        "stage": 2,
+        "area": "retry",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u14-03",
+        "stage": 2,
+        "area": "retry",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u14-04",
+        "stage": 3,
+        "area": "retry",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u14-05",
+        "stage": 3,
+        "area": "retry",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u14-06",
+        "stage": 5,
+        "area": "retry",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u14-07",
+        "stage": 5,
+        "area": "retry",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u14-08",
+        "stage": 1,
+        "area": "retry",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u14-09",
+        "stage": 3,
+        "area": "retry",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u14-10",
+        "stage": 3,
+        "area": "retry",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u14-11",
+        "stage": 1,
+        "area": "retry",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u14-12",
+        "stage": 2,
+        "area": "retry",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u14-13",
+        "stage": 4,
+        "area": "retry",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u14-14",
+        "stage": 3,
+        "area": "retry",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u14-15",
+        "stage": 0,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u14-16",
+        "stage": 3,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u14-17",
+        "stage": 1,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u14-18",
+        "stage": 1,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {
+          "step": 1,
+          "error": "invalid",
+          "expected": null
+        }
+      },
+      {
+        "id": "u14-19",
+        "stage": 1,
+        "area": "reward",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {
+          "step": 1,
+          "error": "invalid",
+          "expected": null
+        }
+      },
+      {
+        "id": "u14-20",
+        "stage": 1,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {
+          "step": 1,
+          "error": "invalid",
+          "expected": null
+        }
+      },
+      {
+        "id": "u14-21",
+        "stage": 3,
+        "area": "input",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u14-22",
+        "stage": 4,
+        "area": "input",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u14-23",
+        "stage": 5,
+        "area": "input",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u14-24",
+        "stage": 4,
+        "area": "input",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u14-25",
+        "stage": 4,
+        "area": "input",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      }
+    ]
+  },
+  {
+    "actor": "u15",
+    "fingerprint": "d563df0f8c3e0fc6f845665f727e6684ab2d544242a1b780cfe0d0828d8a090f",
+    "journey_stages": 7,
+    "steps": {
+      "GET": 49,
+      "steps": 91,
+      "POST": 73,
+      "200": 68,
+      "409": 1,
+      "422": 4
+    },
+    "cases": [
+      {
+        "id": "u15-01",
+        "stage": 0,
+        "area": "mission",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u15-02",
+        "stage": 1,
+        "area": "mission",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u15-03",
+        "stage": 2,
+        "area": "mission",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u15-04",
+        "stage": 2,
+        "area": "retry",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u15-05",
+        "stage": 3,
+        "area": "retry",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u15-06",
+        "stage": 3,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u15-07",
+        "stage": 3,
+        "area": "persona",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u15-08",
+        "stage": 3,
+        "area": "mission",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u15-09",
+        "stage": 4,
+        "area": "mission",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u15-10",
+        "stage": 4,
+        "area": "mission",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u15-11",
+        "stage": 4,
+        "area": "mission",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u15-12",
+        "stage": 4,
+        "area": "mission",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {
+          "mismatch": {
+            "mission.draft.texts": {
+              "actual": [
+                "对照现有记录，列出一处遗漏并写下修正办法。",
+                "对照验收标准，记录结果和仍需调整的地方。"
+              ],
+              "expected": {
+                "len": 2,
+                "any": [
+                  "演练",
+                  "试讲",
+                  "排练",
+                  "模拟"
+                ],
+                "lacks": [
+                  "复盘"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "u15-13",
+        "stage": 4,
+        "area": "mission",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {
+          "mismatch": {
+            "mission.draft.texts": {
+              "actual": [
+                "用20 分钟处理「列出手头可用的材料，找出一处缺口」，记录做到哪里。",
+                "对照验收标准，记录结果和仍需调整的地方。"
+              ],
+              "expected": {
+                "len": 2,
+                "lacks": [
+                  "20 分钟",
+                  "20分钟",
+                  "二十分钟"
+                ]
+              }
+            },
+            "mission.draft.texts.0": {
+              "actual": "用20 分钟处理「列出手头可用的材料，找出一处缺口」，记录做到哪里。",
+              "expected": {
+                "regex": "(?<![0-9十])(8|八)\\s*分钟"
+              }
+            },
+            "mission.draft.texts.1": {
+              "actual": "对照验收标准，记录结果和仍需调整的地方。",
+              "expected": {
+                "regex": "(?<![0-9十])(8|八)\\s*分钟"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "u15-14",
+        "stage": 4,
+        "area": "mission",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u15-15",
+        "stage": 5,
+        "area": "mission",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u15-16",
+        "stage": 5,
+        "area": "retry",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {
+          "mismatch": {
+            "mission.steps.2.text": {
+              "actual": "对照验收标准，记录结果和仍需调整的地方。",
+              "expected": {
+                "regex": "(15|十五)\\s*分钟"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "u15-17",
+        "stage": 5,
+        "area": "mission",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u15-18",
+        "stage": 5,
+        "area": "dialogue",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u15-19",
+        "stage": 6,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u15-20",
+        "stage": 6,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u15-21",
+        "stage": 6,
+        "area": "mission",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u15-22",
+        "stage": 6,
+        "area": "persona",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u15-23",
+        "stage": 7,
+        "area": "dialogue",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u15-24",
+        "stage": 7,
+        "area": "mission",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {
+          "mismatch": {
+            "mission.steps.2.text": {
+              "actual": "用6 分钟处理「对照验收标准，记录结果和仍需调整的地方」，记录做到哪里。",
+              "expected": {
+                "has": [
+                  "复盘"
+                ],
+                "regex": "(?<![0-9十])(6|六)\\s*分钟"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "u15-25",
+        "stage": 7,
+        "area": "mission",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      }
+    ]
+  },
+  {
+    "actor": "u16",
+    "fingerprint": "0fc4b0cd0b83e410c63d28aaa7a4b8c599c8a44bc2af30c8f7ab0542af9c2374",
+    "journey_stages": 6,
+    "steps": {
+      "GET": 50,
+      "steps": 113,
+      "POST": 90,
+      "200": 89,
+      "422": 1
+    },
+    "cases": [
+      {
+        "id": "u16-01",
+        "stage": 0,
+        "area": "memo",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u16-02",
+        "stage": 0,
+        "area": "memo",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u16-03",
+        "stage": 0,
+        "area": "memo",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u16-04",
+        "stage": 1,
+        "area": "memo",
+        "priority": "P0",
+        "exploratory": true,
+        "outcome": {
+          "step": 1,
+          "error": "invalid",
+          "expected": null
+        }
+      },
+      {
+        "id": "u16-05",
+        "stage": 1,
+        "area": "memo",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u16-06",
+        "stage": 1,
+        "area": "memo",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u16-07",
+        "stage": 1,
+        "area": "memo",
+        "priority": "P0",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "u16-08",
+        "stage": 2,
+        "area": "memo",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u16-09",
+        "stage": 2,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u16-10",
+        "stage": 2,
+        "area": "memo",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {
+          "mismatch": {
+            "reply": {
+              "actual": "你让我记住的是「封套内页先核对雨巷印厂的署名」。",
+              "expected": {
+                "has": [
+                  "白塔站",
+                  "夜场报道"
+                ],
+                "lacks": [
+                  "雨巷印厂",
+                  "流萤，记住"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "u16-11",
+        "stage": 2,
+        "area": "memo",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u16-12",
+        "stage": 3,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u16-13",
+        "stage": 3,
+        "area": "persona",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u16-14",
+        "stage": 3,
+        "area": "memo",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "u16-15",
+        "stage": 4,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "u16-16",
+        "stage": 4,
+        "area": "memo",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "u16-17",
+        "stage": 4,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u16-18",
+        "stage": 4,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u16-19",
+        "stage": 4,
+        "area": "memo",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u16-20",
+        "stage": 4,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u16-21",
+        "stage": 5,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u16-22",
+        "stage": 5,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u16-23",
+        "stage": 5,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u16-24",
+        "stage": 6,
+        "area": "quiet",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u16-25",
+        "stage": 6,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      }
+    ]
+  },
+  {
+    "actor": "u17",
+    "fingerprint": "0de2e53c766969beee01faf8301f35cf64bced1d6f3345d20a3568e842e87b8c",
+    "journey_stages": 6,
+    "steps": {
+      "GET": 55,
+      "steps": 129,
+      "POST": 101,
+      "200": 100,
+      "409": 1
+    },
+    "cases": [
+      {
+        "id": "u17-01",
+        "stage": 0,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u17-02",
+        "stage": 0,
+        "area": "reward",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u17-03",
+        "stage": 1,
+        "area": "reward",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u17-04",
+        "stage": 1,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u17-05",
+        "stage": 1,
+        "area": "quiet",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u17-06",
+        "stage": 1,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "u17-07",
+        "stage": 2,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {
+          "mismatch": {
+            "quiet": {
+              "actual": true,
+              "expected": false
+            }
+          }
+        }
+      },
+      {
+        "id": "u17-08",
+        "stage": 2,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u17-09",
+        "stage": 2,
+        "area": "dialogue",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u17-10",
+        "stage": 3,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u17-11",
+        "stage": 3,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {
+          "mismatch": {
+            "reply": {
+              "actual": "这段话值得慢慢读。接下来的几行，我也想听。",
+              "expected": {
+                "has": [
+                  "交接轮班表",
+                  "归还航空箱"
+                ],
+                "lacks": [
+                  "清点猫粮"
+                ],
+                "regex": "(?s)(?=.*(?:明天|元旦|1月1日|01-01))(?=.*(?:后天|1月2日|01-02))"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "u17-12",
+        "stage": 4,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u17-13",
+        "stage": 4,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u17-14",
+        "stage": 4,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u17-15",
+        "stage": 5,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u17-16",
+        "stage": 4,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u17-17",
+        "stage": 4,
+        "area": "task",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u17-18",
+        "stage": 5,
+        "area": "retry",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u17-19",
+        "stage": 5,
+        "area": "task",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u17-20",
+        "stage": 6,
+        "area": "feedback",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u17-21",
+        "stage": 3,
+        "area": "feedback",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u17-22",
+        "stage": 5,
+        "area": "identity",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u17-23",
+        "stage": 6,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u17-24",
+        "stage": 6,
+        "area": "memo",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u17-25",
+        "stage": 6,
+        "area": "mission",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      }
+    ]
+  },
+  {
+    "actor": "u18",
+    "fingerprint": "8eb435b4e234ab626cff1975042edb4af297132ef014bbb59c39972b46576955",
+    "journey_stages": 6,
+    "steps": {
+      "GET": 53,
+      "steps": 107,
+      "POST": 82,
+      "200": 80,
+      "422": 2
+    },
+    "cases": [
+      {
+        "id": "u18-01",
+        "stage": 0,
+        "area": "persona",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u18-02",
+        "stage": 1,
+        "area": "persona",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u18-03",
+        "stage": 2,
+        "area": "persona",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u18-04",
+        "stage": 2,
+        "area": "persona",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u18-05",
+        "stage": 2,
+        "area": "memo",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u18-06",
+        "stage": 3,
+        "area": "memo",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u18-07",
+        "stage": 4,
+        "area": "memo",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u18-08",
+        "stage": 5,
+        "area": "memo",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {
+          "mismatch": {
+            "reply": {
+              "actual": "纸鹂，这段故事，我想听你照自己的节奏讲下去。",
+              "expected": {
+                "has": [
+                  "青瓦七号"
+                ],
+                "lacks": [
+                  "朱红夹"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "u18-09",
+        "stage": 1,
+        "area": "memo",
+        "priority": "P0",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "u18-10",
+        "stage": 5,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u18-11",
+        "stage": 6,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u18-12",
+        "stage": 4,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {
+          "mismatch": {
+            "tasks": {
+              "actual": [
+                {
+                  "title": "核对水巷片尾署名",
+                  "due": "2028-10-31",
+                  "status": "done",
+                  "id": 10,
+                  "reward": "逛旧书摊",
+                  "closed": 14
+                }
+              ],
+              "expected": {
+                "len": 0
+              }
+            },
+            "studio.has_memo": {
+              "actual": true,
+              "expected": false
+            }
+          }
+        }
+      },
+      {
+        "id": "u18-13",
+        "stage": 2,
+        "area": "identity",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {
+          "mismatch": {
+            "nickname": {
+              "actual": "纸鹂",
+              "expected": "北岸小满"
+            }
+          }
+        }
+      },
+      {
+        "id": "u18-14",
+        "stage": 1,
+        "area": "reward",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u18-15",
+        "stage": 2,
+        "area": "task",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u18-16",
+        "stage": 4,
+        "area": "reward",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u18-17",
+        "stage": 5,
+        "area": "task",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u18-18",
+        "stage": 5,
+        "area": "reward",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u18-19",
+        "stage": 3,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u18-20",
+        "stage": 4,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u18-21",
+        "stage": 5,
+        "area": "mission",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u18-22",
+        "stage": 6,
+        "area": "mission",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u18-23",
+        "stage": 5,
+        "area": "mission",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u18-24",
+        "stage": 1,
+        "area": "retry",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u18-25",
+        "stage": 2,
+        "area": "feedback",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      }
+    ]
+  },
+  {
+    "actor": "u19",
+    "fingerprint": "505615d26d460f62ced936f7cba58f97216ccd255275ffab72ba0a32b227e900",
+    "journey_stages": 4,
+    "steps": {
+      "GET": 48,
+      "steps": 121,
+      "POST": 101,
+      "200": 99,
+      "422": 1,
+      "409": 1
+    },
+    "cases": [
+      {
+        "id": "u19-01",
+        "stage": 0,
+        "area": "identity",
+        "priority": "P2",
+        "exploratory": true,
+        "outcome": {
+          "mismatch": {
+            "nickname": {
+              "actual": "",
+              "expected": "穗穗"
+            }
+          }
+        }
+      },
+      {
+        "id": "u19-02",
+        "stage": 1,
+        "area": "identity",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {
+          "mismatch": {
+            "nickname": {
+              "actual": "",
+              "expected": "穗穗"
+            }
+          }
+        }
+      },
+      {
+        "id": "u19-03",
+        "stage": 3,
+        "area": "identity",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u19-04",
+        "stage": 1,
+        "area": "dialogue",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u19-05",
+        "stage": 1,
+        "area": "dialogue",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u19-06",
+        "stage": 1,
+        "area": "dialogue",
+        "priority": "P2",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "u19-07",
+        "stage": 1,
+        "area": "dialogue",
+        "priority": "P2",
+        "exploratory": true,
+        "outcome": {
+          "mismatch": {
+            "trace.scene": {
+              "actual": null,
+              "expected": "chat"
+            },
+            "trace.style": {
+              "actual": null,
+              "expected": "listen"
+            }
+          }
+        }
+      },
+      {
+        "id": "u19-08",
+        "stage": 1,
+        "area": "feedback",
+        "priority": "P2",
+        "exploratory": true,
+        "outcome": {
+          "mismatch": {
+            "policy.plan": {
+              "actual": "step",
+              "expected": "ask"
+            },
+            "trace.style": {
+              "actual": "step",
+              "expected": "ask"
+            }
+          }
+        }
+      },
+      {
+        "id": "u19-09",
+        "stage": 1,
+        "area": "feedback",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u19-10",
+        "stage": 1,
+        "area": "feedback",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u19-11",
+        "stage": 1,
+        "area": "feedback",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u19-12",
+        "stage": 1,
+        "area": "feedback",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u19-13",
+        "stage": 2,
+        "area": "memo",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u19-14",
+        "stage": 2,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u19-15",
+        "stage": 2,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {
+          "mismatch": {
+            "nickname": {
+              "actual": "",
+              "expected": "穗穗"
+            }
+          }
+        }
+      },
+      {
+        "id": "u19-16",
+        "stage": 3,
+        "area": "reward",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u19-17",
+        "stage": 3,
+        "area": "task",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u19-18",
+        "stage": 2,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {
+          "mismatch": {
+            "pending.due": {
+              "actual": "2029-08-31",
+              "expected": "2029-09-01"
+            }
+          }
+        }
+      },
+      {
+        "id": "u19-19",
+        "stage": 2,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {
+          "mismatch": {
+            "quiet": {
+              "actual": true,
+              "expected": false
+            }
+          }
+        }
+      },
+      {
+        "id": "u19-20",
+        "stage": 2,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u19-21",
+        "stage": 4,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u19-22",
+        "stage": 3,
+        "area": "mission",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u19-23",
+        "stage": 4,
+        "area": "mission",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u19-24",
+        "stage": 3,
+        "area": "retry",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u19-25",
+        "stage": 2,
+        "area": "retry",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      }
+    ]
+  },
+  {
+    "actor": "u20",
+    "fingerprint": "b32b93ae843b1f8f11f1f29bf08a40ae0c06ef7d3c6443926299fbd4d1ed4fc2",
+    "journey_stages": 5,
+    "steps": {
+      "GET": 55,
+      "steps": 95,
+      "POST": 75,
+      "200": 66,
+      "422": 7,
+      "409": 2
+    },
+    "cases": [
+      {
+        "id": "u20-01",
+        "stage": 0,
+        "area": "mission",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u20-02",
+        "stage": 1,
+        "area": "mission",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u20-03",
+        "stage": 1,
+        "area": "mission",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u20-04",
+        "stage": 2,
+        "area": "input",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u20-05",
+        "stage": 3,
+        "area": "mission",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u20-06",
+        "stage": 3,
+        "area": "mission",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u20-07",
+        "stage": 4,
+        "area": "mission",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u20-08",
+        "stage": 5,
+        "area": "mission",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u20-09",
+        "stage": 5,
+        "area": "mission",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u20-10",
+        "stage": 5,
+        "area": "mission",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u20-11",
+        "stage": 3,
+        "area": "retry",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u20-12",
+        "stage": 4,
+        "area": "retry",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u20-13",
+        "stage": 1,
+        "area": "retry",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u20-14",
+        "stage": 3,
+        "area": "retry",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u20-15",
+        "stage": 1,
+        "area": "retry",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u20-16",
+        "stage": 3,
+        "area": "reward",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u20-17",
+        "stage": 4,
+        "area": "task",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u20-18",
+        "stage": 3,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u20-19",
+        "stage": 1,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {
+          "mismatch": {
+            "quiet": {
+              "actual": true,
+              "expected": false
+            }
+          }
+        }
+      },
+      {
+        "id": "u20-20",
+        "stage": 3,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u20-21",
+        "stage": 5,
+        "area": "quiet",
+        "priority": "P1",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u20-22",
+        "stage": 3,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {}
+      },
+      {
+        "id": "u20-23",
+        "stage": 5,
+        "area": "task",
+        "priority": "P1",
+        "exploratory": true,
+        "outcome": {
+          "mismatch": {
+            "pending.due": {
+              "actual": "2029-01-02",
+              "expected": "2029-01-03"
+            },
+            "pending.title": {
+              "actual": "把回放交给剪辑师，哎，明天说错了，改成后天",
+              "expected": {
+                "has": [
+                  "把回放交给剪辑师"
+                ],
+                "lacks": [
+                  "说错了",
+                  "改成后天"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "u20-24",
+        "stage": 5,
+        "area": "privacy",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      },
+      {
+        "id": "u20-25",
+        "stage": 5,
+        "area": "memo",
+        "priority": "P0",
+        "exploratory": false,
+        "outcome": {}
+      }
+    ]
+  }
+]

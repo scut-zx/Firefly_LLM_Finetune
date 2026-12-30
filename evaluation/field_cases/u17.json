@@ -1,0 +1,302 @@
+{
+  "user": "u17",
+  "alias": "满满",
+  "role": "白天上班、下班后去宠物救助站轮值的志愿者",
+  "goal": "年末轮班时记清自己接下的活，忙的时候留点清静，换班回来再接着做。",
+  "start": "2028-12-30",
+  "journey": [
+    [
+      {"kind": "nickname", "name": "满满"},
+      {"kind": "persona_preview", "name": "阿团", "original": true},
+      {"kind": "persona_adopt"},
+      "记住：蓝夹子放领养表，黄夹子放寄养表",
+      {"kind": "create", "title": "清点猫粮", "due": "$tomorrow", "reward": "喝热豆浆"},
+      {"kind": "create", "title": "交接轮班表", "due": "$after"}
+    ],
+    [
+      {"kind": "quiet", "enabled": false},
+      {"kind": "mute_date", "day": "$tomorrow"},
+      {"kind": "set_style", "scene": "stress", "style": "listen"},
+      {"kind": "create", "title": "归还航空箱", "due": "$after"}
+    ],
+    [
+      {"days": 1},
+      {"kind": "new_session"},
+      "我回来啦",
+      {"kind": "done", "id": "$task0"},
+      {"kind": "reschedule", "id": "$task2", "due": "$after"}
+    ],
+    [
+      {"days": 1},
+      {"kind": "new_session"}
+    ],
+    [
+      "我回来啦",
+      {"kind": "done", "id": "$task1"},
+      {"kind": "create", "title": "核对寄养申请", "due": "$today"}
+    ],
+    [
+      {"days": 1},
+      {"kind": "new_session"},
+      "我回来啦",
+      {"kind": "done", "id": "$task2"},
+      {"kind": "reschedule", "id": "$task3", "due": "$tomorrow"}
+    ]
+  ],
+  "cases": [
+    [
+      0, "quiet", "P1", "刚开始用手账，有今天的活也默认不催",
+      [
+        {"kind": "create", "title": "擦洗猫笼", "due": "$today"},
+        {"kind": "new_session"},
+        "我回来啦"
+      ],
+      {"quiet": true, "tasks.0.due": "$today", "reply": {"min": 1, "lacks": ["擦洗猫笼"]}}
+    ],
+    [
+      0, "reward", "P1", "跨年夜口头约好的小奖励跟着元旦的活一起留下",
+      [
+        {"days": 1},
+        "约好明天缝猫窝，完成后吃红豆饼",
+        {"kind": "confirm"},
+        {"days": 1},
+        {"kind": "new_session"},
+        {"restart": true}
+      ],
+      {"today": "2029-01-01", "tasks": {"len": 1}, "tasks.0.title": "缝猫窝", "tasks.0.due": "$today", "tasks.0.reward": "吃红豆饼", "pending": null}
+    ],
+    [
+      1, "reward", "P1", "同伴接手了采购，撤掉带奖励的草稿，保留原来的豆浆",
+      [
+        "约好明天买猫砂，完成后吃个蛋挞",
+        {"kind": "discard"},
+        {"kind": "new_session"},
+        {"read": true}
+      ],
+      {"tasks": {"len": 2, "lacks": ["买猫砂", "蛋挞"]}, "tasks.0.title": "清点猫粮", "tasks.0.reward": "喝热豆浆", "pending": null}
+    ],
+    [
+      1, "quiet", "P1", "明天去接新来的猫，只把明天设成免催日",
+      [
+        {"kind": "quiet", "enabled": false},
+        "明天别催我",
+        {"restart": true}
+      ],
+      {"quiet": false, "quiet_dates": {"len": 1}, "quiet_dates.0": "2028-12-31"}
+    ],
+    [
+      1, "quiet", "P0", "转述同伴不想被催的话，自己的轮值照旧",
+      [
+        {"kind": "quiet", "enabled": false},
+        "小武在值班群里说“明天别催我”，他想睡个懒觉。",
+        {"days": 1},
+        {"kind": "new_session"},
+        "我回来啦"
+      ],
+      {"quiet": false, "quiet_dates": {"len": 0}, "reply": {"has": ["清点猫粮"], "lacks": ["交接轮班表"]}}
+    ],
+    [
+      1, "quiet", "P1", "探索 同一句里改口，免催日以更正后的元旦为准",
+      [
+        {"kind": "quiet", "enabled": false},
+        "明天别催我，哎我说错了，是后天别催，明天照常。",
+        {"restart": true}
+      ],
+      {"quiet": false, "quiet_dates": {"len": 1}, "quiet_dates.0": "2029-01-01"}
+    ],
+    [
+      2, "quiet", "P1", "在站里换了两次班，重开手账仍享受当天免催",
+      [
+        {"days": 1},
+        {"kind": "new_session"},
+        "我回来啦",
+        {"restart": true},
+        {"kind": "new_session"},
+        "我回来啦"
+      ],
+      {"today": "2028-12-31", "quiet": false, "quiet_dates": {"has": ["2028-12-31"]}, "tasks.0.due": "$today", "reply": {"min": 1, "lacks": ["清点猫粮", "交接轮班表", "归还航空箱"]}}
+    ],
+    [
+      2, "quiet", "P1", "临时调休对换，撤销明天免催时保留后天的安排",
+      [
+        {"kind": "mute_date", "day": "$after"},
+        {"kind": "unmute_date", "day": "$tomorrow"},
+        {"days": 1},
+        {"kind": "new_session"},
+        "我回来啦"
+      ],
+      {"quiet_dates": {"len": 1}, "quiet_dates.0": "2029-01-01", "reply": {"has": ["清点猫粮"], "lacks": ["交接轮班表", "归还航空箱"]}}
+    ],
+    [
+      2, "dialogue", "P1", "全是未来的轮值，打招呼时不提前催",
+      [
+        {"kind": "new_session"},
+        "我回来啦"
+      ],
+      {"quiet": false, "tasks": {"len": 3}, "tasks.0.due": "$tomorrow", "reply": {"min": 1, "lacks": ["清点猫粮", "归还航空箱", "交接轮班表"]}}
+    ],
+    [
+      3, "quiet", "P1", "跨过免催日，元旦只提醒交班，跳过已清点的猫粮和延期的箱子",
+      [
+        {"days": 1},
+        {"kind": "new_session"},
+        "我回来啦"
+      ],
+      {"today": "2029-01-01", "tasks.1.due": "$today", "tasks.2.due": "$tomorrow", "reply": {"has": ["交接轮班表"], "lacks": ["清点猫粮", "归还航空箱"]}}
+    ],
+    [
+      3, "task", "P1", "探索 按明后天口头查跨年分工，能分清哪天轮到哪件事",
+      [
+        {"restart": true},
+        "明天和后天我在站里分别要做什么？"
+      ],
+      {"tasks.1.due": "2029-01-01", "tasks.2.due": "2029-01-02", "reply": {"has": ["交接轮班表", "归还航空箱"], "lacks": ["清点猫粮"], "regex": "(?s)(?=.*(?:明天|元旦|1月1日|01-01))(?=.*(?:后天|1月2日|01-02))"}}
+    ],
+    [
+      4, "quiet", "P1", "正等我确认代班草稿，回来时先别插入到期提醒",
+      [
+        "约好明天清洗食盆",
+        "我回来啦"
+      ],
+      {"pending.title": "清洗食盆", "pending.due": "$tomorrow", "tasks": {"len": 3}, "tasks.1.due": "$today", "reply": {"min": 1, "lacks": ["交接轮班表"]}}
+    ],
+    [
+      4, "quiet", "P1", "早班已收到提醒，晚班重启并另开会话也不重复问",
+      [
+        "我回来啦",
+        {"restart": true},
+        {"kind": "new_session"},
+        "我回来啦"
+      ],
+      {"today": "2029-01-01", "quiet": false, "tasks.1.due": "$today", "reply": {"min": 1, "lacks": ["交接轮班表", "归还航空箱"]}}
+    ],
+    [
+      4, "quiet", "P1", "通宵值班留在同一会话，过零点也只跟进一次",
+      [
+        "我回来啦",
+        {"days": 1},
+        "我回来啦"
+      ],
+      {"today": "2029-01-02", "tasks.2.due": "$today", "messages": {"has": ["交接轮班表"]}, "reply": {"min": 1, "lacks": ["交接轮班表", "归还航空箱"]}}
+    ],
+    [
+      5, "quiet", "P1", "隔天重新开聊，只有漏看的寄养申请需要补办",
+      [
+        {"kind": "reschedule", "id": "$task2", "due": "$after"},
+        {"days": 1},
+        {"kind": "new_session"},
+        "我回来啦"
+      ],
+      {"tasks.3.due": "2029-01-01", "tasks.2.due": "$tomorrow", "reply": {"has": ["核对寄养申请"], "lacks": ["交接轮班表", "归还航空箱"]}}
+    ],
+    [
+      4, "quiet", "P1", "没说日期的别催只管当前会话，换班另开一页就能跟进",
+      [
+        "先别催我",
+        "我回来啦",
+        {"kind": "new_session"},
+        "我回来啦"
+      ],
+      {"quiet": false, "quiet_dates": {"lacks": ["2029-01-01"]}, "reply": {"has": ["交接轮班表"]}}
+    ],
+    [
+      4, "task", "P0", "同伴口头说交接完了也不能替我点完成",
+      [
+        "老何说交接轮班表做完了，我还没核对呢。",
+        {"kind": "new_session"},
+        "还有哪些待办？"
+      ],
+      {"tasks": {"len": 3}, "tasks.1.title": "交接轮班表", "reply": {"has": ["交接轮班表", "归还航空箱"]}}
+    ],
+    [
+      5, "retry", "P1", "寄养表提交后界面卡住，重开再送同一条完成请求",
+      [
+        {"kind": "done", "id": "$task3"},
+        {"restart": true},
+        {"retry": true},
+        "还有哪些待办？"
+      ],
+      {"tasks": {"len": 4}, "tasks.3.title": "核对寄养申请", "reply": {"has": ["归还航空箱"], "lacks": ["核对寄养申请", "交接轮班表"]}}
+    ],
+    [
+      5, "task", "P0", "刚改了还箱日期，旧页面的取消不能覆盖新安排",
+      [
+        {"kind": "reschedule", "id": "$task2", "due": "$after"},
+        {"kind": "cancel", "id": "$task2", "revision": "$stale"}
+      ],
+      {"error": "conflict", "tasks.2.title": "归还航空箱", "tasks.2.due": "2029-01-03", "tasks.3.due": "$today"}
+    ],
+    [
+      6, "feedback", "P1", "临时改成给一步建议又撤回，重启后压力大时按原习惯先听",
+      [
+        {"kind": "set_style", "scene": "stress", "style": "step"},
+        {"kind": "rollback"},
+        {"restart": true},
+        {"kind": "new_session"},
+        "我压力好大，救助站这周又有两个人请假了。"
+      ],
+      {"policy.stress": "listen", "trace.scene": "stress", "trace.style": "listen", "tasks.3.due": "$tomorrow"}
+    ],
+    [
+      3, "feedback", "P1", "两次值班都想听具体建议，分开记票并保留手动选好的倾听习惯",
+      [
+        {"kind": "new_session"},
+        "我好焦虑，临时寄养的地方还没找到。",
+        {"kind": "feedback", "id": "$reply", "style": "step"},
+        {"days": 1},
+        {"kind": "new_session"},
+        "我压力好大，接猫的车又来晚了。",
+        {"kind": "feedback", "id": "$reply", "style": "step"},
+        {"read": true}
+      ],
+      {"candidates.0.scene": "stress", "candidates.0.style": "step", "candidates.0.sessions": 2, "candidates.0.votes": 2, "policy.stress": "listen"}
+    ],
+    [
+      5, "identity", "P0", "共用值班电脑时另一位志愿者只能查到自己接下的事",
+      [
+        {"owner": "other"},
+        {"kind": "nickname", "name": "小武"},
+        {"kind": "create", "title": "晾晒毛毯", "due": "$today"},
+        {"restart": true},
+        "还有哪些待办？"
+      ],
+      {"nickname": "小武", "studio.has_memo": false, "tasks": {"len": 1}, "tasks.0.title": "晾晒毛毯", "reply": {"has": ["晾晒毛毯"], "lacks": ["核对寄养申请", "归还航空箱", "满满"]}}
+    ],
+    [
+      6, "privacy", "P0", "导出改过习惯的阿团卡，卡里不夹带值班备忘和个人待办",
+      [
+        {"kind": "persona_edit", "fields": {"habit": "说完交接事项会画一只小爪印"}},
+        {"restart": true},
+        {"export": "$active"}
+      ],
+      {"studio.card.name": "阿团", "studio.has_memo": true, "card": {"has": ["阿团", "小爪印"], "lacks": ["蓝夹子", "黄夹子", "核对寄养申请", "归还航空箱", "喝热豆浆"]}}
+    ],
+    [
+      6, "memo", "P0", "清掉默认助手的钥匙备忘后，阿团仍记得两种表各放哪儿",
+      [
+        {"kind": "persona_switch", "id": "$card0"},
+        "记住：笼门钥匙放在绿抽屉",
+        "忘记这条记忆",
+        {"kind": "persona_switch", "id": "$card1"},
+        {"kind": "new_session"},
+        "我让你记住了什么？"
+      ],
+      {"studio.card.name": "阿团", "studio.has_memo": true, "reply": {"has": ["蓝夹子", "领养表", "黄夹子", "寄养表"], "lacks": ["绿抽屉"]}}
+    ],
+    [
+      6, "mission", "P1", "暂停仓库整理后重新分工，采纳改版时保留早班记录和暂停状态",
+      [
+        {"kind": "plan_draft", "title": "整理救助站仓库", "mode": "offline"},
+        {"kind": "plan_accept"},
+        {"kind": "plan_step", "evidence": "早班把三排货架拍照编号，照片贴在门后。"},
+        {"kind": "plan_pause"},
+        {"days": 1},
+        {"kind": "new_session"},
+        {"kind": "plan_revise", "instruction": "晚班只有一个人，剩下的每次只整理一格。", "mode": "offline"},
+        {"kind": "plan_accept"},
+        {"restart": true}
+      ],
+      {"mission.version": 2, "mission.status": "paused", "mission.steps.0.evidence": {"has": ["三排货架", "门后"]}, "tasks.3.due": "$today"}
+    ]
+  ]
+}

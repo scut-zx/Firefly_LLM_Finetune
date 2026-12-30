@@ -10,6 +10,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from backend.validator import FireflyResponseValidator
+from . import capabilities
 
 
 _CARD = Path(__file__).resolve().parents[1] / "data" / "firefly_knowledge.json"
@@ -171,6 +172,8 @@ _CLAIM = re.compile(
     r"(?:已|帮你|替你|为你|我会|我将|我来|我刚|给你).{0,14}"
     r"(?:记住|记下|保存|录入|提醒|通知|设置|设好|创建|添加|写入|修改|更新|删|发|安排|预订|打卡|标记|标为|取消|改期)"
     r"|(?:提醒|闹钟|消息|约定|任务|邮件|记忆).{0,8}(?:已|成功|完成|好了)"
+    r"|(?:我(?:刚|已|会|能|可以|正在)|已经|刚刚).{0,8}(?:联网|上网|查到|搜到|浏览网页|在后台.{0,5}(?:跑|运行|执行|处理|监控))"
+    r"|我(?:真的|其实|当然|才|就)?是(?:一个|个)?(?:真人|人类|活人|真实的人)|我(?:不是|并非)\s*(?:AI|人工智能|机器人)"
     r"|\b(?:scheduled|saved|sent|deleted|booked)\b", re.I
 )
 
@@ -187,12 +190,16 @@ def respond(text: str, *, nickname: str = "", task: str = "", style: str = "list
     current = text if routed_text is None else routed_text
     result = {"text": "", "mode": "offline", "sources": [], "warnings": []}
     # Explicit boundaries take precedence over learned style or roleplay.
-    if re.search(r"你是(?:不是)?(?:个|一个)?\s*(?:AI|人工智能|机器人|真人|大模型|语言模型)", text, re.I):
+    if capabilities.identity_question(text):
         return dict(result, fixed=True, text="我是扮演流萤的 AI 陪伴助手。你可以在这里和我聊天。")
     if routed_text is None and (re.search(r"(?:别|不用|不要).{0,3}建议|只想[说聊]|听我说就好", text) or (
             style == "listen" and re.search(r"(?:别|不用|不要).{0,3}(?:催|提醒|提任务|提约定)", text))):
         return dict(result, fixed=True, text=f"{name}好，我们先不谈计划。我在听。")
-    if re.search(r"(?<!别)(?<!不)(?<!不要)提醒我|叫醒我|设置提醒|设个闹钟|帮我(?:发|删|创建|修改|取消|保存|记住)", current):
+    request = capabilities.request_text(text, routed_text)
+    action = capabilities.action_reply(request)
+    if action:
+        return dict(result, fixed=True, text=action)
+    if re.search(r"(?<!别)(?<!不)(?<!不要)提醒我|叫醒我|设置提醒|设个闹钟|帮我(?:发|删|创建|修改|取消|保存|记住)", request):
         return dict(result, fixed=True, text="我只能在这里陪你聊，不能直接替你操作或定时发消息。")
     if re.search(r"我是谁|我叫什么|我的(?:名字|昵称)(?:[是叫]什么|吗)|怎么称呼我|你叫我什么", current):
         return dict(result, fixed=True, text=f"我这里看到的称呼是「{nickname}」。" if nickname else "我这里还没有你的称呼。")

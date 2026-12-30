@@ -5,12 +5,15 @@ import re
 import secrets
 import sqlite3
 import time
-from contextlib import closing
+from collections import deque
+from contextlib import closing, contextmanager
 from datetime import date
 from pathlib import Path
-from threading import Event, Lock
+from threading import Condition, Event, Lock
+from weakref import WeakValueDictionary
 
 from .journal import apply, initial, public
+from .studio import active_id
 
 
 class Conflict(ValueError):
@@ -20,6 +23,46 @@ class Conflict(ValueError):
 LEASE_SECONDS = 60
 WAIT_SECONDS = 18
 RECEIPT_WINDOW = 256
+
+
+class _WriterQueue:
+    """FIFO admission for short writer transactions on one local database.
+
+    SQLite still owns cross-process serialization and revision checks. Never
+    hold admission across a read-only poll, rendering or a model request.
+    """
+
+    def __init__(self):
+        self.changed = Condition()
+        self.pending = deque()
+
+    @contextmanager
+    def slot(self):
+        token = object()
+        with self.changed:
+            self.pending.append(token)
+        try:
+            with self.changed:
+                self.changed.wait_for(lambda: self.pending[0] is token)
+            yield
+        finally:
+            with self.changed:
+                self.pending.remove(token)
+                self.changed.notify_all()
+
+
+_writers = WeakValueDictionary()
+_writers_lock = Lock()
+
+
+def _writers_for(path):
+    key = path.resolve()
+    with _writers_lock:
+        queue = _writers.get(key)
+        if queue is None:
+            queue = _WriterQueue()
+            _writers[key] = queue
+        return queue
 
 
 def _fingerprints(owner, event):
@@ -41,7 +84,9 @@ class Store:
         self.path, self.clock = Path(path), clock
         self._gate, self._flights = Lock(), {}
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        with closing(self.connect()) as db, db:
+        self._writer = _writers_for(self.path)
+        with self._writer.slot(), closing(self.connect()) as db, db:
+            db.execute("BEGIN IMMEDIATE")
             db.execute("""CREATE TABLE IF NOT EXISTS journals(
                 owner TEXT PRIMARY KEY, revision INTEGER NOT NULL, body TEXT NOT NULL)""")
             db.execute("""CREATE TABLE IF NOT EXISTS transitions(
@@ -51,6 +96,10 @@ class Store:
                 owner TEXT NOT NULL, key BLOB NOT NULL, digest BLOB NOT NULL,
                 ticket BLOB, expires REAL, committed INTEGER,
                 PRIMARY KEY(owner, key))""")
+            # Older snapshots and receipts belong to the original companion.
+            for table in ("transitions", "requests"):
+                if "profile" not in {r[1] for r in db.execute(f"PRAGMA table_info({table})")}:
+                    db.execute(f"ALTER TABLE {table} ADD COLUMN profile TEXT NOT NULL DEFAULT 'default'")
 
     def connect(self):
         db = sqlite3.connect(str(self.path), timeout=5)
@@ -85,7 +134,7 @@ class Store:
                         time.sleep(pause)
                         pause = min(0.1, pause * 2)
                         continue
-                with db:
+                with self._writer.slot(), db:
                     db.execute("BEGIN IMMEDIATE")
                     now = time.time()
                     # Recheck after acquiring the writer lock. A winner may have
@@ -135,7 +184,7 @@ class Store:
             return self._write(owner, event, key, ticket)
         except Exception:
             # A failed transaction leaves no receipt. Never evict a new holder.
-            with closing(self.connect()) as db, db:
+            with self._writer.slot(), closing(self.connect()) as db, db:
                 db.execute("DELETE FROM requests WHERE owner=? AND key=? AND ticket=?",
                            (owner, key, ticket))
             raise
@@ -162,28 +211,32 @@ class Store:
             summary["target"] = event["id"]
         if kind == "feedback":
             summary["style"] = event["style"]
-        with closing(self.connect()) as db, db:
+        # Serialize large snapshots before queuing for the single writer.
+        encoded = json.dumps(state, ensure_ascii=False)
+        with self._writer.slot(), closing(self.connect()) as db, db:
             db.execute("BEGIN IMMEDIATE")
             row = db.execute("SELECT revision FROM journals WHERE owner=?", (owner,)).fetchone()
             if (row[0] if row else 0) != revision:
                 raise Conflict("期间发生了其他操作，本次写入未生效")
             if ticket is not None:
-                fenced = db.execute("UPDATE requests SET committed=?,ticket=NULL,expires=NULL "
+                fenced = db.execute("UPDATE requests SET committed=?,ticket=NULL,expires=NULL,profile=? "
                                     "WHERE owner=? AND key=? AND ticket=?",
-                                    (state["revision"], owner, key, ticket))
+                                    (state["revision"], active_id(state), owner, key, ticket))
                 if fenced.rowcount != 1:
                     raise Conflict("请求已被接管，本次写入未生效")
             db.execute("INSERT OR REPLACE INTO journals VALUES (?,?,?)",
-                       (owner, state["revision"], json.dumps(state, ensure_ascii=False)))
-            # Every pending request for this owner was based on the previous
-            # revision. An erase retains at most its own acknowledgement.
-            cutoff = revision if kind == "erase" else state["revision"] - RECEIPT_WINDOW
+                       (owner, state["revision"], encoded))
+            # Stale requests cannot follow the user across profile switches.
+            cutoff = state["revision"] - RECEIPT_WINDOW
             db.execute("DELETE FROM requests WHERE owner=? AND (committed IS NULL OR committed<=?)",
                        (owner, cutoff))
-            if kind == "erase":
-                db.execute("DELETE FROM transitions WHERE owner=?", (owner,))
+            if kind in ("erase", "persona_delete"):
+                target = event["id"] if kind == "persona_delete" else active_id(state)
+                db.execute("DELETE FROM transitions WHERE owner=? AND profile=?", (owner, target))
+                db.execute("DELETE FROM requests WHERE owner=? AND profile=? AND committed<=?",
+                           (owner, target, revision))
             else:
-                db.execute("INSERT INTO transitions VALUES (?,?,?,?,?,?,?)",
+                db.execute("INSERT INTO transitions VALUES (?,?,?,?,?,?,?,?)",
                            (owner, state["revision"], state["session"], str(today), kind,
-                            state["version"], json.dumps(summary, ensure_ascii=False)))
+                            state["version"], json.dumps(summary, ensure_ascii=False), active_id(state)))
         return public(state, today)

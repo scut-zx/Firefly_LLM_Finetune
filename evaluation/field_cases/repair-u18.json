@@ -1,0 +1,120 @@
+{
+  "journey": [
+    [
+      {
+        "kind": "persona_preview",
+        "name": "听桨",
+        "original": true,
+        "variant": 42
+      },
+      {
+        "kind": "persona_adopt",
+        "fields": {
+          "tagline": "闭眼听一遍这条街",
+          "greeting": "今天带回了哪段声音？"
+        }
+      },
+      {
+        "kind": "nickname",
+        "name": "纸鹂"
+      },
+      "记住：收音暗号是青瓦七号"
+    ],
+    [
+      {
+        "kind": "create",
+        "title": "核对水巷片尾署名",
+        "due": "$tomorrow",
+        "reward": "逛旧书摊"
+      },
+      {
+        "kind": "persona_preview",
+        "name": "华生"
+      },
+      {
+        "kind": "persona_adopt",
+        "fields": {
+          "habit": "逐行核对片尾的人名"
+        }
+      },
+      "记住：片尾校对底稿放在朱红夹",
+      {
+        "kind": "nickname",
+        "name": "纸鹂"
+      },
+      {
+        "kind": "create",
+        "title": "核对水巷片尾署名",
+        "due": "$tomorrow",
+        "reward": "逛旧书摊"
+      }
+    ],
+    [
+      {
+        "days": 1
+      },
+      {
+        "kind": "new_session"
+      },
+      {
+        "kind": "quiet",
+        "enabled": false
+      },
+      "我回来啦"
+    ],
+    [
+      {
+        "kind": "done",
+        "id": "$task0"
+      },
+      {
+        "kind": "persona_switch",
+        "id": "$card1"
+      },
+      {
+        "kind": "quiet",
+        "enabled": false
+      },
+      {
+        "kind": "done",
+        "id": "$task0"
+      },
+      "约好明天录制渡船旁白，完成后喝桂花茶",
+      {
+        "kind": "confirm"
+      }
+    ],
+    [
+      {
+        "days": 1
+      },
+      {
+        "restart": true
+      },
+      {
+        "kind": "new_session"
+      },
+      {
+        "kind": "plan_draft",
+        "title": "剪完水巷声音短片",
+        "mode": "offline"
+      },
+      {
+        "kind": "plan_accept"
+      },
+      {
+        "kind": "plan_step",
+        "evidence": "把三段桨声按远近排进了粗剪轨"
+      }
+    ],
+    [
+      {
+        "kind": "plan_pause"
+      },
+      {
+        "restart": true
+      }
+    ]
+  ],
+  "reason": "原预置把不同助手的手账误当成同一本，切换后缺少待操作的约定。已在各自手账中分别设置称呼、约定和回访偏好，并分别登记完成。"
+}

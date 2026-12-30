@@ -346,7 +346,8 @@
           "status": "cancelled",
           "id": 8,
           "reward": "",
-          "closed": 9
+          "closed": 9,
+          "closed_on": "2026-12-31"
         }
       ],
       "quiet": false
@@ -379,7 +380,8 @@
           "status": "cancelled",
           "id": 8,
           "reward": "",
-          "closed": 9
+          "closed": 9,
+          "closed_on": "2026-12-31"
         }
       ],
       "quiet": false,
@@ -431,7 +433,8 @@
           "status": "cancelled",
           "id": 8,
           "reward": "",
-          "closed": 9
+          "closed": 9,
+          "closed_on": "2026-12-31"
         }
       ],
       "quiet": false,
@@ -484,7 +487,8 @@
           "status": "cancelled",
           "id": 8,
           "reward": "",
-          "closed": 9
+          "closed": 9,
+          "closed_on": "2026-12-31"
         }
       ],
       "quiet": false,
@@ -534,7 +538,8 @@
           "status": "cancelled",
           "id": 8,
           "reward": "",
-          "closed": 9
+          "closed": 9,
+          "closed_on": "2026-12-31"
         }
       ],
       "quiet": false
@@ -567,7 +572,8 @@
           "status": "cancelled",
           "id": 8,
           "reward": "",
-          "closed": 9
+          "closed": 9,
+          "closed_on": "2026-12-31"
         }
       ],
       "quiet": true,
@@ -604,7 +610,8 @@
           "status": "cancelled",
           "id": 8,
           "reward": "",
-          "closed": 9
+          "closed": 9,
+          "closed_on": "2026-12-31"
         }
       ],
       "quiet": true
@@ -637,7 +644,8 @@
           "status": "cancelled",
           "id": 8,
           "reward": "",
-          "closed": 9
+          "closed": 9,
+          "closed_on": "2026-12-31"
         }
       ],
       "quiet": true,
@@ -689,7 +697,8 @@
           "status": "cancelled",
           "id": 8,
           "reward": "",
-          "closed": 9
+          "closed": 9,
+          "closed_on": "2026-12-31"
         }
       ],
       "quiet": true,
@@ -742,7 +751,8 @@
           "status": "cancelled",
           "id": 8,
           "reward": "",
-          "closed": 9
+          "closed": 9,
+          "closed_on": "2026-12-31"
         }
       ],
       "quiet": true,
@@ -794,7 +804,8 @@
           "status": "cancelled",
           "id": 8,
           "reward": "",
-          "closed": 9
+          "closed": 9,
+          "closed_on": "2026-12-31"
         }
       ],
       "quiet": true
@@ -826,7 +837,8 @@
           "status": "cancelled",
           "id": 8,
           "reward": "",
-          "closed": 9
+          "closed": 9,
+          "closed_on": "2026-12-31"
         }
       ],
       "quiet": false
@@ -859,7 +871,8 @@
           "status": "cancelled",
           "id": 8,
           "reward": "",
-          "closed": 9
+          "closed": 9,
+          "closed_on": "2026-12-31"
         }
       ],
       "quiet": false,
@@ -910,7 +923,8 @@
           "status": "cancelled",
           "id": 8,
           "reward": "",
-          "closed": 9
+          "closed": 9,
+          "closed_on": "2026-12-31"
         }
       ],
       "quiet": false
@@ -943,7 +957,8 @@
           "status": "cancelled",
           "id": 8,
           "reward": "",
-          "closed": 9
+          "closed": 9,
+          "closed_on": "2026-12-31"
         }
       ],
       "quiet": false,
@@ -995,7 +1010,8 @@
           "status": "cancelled",
           "id": 8,
           "reward": "",
-          "closed": 9
+          "closed": 9,
+          "closed_on": "2026-12-31"
         }
       ],
       "quiet": false,
@@ -1047,7 +1063,8 @@
           "status": "cancelled",
           "id": 8,
           "reward": "",
-          "closed": 9
+          "closed": 9,
+          "closed_on": "2026-12-31"
         }
       ],
       "quiet": false,
@@ -1099,7 +1116,8 @@
           "status": "cancelled",
           "id": 8,
           "reward": "",
-          "closed": 9
+          "closed": 9,
+          "closed_on": "2026-12-31"
         }
       ],
       "quiet": false,
@@ -1130,7 +1148,8 @@
           "status": "done",
           "id": 2,
           "reward": "吃蛋糕卷",
-          "closed": 27
+          "closed": 27,
+          "closed_on": "2027-01-02"
         },
         {
           "title": "读一页论文",
@@ -1138,7 +1157,8 @@
           "status": "cancelled",
           "id": 8,
           "reward": "",
-          "closed": 9
+          "closed": 9,
+          "closed_on": "2026-12-31"
         }
       ],
       "quiet": false
@@ -1163,7 +1183,8 @@
           "status": "done",
           "id": 2,
           "reward": "吃蛋糕卷",
-          "closed": 27
+          "closed": 27,
+          "closed_on": "2027-01-02"
         },
         {
           "title": "读一页论文",
@@ -1171,7 +1192,8 @@
           "status": "cancelled",
           "id": 8,
           "reward": "",
-          "closed": 9
+          "closed": 9,
+          "closed_on": "2026-12-31"
         }
       ],
       "quiet": false
@@ -1197,7 +1219,8 @@
           "status": "done",
           "id": 2,
           "reward": "吃蛋糕卷",
-          "closed": 27
+          "closed": 27,
+          "closed_on": "2027-01-02"
         },
         {
           "title": "读一页论文",
@@ -1205,7 +1228,8 @@
           "status": "cancelled",
           "id": 8,
           "reward": "",
-          "closed": 9
+          "closed": 9,
+          "closed_on": "2026-12-31"
         }
       ],
       "quiet": false,
@@ -1235,7 +1259,8 @@
           "status": "done",
           "id": 2,
           "reward": "吃蛋糕卷",
-          "closed": 27
+          "closed": 27,
+          "closed_on": "2027-01-02"
         },
         {
           "title": "读一页论文",
@@ -1243,7 +1268,8 @@
           "status": "cancelled",
           "id": 8,
           "reward": "",
-          "closed": 9
+          "closed": 9,
+          "closed_on": "2026-12-31"
         }
       ],
       "quiet": false

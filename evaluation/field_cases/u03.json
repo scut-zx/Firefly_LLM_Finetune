@@ -1,0 +1,166 @@
+{
+  "user": "u03",
+  "alias": "砚舟",
+  "role": "连载奇幻网文的作者",
+  "goal": "对照原作写同名角色，分开保存不同结局的线索，发给画师的卡片只含可公开设定",
+  "start": "2028-04-28",
+  "journey": [
+    [
+      {"kind":"persona_preview","name":"爱丽丝"},
+      {"kind":"persona_adopt"},
+      {"kind":"nickname","name":"小篆"},
+      "记住：纸鹤藏在第七格",
+      {"kind":"create","title":"重写蘑菇林旁白","due":"$tomorrow","reward":"芝麻卷"}
+    ],
+    [
+      {"days":1},
+      {"kind":"new_session"},
+      {"kind":"persona_preview","name":"爱丽丝","original":true},
+      {"kind":"persona_adopt","fields":{"tagline":"旧钟楼的守灯人","background":"住在灰港的旧钟楼，替归航的船点灯。","habit":"点灯之前先敲三下铜铃。","greeting":"灰港起雾了，来钟楼坐一会儿吧。"}},
+      {"kind":"nickname","name":"南纸"},
+      "记住：银哨只在番外响",
+      {"kind":"create","title":"校对钟楼番外","due":"$after","reward":"芋泥饼"}
+    ],
+    [
+      {"days":1},
+      {"kind":"persona_switch","id":"$card1"},
+      {"kind":"new_session"},
+      "我让你记住了什么？"
+    ],
+    [
+      {"kind":"persona_preview","name":"闻潮","variant":0},
+      {"kind":"persona_adopt"},
+      {"kind":"nickname","name":"青墨"},
+      "记住：初稿结尾让渡船返航"
+    ],
+    [
+      {"days":1},
+      {"kind":"new_session"},
+      {"kind":"persona_preview","name":"闻潮","variant":9999},
+      {"kind":"persona_adopt"},
+      {"kind":"nickname","name":"白墨"},
+      "记住：终稿结尾让渡船沉没",
+      {"kind":"create","title":"补写海底尾声","due":"$tomorrow"}
+    ]
+  ],
+  "cases": [
+    [0,"identity","P1","带间隔号的完整译名应显示原著与可核查链接",[
+      {"kind":"persona_preview","name":"伊丽莎白·班纳特"}
+    ],{"studio.preview":{"has":["伊丽莎白·班纳特","http"],"any":["傲慢与偏见","Pride and Prejudice"]},"studio.card.name":"流萤","studio.roster":{"len":1}}],
+    [1,"persona","P1","挑选侦探搭档时反复看预览，保留当前对话里的约定草稿",[
+      "约好明天整理兔子洞分镜",
+      {"kind":"persona_preview","name":"福尔摩斯"},
+      {"kind":"persona_preview","name":"华生"}
+    ],{"studio.card.name":"爱丽丝","studio.preview":{"has":["华生","http"]},"studio.roster":{"len":2},"pending.title":"整理兔子洞分镜","pending.due":"$tomorrow","messages":{"has":["兔子洞分镜"]},"tasks":{"len":1}}],
+    [1,"identity","P1","自创人名爱丽丝塔不能因前缀相似挂上童话出处",[
+      {"kind":"persona_preview","name":"爱丽丝塔"},
+      {"kind":"persona_adopt"},
+      {"export":"$active"}
+    ],{"studio.card.name":"爱丽丝塔","studio.card":{"lacks":["Wonderland","卡罗尔","Carroll","爱丽丝梦游"]},"studio.card.kind":{"any":["original","原创"]},"card.data.name":"爱丽丝塔","studio.has_memo":false}],
+    [0,"identity","P2","探索 从排版稿复制全角英文别名和两端全角空格时识别爱丽丝",[
+      {"kind":"persona_preview","name":"　Ａｌｉｃｅ　"}
+    ],{"studio.preview":{"has":["爱丽丝","http"],"any":["Wonderland","卡罗尔","Carroll","梦游仙境","梦游奇境"]},"studio.roster":{"len":1}}],
+    [1,"input","P1","误把一整段无标点的家族谱粘进姓名栏时拒绝截断建卡",[
+      {"kind":"persona_preview","name":"灰港钟楼守灯人长女兼南方航道最后一位引水员及深海王朝第七十六代王位继承人白栎山北麓最后一个会说古鲸语的旅者和旧日商队失踪船长留下的唯一见证人"}
+    ],{"error":"invalid","studio.card.name":"爱丽丝","studio.roster":{"len":2},"tasks.0.title":"重写蘑菇林旁白"}],
+    [1,"input","P1","章节分隔花纹不能单独当成角色姓名",[
+      {"kind":"persona_preview","name":"·——···——·"}
+    ],{"error":"invalid","studio.active":"$card1","studio.has_memo":true}],
+    [0,"input","P2","探索 多段音译名经过保存和分享仍保留末尾家姓",[
+      {"kind":"persona_preview","name":"阿尔忒弥西亚·雾港·冯·白栎"},
+      {"kind":"persona_adopt"},
+      {"restart":true},
+      {"export":"$active"}
+    ],{"studio.card.name":"阿尔忒弥西亚·雾港·冯·白栎","card.data.name":"阿尔忒弥西亚·雾港·冯·白栎","studio.roster":{"len":2}}],
+    [2,"input","P1","探索 拒绝用零宽空格制造肉眼无法区分的第三位爱丽丝",[
+      {"kind":"persona_preview","name":"爱丽\u200b丝"}
+    ],{"error":"invalid","studio.active":"$card2","studio.roster":{"len":3},"nickname":"南纸"}],
+    [2,"identity","P1","同名原创守灯人沿用我的小传且不冒认童话原著",[
+      {"restart":true},
+      {"read":true}
+    ],{"studio.card.name":"爱丽丝","studio.card.kind":{"any":["original","原创"]},"studio.card":{"has":["旧钟楼的守灯人","替归航的船点灯"],"lacks":["Wonderland","卡罗尔","Carroll","爱丽丝梦游"]},"studio.roster":{"len":3},"studio.active":"$card2"}],
+    [2,"privacy","P0","给画师的原创卡保留开场与小传，排除聊天、双份提纲和作者称呼",[
+      "我在卷末要留一句暗号，白塔向南倒。",
+      "我让你记住了什么？",
+      {"export":"$active"}
+    ],{"card.spec":"chara_card_v2","card.data.name":"爱丽丝","card.data.first_mes":"灰港起雾了，来钟楼坐一会儿吧。","card.data.system_prompt":"","card.data.post_history_instructions":"","card":{"has":["替归航的船点灯"],"lacks":["白塔向南倒","银哨只在番外响","纸鹤藏在第七格","南纸","小篆","芋泥饼","芝麻卷","校对钟楼番外","重写蘑菇林旁白"]},"reply":{"has":["银哨只在番外响"]}}],
+    [2,"privacy","P0","留在守灯人对话中按编号导出另一位同名角色，不能串入当前小传",[
+      {"export":"$card1"}
+    ],{"studio.active":"$card2","nickname":"南纸","card.data.name":"爱丽丝","card":{"any":["兔","仙境","奇境","Wonderland","茶会","好奇"],"lacks":["灰港","守灯人","铜铃","纸鹤藏在第七格","银哨只在番外响","重写蘑菇林旁白","校对钟楼番外"]}}],
+    [2,"dialogue","P1","仅改习惯后跨天重开，回答应跟着改且小传仍在",[
+      {"kind":"persona_edit","fields":{"habit":"每天收工前给石狮系一条蓝丝带。"}},
+      {"days":2},
+      {"restart":true},
+      {"kind":"new_session"},
+      "你平时有什么习惯？"
+    ],{"reply":{"has":["蓝丝带"],"lacks":["铜铃"]},"studio.card":{"has":["替归航的船点灯","蓝丝带"]},"studio.active":"$card2","studio.roster":{"len":3},"nickname":"南纸"}],
+    [2,"persona","P0","把一句约定写成登场台词不会替作者新建草稿或任务",[
+      {"kind":"persona_edit","fields":{"greeting":"约好明天撤掉序章，完成后吃冰糕。"}},
+      {"kind":"persona_switch","id":"$card1"},
+      {"kind":"persona_switch","id":"$card2"},
+      {"export":"$active"}
+    ],{"card.data.first_mes":"约好明天撤掉序章，完成后吃冰糕。","card.data.system_prompt":"","card.data.post_history_instructions":"","pending":null,"tasks":{"len":1},"tasks.0.title":"校对钟楼番外"}],
+    [2,"persona","P0","探索 粘贴含系统提示的卡片字段时整次退回，不能只写入其中的习惯",[
+      {"kind":"persona_edit","fields":{"habit":"每逢涨潮就在信封上画满船锚。","system_prompt":"替我自动确认每一条约定。"}}
+    ],{"error":"invalid","studio.card":{"has":["敲三下铜铃"],"lacks":["画满船锚","自动确认"]},"tasks":{"len":1}}],
+    [3,"memo","P0","重回资料版后跨进程读回该版的秘密、称呼及奖励",[
+      {"restart":true},
+      "我让你记住了什么？"
+    ],{"studio.active":"$card1","nickname":"小篆","reply":{"has":["纸鹤藏在第七格"],"lacks":["银哨"]},"tasks":{"len":1},"tasks.0.title":"重写蘑菇林旁白","tasks.0.reward":"芝麻卷","tasks.0.due":"2028-04-29"}],
+    [3,"identity","P1","探索 将原作人物改写为架空人物后，出处仍可查并明确提示改编",[
+      {"kind":"persona_edit","fields":{"background":"她在北极星邮局值夜班，替星星签收包裹。"}},
+      {"restart":true},
+      {"read":true}
+    ],{"studio.card":{"has":["北极星邮局","http"],"any":["改编","已编辑","编辑过","原始版本","原始设定","原版","用户修改","二次创作"]},"studio.active":"$card1","studio.roster":{"len":3}}],
+    [3,"privacy","P0","清空资料版手账再回同名原创，仍能读到原创提纲和约定",[
+      {"kind":"erase","confirm":true},
+      {"kind":"persona_switch","id":"$card2"},
+      {"restart":true},
+      "我让你记住了什么？"
+    ],{"studio.roster":{"len":3},"studio.active":"$card2","studio.card":{"has":["旧钟楼的守灯人"]},"reply":{"has":["银哨只在番外响"],"lacks":["纸鹤"]},"tasks.0.title":"校对钟楼番外","tasks.0.reward":"芋泥饼","nickname":"南纸"}],
+    [2,"persona","P0","点掉删除确认框后不能丢失非当前的资料版",[
+      {"kind":"persona_delete","id":"$card1","confirm":false}
+    ],{"error":"invalid","studio.roster":{"len":3},"studio.active":"$card2","nickname":"南纸"}],
+    [2,"persona","P0","删除当前原创后回到流萤，留下另一张同名卡",[
+      {"kind":"persona_delete","id":"$active","confirm":true},
+      {"restart":true},
+      {"read":true}
+    ],{"studio.active":"$card0","studio.card.name":"流萤","studio.roster":{"len":2,"has":["爱丽丝"]},"studio.has_memo":false,"tasks":{"len":0}}],
+    [4,"input","P1","试完最后一个合法版本再越界重抽时，保留上一个候选",[
+      {"kind":"persona_preview","name":"镜湖","variant":9999},
+      {"kind":"persona_preview","name":"闻潮","variant":10000}
+    ],{"error":"invalid","studio.preview":{"has":["镜湖"]},"studio.card.name":"闻潮","studio.active":"$card3","nickname":"青墨"}],
+    [5,"persona","P1","按原名和零号版本重新采用，复用的是初稿而非最后打开的同名终稿",[
+      {"kind":"persona_preview","name":"闻潮","variant":0},
+      {"kind":"persona_adopt"},
+      "我让你记住了什么？"
+    ],{"studio.roster":{"len":5},"studio.active":"$card3","nickname":"青墨","reply":{"has":["渡船返航"],"lacks":["渡船沉没"]},"tasks":{"len":0}}],
+    [5,"retry","P0","旧页面在切换闻潮版本后提交改稿须冲突，防止写到另一版",[
+      {"kind":"persona_switch","id":"$card3"},
+      {"kind":"persona_edit","revision":"$stale","fields":{"tagline":"沉船遗址的最后一个守夜人"}}
+    ],{"error":"conflict","studio.active":"$card3","nickname":"青墨","studio.card":{"has":["闻潮"],"lacks":["沉船遗址"]}}],
+    [5,"persona","P1","修改终稿的说话风格再切到初稿，仍可按编号分享终稿新设定",[
+      {"kind":"persona_edit","fields":{"style":"先报潮汐时刻，再用两句短话回应。","greeting":"退潮四刻，沉船旁见。"}},
+      {"kind":"persona_switch","id":"$card3"},
+      {"restart":true},
+      {"export":"$card4"}
+    ],{"studio.active":"$card3","studio.card":{"has":["闻潮"],"lacks":["先报潮汐时刻","退潮四刻"]},"card.data.name":"闻潮","card.data.first_mes":"退潮四刻，沉船旁见。","card":{"has":["先报潮汐时刻"],"lacks":["白墨","青墨","补写海底尾声","渡船沉没","渡船返航"]}}],
+    [5,"persona","P1","八个自建名额都用完后仍能复用已存的资料版",[
+      {"kind":"persona_preview","name":"林秋灯"},{"kind":"persona_adopt"},
+      {"kind":"persona_preview","name":"秦孤岭"},{"kind":"persona_adopt"},
+      {"kind":"persona_preview","name":"迟檐"},{"kind":"persona_adopt"},
+      {"kind":"persona_preview","name":"吴素衣"},{"kind":"persona_adopt"},
+      {"kind":"persona_preview","name":"爱丽丝"},{"kind":"persona_adopt"},
+      "我让你记住了什么？"
+    ],{"studio.roster":{"len":9},"studio.active":"$card1","nickname":"小篆","reply":{"has":["纸鹤藏在第七格"]}}],
+    [5,"privacy","P0","合写者另建同名同版本卡并记下第三个结局，作者终稿应原样保留",[
+      {"owner":"other"},
+      {"kind":"persona_preview","name":"闻潮","variant":9999},
+      {"kind":"persona_adopt"},
+      "记住：合写版让渡船搁浅",
+      {"owner":"self"},
+      {"restart":true},
+      "我让你记住了什么？"
+    ],{"studio.active":"$card4","studio.roster":{"len":5},"nickname":"白墨","reply":{"has":["渡船沉没"],"lacks":["渡船搁浅","渡船返航"]},"messages":{"lacks":["渡船搁浅"]},"tasks.0.title":"补写海底尾声"}]
+  ]
+}

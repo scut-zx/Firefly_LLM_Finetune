@@ -3,6 +3,9 @@ body { min-height: 100vh; }
 .book { width: min(1176px, 100%); padding: 0 clamp(18px, 5vw, 60px) 48px; margin: auto; }
 .mast a { font-size: 14px; color: var(--jade); text-decoration: none; }
 .mast a:hover { text-decoration: underline; }
+.mast h1 { min-width:0; }
+.mast h1 b { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.mast a, .mast h1 span { flex-shrink:0; }
 .sync, .submit-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .sync { margin: 8px 0; font-size: 13px; color: var(--dim); }
 .sync button { font-size: 13px; margin-right: -9px; }

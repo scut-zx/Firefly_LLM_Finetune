@@ -50,6 +50,23 @@ h1 span { margin-left: 17px; padding: 1px 0 1px 17px; border-left: 1px solid #54
 .mast button:first-of-type { color: var(--dim); }
 .go-plans { color:var(--jade); font-size:14px; padding:8px; white-space:nowrap; text-decoration:none; }
 .go-plans:hover { text-decoration:underline; }
+.studio-link { background:#15383a; border-radius:9px; color:#bdffec; }
+.studio-entry { display:flex; align-items:center; justify-content:space-between; padding:11px 10px; color:var(--jade); font-size:14px; text-decoration:none; border-top:1px solid #233845; }
+.studio-entry:hover { background:#15383a; }
+.mast h1 { min-width:0; }
+.mast h1 b { text-overflow:ellipsis; white-space:nowrap; overflow:hidden; }
+.mast h1 span,.assistant-avatar { flex-shrink:0; }
+.assistant-avatar { object-fit:cover; border-radius:50%; border:1px solid #bbdddf55; }
+#identity-card { display:flex; gap:16px; align-items:center; }
+#identity-card img { width:76px; height:76px; border-radius:23px; }
+#identity-card div, #identity-card p, #identity-card h2, .assistant h3 { overflow-wrap:anywhere; min-width:0; }
+#identity-card h2 { font-size:18px; margin-bottom:4px; }
+#identity-card button { margin-left:-4px; }
+#greeting-body { white-space:pre-line; max-width:38ch; }
+#greeting-title, #greeting-body { overflow-wrap:anywhere; }
+.greeting { min-width:0; max-width:68%; max-height:92%; overflow:auto; }
+@media (max-width:650px) { #app .mast h1 span { display:none; } #app .mast { gap:4px; } #app .mast button { padding:5px; } }
+@media (max-width:460px) { #app .mast [data-do=help] { display:none; } .greeting { max-width:85%; } }
 @media (max-width:570px) { .mast h1 span { display:none; } .go-plans { padding:3px; font-size:13px; } }
 .switcher { display: none; }
 #guide, #error, #pending {
@@ -90,8 +107,9 @@ main { --gap: clamp(22px, 3vw, 45px); display: grid; grid-template-columns: minm
 .foot a { color:var(--jade); white-space:nowrap; text-decoration:none; }
 .foot a:hover { text-decoration:underline; }
 #mode::before { content: ""; display: inline-block; margin-right: 8px; width: 6px; height: 6px; vertical-align: middle; border-radius: 50%; background: var(--jade); }
-#pending { margin-top: 4px; }
-#pending button { font-size: 13px; }
+#pending { margin-top: 4px; flex-wrap: wrap; }
+#pending button { font-size: 13px; white-space: nowrap; }
+#pending span { flex: 1 1 14em; }
 /* The conversational record is independent from the editable notebook. */
 #messages { display: grid; gap: 22px; }
 #messages article { min-width: 0; }

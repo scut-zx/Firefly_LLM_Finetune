@@ -5,6 +5,7 @@ import sqlite3
 import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
 from datetime import date, timedelta
 from pathlib import Path
 from threading import Thread
@@ -160,7 +161,7 @@ class JournalTest(unittest.TestCase):
         self.assertFalse(self.state["tasks"])
         with self.assertRaises(Conflict):
             self.store.write("a", dict(kind="nickname", name="星", revision=old))
-        with sqlite3.connect(self.path) as db:
+        with closing(sqlite3.connect(self.path)) as db:
             self.assertEqual(db.execute("SELECT COUNT(*) FROM transitions").fetchone()[0], 0)
             self.assertNotIn("蛋糕卷", db.execute("SELECT body FROM journals").fetchone()[0])
 
